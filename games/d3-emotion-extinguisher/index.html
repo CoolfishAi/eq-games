@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>情绪灭火器</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#5b3a3a;font-size:16px;background:linear-gradient(180deg,#fff0e8,#f4f9ff);touch-action:manipulation;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:14px 16px 64px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:#fff;text-decoration:none;color:#a9533f;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(120,60,40,.12)}
+h1{font-size:21px;margin:0;color:#a9533f}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(120,60,40,.10);margin-top:14px}
+.title{font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.4}
+.text{font-size:17px;line-height:1.65;margin:6px 0}
+.small{font-size:15px;line-height:1.6;color:#806a68}
+.btn{min-height:56px;width:100%;border:0;border-radius:18px;padding:12px 18px;font-size:18px;font-weight:800;color:#fff;background:#e8745a;box-shadow:0 4px 0 #c2563e;cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c2563e}
+.btn.ghost{background:#fff;color:#a9533f;border:2px solid #f0b8a7;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tab{min-height:50px;flex:1;min-width:110px;border:2px solid #f0b8a7;background:#fff8f5;color:#a9533f;border-radius:15px;font-size:16px;font-weight:800;cursor:pointer}
+.tab.on{background:#ffe2d7;border-color:#e8745a}
+.tip{background:#fff5ef;border-left:5px solid #f0a184;border-radius:12px;padding:12px 14px;margin-top:12px}
+.pill{display:inline-block;background:#ffebe0;color:#a9533f;border-radius:999px;padding:7px 13px;font-size:15px;margin:6px 5px 0 0}
+.deck{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.cardbtn{min-height:74px;border-radius:16px;padding:10px;font-size:16px;font-weight:800;cursor:pointer;text-align:left;line-height:1.3}
+.cardbtn.self{border:3px solid #5bb8d6;background:#effaff;color:#26647f}
+.cardbtn.adult{border:3px solid #e98b8b;background:#fff2f2;color:#a04444}
+.cardbtn.on{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px currentColor;transform:scale(.98)}
+.cardbtn small{display:block;font-size:14px;font-weight:600;opacity:.8;margin-top:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:15px;margin-top:10px}
+.legend span{border-left:6px solid #5bb8d6;padding-left:8px}
+.legend span.adult{border-left-color:#e98b8b}
+.firebox{text-align:center;padding:6px 0}
+.fire{position:relative;width:120px;height:130px;margin:0 auto;transition:opacity .9s,transform .9s}
+.fire .f1,.fire .f2,.fire .f3{position:absolute;bottom:12px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;transform-origin:bottom center;animation:flick .7s ease-in-out infinite alternate}
+.fire .f1{left:32px;width:56px;height:88px;background:linear-gradient(180deg,#ffd45e,#f06a3c)}
+.fire .f2{left:18px;width:42px;height:62px;background:linear-gradient(180deg,#ffe08a,#f28a45);animation-delay:.2s}
+.fire .f3{left:64px;width:40px;height:58px;background:linear-gradient(180deg,#ffcf66,#eb703f);animation-delay:.4s}
+@keyframes flick{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.05) rotate(3deg)}}
+.fire.out{opacity:0;transform:scale(.35) translateY(20px)}
+.drops{height:40px;position:relative;overflow:hidden}
+.drop{position:absolute;top:-20px;width:10px;height:16px;border-radius:50% 50% 60% 60%;background:#5ec4e8;animation:fall 1.1s linear forwards}
+@keyframes fall{to{transform:translateY(80px);opacity:0}}
+.reason{min-height:64px;width:100%;border:2px solid #f4c9b9;background:#fffaf7;border-radius:16px;padding:12px 14px;font-size:16px;font-weight:700;color:#8b4a38;text-align:left;cursor:pointer;margin-top:10px}
+.plan{background:linear-gradient(135deg,#fff4ec,#eaf6ff);border:3px solid #f0b8a7;border-radius:20px;padding:16px;margin-top:12px}
+.plan .row{border-radius:14px;background:#fff;padding:12px;margin-top:10px;font-size:16px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#a9533f;color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;font-weight:700;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center}
+.toprow{display:flex;justify-content:flex-end;margin-top:8px}
+.mini{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid #f0b8a7;background:#fff;color:#a9533f;font-size:15px;font-weight:700;cursor:pointer}
+footer{height:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <h1>🧯 情绪灭火器</h1>
+  </header>
+  <div class="toprow"><button class="mini" id="soundBtn">🔊 声音：开</button></div>
+  <main id="screen"></main>
+  <footer></footer>
+</div>
+<script>
+/* ===== 情境库、策略卡库与难度参数，集中配置 ===== */
+const CONFIG = {
+  gameId: 'd3',
+  parentTip: '家长引导语：和孩子一起看看"还有哪些办法"，需要大人帮忙是很聪明的选择。',
+  line: '找大人帮忙不是失败，是一种好办法。灭火也不是忍住不说。',
+  cards: [
+    { id:'leave',   name:'离开现场',    icon:'🚶', type:'self',  low:true,  reasons:[
+      { text:'换个地方，火气会小一点', note:'离开不是逃避，是给自己一点空间。' },
+      { text:'走一走，身体没那么紧了', note:'动一动，身体里的火会慢慢降下来。' }
+    ]},
+    { id:'count',   name:'心里数数',    icon:'🔢', type:'self',  low:true,  reasons:[
+      { text:'数到十，给大脑一点时间', note:'数数让着急的心慢一拍。' },
+      { text:'数完再决定怎么说', note:'先停一停，话说得更清楚。' }
+    ]},
+    { id:'sport',   name:'运动一会儿',  icon:'🏃', type:'self',  low:true,  reasons:[
+      { text:'跑一跑，力气有地方用', note:'身体动起来，怒火也会散开。' },
+      { text:'跳几下，心情松一些', note:'运动是很好的灭火器。' }
+    ]},
+    { id:'say',     name:'说出来',      icon:'💬', type:'self',  low:true,  reasons:[
+      { text:'说出感受，别人才能懂', note:'好好说，不等于忍住不说。' },
+      { text:'告诉对方我不喜欢这样', note:'表达比憋着更舒服。' }
+    ]},
+    { id:'breathe', name:'先深呼吸',    icon:'🌬️', type:'self',  low:true,  reasons:[
+      { text:'呼吸慢下来，火也小一点', note:'身体先安静，心里也好受些。' },
+      { text:'吸一口，呼一口，再想', note:'给自己一次重新选择的机会。' }
+    ]},
+    { id:'draw',    name:'画下来',      icon:'🎨', type:'self',  low:false, reasons:[
+      { text:'把火画在纸上，看看它', note:'画出来，情绪就看得见了。' },
+      { text:'画完再想一句话', note:'换个方式表达，也是好办法。' }
+    ]},
+    { id:'wait',    name:'等一等再决定', icon:'⏳', type:'self', low:false, reasons:[
+      { text:'过一会儿可能就没那么气了', note:'时间有时也帮忙灭火。' },
+      { text:'晚一点再回答也可以', note:'不必马上做决定。' }
+    ]},
+    { id:'teacher', name:'找老师帮忙',  icon:'🧑‍🏫', type:'adult', low:false, reasons:[
+      { text:'老师能帮忙把话说清楚', note:'找大人帮忙不是失败，是很聪明的办法。' },
+      { text:'有人陪着，心里更踏实', note:'求助是勇敢的表现。' }
+    ]},
+    { id:'parent',  name:'找爸爸妈妈',  icon:'👨‍👩', type:'adult', low:false, reasons:[
+      { text:'家里人愿意听我讲', note:'被听见，火就小了一半。' },
+      { text:'他们能帮我想办法', note:'两个人一起想办法，更容易。' }
+    ]},
+    { id:'helper',  name:'请同学一起帮忙', icon:'🤝', type:'adult', low:false, reasons:[
+      { text:'朋友帮忙说一句，更有力气', note:'同伴支持也很有用。' },
+      { text:'一起解决，不是一个人扛', note:'找人帮忙不是输。' }
+    ]}
+  ],
+  scenarios: [
+    { id:'sch1', place:'school', text:'排队的时候，总有人插到前面。' },
+    { id:'sch2', place:'school', text:'有同学给我起了一个不好听的外号。' },
+    { id:'sch3', place:'school', text:'下课了，好朋友没等我，先跑了。' },
+    { id:'hom1', place:'family', text:'弟弟又拿走了我正在玩的玩具。' },
+    { id:'hom2', place:'family', text:'今天的饭菜我不喜欢，心里有点烦。' },
+    { id:'hom3', place:'family', text:'我想再玩一会儿，大人说该睡觉了。' }
+  ],
+  lowCount: 5,
+  highCount: 10
+};
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'd3', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+const $ = function(s){ return document.querySelector(s); };
+const screen = $('#screen');
+const state = { view:'intro', grade:'low', place:'school', scenario:0, selected:[], reasonIndex:0, choices:[], order:[], ended:false, muted:false };
+$('#soundBtn').addEventListener('click',function(){
+  state.muted=!state.muted;
+  if(state.muted&&window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  $('#soundBtn').textContent=state.muted?'🔇 声音：关':'🔊 声音：开';
+});
+function speak(text){
+  if(state.muted || !window.speechSynthesis) return;
+  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.9; window.speechSynthesis.speak(u); }catch(e){}
+}
+function buzz(){ if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} }
+function manual(){ try{ return JSON.parse(localStorage.getItem('eq_d3_manual')||'[]'); }catch(e){ return []; } }
+function cardById(id){ return CONFIG.cards.find(function(c){ return c.id===id; }); }
+function pool(){
+  return CONFIG.cards.filter(function(c){ return state.grade==='high' || c.low; }).slice(0,state.grade==='high'?CONFIG.highCount:CONFIG.lowCount);
+}
+function scenario(){
+  const list=CONFIG.scenarios.filter(function(s){ return s.place===state.place; });
+  return list[state.scenario%list.length];
+}
+
+function showIntro(){
+  state.view='intro';
+  screen.innerHTML='<section class="card">'+
+    '<p class="title">给怒火找两把小灭火器</p>'+
+    '<p class="text">看到生气情景，选两张灭火卡，再想一想"为什么有用"。配对好了，怒火就被浇灭啦。</p>'+
+    '<p class="pill">'+CONFIG.line+'</p>'+
+    '<div class="tip"><p class="small">'+CONFIG.parentTip+'</p></div>'+
+    '<p class="small">选择场景卡组：</p><div class="tabs">'+
+    '<button class="tab'+(state.place==='school'?' on':'')+'" data-place="school">🏫 学校'+(state.place==='school'?' ✓':'')+'</button>'+
+    '<button class="tab'+(state.place==='family'?' on':'')+'" data-place="family">🏠 家庭'+(state.place==='family'?' ✓':'')+'</button></div>'+
+    '<p class="small">选择难度：</p><div class="tabs">'+
+    '<button class="tab'+(state.grade==='low'?' on':'')+'" data-grade="low">低年级 · 5 张卡</button>'+
+    '<button class="tab'+(state.grade==='high'?' on':'')+'" data-grade="high">高年级 · 10 张卡</button></div>'+
+    '<p class="small">灭火手册里已有 '+manual().length+' 张方案卡。</p>'+
+    '<button class="btn" id="startBtn">开始灭火</button></section>';
+  screen.querySelectorAll('[data-place]').forEach(function(b){ b.addEventListener('click',function(){ state.place=b.dataset.place; showIntro(); }); });
+  screen.querySelectorAll('[data-grade]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=b.dataset.grade; showIntro(); }); });
+  $('#startBtn').addEventListener('click',function(){
+    track('start',{grade:state.grade,place:state.place}); buzz();
+    state.selected=[]; state.choices=[]; state.reasonIndex=0; state.ended=false; showDeck();
+  });
+}
+
+function fireSVG(){
+  return '<div class="firebox"><div class="fire" id="fire"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div><div class="drops" id="drops"></div></div>';
+}
+function showDeck(){
+  state.view='deck';
+  const sc=scenario();
+  let html='<section class="card"><p class="title">'+sc.text+'</p>'+fireSVG()+
+    '<p class="small">从卡堆里挑 <b>2 张</b>灭火卡（蓝框=自己就能用，红框=需要大人帮忙）。</p>'+
+    '<div class="legend"><span>蓝框：立刻自己能用</span><span class="adult">红框：需要大人帮忙</span></div>'+
+    '<div class="tip"><p class="small">'+CONFIG.line+'。红框卡在高年级出现，用了它也很棒。</p></div><div class="deck">';
+  pool().forEach(function(c){
+    html+='<button class="cardbtn '+c.type+'" data-id="'+c.id+'">'+c.icon+' '+c.name+'<small>'+(c.type==='adult'?'需要大人帮忙':'自己能用')+'</small></button>';
+  });
+  html+='</div><p class="small" id="pickTip">已选 0/2</p><button class="btn" id="confirmBtn" disabled>就选这两张</button></section>';
+  screen.innerHTML=html;
+  screen.querySelectorAll('.cardbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      const id=b.dataset.id, i=state.selected.indexOf(id);
+      if(i>=0){ state.selected.splice(i,1); b.classList.remove('on'); }
+      else if(state.selected.length<2){ state.selected.push(id); b.classList.add('on'); buzz(); }
+      else { toast('先取消一张，再换新的吧'); return; }
+      $('#pickTip').textContent='已选 '+state.selected.length+'/2';
+      $('#confirmBtn').disabled=state.selected.length!==2;
+      track('answer',{kind:'pick-card',card:id,scenario:sc.id,selected:state.selected.slice()});
+    });
+  });
+  $('#confirmBtn').addEventListener('click',function(){
+    track('answer',{kind:'confirm-pair',scenario:sc.id,cards:state.selected.slice()});
+    track('feedback',{kind:'pair-ok',message:'两张灭火卡选好啦'});
+    showReason();
+  });
+}
+let toastTimer=null;
+function toast(msg){
+  const old=document.querySelector('.toast'); if(old) old.remove();
+  const el=document.createElement('div'); el.className='toast'; el.textContent=msg; document.body.appendChild(el);
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.remove(); },1700);
+}
+function showReason(){
+  if(state.reasonIndex>=state.selected.length){
+    if(state.grade==='high') showOrder(); else showExtinguish();
+    return;
+  }
+  state.view='reason';
+  const c=cardById(state.selected[state.reasonIndex]);
+  let html='<section class="card"><p class="title">为什么「'+c.name+'」有用？</p><p class="small">选一句你同意的话，没有标准答案。</p>';
+  c.reasons.forEach(function(r,i){ html+='<button class="reason" data-i="'+i+'">'+r.text+'</button>'; });
+  html+='</section>';
+  screen.innerHTML=html;
+  screen.querySelectorAll('.reason').forEach(function(b){
+    b.addEventListener('click',function(){
+      const r=c.reasons[+b.dataset.i];
+      state.choices.push({card:c.id,reason:r.text,note:r.note});
+      track('answer',{kind:'reason',card:c.id,scenario:scenario().id,reason:r.text});
+      track('feedback',{kind:'reason-note',card:c.id,note:r.note});
+      toast(r.note);
+      state.reasonIndex++;
+      setTimeout(showReason,700);
+    });
+  });
+}
+function showOrder(){
+  state.view='order';
+  const a=cardById(state.selected[0]), b=cardById(state.selected[1]);
+  screen.innerHTML='<section class="card"><p class="title">哪一张先做？</p>'+
+    '<p class="small">高年级小挑战：给这两张卡排个顺序，怎么舒服怎么来。</p>'+
+    '<button class="reason" data-first="0">先 '+a.icon+' '+a.name+'，再 '+b.icon+' '+b.name+'</button>'+
+    '<button class="reason" data-first="1">先 '+b.icon+' '+b.name+'，再 '+a.icon+' '+a.name+'</button></section>';
+  screen.querySelectorAll('[data-first]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const f=+btn.dataset.first;
+      state.order=f===0?[a.id,b.id]:[b.id,a.id];
+      track('answer',{kind:'order',scenario:scenario().id,order:state.order.slice()});
+      track('feedback',{kind:'order-ok',message:'两种顺序都可以，你选的适合你'});
+      toast('两种顺序都可以，你选的适合你');
+      setTimeout(showExtinguish,600);
+    });
+  });
+}
+function showExtinguish(){
+  state.view='extinguish';
+  const sc=scenario();
+  screen.innerHTML='<section class="card" style="text-align:center"><p class="title">呼——怒火被浇灭啦</p>'+
+    fireSVG()+'<p class="text" id="fireText">你找到了 '+state.selected.length+' 个办法。</p></section>';
+  buzz();
+  setTimeout(function(){
+    const fire=$('#fire'); if(fire) fire.classList.add('out');
+    const drops=$('#drops');
+    if(drops) for(let i=0;i<9;i++){
+      const d=document.createElement('span'); d.className='drop';
+      d.style.left=(8+i*10)+'%'; d.style.animationDelay=(i*.08)+'s'; drops.appendChild(d);
+    }
+    const t=$('#fireText'); if(t) t.textContent='火小了，心里也松了一点。';
+    speak('火小了，心里也松了一点');
+    track('feedback',{kind:'fire-out',scenario:sc.id});
+    setTimeout(showPlan,1500);
+  },450);
+}
+function showPlan(){
+  state.view='plan';
+  const sc=scenario();
+  const plan={ id:'p'+Date.now(), scenario:sc.text, place:state.place, grade:state.grade,
+    cards:state.choices.slice(), order:state.order.slice(), date:new Date().toISOString().slice(0,10) };
+  state.plan=plan;
+  let html='<section class="card"><p class="title">我的灭火方案卡</p>'+
+    '<div class="plan"><p class="text"><b>情景：</b>'+sc.text+'</p>';
+  plan.cards.forEach(function(c,i){
+    const card=cardById(c.card);
+    html+='<div class="row">'+(i+1)+'. '+card.icon+' <b>'+card.name+'</b><br><span class="small">为什么有用：'+c.reason+'。'+c.note+'</span></div>';
+  });
+  html+='</div><p class="small">方案只会保存在这台设备的"灭火手册"里。</p>'+
+    '<button class="btn" id="saveBtn">保存到灭火手册</button>'+
+    '<p class="small" id="savedTip"></p>'+
+    '<button class="btn ghost" id="nextBtn">再玩一次（换个情景）</button>'+
+    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section>';
+  screen.innerHTML=html;
+  $('#saveBtn').addEventListener('click',function(){
+    const list=manual(); list.push(plan);
+    try{ localStorage.setItem('eq_d3_manual',JSON.stringify(list.slice(-50))); }catch(e){}
+    $('#savedTip').textContent='已保存！灭火手册现在有 '+manual().length+' 张方案卡。';
+    track('answer',{kind:'save-plan',scenario:sc.id});
+    track('feedback',{kind:'saved',count:manual().length});
+    buzz();
+  });
+  $('#nextBtn').addEventListener('click',function(){
+    state.scenario++; state.selected=[]; state.choices=[]; state.reasonIndex=0; state.order=[];
+    showDeck();
+  });
+  if(!state.ended){
+    state.ended=true;
+    track('end',{grade:state.grade,place:state.place,scenario:sc.id,cards:state.selected.slice()});
+    try{ localStorage.setItem('eq_d3',JSON.stringify(window.__telemetry)); }catch(e){}
+    console.log('[情绪灭火器] 埋点汇总',window.__telemetry);
+  }
+}
+showIntro();
+</script>
+</body>
+</html>

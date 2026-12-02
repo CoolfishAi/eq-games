@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>呼吸魔法瓶</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#324a63;font-size:16px;background:linear-gradient(180deg,#eaf4ff,#fdf7ec);touch-action:manipulation;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:14px 16px 64px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:#fff;text-decoration:none;color:#3567a0;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(40,80,130,.12)}
+h1{font-size:21px;margin:0;color:#3567a0}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(40,80,130,.10);margin-top:14px}
+.title{font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.4}
+.text{font-size:17px;line-height:1.65;margin:6px 0}
+.small{font-size:15px;line-height:1.6;color:#5f738a}
+.btn{min-height:56px;width:100%;border:0;border-radius:18px;padding:12px 18px;font-size:18px;font-weight:800;color:#fff;background:#4a90d9;box-shadow:0 4px 0 #2f6fae;cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2f6fae}
+.btn.ghost{background:#fff;color:#3567a0;border:2px solid #a9cef2;box-shadow:none}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.mode{min-height:58px;border:2px solid #bcd8f5;background:#f5faff;border-radius:16px;padding:10px;font-size:17px;font-weight:800;color:#3567a0;cursor:pointer}
+.mode.on{background:#d9ecff;border-color:#4a90d9;box-shadow:inset 0 0 0 2px #fff}
+.mode small{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.8}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#eaf4ff;margin-top:12px}
+canvas{display:block;width:100%;height:360px}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-shadow:0 2px 8px rgba(255,255,255,.8)}
+.phase{font-size:44px;font-weight:900;letter-spacing:4px;color:#2f6fae}
+.phase.night{color:#ffe8a6;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.count{font-size:24px;font-weight:800;margin-top:2px;color:#3567a0}
+.count.night{color:#fff}
+.dots{display:flex;justify-content:center;gap:9px;margin-top:12px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;background:#d7e6f5}
+.dot.on{background:#4a90d9;box-shadow:0 0 0 4px #d9ecff}
+.lamp{width:42px;height:42px;border-radius:50%;background:#e4e9f0;border:3px solid #fff;box-shadow:0 2px 6px #0001;display:flex;align-items:center;justify-content:center;font-size:20px}
+.lamp.on{background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc94d);box-shadow:0 0 18px #ffd875}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{min-height:48px;padding:0 12px;border-radius:14px;border:2px solid #bcd8f5;background:#fff;color:#3567a0;font-size:15px;font-weight:700;cursor:pointer}
+.tip{background:#f0f7ff;border-left:5px solid #79b3e8;border-radius:12px;padding:12px 14px;margin-top:12px}
+.pill{display:inline-block;background:#e5f1ff;color:#2f6fae;border-radius:999px;padding:7px 13px;font-size:15px;margin:6px 5px 0 0}
+.closewrap{text-align:center;padding:16px 0}
+.pulse{width:120px;height:120px;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#bfe2ff,#eaf7ff);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.closebar{height:14px;background:#e7f0fa;border-radius:999px;overflow:hidden;margin:12px 0}
+.closebar i{display:block;height:100%;width:0;background:#4a90d9;border-radius:999px}
+.badge{display:inline-block;background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#7a5410;border-radius:16px;padding:10px 16px;font-size:17px;font-weight:800;margin-top:8px}
+footer{height:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <h1>🫧 呼吸魔法瓶</h1>
+  </header>
+  <div class="toprow" id="toprow" hidden>
+    <div class="small" id="roundInfo"></div>
+    <div style="display:flex;gap:8px">
+      <button class="mini" id="soundBtn">🔊</button>
+      <button class="mini" id="vibeBtn">📳</button>
+    </div>
+  </div>
+  <main id="screen"></main>
+  <footer></footer>
+</div>
+<script>
+/* ===== 场景与呼吸节奏参数（秒），集中配置 ===== */
+const CONFIG = {
+  gameId: 'd2',
+  modes: {
+    daily:   { name:'日常练习', inhale:4, hold:1,   exhale:6, count:4, night:false, desc:'吸4-停1-呼6' },
+    bedtime: { name:'睡前模式', inhale:5, hold:1.5, exhale:7, count:4, night:true,  desc:'慢一点，看星星' },
+    exam:    { name:'考前模式', inhale:3, hold:1,   exhale:4, count:3, night:false, desc:'3 次短呼吸' },
+    urgent:  { name:'生气急救', inhale:4, hold:1,   exhale:5, count:3, night:false, desc:'先让自己慢下来' }
+  },
+  closingMs: 10000,
+  badgeDays: 7,
+  particles: 26,
+  parentTip: '家长引导语：这不是考试，您可以和孩子一起跟着瓶子呼吸。',
+  line: '这不是考试，跟着瓶子就好。'
+};
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'd2', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+const $ = function(s){ return document.querySelector(s); };
+const screen = $('#screen');
+const state = { view:'intro', mode:'daily', phase:'inhale', phaseStart:0, breaths:0, level:0, running:false, muted:false, vibe:true, ended:false, raf:0, closeRaf:0 };
+let W=0,H=0,ctx=null,particles=[];
+
+function speak(text){
+  if(state.muted || !window.speechSynthesis) return;
+  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.85; window.speechSynthesis.speak(u); }catch(e){}
+}
+function buzz(){
+  if(!state.vibe || !navigator.vibrate) return;
+  try{ navigator.vibrate(30); }catch(e){}
+}
+function localDay(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function streak(){
+  let days=[]; try{ days=JSON.parse(localStorage.getItem('eq_d2_days')||'[]'); }catch(e){}
+  const today=localDay(new Date());
+  if(days.indexOf(today)<0) days.push(today);
+  days.sort();
+  let best=0,cur=0,prev=null;
+  days.forEach(function(d){
+    if(prev){
+      const gap=(new Date(d)-new Date(prev))/86400000;
+      cur = Math.round(gap)===1 ? cur+1 : 1;
+    } else cur=1;
+    if(cur>best) best=cur; prev=d;
+  });
+  try{ localStorage.setItem('eq_d2_days',JSON.stringify(days.slice(-40))); }catch(e){}
+  return best;
+}
+function hasBadge(){ try{ return localStorage.getItem('eq_d2_badge')==='1'; }catch(e){ return false; } }
+
+function showIntro(){
+  state.view='intro';
+  let html='<section class="card"><p class="title">跟着瓶子，吸——停——呼——</p>'+
+    '<p class="text">瓶子亮起来时慢慢吸气，水珠上升；停一下；再慢慢呼气，水珠落下。</p>'+
+    '<p class="pill">'+CONFIG.line+'</p>'+
+    '<div class="tip"><p class="small">'+CONFIG.parentTip+' 做不够次数也没关系，喘口气就是成功。</p></div>'+
+    '<p class="small">选一个场景：</p><div class="modes">';
+  Object.keys(CONFIG.modes).forEach(function(k){
+    const m=CONFIG.modes[k];
+    html+='<button class="mode'+(k===state.mode?' on':'')+'" data-k="'+k+'">'+m.name+'<small>'+m.desc+'</small></button>';
+  });
+  html+='</div><button class="btn" id="startBtn">开始呼吸</button></section>';
+  screen.innerHTML=html;
+  screen.querySelectorAll('.mode').forEach(function(b){
+    b.addEventListener('click',function(){ state.mode=b.dataset.k; showIntro(); buzz(); });
+  });
+  $('#startBtn').addEventListener('click',function(){
+    track('start',{mode:state.mode}); buzz();
+    $('#toprow').hidden=false;
+    startGame();
+  });
+}
+$('#soundBtn').addEventListener('click',function(){ state.muted=!state.muted; if(state.muted&&window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}} $('#soundBtn').textContent=state.muted?'🔇':'🔊'; });
+$('#vibeBtn').addEventListener('click',function(){ state.vibe=!state.vibe; $('#vibeBtn').textContent=state.vibe?'📳':'🚫'; });
+
+function resize(){
+  const c=$('#bottle'); if(!c) return;
+  const r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  c.width=Math.max(1,Math.round(r.width*dpr)); c.height=Math.round(r.height*dpr);
+  ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); W=r.width; H=r.height;
+  particles=[];
+  for(let i=0;i<CONFIG.particles;i++) particles.push({ dx:(Math.random()-.5)*140, seed:Math.random(), r:2+Math.random()*4 });
+}
+window.addEventListener('resize',resize);
+
+function bottlePath(cx,bw,top,bodyTop,bottom,neck){
+  ctx.beginPath();
+  ctx.moveTo(cx-neck/2,top); ctx.lineTo(cx+neck/2,top);
+  ctx.lineTo(cx+neck/2,bodyTop-10);
+  ctx.quadraticCurveTo(cx+neck/2,bodyTop,cx+bw/2,bodyTop+10);
+  ctx.lineTo(cx+bw/2,bottom-20);
+  ctx.quadraticCurveTo(cx+bw/2,bottom,cx+bw/2-20,bottom);
+  ctx.lineTo(cx-bw/2+20,bottom);
+  ctx.quadraticCurveTo(cx-bw/2,bottom,cx-bw/2,bottom-20);
+  ctx.lineTo(cx-bw/2,bodyTop+10);
+  ctx.quadraticCurveTo(cx-bw/2,bodyTop,cx-neck/2,bodyTop-10);
+  ctx.closePath();
+}
+function draw(level,now){
+  if(!ctx) return;
+  const m=CONFIG.modes[state.mode];
+  ctx.clearRect(0,0,W,H);
+  if(m.night){
+    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1c2b57'); g.addColorStop(1,'#3d4f86');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<36;i++){
+      const x=(i*73.7)%W, y=(i*41.3)%H*.72;
+      const a=.35+.45*(.5+.5*Math.sin(now/700+i));
+      ctx.fillStyle='rgba(255,245,200,'+a+')'; ctx.beginPath(); ctx.arc(x,y,(i%4===0?2:1.3),0,7); ctx.fill();
+    }
+  } else {
+    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#eaf6ff'); g.addColorStop(1,'#d8ecfb');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
+  const cx=W/2, bw=Math.min(200,W*.62), top=H*.13, bodyTop=H*.28, bottom=H*.9, neck=bw*.42;
+  bottlePath(cx,bw,top,bodyTop,bottom,neck);
+  ctx.save(); ctx.clip();
+  const waterTop=bottom-(bottom-bodyTop-8)*level;
+  const wg=ctx.createLinearGradient(0,waterTop,0,bottom);
+  wg.addColorStop(0,'rgba(110,200,245,.85)'); wg.addColorStop(1,'rgba(60,150,225,.95)');
+  ctx.fillStyle=wg; ctx.fillRect(cx-bw/2,waterTop,bw,bottom-waterTop+4);
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  particles.forEach(function(p){
+    if(level<.03) return;
+    const pos=(p.seed+now/(2600+p.r*220))%1;
+    const y=bottom-pos*(bottom-waterTop);
+    const x=cx+p.dx*.62+Math.sin(now/900+p.seed*8)*5;
+    ctx.beginPath(); ctx.arc(x,y,p.r,0,7); ctx.fill();
+  });
+  ctx.restore();
+  bottlePath(cx,bw,top,bodyTop,bottom,neck);
+  ctx.lineWidth=5; ctx.strokeStyle=m.night?'rgba(255,255,255,.85)':'rgba(255,255,255,.95)';
+  ctx.shadowColor=state.phase==='inhale'?'#8fd3ff':'transparent'; ctx.shadowBlur=state.phase==='inhale'?22:0;
+  ctx.stroke(); ctx.shadowBlur=0;
+  ctx.fillStyle=m.night?'rgba(255,255,255,.35)':'rgba(255,255,255,.6)';
+  ctx.fillRect(cx-neck/2-5,top-8,neck+10,7);
+}
+
+function startGame(){
+  state.view='play'; state.breaths=0; state.phase='inhale'; state.level=0; state.running=true; state.ended=false;
+  const m=CONFIG.modes[state.mode];
+  screen.innerHTML='<section class="card" style="padding:10px">'+
+    '<div class="stage"><canvas id="bottle"></canvas>'+
+    '<div class="overlay'+(m.night?' night':'')+'"><div class="phase" id="phaseText">吸——</div><div class="count" id="count">'+m.inhale+'</div></div></div>'+
+    '<div class="dots" id="dots"></div>'+
+    '<p class="text" style="text-align:center" id="hint">吸气时，小肚子慢慢鼓起来</p>'+
+    '<div class="tip"><p class="small">完成 '+(m.count)+' 次呼吸就点亮小灯。做不到也没关系，随时可以点下面结束。</p></div>'+
+    '<button class="btn ghost" id="doneBtn">我已经呼吸好啦</button></section>';
+  resize(); updateDots();
+  state.phaseStart=performance.now();
+  speak('跟着瓶子，吸气');
+  cancelAnimationFrame(state.raf);
+  state.raf=requestAnimationFrame(loop);
+  $('#doneBtn').addEventListener('click',function(){
+    track('answer',{kind:'early-finish',breaths:state.breaths});
+    state.running=false; cancelAnimationFrame(state.raf);
+    track('feedback',{kind:'experience-ok',message:'完成不了也算体验成功'});
+    startClosing();
+  });
+}
+function phaseMs(){
+  const m=CONFIG.modes[state.mode];
+  return (state.phase==='inhale'?m.inhale:state.phase==='hold'?m.hold:m.exhale)*1000;
+}
+function updateDots(){
+  const m=CONFIG.modes[state.mode]; let h='';
+  for(let i=0;i<m.count;i++) h+='<span class="dot'+(i<state.breaths?' on':'')+'"></span>';
+  $('#dots').innerHTML=h;
+  $('#roundInfo').textContent='🫧 已呼吸 '+state.breaths+'/'+m.count+' 次';
+}
+function loop(now){
+  if(!state.running) return;
+  const dur=phaseMs();
+  const t=Math.min(1,(now-state.phaseStart)/dur);
+  state.level = state.phase==='inhale'?t : state.phase==='hold'?1 : 1-t;
+  draw(state.level,now);
+  const txt = state.phase==='inhale'?'吸——':state.phase==='hold'?'停':'呼——';
+  const hint = state.phase==='inhale'?'吸气，小肚子慢慢鼓起来':state.phase==='hold'?'停一下，很舒服':'呼气，肩膀慢慢松下来';
+  if($('#phaseText')) $('#phaseText').textContent=txt;
+  if($('#count')) $('#count').textContent=Math.max(1,Math.ceil((dur-(now-state.phaseStart))/1000));
+  if($('#hint')) $('#hint').textContent=hint;
+  if(t>=1) advance(now);
+  state.raf=requestAnimationFrame(loop);
+}
+function advance(now){
+  const m=CONFIG.modes[state.mode], old=state.phase;
+  if(old==='inhale'){ state.phase='hold'; speak('停一下'); }
+  else if(old==='hold'){ state.phase='exhale'; speak('慢慢呼'); }
+  else {
+    state.breaths++;
+    track('answer',{kind:'breath',mode:state.mode,breaths:state.breaths});
+    track('feedback',{kind:'breath-done',breaths:state.breaths,message:'很好，再来一次'});
+    buzz(); updateDots();
+    if(state.breaths>=m.count){
+      state.running=false; cancelAnimationFrame(state.raf);
+      track('feedback',{kind:'cycle-complete',message:'小灯亮起来啦'});
+      setTimeout(startClosing,700); return;
+    }
+    state.phase='inhale'; speak('再来一次，吸气');
+  }
+  state.phaseStart=now;
+}
+
+function startClosing(){
+  state.view='closing';
+  screen.innerHTML='<section class="card"><div class="closewrap">'+
+    '<p class="title">静静感受一下</p><div class="pulse"></div>'+
+    '<p class="text">手放在肚子上，感觉它一起一伏。</p>'+
+    '<div class="closebar"><i id="closeBar"></i></div>'+
+    '<p class="small" id="closeSec">10 秒</p>'+
+    '<button class="btn ghost" id="skipBtn">直接看结果</button>'+
+    '</div></section>';
+  const t0=performance.now();
+  function tick(now){
+    const p=Math.min(1,(now-t0)/CONFIG.closingMs);
+    const bar=$('#closeBar'); if(bar) bar.style.width=(p*100)+'%';
+    const sec=$('#closeSec'); if(sec) sec.textContent=Math.max(0,Math.ceil((CONFIG.closingMs-(now-t0))/1000))+' 秒';
+    if(p>=1){ finish(); return; }
+    state.closeRaf=requestAnimationFrame(tick);
+  }
+  state.closeRaf=requestAnimationFrame(tick);
+  $('#skipBtn').addEventListener('click',function(){ cancelAnimationFrame(state.closeRaf); finish(); });
+}
+function finish(){
+  if(state.ended) return; state.ended=true;
+  cancelAnimationFrame(state.closeRaf);
+  const days=streak();
+  let badge=hasBadge();
+  if(days>=CONFIG.badgeDays){ badge=true; try{ localStorage.setItem('eq_d2_badge','1'); }catch(e){} }
+  track('end',{mode:state.mode,breaths:state.breaths,streak:days,badge:badge});
+  try{
+    localStorage.setItem('eq_d2',JSON.stringify(Object.assign({},window.__telemetry,{streak:days,badge:badge,updated:localDay(new Date())})));
+  }catch(e){}
+  console.log('[呼吸魔法瓶] 埋点汇总',window.__telemetry);
+  $('#toprow').hidden=true;
+  const m=CONFIG.modes[state.mode];
+  let lamps=''; for(let i=0;i<4;i++) lamps+='<span class="lamp'+(i<Math.min(4,state.breaths)?' on':'')+'">'+(i<Math.min(4,state.breaths)?'✨':'○')+'</span>';
+  screen.innerHTML='<section class="card" style="text-align:center">'+
+    '<p class="title">你陪瓶子呼吸了 '+state.breaths+' 次</p>'+
+    '<div class="dots" style="margin-top:14px">'+lamps+'</div>'+
+    '<p class="text">慢慢呼吸几下，身体就会舒服一点。你做到了。</p>'+
+    (badge?'<div class="badge">🏅 平静大师徽章（连续 '+days+' 天）</div>':'<p class="small">连续使用 '+CONFIG.badgeDays+' 天，会得到"平静大师"徽章。今天是第 '+days+' 天。</p>')+
+    '<p class="pill">'+CONFIG.line+'</p>'+
+    '<p class="small">记录只保存在本机。</p>'+
+    '<button class="btn" id="againBtn">再玩一次</button>'+
+    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a>'+
+    '</section>';
+  $('#againBtn').addEventListener('click',function(){ location.reload(); });
+}
+showIntro();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>乌龟缩壳大挑战</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;color:#2f4b42;background:linear-gradient(180deg,#e7f7ef 0%,#fdf7e6 100%);touch-action:manipulation;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:14px 16px 64px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:#fff;text-decoration:none;color:#2b7a5e;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(40,90,70,.12)}
+h1{font-size:21px;margin:0;color:#2b7a5e}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(40,90,70,.10);margin-top:14px}
+.title{font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.4}
+.text{font-size:17px;line-height:1.65;margin:6px 0}
+.small{font-size:15px;line-height:1.6;color:#5f7a70}
+.btn{min-height:56px;width:100%;border:0;border-radius:18px;padding:12px 18px;font-size:18px;font-weight:800;color:#fff;background:#3fae82;box-shadow:0 4px 0 #2d8c67;cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2d8c67}
+.btn.ghost{background:#fff;color:#2b7a5e;border:2px solid #9ed9bf;box-shadow:none}
+.btn.warn{background:#f0a65b;box-shadow:0 4px 0 #cf8138}
+.pill{display:inline-block;background:#fff0d5;color:#8a5b16;border-radius:999px;padding:7px 13px;font-size:15px;margin:6px 5px 0 0}
+.pill.blue{background:#e3f0ff;color:#2c6499}
+.tip{background:#f0fbf5;border-left:5px solid #7ac9a5;border-radius:12px;padding:12px 14px;margin-top:12px}
+.holdbar{height:14px;background:#e6f1eb;border-radius:999px;overflow:hidden;margin-top:12px}
+.holdbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ad3a8,#3fae82);border-radius:999px;transition:width .08s linear}
+.count{font-size:34px;font-weight:900;color:#2b7a5e;text-align:center;margin:6px 0}
+.posebox{background:#effaf4;border-radius:18px;padding:6px;text-align:center;margin-top:8px}
+.posebox svg{width:100%;max-width:260px;height:auto}
+.posebox .act{font-size:18px;font-weight:800;color:#2b7a5e;padding-bottom:8px}
+.distraction{background:#fff3e0;border:2px dashed #f0a65b;border-radius:14px;padding:10px 12px;font-size:16px;margin-top:10px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{min-height:58px;border:2px solid #bfe6d3;background:#f7fffb;border-radius:16px;padding:12px 14px;font-size:17px;font-weight:700;color:#265c48;text-align:left;cursor:pointer}
+.opt.risky{border-color:#f0c48e;background:#fff8ee;color:#8a5b16}
+.opt small{display:block;font-size:14px;font-weight:600;opacity:.8;margin-top:3px}
+.scene{background:#fff7e8;border-radius:16px;padding:14px;margin-top:10px;font-size:16px;line-height:1.6}
+.scene.calm{background:#eefbf4}
+.hero{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2b7a5e;color:#fff;padding:12px 18px;border-radius:999px;font-size:16px;font-weight:700;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{min-height:48px;padding:0 12px;border-radius:14px;border:2px solid #bfe6d3;background:#fff;color:#2b7a5e;font-size:15px;font-weight:700;cursor:pointer}
+.shellsvg{width:100%;max-width:280px;display:block;margin:8px auto}
+footer{height:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <h1>🐢 乌龟缩壳大挑战</h1>
+  </header>
+  <div class="toprow" id="toprow" hidden>
+    <div class="small" id="stat"></div>
+    <button class="mini" id="soundBtn">🔊 声音：开</button>
+  </div>
+  <main id="screen"></main>
+  <footer></footer>
+</div>
+<script>
+/* ===== 全部题库与节奏参数集中在此，便于扩展 ===== */
+const CONFIG = {
+  gameId: 'd1',
+  stepMs: 3000,
+  shellSegments: 6,
+  coreLine: '生气不是错，动手之前有办法。',
+  parentTip: '家长引导语：陪孩子慢慢做完跟做，再一起聊聊"还有什么办法"。',
+  scenarios: [
+    {
+      id: 's1', level: 1, title: '积木被撞翻了',
+      text: '同学不小心撞翻了你刚搭好的积木，你心里"腾"地一下生气了。',
+      distraction: '',
+      steps: [
+        { key: 'stop', label: '停', body: '把小手轻轻放在腿上，停一停。' },
+        { key: 'shell', label: '缩壳', body: '像小乌龟一样抱住自己，慢慢深呼吸一次。' },
+        { key: 'think', label: '想', body: '在心里对自己说：我可以想办法。' }
+      ],
+      options: [
+        { id: 'rebuild', text: '自己重新搭一次', kind: 'good', outcome: '你搭出了新的造型，心里那团火小了一点。', explain: '先做自己能做的事，感觉会好起来。' },
+        { id: 'tell', text: '告诉同学我的感受', kind: 'good', outcome: '你说"我有点难过"，同学说"对不起，我帮你"。', explain: '说出感受，别人才能知道。' },
+        { id: 'teacher', text: '请老师帮忙', kind: 'good', outcome: '老师过来帮忙，积木又稳稳地立起来了。', explain: '需要帮助时找大人，是聪明的办法。' },
+        { id: 'push', text: '推回去', kind: 'risky', flag: '这个选择会发生什么', outcome: '两边都推来推去，积木更乱了，大家也都不开心。', alt: '如果先缩壳再说话：同学愣了一下，然后帮你一起搭。', explain: '推回去会让事情变大，我们先让自己停下来。' }
+      ]
+    },
+    {
+      id: 's2', level: 2, title: '游戏被插队了',
+      text: '排队玩滑梯时，有人跑到了你前面。你的小拳头握紧了。',
+      distraction: '',
+      steps: [
+        { key: 'stop', label: '停', body: '把小手轻轻放在腿上，停一停。' },
+        { key: 'shell', label: '缩壳', body: '抱住自己，慢慢深呼吸一次。' },
+        { key: 'think', label: '想', body: '心里说：我可以想办法。' },
+        { key: 'breath', label: '数数', body: '再慢慢数三下：一、二、三。' }
+      ],
+      options: [
+        { id: 'words', text: '说"排队轮到我啦"', kind: 'good', outcome: '你指了指队伍，后面的人说"那你排这儿"。', explain: '好好说，别人更容易听见。' },
+        { id: 'wait', text: '先看一看是不是误会', kind: 'good', outcome: '原来他没看到队伍，站到了后面。', explain: '有时先问一句，事情就不一样。' },
+        { id: 'teacher', text: '请老师帮忙维持秩序', kind: 'good', outcome: '老师来排好队伍，大家都玩得很顺。', explain: '找大人帮忙不是失败。' },
+        { id: 'shout', text: '大声吼他', kind: 'risky', flag: '这个选择会发生什么', outcome: '他也被吓了一跳，两个人声音越来越大，队伍乱了。', alt: '如果小声提醒：他回头看了看，乖乖排到了后面。', explain: '声音变大，问题也会变大。' }
+      ]
+    },
+    {
+      id: 's3', level: 3, title: '大家都看着我',
+      text: '你的画被同学碰掉了。旁边几个同学起哄："看你怎么办！"',
+      distraction: '同伴起哄：大家都在看你怎么办……（不用管他们，先做自己的三步）',
+      steps: [
+        { key: 'stop', label: '停', body: '把小手轻轻放在腿上，停一停。' },
+        { key: 'shell', label: '缩壳', body: '抱住自己，慢慢深呼吸一次。' },
+        { key: 'think', label: '想', body: '心里说：我可以想办法。' },
+        { key: 'look', label: '看', body: '看看画，也看看同学，不急。' },
+        { key: 'plan', label: '选', body: '选一个让自己和别人都舒服的办法。' }
+      ],
+      options: [
+        { id: 'pick', text: '自己把画捡起来', kind: 'good', outcome: '你拍掉灰，画还是很好看，心里也没那么堵了。', explain: '先照顾好自己要做的事。' },
+        { id: 'tell', text: '说"请小心一点"', kind: 'good', outcome: '同学点点头，帮忙把画扶正。', explain: '说出感受，不伤人也不伤自己。' },
+        { id: 'friend', text: '找好朋友站我旁边', kind: 'good', outcome: '朋友陪你一起，起哄的声音变小了。', explain: '有人在身边，会更有勇气。' },
+        { id: 'push', text: '推他一下', kind: 'risky', flag: '这个选择会发生什么', outcome: '他退了两步，大家更起劲了，你也不开心。', alt: '如果先缩壳再说话：起哄的人安静下来，他向你道了歉。', explain: '动手会让围观的人更兴奋，先停一停。' }
+      ]
+    }
+  ]
+};
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'd1', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+const $ = function(s){ return document.querySelector(s); };
+const screen = $('#screen');
+const state = { view:'intro', scenario:0, step:0, holding:false, raf:0, start:0, muted:false, ended:false };
+let toastTimer = null;
+function toast(msg){
+  const old = document.querySelector('.toast'); if(old) old.remove();
+  const el = document.createElement('div'); el.className='toast'; el.textContent=msg;
+  document.body.appendChild(el);
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.remove(); },1800);
+}
+function speak(text){
+  if(state.muted || !window.speechSynthesis) return;
+  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.9; window.speechSynthesis.speak(u); }catch(e){}
+}
+function buzz(){
+  if(state.muted || !navigator.vibrate) return;
+  try{ navigator.vibrate(35); }catch(e){}
+}
+function savedLevel(){
+  try{ const d=JSON.parse(localStorage.getItem('eq_d1')||'{}'); return d.level||0; }catch(e){ return 0; }
+}
+function shellSVG(lit){
+  const total=CONFIG.shellSegments; let parts='';
+  for(let i=0;i<total;i++){
+    const on=i<lit;
+    const x=120+(i-(total-1)/2)*30;
+    parts+='<rect x="'+(x-11)+'" y="44" width="22" height="42" rx="9" fill="'+(on?'#63bd93':'#dceae2')+'" stroke="#fff" stroke-width="3"/>';
+  }
+  return '<svg class="shellsvg" viewBox="0 0 240 130" aria-label="乌龟壳等级">'+parts+
+    '<path d="M70 96 L48 118 M170 96 L192 118 M84 100 L78 122 M156 100 L162 122" stroke="#7a9b8c" stroke-width="6" stroke-linecap="round"/>'+
+    '<circle cx="120" cy="28" r="14" fill="#ffd9a8"/><circle cx="115" cy="27" r="2" fill="#5b4636"/><circle cx="125" cy="27" r="2" fill="#5b4636"/>'+
+    '</svg>';
+}
+function personSVG(kind){
+  const head='<circle cx="120" cy="54" r="21" fill="#ffd9a8"/><circle cx="112" cy="52" r="2.5" fill="#5b4636"/><circle cx="128" cy="52" r="2.5" fill="#5b4636"/><path d="M112 62 Q120 67 128 62" stroke="#5b4636" stroke-width="2" fill="none"/>';
+  const body='<rect x="96" y="76" width="48" height="50" rx="17" fill="#7ec8a4"/>';
+  const legs='<path d="M106 126 L102 154 M134 126 L138 154" stroke="#4f8e73" stroke-width="8" stroke-linecap="round"/>';
+  let arms='', extra='';
+  if(kind==='stop') arms='<path d="M98 90 L74 124 M142 90 L166 124" stroke="#4f8e73" stroke-width="8" stroke-linecap="round"/>';
+  if(kind==='shell'){ arms='<path d="M98 90 Q70 108 104 118 M142 90 Q170 108 136 118" stroke="#4f8e73" stroke-width="9" stroke-linecap="round" fill="none"/>'; extra='<circle cx="120" cy="12" r="7" fill="none" stroke="#8ccfb0" stroke-width="3"/>'; }
+  if(kind==='think'){ arms='<path d="M142 92 Q154 112 128 104" stroke="#4f8e73" stroke-width="8" stroke-linecap="round" fill="none"/>'; extra='<rect x="150" y="14" width="68" height="34" rx="16" fill="#fff" stroke="#9ed9bf" stroke-width="2"/><text x="184" y="36" text-anchor="middle" font-size="14" fill="#2b7a5e">想办法</text>'; }
+  if(kind==='breath'){ arms='<path d="M98 90 L82 110 M142 90 L158 110" stroke="#4f8e73" stroke-width="8" stroke-linecap="round"/>'; extra='<circle cx="64" cy="40" r="9" fill="none" stroke="#8ccfb0" stroke-width="3"/><circle cx="176" cy="40" r="9" fill="none" stroke="#8ccfb0" stroke-width="3"/>'; }
+  if(kind==='look'){ arms='<path d="M98 90 L86 116 M142 90 L154 116" stroke="#4f8e73" stroke-width="8" stroke-linecap="round"/>'; extra='<circle cx="120" cy="118" r="18" fill="none" stroke="#f0a65b" stroke-width="3" stroke-dasharray="5 4"/>'; }
+  if(kind==='plan'){ arms='<path d="M98 90 L80 112 M142 90 L160 112" stroke="#4f8e73" stroke-width="8" stroke-linecap="round"/>'; extra='<rect x="156" y="18" width="62" height="38" rx="10" fill="#fff6e2" stroke="#f0a65b" stroke-width="2"/><text x="187" y="42" text-anchor="middle" font-size="16" fill="#8a5b16">✓</text>'; }
+  return '<svg viewBox="0 0 240 180" aria-label="动作小人">'+extra+body+legs+arms+head+'</svg>';
+}
+
+function showIntro(){
+  state.view='intro';
+  screen.innerHTML='<section class="card">'+
+    '<p class="title">遇到生气的事，怎么办？</p>'+
+    '<p class="text">小乌龟有个好办法：先<b>停</b>、再<b>缩壳</b>（抱抱自己、深呼吸）、然后<b>想</b>一个办法。</p>'+
+    '<div class="tip"><p class="small">'+CONFIG.parentTip+'</p></div>'+
+    '<p class="small">每一小步按住按钮陪小人做 3 秒，做完才能解锁后面的办法。</p>'+
+    '<p class="pill">'+CONFIG.coreLine+'</p>'+
+    '<button class="btn" id="startBtn">开始挑战</button>'+
+    '</section>';
+  $('#startBtn').addEventListener('click',function(){
+    track('start',{level:1}); buzz();
+    $('#toprow').hidden=false; updateStat();
+    state.scenario=0; state.step=0; renderStep();
+  });
+}
+function updateStat(){
+  $('#stat').textContent='🐢 壳等级 '+savedLevel()+'/'+CONFIG.shellSegments+' ｜ 第 '+(state.scenario+1)+'/'+CONFIG.scenarios.length+' 关';
+  $('#soundBtn').textContent=state.muted?'🔇 声音：关':'🔊 声音：开';
+}
+$('#soundBtn').addEventListener('click',function(){ state.muted=!state.muted; if(state.muted&&window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}} updateStat(); });
+
+function renderStep(){
+  state.view='turtle';
+  const sc=CONFIG.scenarios[state.scenario], step=sc.steps[state.step];
+  screen.innerHTML='<section class="card">'+
+    '<p class="title">第 '+(state.scenario+1)+' 关 · '+sc.title+'</p>'+
+    '<p class="text">'+sc.text+'</p>'+
+    (sc.distraction?'<div class="distraction">📣 '+sc.distraction+'</div>':'')+
+    '<div class="posebox"><div class="act">第 '+(state.step+1)+'/'+(sc.steps.length)+' 步：'+step.label+'</div>'+personSVG(step.key)+'</div>'+
+    '<p class="text" style="text-align:center">'+step.body+'</p>'+
+    '<div class="count" id="count">3</div>'+
+    '<button class="btn" id="holdBtn">按住这里，跟我做 3 秒</button>'+
+    '<div class="holdbar"><i id="bar"></i></div>'+
+    '<p class="small">松开就暂停，慢慢来，不算错。</p>'+
+    '</section>';
+  const btn=$('#holdBtn');
+  function begin(e){
+    if(e&&e.preventDefault) e.preventDefault();
+    if(state.holding) return;
+    if(e&&e.pointerId&&btn.setPointerCapture){ try{btn.setPointerCapture(e.pointerId);}catch(err){} }
+    state.holding=true; state.start=performance.now(); speak(step.body); tick(performance.now());
+  }
+  function stop(){ if(!state.holding) return; cancelAnimationFrame(state.raf); state.holding=false; $('#bar').style.width='0%'; $('#count').textContent='3'; toast('慢慢来，再试一次就好'); }
+  function tick(now){
+    if(!state.holding) return;
+    const p=Math.min(1,(now-state.start)/CONFIG.stepMs);
+    $('#bar').style.width=(p*100)+'%';
+    $('#count').textContent=Math.max(1,Math.ceil((CONFIG.stepMs-(now-state.start))/1000));
+    if(p>=1){ state.holding=false; stepDone(); return; }
+    state.raf=requestAnimationFrame(tick);
+  }
+  btn.addEventListener('pointerdown',begin);
+  btn.addEventListener('pointerup',stop);
+  btn.addEventListener('pointercancel',stop);
+  btn.addEventListener('keydown',function(e){ if((e.key===' '||e.key==='Enter')&&!e.repeat) begin(); });
+  btn.addEventListener('keyup',function(e){ if(e.key===' '||e.key==='Enter') stop(); });
+}
+function stepDone(){
+  const sc=CONFIG.scenarios[state.scenario], step=sc.steps[state.step];
+  buzz();
+  track('answer',{kind:'turtle-step',scenario:sc.id,step:step.key});
+  track('feedback',{kind:'step-done',scenario:sc.id,step:step.key,message:'做得很好'});
+  toast('做得很好！'+(step.key==='shell'?'感觉身体松松的～':''));
+  state.step++;
+  setTimeout(function(){ state.step<sc.steps.length?renderStep():showOptions(); },650);
+}
+function showOptions(){
+  state.view='options';
+  const sc=CONFIG.scenarios[state.scenario];
+  let html='<section class="card"><p class="title">现在可以选办法啦</p><p class="small">你刚才已经完成缩壳三步。选一个你觉得舒服的办法，没有标准答案。</p><div class="opts">';
+  sc.options.forEach(function(o,i){
+    html+='<button class="opt'+(o.kind==='risky'?' risky':'')+'" data-i="'+i+'">'+o.text+(o.flag?'<small>🔎 '+o.flag+'</small>':'')+'</button>';
+  });
+  html+='</div></section>';
+  screen.innerHTML=html;
+  screen.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      const o=sc.options[+b.dataset.i];
+      track('answer',{kind:'option',scenario:sc.id,option:o.id,risky:o.kind==='risky'});
+      showScene(o);
+    });
+  });
+}
+function showScene(o){
+  state.view='scene';
+  let html='<section class="card"><p class="title">'+(o.kind==='risky'?'我们看一看会发生什么':'这个小办法的结果')+'</p>';
+  html+='<div class="scene">'+o.outcome+'</div>';
+  if(o.kind==='risky') html+='<div class="scene calm"><b>换个办法试试：</b><br>'+o.alt+'</div>';
+  html+='<div class="tip"><p class="small">'+o.explain+' '+CONFIG.coreLine+'</p></div>';
+  html+='<button class="btn" id="nextBtn">'+(state.scenario+1<CONFIG.scenarios.length?'下一关':'看看我的乌龟壳')+'</button></section>';
+  screen.innerHTML=html;
+  speak(o.outcome);
+  track('feedback',{kind:'scenario-result',scenario:CONFIG.scenarios[state.scenario].id,option:o.id,tone:'gentle'});
+  $('#nextBtn').addEventListener('click',function(){
+    state.scenario++;
+    if(state.scenario>=CONFIG.scenarios.length) finish(); else { state.step=0; renderStep(); }
+  });
+}
+function finish(){
+  if(state.ended) return; state.ended=true;
+  track('end',{completed:true,scenarios:CONFIG.scenarios.length});
+  const lit=Math.min(CONFIG.shellSegments,Math.max(savedLevel(),Math.ceil(CONFIG.scenarios.length/3)));
+  try{
+    const prev=JSON.parse(localStorage.getItem('eq_d1')||'{}');
+    localStorage.setItem('eq_d1',JSON.stringify(Object.assign({},window.__telemetry,{level:lit,updated:new Date().toISOString().slice(0,10)})));
+  }catch(e){}
+  console.log('[乌龟缩壳大挑战] 埋点汇总',window.__telemetry);
+  $('#toprow').hidden=true;
+  screen.innerHTML='<section class="card" style="text-align:center">'+
+    '<p class="title">你完成了缩壳挑战！</p>'+
+    shellSVG(lit)+
+    '<p class="text">乌龟壳亮起了 '+lit+' 片。每一次停下来想办法，都是很棒的一步。</p>'+
+    '<p class="pill">'+CONFIG.coreLine+'</p>'+
+    '<p class="small">这些记录只保存在这台设备上。</p>'+
+    '<button class="btn" id="againBtn">再玩一次</button>'+
+    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a>'+
+    '</section>';
+  $('#againBtn').addEventListener('click',function(){ location.reload(); });
+}
+showIntro();
+</script>
+</body>
+</html>
