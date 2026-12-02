@@ -277,18 +277,43 @@ const ART = (function(){
     const def = ICONS[name];
     if(!def) return svg(48, 48, '<circle cx="24" cy="24" r="12" fill="'+P.cloth+'" stroke="'+dark(P.cloth)+'" stroke-width="2.6"/>',
       'class="art art-icon" aria-hidden="true" focusable="false"');
+
+    /* 24² 设计的符号类 key：自动用 24² viewBox 渲染并居中放大，
+       否则会在 48² 画布里缩在左上角 */
+    if(SYMBOL_KEYS.has(name)){
+      const body = renderBody(def, opt, P, true);
+      /* 24² 坐标 → 48² 画布：放大 2 倍并居中（translate(0,0) scale(2)） */
+      return svg(48, 48, '<g transform="scale(2)">' + body + '</g>',
+        'class="art art-icon" aria-hidden="true" focusable="false"');
+    }
+
+    const body = renderBody(def, opt, P, false);
+    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+  }
+
+  /* 24² 符号类 key 清单（这些图形是按 24×24 坐标设计的） */
+  const SYMBOL_KEYS = new Set([
+    'back','check','clock','star','lock','heart','undo','plus','close','bulb','hand',
+    'play','refresh','eye','question','arrow_left','arrow_right','volume_on','volume_off',
+    'rocket','firework','medal','trophy','download','flag'
+  ]);
+
+  /* 渲染 ICONS 定义的图形体 */
+  function renderBody(def, opt, P, mono){
     const fill = opt.fill || P.cloth;
     const stroke = opt.stroke || dark(P.cloth);
     const accent = opt.accent || P.accent;
     let body = '';
     def.forEach(([tag, attrs], i)=>{
       const isMain = i === 0;
-      const isAcc = i === def.length - 1 && def.length > 2 && tag !== 'path' ? false : (i === def.length-1 && def.length>2);
+      const isAcc = i === def.length - 1 && def.length > 2;
       const a = Object.assign({}, attrs);
       let st = 'none';
       let sw = 2;
       let sc = stroke;
-      if(isMain){ st = fill; sw = 2.6; }
+      if(mono){
+        st = 'none'; sw = 2.2; sc = opt.color || 'currentColor';
+      } else if(isMain){ st = fill; sw = 2.6; }
       else if(isAcc){ st = accent; sw = 2; sc = dark(accent); }
       else { sc = P.ink; }
       const attrStr = Object.keys(a).map(k=>k+'="'+a[k]+'"').join(' ');
@@ -297,7 +322,7 @@ const ART = (function(){
         : ' fill="'+st+'" stroke="'+sc+'" stroke-width="'+sw+'"';
       body += '<' + tag + ' ' + attrStr + style + '/>';
     });
-    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+    return body;
   }
 
   function symbol(name, opt){

@@ -11,6 +11,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .back-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:14px;background:var(--surface);color:#8a6a7a;text-decoration:none;font-size:15px;box-shadow:0 2px 8px rgba(120,80,90,.08)}
+.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
+.back-ico .art-icon{width:18px;height:18px}
 h1{font-size:21px;margin:0;flex:1;color:#7a5064}
 .sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(120,80,90,.08)}
 .card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(120,80,90,.08)}
@@ -20,6 +22,9 @@ h1{font-size:21px;margin:0;flex:1;color:#7a5064}
 .stage.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);height:0;overflow:hidden}
 .stage:not(.hidden){transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out),visibility 0s}
 .big-emoji{font-size:46px;text-align:center}
+.big-art{display:flex;justify-content:center;margin:2px 0 8px}
+.big-art .art-scene{width:100%;max-width:230px;height:auto}
+.big-art .art-icon{width:64px;height:64px}
 h2{font-size:20px;margin:8px 0;color:#7a5064}
 p{margin:8px 0}
 .parent-tip{background:#fff8e6;border-left:4px solid #ffc86b;border-radius:10px;padding:10px 12px;font-size:15px;color:#8a6a3a}
@@ -32,6 +37,12 @@ p{margin:8px 0}
 .hint{background:#fff4e2;border-radius:12px;padding:10px 12px;font-size:15px;color:#a06a3a}
 .msg{background:#f3f0f5;border-radius:12px;padding:10px 12px;font-size:15px;color:#7a6a8a;margin-bottom:12px}
 .box-art{font-size:64px;text-align:center;line-height:1.2}
+.box-art .art-scene{width:100%;max-width:200px;margin:0 auto}
+.box-art .art-icon{display:block;width:56px;height:56px;margin:0 auto}
+.title-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-.22em;margin-right:4px}
+.title-ico .art-icon{width:22px;height:22px}
+.ico-inline{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;vertical-align:-.24em;margin-right:5px}
+.ico-inline .art-icon{width:19px;height:19px}
 .task-card{border-radius:20px;padding:20px;background:linear-gradient(160deg,#fff0f4,#fff8ea);border:2px solid #ffd9e2;text-align:center}
 .cat-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--brand);color:var(--surface);font-size:14px;margin-bottom:8px}
 .task-text{font-size:21px;font-weight:700;line-height:1.5;color:#7a5064;margin:12px 0}
@@ -39,7 +50,8 @@ p{margin:8px 0}
 .reaction-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .reaction{min-height:56px;min-width:100px;padding:8px 12px;border:2px solid #f3d3dd;border-radius:16px;background:#fff8fa;font-size:15px;font-family:inherit;color:#8a6074;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .reaction.active{border-color:var(--brand);background:#ffe6ee}
-.reaction .emo{font-size:26px}
+.reaction .emo{font-size:26px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px}
+.reaction .emo .art-face{width:38px;height:38px}
 .map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
 .day{text-align:center;padding:8px 2px;border-radius:12px;background:#f5eef1;font-size:13px;color:#aa95a0}
 .day .dot{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 4px;border-radius:50%;background:#e8dde2;color:#b5a3ad;font-weight:700}
@@ -54,14 +66,14 @@ p{margin:8px 0}
 <body data-brand="c">
 <div class="app">
   <div class="topbar">
-    <a class="back-link" href="../index.html">← 返回大厅</a>
+    <a class="back-link" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
     <h1>善意任务盲盒</h1>
   </div>
 
   <!-- ① 规则说明页 -->
   <section id="stageIntro" class="stage">
     <div class="card">
-      <div class="big-emoji">🎁</div>
+      <div class="big-art" id="introArt"></div>
       <h2 class="center">善意任务盲盒</h2>
       <p>每天抽一次善意盲盒，开出一张小小的任务卡。完成后回来打卡，点亮一周的善意地图。</p>
       <p>任务都很容易，不用花钱、不用为难任何人。中断了也没关系，哪天想做就哪天点亮。</p>
@@ -74,16 +86,16 @@ p{margin:8px 0}
   <section id="stageGame" class="stage hidden">
     <div id="msgBox" aria-live="polite"></div>
     <div class="card">
-      <div class="box-art">🎁</div>
+      <div class="box-art" id="boxArt"></div>
       <h2 class="center">今天的善意盲盒</h2>
       <p class="center tip-small">每天一次，抽到什么就做什么，做不到也没关系。</p>
-      <button class="btn btn-primary" id="drawBtn" style="width:100%">抽一个盲盒 ✨</button>
+      <button class="btn btn-primary" id="drawBtn" style="width:100%">抽一个盲盒</button>
     </div>
     <div class="card">
-      <h2>本周善意地图 🗺️</h2>
+      <h2><span class="title-ico" id="mapIco"></span>本周善意地图</h2>
       <div id="mapGame"></div>
       <div class="btn-row">
-        <button class="btn btn-ghost" id="reportBtn">本周善意小报 📰</button>
+        <button class="btn btn-ghost" id="reportBtn"><span id="reportIco" class="title-ico"></span>本周善意小报</button>
       </div>
     </div>
   </section>
@@ -93,21 +105,21 @@ p{margin:8px 0}
     <div class="card">
       <div class="task-card">
         <span class="cat-badge" id="taskCat"></span>
-        <div class="box-art">💌</div>
+        <div class="box-art" id="taskArt"></div>
         <div class="task-text" id="taskText"></div>
         <p class="elder-badge" id="taskElder"></p>
       </div>
       <p class="tip-small center">做完了再回来点“完成打卡”。做不到也可以先放一放。</p>
     </div>
     <div class="card hidden" id="reactionPanel">
-      <h2>对方的反应（可选）😊</h2>
+      <h2>对方的反应（可选）</h2>
       <p class="tip-small">回想一下，对方当时是什么样子？选一个就好。</p>
       <div class="reaction-list" id="reactionList"></div>
-      <button class="btn btn-primary" id="confirmBtn" style="width:100%">收下这份善意 🌟</button>
+      <button class="btn btn-primary" id="confirmBtn" style="width:100%">收下这份善意</button>
       <p class="center"><button class="mini-btn" id="skipReactionBtn" style="margin-top:10px">不选了，直接收下</button></p>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary" id="checkinBtn">完成打卡 ✅</button>
+      <button class="btn btn-primary" id="checkinBtn">完成打卡</button>
       <button class="btn btn-ghost" id="putBackBtn">先放一放</button>
     </div>
   </section>
@@ -115,7 +127,7 @@ p{margin:8px 0}
   <!-- 小报 -->
   <section id="stageReport" class="stage hidden">
     <div class="card">
-      <div class="big-emoji">📰</div>
+      <div class="big-art" id="reportArt"></div>
       <h2 class="center">本周善意小报</h2>
       <div id="reportContent" aria-live="polite"></div>
       <p class="parent-tip">不排名、不比较，每一份小小的善意都值得被看见。</p>
@@ -126,7 +138,7 @@ p{margin:8px 0}
   <!-- ③ 鼓励性结算页 -->
   <section id="stageEnd" class="stage hidden">
     <div class="card">
-      <div class="big-emoji">🎊</div>
+      <div class="big-art" id="endArt"></div>
       <h2 class="center">今天的善意已点亮！</h2>
       <p id="endMsg" aria-live="polite"></p>
       <div id="mapEnd"></div>
@@ -149,64 +161,70 @@ const CONFIG = {
   dailyDrawLimit: 1,
   weekdays:['一','二','三','四','五','六','日'],
   reactions:[
-    { id:'smile', emoji:'😊', label:'对方笑了' },
-    { id:'surprised', emoji:'😲', label:'对方惊讶' },
-    { id:'helped', emoji:'🤝', label:'对方也帮我了' }
+    { id:'smile', face:'happy', label:'对方笑了' },
+    { id:'surprised', face:'surprise', label:'对方惊讶' },
+    { id:'helped', face:'calm', label:'对方也帮我了' }
   ],
   tasks:[
     /* 家庭 · 长辈 15 条 */
-    { id:'e01', cat:'家庭', elder:true, text:'给爷爷奶奶捶捶背' },
-    { id:'e02', cat:'家庭', elder:true, text:'给外公外婆倒一杯水' },
-    { id:'e03', cat:'家庭', elder:true, text:'陪奶奶聊一件今天的小事' },
-    { id:'e04', cat:'家庭', elder:true, text:'帮爷爷拿报纸或拖鞋' },
-    { id:'e05', cat:'家庭', elder:true, text:'给姥姥姥爷说一句“谢谢您”' },
-    { id:'e06', cat:'家庭', elder:true, text:'帮奶奶择菜或递篮子' },
-    { id:'e07', cat:'家庭', elder:true, text:'给爷爷读一小段故事' },
-    { id:'e08', cat:'家庭', elder:true, text:'帮外婆轻轻捏捏肩膀' },
-    { id:'e09', cat:'家庭', elder:true, text:'给外公捶捶腿' },
-    { id:'e10', cat:'家庭', elder:true, text:'陪爷爷奶奶在楼下散散步' },
-    { id:'e11', cat:'家庭', elder:true, text:'吃饭时给长辈夹一次菜' },
-    { id:'e12', cat:'家庭', elder:true, text:'帮奶奶收拾碗筷' },
-    { id:'e13', cat:'家庭', elder:true, text:'给外公外婆画一张小画' },
-    { id:'e14', cat:'家庭', elder:true, text:'帮爷爷给花浇浇水' },
-    { id:'e15', cat:'家庭', elder:true, text:'对长辈说一句“您辛苦了”' },
+    { id:'e01', cat:'家庭', elder:true, art:'hug', text:'给爷爷奶奶捶捶背' },
+    { id:'e02', cat:'家庭', elder:true, art:'water_drink', text:'给外公外婆倒一杯水' },
+    { id:'e03', cat:'家庭', elder:true, art:'talk', text:'陪奶奶聊一件今天的小事' },
+    { id:'e04', cat:'家庭', elder:true, art:'note', text:'帮爷爷拿报纸或拖鞋' },
+    { id:'e05', cat:'家庭', elder:true, art:'thanks', text:'给姥姥姥爷说一句“谢谢您”' },
+    { id:'e06', cat:'家庭', elder:true, art:'basket', text:'帮奶奶择菜或递篮子' },
+    { id:'e07', cat:'家庭', elder:true, art:'reading', text:'给爷爷读一小段故事' },
+    { id:'e08', cat:'家庭', elder:true, art:'hug2', text:'帮外婆轻轻捏捏肩膀' },
+    { id:'e09', cat:'家庭', elder:true, art:'hug', text:'给外公捶捶腿' },
+    { id:'e10', cat:'家庭', elder:true, art:'walk', text:'陪爷爷奶奶在楼下散散步' },
+    { id:'e11', cat:'家庭', elder:true, art:'meal', text:'吃饭时给长辈夹一次菜' },
+    { id:'e12', cat:'家庭', elder:true, art:'dishes', text:'帮奶奶收拾碗筷' },
+    { id:'e13', cat:'家庭', elder:true, art:'palette', text:'给外公外婆画一张小画' },
+    { id:'e14', cat:'家庭', elder:true, art:'water', text:'帮爷爷给花浇浇水' },
+    { id:'e15', cat:'家庭', elder:true, art:'thanks', text:'对长辈说一句“您辛苦了”' },
     /* 家庭 · 其他 8 条 */
-    { id:'f01', cat:'家庭', elder:false, text:'对家人说一句真诚的感谢' },
-    { id:'f02', cat:'家庭', elder:false, text:'帮爸爸妈妈摆好碗筷' },
-    { id:'f03', cat:'家庭', elder:false, text:'给家人一个大大的拥抱' },
-    { id:'f04', cat:'家庭', elder:false, text:'帮妈妈叠一件衣服' },
-    { id:'f05', cat:'家庭', elder:false, text:'给爸爸递一双拖鞋' },
-    { id:'f06', cat:'家庭', elder:false, text:'把一件玩具分享给家人一起玩' },
-    { id:'f07', cat:'家庭', elder:false, text:'早上对家人说一句暖暖的早安' },
-    { id:'f08', cat:'家庭', elder:false, text:'睡前帮家里关掉一盏灯' },
+    { id:'f01', cat:'家庭', elder:false, art:'thanks', text:'对家人说一句真诚的感谢' },
+    { id:'f02', cat:'家庭', elder:false, art:'table_set', text:'帮爸爸妈妈摆好碗筷' },
+    { id:'f03', cat:'家庭', elder:false, art:'hug2', text:'给家人一个大大的拥抱' },
+    { id:'f04', cat:'家庭', elder:false, art:'fold_cloth', text:'帮妈妈叠一件衣服' },
+    { id:'f05', cat:'家庭', elder:false, art:'shoes', text:'给爸爸递一双拖鞋' },
+    { id:'f06', cat:'家庭', elder:false, art:'toy', text:'把一件玩具分享给家人一起玩' },
+    { id:'f07', cat:'家庭', elder:false, art:'sun', text:'早上对家人说一句暖暖的早安' },
+    { id:'f08', cat:'家庭', elder:false, art:'rest', text:'睡前帮家里关掉一盏灯' },
     /* 学校 12 条 */
-    { id:'s01', cat:'学校', elder:false, text:'帮同学捡起掉落的文具' },
-    { id:'s02', cat:'学校', elder:false, text:'分享一件文具给需要的同学' },
-    { id:'s03', cat:'学校', elder:false, text:'真诚地夸奖一位同学' },
-    { id:'s04', cat:'学校', elder:false, text:'帮老师擦一次黑板' },
-    { id:'s05', cat:'学校', elder:false, text:'给同学讲一道你会的题' },
-    { id:'s06', cat:'学校', elder:false, text:'主动和同学说一声早安' },
-    { id:'s07', cat:'学校', elder:false, text:'帮同学扶起倒下的椅子' },
-    { id:'s08', cat:'学校', elder:false, text:'帮同学捡起掉落的书' },
-    { id:'s09', cat:'学校', elder:false, text:'邀请一位同学一起玩' },
-    { id:'s10', cat:'学校', elder:false, text:'下课帮同学拿一下水杯' },
-    { id:'s11', cat:'学校', elder:false, text:'给值日的同学搭把手' },
-    { id:'s12', cat:'学校', elder:false, text:'对保安叔叔说声谢谢' },
+    { id:'s01', cat:'学校', elder:false, art:'pencil', text:'帮同学捡起掉落的文具' },
+    { id:'s02', cat:'学校', elder:false, art:'package', text:'分享一件文具给需要的同学' },
+    { id:'s03', cat:'学校', elder:false, art:'idea', text:'真诚地夸奖一位同学' },
+    { id:'s04', cat:'学校', elder:false, art:'wipe_table', text:'帮老师擦一次黑板' },
+    { id:'s05', cat:'学校', elder:false, art:'books', text:'给同学讲一道你会的题' },
+    { id:'s06', cat:'学校', elder:false, art:'talk', text:'主动和同学说一声早安' },
+    { id:'s07', cat:'学校', elder:false, art:'chair', text:'帮同学扶起倒下的椅子' },
+    { id:'s08', cat:'学校', elder:false, art:'reading', text:'帮同学捡起掉落的书' },
+    { id:'s09', cat:'学校', elder:false, art:'play_together', text:'邀请一位同学一起玩' },
+    { id:'s10', cat:'学校', elder:false, art:'water_drink', text:'下课帮同学拿一下水杯' },
+    { id:'s11', cat:'学校', elder:false, art:'broom', text:'给值日的同学搭把手' },
+    { id:'s12', cat:'学校', elder:false, art:'family', text:'对保安叔叔说声谢谢' },
     /* 社区 8 条 */
-    { id:'c01', cat:'社区', elder:false, text:'帮邻居按下电梯按钮' },
-    { id:'c02', cat:'社区', elder:false, text:'给快递员说一句谢谢' },
-    { id:'c03', cat:'社区', elder:false, text:'捡起地上的一片垃圾' },
-    { id:'c04', cat:'社区', elder:false, text:'对清洁工阿姨问声好' },
-    { id:'c05', cat:'社区', elder:false, text:'帮邻居扶一下门' },
-    { id:'c06', cat:'社区', elder:false, text:'在公交车上给需要的人让座' },
-    { id:'c07', cat:'社区', elder:false, text:'对便利店店员说谢谢' },
-    { id:'c08', cat:'社区', elder:false, text:'帮社区里的老人按一下电梯' }
+    { id:'c01', cat:'社区', elder:false, art:'family', text:'帮邻居按下电梯按钮' },
+    { id:'c02', cat:'社区', elder:false, art:'package', text:'给快递员说一句谢谢' },
+    { id:'c03', cat:'社区', elder:false, art:'trash', text:'捡起地上的一片垃圾' },
+    { id:'c04', cat:'社区', elder:false, art:'thanks', text:'对清洁工阿姨问声好' },
+    { id:'c05', cat:'社区', elder:false, art:'hug', text:'帮邻居扶一下门' },
+    { id:'c06', cat:'社区', elder:false, art:'rest', text:'在公交车上给需要的人让座' },
+    { id:'c07', cat:'社区', elder:false, art:'meal', text:'对便利店店员说谢谢' },
+    { id:'c08', cat:'社区', elder:false, art:'family', text:'帮社区里的老人按一下电梯' }
   ]
 };
 
 /* ===== 本机数据（全部只存 localStorage） ===== */
 var DATA_KEY='eq_c4_data';
 var currentTask=null, selectedReaction=null, stage='stageIntro', data=loadData();
+/* ===== 插画：情绪脸 defs（ART.face 用） ===== */
+var FACE_DEFS={
+  happy:{eyes:'curve',mouth:'smile',cheek:1},
+  surprise:{eyes:'wide',mouth:'o'},
+  calm:{eyes:'normal',mouth:'smile'}
+};
 function $(s){ return document.querySelector(s); }
 function setStage(id){
   ['stageIntro','stageGame','stageCard','stageReport','stageEnd'].forEach(function(x){ $('#'+x).classList.toggle('hidden', x!==id); });
@@ -245,7 +263,7 @@ function renderMap(sel){
   var html='<div class="map">';
   CONFIG.weekdays.forEach(function(w,i){
     var lit=data.week.days[i];
-    html+='<div class="day'+(lit?' lit':'')+'"><span class="dot">'+(lit?'✓':w)+'</span>'+w+'</div>';
+    html+='<div class="day'+(lit?' lit':'')+'"><span class="dot">'+(lit?ART.symbol('check',{color:'#FFFDF8'}):w)+'</span>'+w+'</div>';
   });
   html+='</div><p class="tip-small">本周点亮 '+data.week.count+' 天 · 完成 '+data.week.tasks+' 件小事。没点亮的只是还没做，没关系。</p>';
   $(sel).innerHTML='<div class="view-enter">'+html+'</div>';
@@ -264,17 +282,17 @@ function renderReport(){
 /* ===== 抽盲盒与打卡 ===== */
 function showGameMsg(msg){
   var d=new Date().getDay();
-  var weekend=(d===0||d===6)?'<div class="hint">周末到啦，可以点“本周善意小报”看看这一周 🌈</div>':'';
+  var weekend=(d===0||d===6)?'<div class="hint">周末到啦，可以点“本周善意小报”看看这一周</div>':'';
   $('#msgBox').innerHTML=(msg?'<div class="view-enter msg">'+msg+'</div>':'')+weekend;
   var drawn=data.lastDraw===todayStr();
-  $('#drawBtn').textContent=drawn?'今天的盲盒已开过，明天再来 🌱':'抽一个盲盒 ✨';
+  $('#drawBtn').textContent=drawn?'今天的盲盒已开过，明天再来':'抽一个盲盒';
   renderMap('#mapGame');
 }
 function drawBox(){
   if(data.lastDraw===todayStr()){
     track('answer',{action:'draw_blocked'});
-    showGameMsg('今天的盲盒已经开过啦，明天再来。先看看地图和小报吧 🌱');
-    toast('明天再来抽一次 🌱','gentle');
+  showGameMsg('今天的盲盒已经开过啦，明天再来。先看看地图和小报吧');
+  toast('明天再来抽一次','gentle');
     SFX.play('gentle');
     return;
   }
@@ -286,11 +304,12 @@ function drawBox(){
   track('answer',{action:'draw', task:currentTask.id, cat:currentTask.cat});
   $('#taskCat').textContent=currentTask.cat;
   $('#taskText').textContent=currentTask.text;
-  $('#taskElder').textContent=currentTask.elder?'💛 这是一件敬老小任务':'🌟 零成本小任务';
+  $('#taskElder').textContent=currentTask.elder?'这是一件敬老小任务':'零成本小任务';
+  $('#taskArt').innerHTML=ART.icon(currentTask.art, {fill:'#E4736F'});
   selectedReaction=null;
   $('#reactionPanel').classList.add('hidden');
   $('#reactionList').innerHTML=CONFIG.reactions.map(function(r){
-    return '<button class="reaction view-enter" data-id="'+r.id+'"><span class="emo">'+r.emoji+'</span><span>'+r.label+'</span></button>';
+    return '<button class="reaction view-enter" data-id="'+r.id+'"><span class="emo">'+ART.face(r.face,0,{defs:FACE_DEFS, label:r.label})+'</span><span>'+r.label+'</span></button>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.reaction'),function(b){
     b.addEventListener('click',function(){
@@ -343,6 +362,15 @@ window.addEventListener('pagehide',function(){ track('exit',{stage:stage}); });
 /* ===== 静音开关（统一基座，开关状态全站共享） ===== */
 $('.topbar').insertAdjacentHTML('beforeend', soundToggleHTML());
 bindSoundToggle();
+
+/* ===== 插画注入（盲盒 / 小报 / 庆祝 / 装饰图标） ===== */
+document.getElementById('introArt').innerHTML = ART.scene('blindbox', {label:'善意盲盒'});
+document.getElementById('boxArt').innerHTML = ART.scene('blindbox', {label:'今天的善意盲盒'});
+document.getElementById('reportArt').innerHTML = ART.icon('note', {fill:'#E4736F'});
+document.getElementById('endArt').innerHTML = ART.scene('sparkle', {label:'今天的善意已点亮'});
+document.getElementById('backIco').innerHTML = ART.symbol('back', {color:'currentColor'});
+document.getElementById('mapIco').innerHTML = ART.icon('pin', {fill:'#C77B9C'});
+document.getElementById('reportIco').innerHTML = ART.icon('note', {fill:'#C77B9C'});
 
 normalizeWeek();
 </script>

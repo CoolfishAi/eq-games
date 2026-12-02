@@ -11,6 +11,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .back-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:14px;background:var(--surface);color:#5a7a8a;text-decoration:none;font-size:15px;box-shadow:0 2px 8px rgba(60,100,120,.08)}
+.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
+.back-ico .art-icon{width:18px;height:18px}
 h1{font-size:21px;margin:0;flex:1;color:#3f6474}
 .sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(60,100,120,.08)}
 .card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(60,100,120,.08)}
@@ -20,6 +22,8 @@ h1{font-size:21px;margin:0;flex:1;color:#3f6474}
 .stage.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);height:0;overflow:hidden}
 .stage:not(.hidden){transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out),visibility 0s}
 .big-emoji{font-size:46px;text-align:center}
+.big-art{display:flex;justify-content:center;margin:2px 0 8px}
+.big-art .art-scene{width:100%;max-width:230px;height:auto}
 h2{font-size:20px;margin:8px 0;color:#3f6474}
 p{margin:8px 0}
 .parent-tip{background:#fff8e6;border-left:4px solid #ffc86b;border-radius:10px;padding:10px 12px;font-size:15px;color:#8a6a3a}
@@ -38,7 +42,8 @@ p{margin:8px 0}
 .passage-btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:2px solid #d6e9f0;border-radius:16px;background:#f6fcff;text-align:left;font-size:15px;font-family:inherit;color:#3f6474}
 .passage-btn .num{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#d9eef5;font-weight:700}
 .ear-head{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#3f6474}
-.ear-head .ear{font-size:30px}
+.ear-head .ear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+.ear-head .ear .art-icon{width:30px;height:30px}
 .demo{background:#fff8e6;border-radius:14px;padding:12px;margin:10px 0;font-size:15px;color:#8a6a3a}
 .step-label{font-weight:600;color:#5b9ab0;font-size:15px}
 textarea.answer-box{width:100%;min-height:96px;margin-top:10px;padding:12px;border:2px solid #d6e9f0;border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);resize:vertical}
@@ -331,14 +336,14 @@ header h1,.topbar h1,.top h1{
 <body data-brand="c">
 <div class="app">
   <div class="topbar">
-    <a class="back-link" href="../index.html">← 返回大厅</a>
+    <a class="back-link" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
     <h1>三只耳朵倾听局</h1>
   </div>
 
   <!-- ① 规则说明页 -->
   <section id="stageIntro" class="stage">
     <div class="card">
-      <div class="big-emoji">👂👂👂</div>
+      <div class="big-art" id="introArt"></div>
       <h2 class="center">三只耳朵倾听局</h2>
       <p>第一只耳朵听“他说了哪两件事”，第二只耳朵猜“他可能有什么感受”，第三只耳朵才轮到自己回应。</p>
       <p>每一步先看示范，再照着说自己的话。复述不必一字不差，大意对就很棒。</p>
@@ -352,31 +357,31 @@ header h1,.topbar h1,.top h1{
   <section id="stagePick" class="stage hidden">
     <div id="toastBox" aria-live="polite"></div>
     <div class="card">
-      <h2>选一段来听 👂</h2>
+      <h2>选一段来听</h2>
       <p class="tip-small">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</p>
       <div class="passage-list" id="passageList"></div>
     </div>
-    <button class="btn btn-primary" id="finishBtn" style="width:100%">完成今天的练习 🎉</button>
+    <button class="btn btn-primary" id="finishBtn" style="width:100%">完成今天的练习</button>
   </section>
 
   <!-- ② 游戏主流程 -->
   <section id="stageGame" class="stage hidden">
     <div class="card" id="passageBox"></div>
     <div class="card" id="stepBox"></div>
-    <button class="btn btn-primary" id="stepSubmitBtn" style="width:100%">送去给 TA 🤝</button>
-    <button class="btn btn-primary hidden" id="continueBtn" style="width:100%">我知道了，继续听 ➜</button>
+    <button class="btn btn-primary" id="stepSubmitBtn" style="width:100%">送去给 TA</button>
+    <button class="btn btn-primary hidden" id="continueBtn" style="width:100%">我知道了，继续听</button>
   </section>
 
   <!-- 反馈页 -->
   <section id="stageFeedback" class="stage hidden">
     <div id="feedbackContent" aria-live="polite"></div>
-    <button class="btn btn-primary" id="fbNextBtn" style="width:100%">下一步 ➜</button>
+    <button class="btn btn-primary" id="fbNextBtn" style="width:100%">下一步</button>
   </section>
 
   <!-- ③ 鼓励性结算页 -->
   <section id="stageEnd" class="stage hidden">
     <div class="card">
-      <div class="big-emoji">🌟</div>
+      <div class="big-art" id="endArt"></div>
       <h2 class="center">今天你认真听了 TA 说话</h2>
       <p id="endMsg" aria-live="polite"></p>
       <div id="familyTaskBox"></div>
@@ -669,18 +674,43 @@ const ART = (function(){
     const def = ICONS[name];
     if(!def) return svg(48, 48, '<circle cx="24" cy="24" r="12" fill="'+P.cloth+'" stroke="'+dark(P.cloth)+'" stroke-width="2.6"/>',
       'class="art art-icon" aria-hidden="true" focusable="false"');
+
+    /* 24² 设计的符号类 key：自动用 24² viewBox 渲染并居中放大，
+       否则会在 48² 画布里缩在左上角 */
+    if(SYMBOL_KEYS.has(name)){
+      const body = renderBody(def, opt, P, true);
+      /* 24² 坐标 → 48² 画布：放大 2 倍并居中（translate(0,0) scale(2)） */
+      return svg(48, 48, '<g transform="scale(2)">' + body + '</g>',
+        'class="art art-icon" aria-hidden="true" focusable="false"');
+    }
+
+    const body = renderBody(def, opt, P, false);
+    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+  }
+
+  /* 24² 符号类 key 清单（这些图形是按 24×24 坐标设计的） */
+  const SYMBOL_KEYS = new Set([
+    'back','check','clock','star','lock','heart','undo','plus','close','bulb','hand',
+    'play','refresh','eye','question','arrow_left','arrow_right','volume_on','volume_off',
+    'rocket','firework','medal','trophy','download','flag'
+  ]);
+
+  /* 渲染 ICONS 定义的图形体 */
+  function renderBody(def, opt, P, mono){
     const fill = opt.fill || P.cloth;
     const stroke = opt.stroke || dark(P.cloth);
     const accent = opt.accent || P.accent;
     let body = '';
     def.forEach(([tag, attrs], i)=>{
       const isMain = i === 0;
-      const isAcc = i === def.length - 1 && def.length > 2 && tag !== 'path' ? false : (i === def.length-1 && def.length>2);
+      const isAcc = i === def.length - 1 && def.length > 2;
       const a = Object.assign({}, attrs);
       let st = 'none';
       let sw = 2;
       let sc = stroke;
-      if(isMain){ st = fill; sw = 2.6; }
+      if(mono){
+        st = 'none'; sw = 2.2; sc = opt.color || 'currentColor';
+      } else if(isMain){ st = fill; sw = 2.6; }
       else if(isAcc){ st = accent; sw = 2; sc = dark(accent); }
       else { sc = P.ink; }
       const attrStr = Object.keys(a).map(k=>k+'="'+a[k]+'"').join(' ');
@@ -689,7 +719,7 @@ const ART = (function(){
         : ' fill="'+st+'" stroke="'+sc+'" stroke-width="'+sw+'"';
       body += '<' + tag + ' ' + attrStr + style + '/>';
     });
-    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+    return body;
   }
 
   function symbol(name, opt){
@@ -1392,7 +1422,7 @@ function renderStep(){
   $('#continueBtn').classList.toggle('hidden', step!==0);
 
   if(step===0){
-    $('#stepBox').innerHTML='<div class="view-enter"><div class="ear-head"><span class="ear">⚡</span>有人插话了</div>'+
+    $('#stepBox').innerHTML='<div class="view-enter"><div class="ear-head"><span class="ear">'+ART.icon('megaphone',{fill:'#C8703F'})+'</span>有人插话了</div>'+
       '<p>'+CONFIG.interruption+'</p><div class="demo">示范：'+CONFIG.interruptionDemo+'</div>'+
       '<p class="tip-small">被打断也没关系，先把耳朵还回给刚才说话的人。</p></div>';
     return;
@@ -1400,23 +1430,23 @@ function renderStep(){
 
   var html='';
   if(step===1){
-    html='<div class="ear-head"><span class="ear">👂</span>第一只耳朵 · 复述</div>'+
+    html='<div class="ear-head"><span class="ear">'+ART.icon('talk',{fill:'#3E9C8C'})+'</span>第一只耳朵 · 复述</div>'+
       '<div class="step-label">他说了哪两件事？用你自己的话写下来。</div>'+
       '<div class="demo">示范：'+escapeHtml(p.demoRetell)+'</div>'+
       '<textarea class="answer-box" id="answerInput" placeholder="我听到你说……"></textarea>'+
-      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">🔊 听听我写的</button>';
+      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">'+ART.symbol('volume_on',{color:'#3E9C8C'})+' 听听我写的</button>';
   }else if(step===2){
-    html='<div class="ear-head"><span class="ear">👂</span>第二只耳朵 · 感受</div>'+
+    html='<div class="ear-head"><span class="ear">'+ART.icon('thanks',{fill:'#E4736F'})+'</span>第二只耳朵 · 感受</div>'+
       '<div class="step-label">TA 可能有什么感受？可以选几个词，也可以补一句话。</div>'+
       '<div class="demo">示范：'+escapeHtml(p.demoFeeling)+'</div>'+
       '<div class="emotion-list" id="emotionList">'+CONFIG.emotionWords.map(function(w){ return '<button class="emotion-chip view-enter" data-word="'+w+'">'+w+'</button>'; }).join('')+'</div>'+
       '<textarea class="answer-box" id="answerInput" placeholder="还可以补一句：我觉得你可能……"></textarea>';
   }else{
-    html='<div class="ear-head"><span class="ear">👂</span>第三只耳朵 · 轮到我回应</div>'+
+    html='<div class="ear-head"><span class="ear">'+ART.icon('idea',{fill:'#6E8CD6'})+'</span>第三只耳朵 · 轮到我回应</div>'+
       '<div class="step-label">现在才轮到你。你想怎么说？</div>'+
       '<div class="demo">示范：'+escapeHtml(p.demoResponse)+'</div>'+
       '<textarea class="answer-box" id="answerInput" placeholder="我想对你说……"></textarea>'+
-      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">🔊 听听我写的</button>';
+      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">'+ART.symbol('volume_on',{color:'#3E9C8C'})+' 听听我写的</button>';
   }
   $('#stepBox').innerHTML='<div class="view-enter">'+html+'</div>';
   userText=''; selectedEmotions=[];
@@ -1446,19 +1476,19 @@ function submitStep(){
   track('answer',{passage:chosen.id, step:step, textLen:v.length, emotions:selectedEmotions.slice()});
   var demo = step===1?chosen.demoRetell:(step===2?chosen.demoFeeling:chosen.demoResponse);
   var mine = step===2 ? (selectedEmotions.join('、')+(v?'；'+v:'')) : v;
-  /* 答得贴近 → 答对音；还空着 → 温和提示音（没有错误音）；三只耳朵都走完 → 庆祝 */
+  /* 答得贴近就放答对音；还空着放温和提示音（没有错误音）；三只耳朵都走完放庆祝音 */
   if(step===lastStep()) SFX.play('celebrate');
   else if(mine) SFX.play('correct');
   else SFX.play('gentle');
   var praise = step===1?'你接住了 TA 说的两件事，大意对就很棒！':
               (step===2?'你找到了 TA 可能的感受，这就很贴近了。':'现在轮到你，你回应得好温柔。');
-  var html='<div class="card"><div class="ear-head"><span class="ear">💛</span>'+praise+'</div>'+
+  var html='<div class="card"><div class="ear-head"><span class="ear">'+ART.icon('thanks',{fill:'#E2A93B'})+'</span>'+praise+'</div>'+
     '<div class="step-label">示范是这样说的</div><div class="demo">'+escapeHtml(demo)+'</div>'+
     '<div class="step-label">你写的 / 你选的</div><div class="your-line">'+(mine?escapeHtml(mine):'<span class="muted">这次先看看示范，也很好</span>')+'</div>'+
     '<p class="tip-small">复述不用一字不差，听懂意思就很棒。</p></div>';
   $('#feedbackContent').innerHTML='<div class="view-enter">'+html+'</div>';
   track('feedback',{passage:chosen.id, step:step, kind:'praise'});
-  $('#fbNextBtn').textContent=(step<lastStep())?'下一步 ➜':'回到选段 📖';
+  $('#fbNextBtn').textContent=(step<lastStep())?'下一步':'回到选段';
   setStage('stageFeedback');
 }
 
@@ -1496,6 +1526,11 @@ window.addEventListener('pagehide',function(){ track('exit',{stage:stage}); });
 /* ===== 静音开关（统一基座，开关状态全站共享） ===== */
 $('.topbar').insertAdjacentHTML('beforeend', soundToggleHTML());
 bindSoundToggle();
+
+/* ===== 插画注入（三只耳朵 / 结算星星 / 返回箭头） ===== */
+document.getElementById('introArt').innerHTML = ART.scene('ears', {label:'三只耳朵在听'});
+document.getElementById('endArt').innerHTML = ART.scene('star', {label:'你认真倾听了'});
+document.getElementById('backIco').innerHTML = ART.symbol('back', {color:'currentColor'});
 
 renderLevels();
 </script>

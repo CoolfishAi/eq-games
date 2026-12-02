@@ -26,7 +26,6 @@ input{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;b
 .small{font-size:14px;color:#999}
 .center{text-align:center}
 .task{background:#f6faf8;border:2px solid #e3f0e9;border-radius:16px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}
-.task .em{font-size:26px;flex:none}
 .task .nm{font-weight:700;flex:1;min-width:0}
 .task .add{border:none;background:var(--brand);color:var(--surface);border-radius:20px;min-width:52px;min-height:44px;font-weight:800;cursor:pointer;flex:none}
 .safety{font-size:13px;color:#c4691f;background:#fff2e0;border-radius:10px;padding:6px 8px;margin-top:6px}
@@ -47,6 +46,23 @@ input{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;b
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}
 img.album{width:100%;border-radius:14px;border:2px solid #cceedd}
 .notice{background:#fff6e8;border-radius:14px;padding:12px;font-size:14px;color:#a86b2e;margin-top:10px}
+/* ===== ART 插画 ===== */
+.app .art-icon,.modal .art-icon{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
+.app .art-person,.modal .art-person{width:1em;height:1.333em;display:inline-block;vertical-align:-.2em}
+.task .em{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--brand-tint);flex:none}
+.task .em .art-icon{width:26px;height:26px}
+.as-ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--brand-tint);flex:none}
+.as-ic .art-icon{width:20px;height:20px}
+.quest .q-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--brand-tint);flex:none}
+.quest .q-ic .art-icon{width:30px;height:30px}
+.quest .st-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}
+.quest .st-ic .art-icon{width:20px;height:20px}
+.thanks .tx-star{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;vertical-align:-3px}
+.thanks .tx-star .art-icon{width:15px;height:15px}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center}
+.hero-ic .art-icon{width:58px;height:58px}
+.confetti-ico{width:22px;height:22px}
+.confetti-ico .art-icon{width:22px;height:22px;display:block}
 </style>
 </head>
 <body data-brand="f">
@@ -68,19 +84,19 @@ const CONFIG = {
   safetyNote: '⚠️ 安全提示：涉及刀具／明火／电器的任务，必须在家长陪同下完成，用完及时收好。',
   grades:{
     low:{label:'6-8 岁',tasks:[
-      {em:'🧽',name:'擦桌子'},{em:'👕',name:'叠自己的衣服'},{em:'🗑️',name:'倒垃圾'},
-      {em:'🥢',name:'摆碗筷'},{em:'🌱',name:'给植物浇水'},{em:'🧸',name:'收好玩具'},
-      {em:'📚',name:'整理绘本'},{em:'👟',name:'把鞋子摆整齐'},{em:'🛏️',name:'自己铺床'},
-      {em:'🐶',name:'喂宠物（家长备好食物）'},{em:'🧺',name:'把脏衣服放进篮子'},{em:'🎒',name:'整理书包'},
-      {em:'🧦',name:'配对袜子'},{em:'🪑',name:'擦干净自己的小桌椅'},{em:'🪟',name:'擦够得到的窗台'},{em:'📦',name:'把快递盒压扁回收'}
+      {em:'🧽',art:'wipe_table',name:'擦桌子'},{em:'👕',art:'fold_cloth',name:'叠自己的衣服'},{em:'🗑️',art:'trash',name:'倒垃圾'},
+      {em:'🥢',art:'table_set',name:'摆碗筷'},{em:'🌱',art:'water',name:'给植物浇水'},{em:'🧸',art:'toy_bear',name:'收好玩具'},
+      {em:'📚',art:'books',name:'整理绘本'},{em:'👟',art:'shoes',name:'把鞋子摆整齐'},{em:'🛏️',art:'bed',name:'自己铺床'},
+      {em:'🐶',art:'pet',name:'喂宠物（家长备好食物）'},{em:'🧺',art:'laundry_basket',name:'把脏衣服放进篮子'},{em:'🎒',art:'backpack',name:'整理书包'},
+      {em:'🧦',art:'sock',name:'配对袜子'},{em:'🪑',art:'chair',name:'擦干净自己的小桌椅'},{em:'🪟',art:'window',name:'擦够得到的窗台'},{em:'📦',art:'package',name:'把快递盒压扁回收'}
     ]},
     high:{label:'9-12 岁',tasks:[
-      {em:'📝',name:'整理书桌'},{em:'🍽️',name:'洗碗'},{em:'🧹',name:'扫地'},{em:'🧽',name:'拖地'},
-      {em:'🥬',name:'洗菜'},{em:'🍳',name:'做一顿简单的饭（用火／刀）',safe:true},
-      {em:'🍎',name:'切水果（用刀）',safe:true},{em:'🥚',name:'煮鸡蛋（用火）',safe:true},
-      {em:'👕',name:'用洗衣机洗衣服'},{em:'🧷',name:'晾衣服'},{em:'🧊',name:'整理冰箱'},
-      {em:'🗑️',name:'倒厨余垃圾'},{em:'🧴',name:'擦厨房台面'},{em:'🥪',name:'做三明治（用刀）',safe:true},
-      {em:'🍜',name:'煮面条（用火）',safe:true},{em:'🚽',name:'打扫卫生间'}
+      {em:'📝',art:'desk',name:'整理书桌'},{em:'🍽️',art:'dishes',name:'洗碗'},{em:'🧹',art:'broom',name:'扫地'},{em:'🧽',art:'mop',name:'拖地'},
+      {em:'🥬',art:'plant',name:'洗菜'},{em:'🍳',art:'cook2',name:'做一顿简单的饭（用火／刀）',safe:true},
+      {em:'🍎',art:'fruit',name:'切水果（用刀）',safe:true},{em:'🥚',art:'cook',name:'煮鸡蛋（用火）',safe:true},
+      {em:'👕',art:'laundry',name:'用洗衣机洗衣服'},{em:'🧷',art:'clothes_hanger',name:'晾衣服'},{em:'🧊',art:'ice',name:'整理冰箱'},
+      {em:'🗑️',art:'trash',name:'倒厨余垃圾'},{em:'🧴',art:'detergent',name:'擦厨房台面'},{em:'🥪',art:'sandwich',name:'做三明治（用刀）',safe:true},
+      {em:'🍜',art:'noodles',name:'煮面条（用火）',safe:true},{em:'🚽',art:'toilet',name:'打扫卫生间'}
     ]}
   },
   weekdays:['周一','周二','周三','周四','周五','周六','周日']
@@ -92,6 +108,9 @@ function track(type, extra){ window.__telemetry.events.push(Object.assign({type,
 
 const $=(id)=>document.getElementById(id);
 const screenEl=$('screen');
+
+/* ===== ART 插画调色板：跟随本页品牌（data-brand="f" 梅紫）===== */
+ART.palette('e');
 
 /* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
 const view={ set html(v){ screenEl.innerHTML='<div class="view-enter">'+v+'</div>'; } };
@@ -119,7 +138,7 @@ function showRules(){
   state={view:'rules',members:saved?saved.members:[],assignments:saved?saved.assignments:[],weekKey:saved?saved.weekKey:new Date().toLocaleDateString('zh-CN'),tab:'low',pick:'',newName:'',newGrade:'low'};
   view.html=
     '<div class="card">'+
-      '<h2>🧹 家务合作闯关</h2>'+
+      '<h2>'+ART.icon('broom')+' 家务合作闯关</h2>'+
       '<p>全家在周会上分工认领家务任务卡，每天真的做完、请家长确认后点亮。其他家人可以给 TA 点一颗感谢星，附上“谢谢＋原因”。周末我们一起看劳动周报。</p>'+
       '<p class="hint">'+CONFIG.parentGuide+'</p>'+
       '<p class="small">'+CONFIG.safetyNote+' 所有记录只保存在这台设备上。</p>'+
@@ -134,17 +153,17 @@ function showRules(){
 function showPlan(){
   state.view='plan';
   const memberHtml=state.members.length?state.members.map(m=>
-    '<div class="member">👤 '+escapeHtml(m.name)+' <span class="small">('+CONFIG.grades[m.grade].label+')</span>'+
+    '<div class="member">'+artAvatar()+' '+escapeHtml(m.name)+' <span class="small">('+CONFIG.grades[m.grade].label+')</span>'+
     '<button class="x" data-rm="'+m.id+'">×</button></div>').join(''):'<p class="small">还没有家人，先添加吧～</p>';
   const taskHtml=CONFIG.grades[state.tab].tasks.map(t=>
-    '<div class="task"><span class="em">'+t.em+'</span><div class="nm">'+t.name+(t.safe?'<div class="safety">'+CONFIG.safetyNote+'</div>':'')+'</div>'+
+    '<div class="task"><span class="em">'+ART.icon(t.art)+'</span><div class="nm">'+t.name+(t.safe?'<div class="safety">'+CONFIG.safetyNote+'</div>':'')+'</div>'+
     '<button class="add" data-task="'+t.name+'">认领</button></div>').join('');
   const assignHtml=state.assignments.length?state.assignments.map((a,i)=>
-    '<div class="member">'+findTask(a.grade,a.taskId).em+' '+escapeHtml(a.taskId)+' → '+escapeHtml(memberName(a.memberId))+
+    '<div class="member"><span class="as-ic">'+ART.icon(findTask(a.grade,a.taskId).art)+'</span>'+escapeHtml(a.taskId)+' → '+escapeHtml(memberName(a.memberId))+
     '<button class="x" data-ra="'+i+'">×</button></div>').join(''):'<p class="small">还没有认领任务。</p>';
   view.html=
     '<div class="card">'+
-      '<h2>👨‍👩‍👧 周会分工</h2>'+
+      '<h2>'+ART.icon('family')+' 周会分工</h2>'+
       '<p class="hint">1. 添加家人（按年龄档）</p>'+
       '<div class="row"><input id="newName" placeholder="家人称呼" maxlength="10" style="width:62%">'+
         '<button class="chip'+(state.newGrade==='low'?' on':'')+'" data-ng="low">6-8岁</button>'+
@@ -153,16 +172,16 @@ function showPlan(){
       '<div style="margin-top:10px" aria-live="polite">'+memberHtml+'</div>'+
     '</div>'+
     '<div class="card">'+
-      '<h2>🗂 任务库（共 '+(CONFIG.grades.low.tasks.length+CONFIG.grades.high.tasks.length)+' 张）</h2>'+
+      '<h2>'+ART.icon('package')+' 任务库（共 '+(CONFIG.grades.low.tasks.length+CONFIG.grades.high.tasks.length)+' 张）</h2>'+
       '<div class="row"><button class="chip'+(state.tab==='low'?' on':'')+'" data-tab="low">6-8 岁</button>'+
         '<button class="chip'+(state.tab==='high'?' on':'')+'" data-tab="high">9-12 岁（含工具任务）</button></div>'+
       '<p class="hint" style="margin-top:10px">2. 先点家人，再点任务“认领”</p>'+
       '<div class="row" style="margin-top:6px">'+state.members.map(m=>'<button class="chip'+(state.pick===m.id?' on':'')+'" data-pick="'+m.id+'">'+escapeHtml(m.name)+'</button>').join('')+'</div>'+
       '<div style="margin-top:8px">'+taskHtml+'</div>'+
     '</div>'+
-    '<div class="card"><h2>📌 本周已认领</h2>'+assignHtml+
+    '<div class="card"><h2>'+ART.icon('pin')+' 本周已认领</h2>'+assignHtml+
       '<div class="row" style="margin-top:12px">'+
-        '<button class="btn" id="goBoard">🚀 进入本周闯关</button>'+
+        '<button class="btn" id="goBoard">'+ART.symbol('rocket')+' 进入本周闯关</button>'+
         '<a class="btn ghost" href="../index.html">返回大厅</a>'+
       '</div>'+
     '</div>';
@@ -201,8 +220,13 @@ function bindPlan(){
     showBoard();
   };
 }
-function findTask(grade,name){const t=CONFIG.grades[grade].tasks.find(t=>t.name===name);return t||{em:'✅',name:name};}
+function findTask(grade,name){const t=CONFIG.grades[grade].tasks.find(t=>t.name===name);return t||{em:'✅',art:'vote',name:name};}
 function memberName(id){const m=state.members.find(m=>m.id===id);return m?m.name:'家人';}
+
+/* ===== 插画封装：48² 物件图标 / 24² 界面符号 ===== */
+function artIcon(name,opt){return ART.icon(name,opt);}
+/* 头像：注入固定尺寸，覆盖母版 1em 规则 */
+function artAvatar(){return ART.role('adult_a',{label:'家人'}).replace('<svg ','<svg style="width:32px;height:43px;vertical-align:-10px" ');}
 
 /* ===== ③ 闯关板：完成确认 + 感谢星 ===== */
 function showBoard(){
@@ -211,28 +235,28 @@ function showBoard(){
   const total=state.assignments.length;
   const cards=state.assignments.map((a,i)=>{
     const t=findTask(a.grade,a.taskId);
-    const stars=a.stars.map(s=>'<div class="thanks">⭐ '+escapeHtml(s.from)+'：'+escapeHtml(s.msg||'谢谢你！')+'</div>').join('');
+    const stars=a.stars.map(s=>'<div class="thanks"><span class="tx-star">'+ART.symbol('star',{color:'#e8a93b'})+'</span> '+escapeHtml(s.from)+'：'+escapeHtml(s.msg||'谢谢你！')+'</div>').join('');
     return '<div class="quest '+(a.confirmed?'done':'')+'">'+
-      '<div class="row"><span style="font-size:28px">'+t.em+'</span>'+
+      '<div class="row"><span class="q-ic">'+artIcon(t.art)+'</span>'+
         '<div style="flex:1;min-width:0"><b>'+escapeHtml(a.taskId)+'</b><div class="small">'+escapeHtml(memberName(a.memberId))+' · '+CONFIG.grades[a.grade].label+'</div></div>'+
-        '<span style="font-size:20px">'+(a.confirmed?'✅':'⏳')+'</span></div>'+
+        '<span class="st-ic">'+(a.confirmed?ART.symbol('check',{color:'#2fb98b'}):ART.symbol('clock',{color:'#c08a3e'}))+'</span></div>'+
       (t.safe?'<div class="safety">'+CONFIG.safetyNote+'</div>':'')+
       '<div class="bar"><i style="width:'+(a.confirmed?100:0)+'%"></i></div>'+
       '<div class="row">'+
-        (a.confirmed?'<span class="small">已完成并确认</span>':'<button class="btn" data-done="'+i+'">✓ 我完成了（请家长确认）</button>')+
-        '<button class="star" data-star="'+i+'" title="点亮感谢星">⭐'+(a.stars.length?' '+a.stars.length:'')+'</button>'+
+        (a.confirmed?'<span class="small">已完成并确认</span>':'<button class="btn" data-done="'+i+'">'+ART.symbol('check',{color:'#ffffff'})+' 我完成了（请家长确认）</button>')+
+        '<button class="star" data-star="'+i+'" title="点亮感谢星">'+ART.symbol('star')+(a.stars.length?' '+a.stars.length:'')+'</button>'+
       '</div>'+stars+
     '</div>';
   }).join('');
   view.html=
     '<div class="card">'+
-      '<h2>🚀 本周闯关板</h2>'+
+      '<h2>'+ART.symbol('rocket')+' 本周闯关板</h2>'+
       '<p aria-live="polite">已完成 <b>'+done+'</b> / '+total+' 项家务</p>'+
       '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
       '<p class="hint">任务要真的做完，由家长确认后才能点亮哦。</p>'+
     '</div>'+cards+
     '<div class="card"><div class="row">'+
-      '<button class="btn gold" id="report">🎉 周末家庭劳动周报</button>'+
+      '<button class="btn gold" id="report">'+ART.symbol('firework')+' 周末家庭劳动周报</button>'+
       '<button class="btn ghost" id="backPlan">← 重新分工</button>'+
       '<a class="btn ghost" href="../index.html">返回大厅</a>'+
     '</div></div>';
@@ -244,7 +268,7 @@ function showBoard(){
 function askConfirm(i){
   const a=state.assignments[i];
   $('modalBox').innerHTML=
-    '<h2>👨‍👩‍👧 请家长确认</h2>'+
+    '<h2>'+ART.icon('family')+' 请家长确认</h2>'+
     '<p>「'+escapeHtml(a.taskId)+'」真的完成了吗？请家长看一眼，再点确认。</p>'+
     '<div class="row"><button class="btn" id="ok">家长确认完成</button>'+
     '<button class="btn ghost" id="no">还没完成</button></div>';
@@ -255,7 +279,7 @@ function askConfirm(i){
     track('answer',{action:'confirm',task:a.taskId});
     track('feedback',{ok:true});
     SFX.play('correct'); buzz(HAP.ok);
-    celebrate('🎊');notify('任务点亮啦！真棒！','ok');
+    celebrate(ART.symbol('firework'));notify('任务点亮啦！真棒！','ok');
     showBoard();
   };
   $('no').onclick=function(){SFX.play('gentle');$('modal').classList.remove('show');notify('没关系的，做完再来点亮～','gentle');};
@@ -265,13 +289,13 @@ function askStar(i){
   const others=state.members.filter(m=>m.id!==a.memberId);
   if(!others.length){notify('再添加一位家人，就可以送感谢星啦～','gentle');SFX.play('gentle');return;}
   $('modalBox').innerHTML=
-    '<h2>⭐ 点亮一颗感谢星</h2>'+
+    '<h2>'+ART.symbol('star')+' 点亮一颗感谢星</h2>'+
     '<p>给 '+escapeHtml(memberName(a.memberId))+' 的「'+escapeHtml(a.taskId)+'」送一颗感谢星</p>'+
     '<p class="hint">谁送的</p>'+
     '<div class="row">'+others.map((m,k)=>'<button class="chip'+(k===0?' on':'')+'" data-from="'+escapeHtml(m.id)+'">'+escapeHtml(m.name)+'</button>').join('')+'</div>'+
     '<p class="hint" style="margin-top:10px">谢谢＋原因（选填）</p>'+
     '<input id="starMsg" placeholder="例如：谢谢你洗碗，我才能早点休息" maxlength="60">'+
-    '<div class="row"><button class="btn" id="okStar">⭐ 点亮</button><button class="btn ghost" id="noStar">取消</button></div>';
+    '<div class="row"><button class="btn" id="okStar">'+ART.symbol('star')+' 点亮</button><button class="btn ghost" id="noStar">取消</button></div>';
   $('modal').classList.add('show');
   let from=others[0].id;
   document.querySelectorAll('[data-from]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-from]').forEach(x=>x.classList.remove('on'));this.classList.add('on');from=this.dataset.from;SFX.play('tap');});
@@ -280,43 +304,85 @@ function askStar(i){
     a.stars.push({from:memberName(from),msg});saveState();
     track('answer',{action:'star',task:a.taskId});track('feedback',{ok:true});
     SFX.play('star'); buzz(HAP.star);
-    $('modal').classList.remove('show');celebrate('⭐');notify('感谢星亮起来啦！','ok');
+    $('modal').classList.remove('show');celebrate(ART.symbol('star'));notify('感谢星亮起来啦！','ok');
     showBoard();
   };
   $('noStar').onclick=function(){SFX.play('click');$('modal').classList.remove('show');};
 }
+/* 庆祝彩带：icon 传 SVG 字符串（24² 符号），普通碎片仍用色块 */
 function celebrate(icon){
   const colors=['#ffcf5c','#5bd6a8','#ff7a9c','#7c8cff','#ff9f6b'];
   for(let i=0;i<28;i++){
     const d=document.createElement('div');d.className='confetti';
     d.style.left=(Math.random()*100)+'vw';d.style.background=colors[i%colors.length];
-    d.style.animationDelay=(Math.random()*.4)+'s';d.textContent=i%5===0?icon:'';
-    d.style.fontSize='20px';document.body.appendChild(d);
+    d.style.animationDelay=(Math.random()*.4)+'s';
+    if(i%5===0&&icon){d.classList.add('confetti-ico');d.innerHTML=icon;}
+    document.body.appendChild(d);
     setTimeout(()=>d.remove(),2800);
   }
 }
 
 /* ===== ④ 周末劳动周报 + 导出 ===== */
 function wrapText(ctx,text,maxW){const lines=[];let cur='';for(const ch of text){if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch;}if(cur)lines.push(cur);return lines;}
-function buildReport(){
+/* 周报用插画：物件图标 48²，界面符号 24²（画布内需显式颜色，currentColor 在离屏 SVG 里不生效） */
+const RC={
+  broom:ART.icon('broom'),
+  check:ART.symbol('check',{color:'#2fb98b'}),
+  clock:ART.symbol('clock',{color:'#c08a3e'}),
+  star:ART.symbol('star',{color:'#e8a93b'}),
+  heart:ART.symbol('heart',{color:'#3f9c5e'}),
+  firework:ART.symbol('firework',{color:'#e8a93b'})
+};
+async function buildReport(){
   const c=document.createElement('canvas');c.width=640;const ctx=c.getContext('2d');ctx.font='16px sans-serif';
   const done=state.assignments.filter(a=>a.confirmed).length,total=state.assignments.length;
   const thanks=state.assignments.reduce((s,a)=>s+a.stars.length,0);
-  const lines=['🧹 本周家庭劳动周报','','完成家务：'+done+' / '+total+' 项','收到感谢星：'+thanks+' 颗',''];
+  const IC=22,GAP=8;
+  const rows=[
+    {ic:RC.broom,t:'本周家庭劳动周报'},
+    {t:''},
+    {t:'完成家务：'+done+' / '+total+' 项'},
+    {t:'收到感谢星：'+thanks+' 颗'},
+    {t:''}
+  ];
   state.assignments.forEach(a=>{
-    lines.push((a.confirmed?'✅ ':'⏳ ')+memberName(a.memberId)+' · '+a.taskId);
-    a.stars.forEach(s=>lines.push('    ⭐ '+s.from+'：'+(s.msg||'谢谢你！')));
+    rows.push({ic:a.confirmed?RC.check:RC.clock,t:memberName(a.memberId)+' · '+a.taskId});
+    a.stars.forEach(s=>rows.push({ic:RC.star,t:s.from+'：'+(s.msg||'谢谢你！'),ind:26}));
   });
-  lines.push('');lines.push('不设物质奖励，不排名 —— 全家一起庆祝 💚');
-  const rows=[];lines.forEach(l=>wrapText(ctx,l,560).forEach(x=>rows.push(x)));
-  c.height=200+rows.length*30+60;
+  rows.push({t:''});
+  rows.push({t:'不设物质奖励，不排名 —— 全家一起庆祝',tail:RC.heart});
+  /* 折行：图标独占左侧一列，文字从文字列开始 */
+  const laid=[];
+  rows.forEach(r=>{
+    const tx=40+(r.ind||0)+(r.ic?IC+GAP:0);
+    const parts=wrapText(ctx,r.t,600-tx);
+    if(!parts.length)return;
+    parts.forEach((p,i)=>laid.push({t:p,ic:i===0?r.ic:null,x:40+(r.ind||0),tx:tx,tail:i===parts.length-1?r.tail:null}));
+  });
+  c.height=200+laid.length*30+60;
   const g=ctx.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#f1fff8');g.addColorStop(1,'#e6f8ef');
   ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
-  ctx.textAlign='center';ctx.fillStyle='#1f8a66';ctx.font='bold 30px sans-serif';ctx.fillText('🎉 本周家庭劳动周报',320,66);
+  /* 标题：烟花 + 文字，整体居中 */
+  ctx.textAlign='center';ctx.fillStyle='#1f8a66';ctx.font='bold 30px sans-serif';
+  const title='本周家庭劳动周报',tw=ctx.measureText(title).width;
+  const tX=320-(tw+IC+GAP)/2;
+  ctx.fillText(title,tX+IC+GAP+tw/2,66);
+  await ART.drawArt(ctx,RC.firework,tX,44,IC,IC);
   ctx.fillStyle='#8a8aa0';ctx.font='14px sans-serif';ctx.fillText(state.weekKey+' · 仅保存在本机',320,98);
+  /* 正文：每行左侧画图标，右侧画文字 */
   ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#4a6b5c';
-  rows.forEach((l,i)=>ctx.fillText(l,40,145+i*30));
-  ctx.textAlign='center';ctx.fillStyle='#2fb98b';ctx.font='18px sans-serif';ctx.fillText('谢谢每一位认真做事的家人 💚',320,c.height-28);
+  for(let i=0;i<laid.length;i++){
+    const r=laid[i],y=145+i*30;
+    if(r.ic)await ART.drawArt(ctx,r.ic,r.x,y-15,IC,IC);
+    ctx.fillText(r.t,r.tx,y);
+    if(r.tail){const w=ctx.measureText(r.t).width;await ART.drawArt(ctx,r.tail,r.tx+w+4,y-15,IC,IC);}
+  }
+  /* 页脚：文字 + 绿心，整体居中 */
+  ctx.textAlign='center';ctx.fillStyle='#2fb98b';ctx.font='18px sans-serif';
+  const foot='谢谢每一位认真做事的家人',fw=ctx.measureText(foot).width;
+  const fX=320-(fw+IC+GAP)/2;
+  ctx.fillText(foot,fX+fw/2,c.height-28);
+  await ART.drawArt(ctx,RC.heart,fX+fw+GAP,c.height-36,IC,IC);
   return c.toDataURL('image/png');
 }
 function finish(){
@@ -324,22 +390,24 @@ function finish(){
   try{localStorage.setItem('eq_f4',JSON.stringify(window.__telemetry));}catch(e){}
   console.log('[家务合作闯关] 埋点汇总',window.__telemetry);
 }
-function showReport(){
+async function showReport(){
   state.view='report';
   const done=state.assignments.filter(a=>a.confirmed).length,total=state.assignments.length;
   const thanks=state.assignments.reduce((s,a)=>s+a.stars.length,0);
-  const url=buildReport();finish();celebrate('🎊');
+  let url='';
+  try{url=await buildReport();}catch(e){url=fallbackReport(done,total,thanks);}
+  finish();celebrate(ART.symbol('firework'));
   SFX.play('celebrate');
   view.html=
     '<div class="card center">'+
-      '<div style="font-size:50px" aria-hidden="true">🏅</div>'+
+      '<div class="hero-ic" aria-hidden="true">'+ART.symbol('medal')+'</div>'+
       '<h2>全家一起庆祝！</h2>'+
       '<p>本周你们合作完成了 <b>'+done+'</b> 项家务，互相送出了 <b>'+thanks+'</b> 颗感谢星。每一件小事都让家更好。</p>'+
       '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
       '<img class="album" id="reportImg" src="'+url+'" alt="本周家庭劳动周报">'+
       '<div class="row" style="justify-content:center;margin-top:12px">'+
-        '<button class="btn" id="dl">⬇ 下载周报</button>'+
-        '<button class="btn ghost" id="again">🔄 开启新一周</button>'+
+        '<button class="btn" id="dl">'+ART.symbol('download')+' 下载周报</button>'+
+        '<button class="btn ghost" id="again">'+ART.symbol('refresh')+' 开启新一周</button>'+
         '<a class="btn ghost" href="../index.html">返回大厅</a>'+
       '</div>'+
     '</div>';
@@ -349,6 +417,17 @@ function showReport(){
     state.assignments.forEach(a=>{a.confirmed=false;a.stars=[];});
     state.weekKey=new Date().toLocaleDateString('zh-CN');saveState();showBoard();
   };
+}
+/* 兜底：插画绘制失败时仍给出可读的文字版周报 */
+function fallbackReport(done,total,thanks){
+  const c=document.createElement('canvas');c.width=640;c.height=320;const ctx=c.getContext('2d');
+  ctx.fillStyle='#f1fff8';ctx.fillRect(0,0,640,320);
+  ctx.textAlign='center';ctx.fillStyle='#1f8a66';ctx.font='bold 28px sans-serif';ctx.fillText('本周家庭劳动周报',320,120);
+  ctx.fillStyle='#4a6b5c';ctx.font='16px sans-serif';
+  ctx.fillText('完成家务：'+done+' / '+total+' 项',320,180);
+  ctx.fillText('收到感谢星：'+thanks+' 颗',320,212);
+  ctx.fillStyle='#2fb98b';ctx.fillText('不设物质奖励，不排名 —— 全家一起庆祝',320,258);
+  return c.toDataURL('image/png');
 }
 
 showRules();

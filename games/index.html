@@ -20,22 +20,29 @@
   }
   header{padding:28px 18px 14px;text-align:center;position:relative}
   #soundSlot{position:absolute;right:14px;top:14px;display:block}
+  .hero{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+  .hero-art{display:block;flex:none}
+  .hero-art .art-scene{width:132px;max-width:132px;height:auto}
   .logo{font-size:30px;font-weight:800;letter-spacing:1px;
     background:linear-gradient(90deg,#ff8fa3,#a78bfa,#7bdff2);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .subtitle{color:var(--sub);font-size:14px;margin-top:6px}
   .privacy{display:inline-block;margin-top:12px;font-size:12px;color:#8a86a3;
     background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px 14px}
+  .lock-ico{display:inline-flex;align-items:center;vertical-align:-.14em;margin-right:5px}
+  .lock-ico .art-icon{width:14px;height:14px}
   main{max-width:1080px;margin:0 auto;padding:8px 16px}
   .group{margin-top:22px}
   .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
   .group-dot{width:14px;height:14px;border-radius:50%;flex:none}
   .group-title{font-size:17px;font-weight:700}
   .group-desc{font-size:12px;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);
-    border:1px solid #f0ecfa;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+  .card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);
+    border:1px solid #f0ecfa;display:flex;flex-direction:row;align-items:flex-start;gap:12px;position:relative;overflow:hidden}
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,#ccc)}
+  .card .art-slot{margin:0;background:transparent}
+  .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
   .card-top{display:flex;align-items:center;gap:8px}
   .badge{font-size:12px;font-weight:800;color:var(--surface);background:var(--accent,#999);
     border-radius:8px;padding:2px 8px;flex:none}
@@ -51,6 +58,11 @@
   .play:active{transform:scale(.97)}
   .coming{font-size:12px;color:#aaa;margin-left:auto}
   footer{text-align:center;color:#a09bb8;font-size:12px;margin-top:34px;padding:0 16px}
+  @media(max-width:430px){
+    .hero{flex-direction:column;gap:6px;text-align:center}
+    .hero-art .art-scene{width:180px;max-width:180px}
+    .grid{grid-template-columns:1fr}
+  }
 </style>
 <style id="eq-tokens">
 /* ============================================================
@@ -329,9 +341,14 @@ header h1,.topbar h1,.top h1{
 <body>
 <header>
   <span id="soundSlot"></span>
-  <div class="logo">心情小乐园</div>
-  <div class="subtitle">15 个情商小游戏 · 认识情绪、好好说话、和朋友相处</div>
-  <div class="privacy">🔒 所有记录只保存在这台设备上，不上传、不联网</div>
+  <div class="hero">
+    <span class="hero-art" id="heroArt" aria-hidden="true"></span>
+    <div class="hero-text">
+      <div class="logo">心情小乐园</div>
+      <div class="subtitle">15 个情商小游戏 · 认识情绪、好好说话、和朋友相处</div>
+    </div>
+  </div>
+  <div class="privacy"><span class="lock-ico" id="lockIco" aria-hidden="true"></span>所有记录只保存在这台设备上，不上传、不联网</div>
 </header>
 <main id="main"></main>
 <footer>陪孩子一起玩，效果更好哦 · 家长引导语藏在每个游戏的开始页</footer>
@@ -616,18 +633,43 @@ const ART = (function(){
     const def = ICONS[name];
     if(!def) return svg(48, 48, '<circle cx="24" cy="24" r="12" fill="'+P.cloth+'" stroke="'+dark(P.cloth)+'" stroke-width="2.6"/>',
       'class="art art-icon" aria-hidden="true" focusable="false"');
+
+    /* 24² 设计的符号类 key：自动用 24² viewBox 渲染并居中放大，
+       否则会在 48² 画布里缩在左上角 */
+    if(SYMBOL_KEYS.has(name)){
+      const body = renderBody(def, opt, P, true);
+      /* 24² 坐标 → 48² 画布：放大 2 倍并居中（translate(0,0) scale(2)） */
+      return svg(48, 48, '<g transform="scale(2)">' + body + '</g>',
+        'class="art art-icon" aria-hidden="true" focusable="false"');
+    }
+
+    const body = renderBody(def, opt, P, false);
+    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+  }
+
+  /* 24² 符号类 key 清单（这些图形是按 24×24 坐标设计的） */
+  const SYMBOL_KEYS = new Set([
+    'back','check','clock','star','lock','heart','undo','plus','close','bulb','hand',
+    'play','refresh','eye','question','arrow_left','arrow_right','volume_on','volume_off',
+    'rocket','firework','medal','trophy','download','flag'
+  ]);
+
+  /* 渲染 ICONS 定义的图形体 */
+  function renderBody(def, opt, P, mono){
     const fill = opt.fill || P.cloth;
     const stroke = opt.stroke || dark(P.cloth);
     const accent = opt.accent || P.accent;
     let body = '';
     def.forEach(([tag, attrs], i)=>{
       const isMain = i === 0;
-      const isAcc = i === def.length - 1 && def.length > 2 && tag !== 'path' ? false : (i === def.length-1 && def.length>2);
+      const isAcc = i === def.length - 1 && def.length > 2;
       const a = Object.assign({}, attrs);
       let st = 'none';
       let sw = 2;
       let sc = stroke;
-      if(isMain){ st = fill; sw = 2.6; }
+      if(mono){
+        st = 'none'; sw = 2.2; sc = opt.color || 'currentColor';
+      } else if(isMain){ st = fill; sw = 2.6; }
       else if(isAcc){ st = accent; sw = 2; sc = dark(accent); }
       else { sc = P.ink; }
       const attrStr = Object.keys(a).map(k=>k+'="'+a[k]+'"').join(' ');
@@ -636,7 +678,7 @@ const ART = (function(){
         : ' fill="'+st+'" stroke="'+sc+'" stroke-width="'+sw+'"';
       body += '<' + tag + ' ' + attrStr + style + '/>';
     });
-    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+    return body;
   }
 
   function symbol(name, opt){
@@ -1238,7 +1280,7 @@ const GAMES = [
     { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' }
   ]},
   { g:'E', c:'#b39ddb', title:'冲突解决与合作', desc:'吵架之后怎么办，一步步找到和好的路', items:[
-    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', desc:'冷静→说感受→听对方→想办法→和好，走完五步', dir:'e1-peace-table' }
+    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' }
   ]},
   { g:'F', c:'#ffab76', title:'家庭应用与综合场景', desc:'把好的表达带回家，和家人一起练习', items:[
     { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
@@ -1264,11 +1306,14 @@ GAMES.forEach(grp=>{
     card.className = 'card';
     card.style.setProperty('--accent', grp.c);
     card.innerHTML =
+      '<div class="art-slot card-slot">'+ART.thumb(it.id, {label: it.name})+'</div>'+
+      '<div class="card-body">'+
       '<div class="card-top"><span class="badge">'+it.no+'</span>'+
       '<span class="name">'+it.name+'</span><span class="p0">P0</span></div>'+
       '<div class="desc">'+it.desc+'</div>'+
       '<div class="card-foot"><span class="age">'+it.age+'</span>'+
-      '<a class="play" href="./'+it.dir+'/index.html" data-id="'+it.id+'">开始玩 →</a></div>';
+      '<a class="play" href="./'+it.dir+'/index.html" data-id="'+it.id+'">开始玩</a></div>'+
+      '</div>';
     grid.appendChild(card);
   });
   sec.appendChild(grid);
@@ -1282,6 +1327,14 @@ document.querySelectorAll('.play').forEach(a=>{
 document.querySelectorAll('.play').forEach(a=>{
   a.addEventListener('click',()=>SFX.play('click'));
 });
+
+/* ===== 顶部插画（SVG 手绘绘本风） ===== */
+(function(){
+  var hero=document.getElementById('heroArt');
+  if(hero) hero.innerHTML=ART.scene('meeting', {label:'两个孩子面对面聊天', p:Object.assign({}, ART.PALETTES.a, {surface:'#FFFDF8'})});
+  var lock=document.getElementById('lockIco');
+  if(lock) lock.innerHTML=ART.symbol('lock', {color:'currentColor'});
+})();
 
 /* ===== 静音开关（全局共享 eq_sound 偏好） ===== */
 (function(){
