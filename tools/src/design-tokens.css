@@ -246,6 +246,18 @@ header h1,.topbar h1,.top h1{
 .art-face{width:1em;height:1em}
 .art-scene{width:100%;max-width:200px;margin:0 auto}
 .art-person{width:1em;height:1.333em;vertical-align:-.25em}
+.art-thumb{width:64px;height:64px;flex:none}
+.art-big{width:120px;height:120px;margin:0 auto}
+.art-hero{width:180px;height:180px;margin:0 auto}
+
+/* 卡片内插画容器 */
+.art-slot{
+  width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  background:var(--brand-tint);flex:none;margin:0 auto var(--sp-2);
+}
+.art-slot .art{width:56px;height:56px}
+.art-slot--lg{width:132px;height:132px;border-radius:26px}
+.art-slot--lg .art{width:112px;height:112px}
 
 /* —— 降级 —— */
 @media (prefers-reduced-motion: reduce){

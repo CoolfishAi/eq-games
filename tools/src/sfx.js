@@ -240,10 +240,14 @@ function toast(msg, tone){
    ============================================================ */
 function soundToggleHTML(){
   const on = SFX.isOn();
-  return '<button class="sound-btn" id="soundBtn" type="button" aria-label="声音开关（朗读与音效）" aria-pressed="'+(on?'true':'false')+'" '+
+  const ico = on ? 'volume_on' : 'volume_off';
+  const art = (window.ART && typeof ART.symbol === 'function')
+    ? ART.symbol(ico, {color:'currentColor'})
+    : (on ? '🔊' : '🔇');
+  return '<button class="sound-btn" id="soundBtn" type="button" aria-label="'+(on?'关闭声音（朗读与音效）':'打开声音（朗读与音效）')+'" aria-pressed="'+(on?'true':'false')+'" '+
     'style="margin-left:auto;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;'+
-    'border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);cursor:pointer;font-size:20px">'+
-    (on ? '🔊' : '🔇') + '</button>';
+    'border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);cursor:pointer;font-size:20px;color:var(--ink-2)">'+
+    art + '</button>';
 }
 function bindSoundToggle(root){
   const btn = (root || document).querySelector('#soundBtn');
@@ -251,7 +255,12 @@ function bindSoundToggle(root){
   btn.addEventListener('click', function(){
     const on = SFX.toggle();
     PREF.set('eq_sound', on);
-    btn.textContent = on ? '🔊' : '🔇';
+    if(window.ART && typeof ART.symbol === 'function'){
+      btn.innerHTML = ART.symbol(on ? 'volume_on' : 'volume_off', {color:'currentColor'});
+      btn.setAttribute('aria-label', on ? '关闭声音（朗读与音效）' : '打开声音（朗读与音效）');
+    } else {
+      btn.textContent = on ? '🔊' : '🔇';
+    }
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     if(on) SFX.play('tap');
   });
