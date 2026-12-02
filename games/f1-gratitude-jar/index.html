@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>感恩罐家庭版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#FFF9F2;color:#3a3a4a;font-size:16px;line-height:1.55;touch-action:manipulation}
+.app{max-width:640px;margin:0 auto;padding:10px 14px 56px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:#fff;color:#5a6b8c;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #00000012}
+.title{font-size:20px;font-weight:800;color:#4a4a68}
+.sound{margin-left:auto;min-width:48px;min-height:48px;border:none;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 2px 8px #00000012;cursor:pointer}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 20px #0000000d;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px;color:#4a4a68}
+p{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:none;border-radius:26px;background:linear-gradient(135deg,#ffb35c,#ff7a9c);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #ff7a9c44;margin:5px 4px 0 0}
+.btn.ghost{background:#f0f3ff;color:#5a6b8c;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:48px;padding:8px 14px;border-radius:24px;background:#f5f6ff;border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:#555}
+.chip.on{border-color:#ff9d6c;background:#fff0e5;color:#d2642e;font-weight:800}
+input,textarea,select{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;border-radius:14px;width:100%;background:#fafbff;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:14px;color:#8a8aa0}
+.small{font-size:14px;color:#999}
+.center{text-align:center}
+.note{background:linear-gradient(150deg,#fffdf6,#fff3e2);border:2px dashed #ffc98c;border-radius:16px;padding:14px;min-height:48px;cursor:grab;user-select:none}
+.jarwrap{text-align:center;position:relative}
+#jar{width:100%;max-width:320px;height:auto;touch-action:manipulation}
+.jarwrap.drop{filter:drop-shadow(0 0 14px #ffb35c)}
+.count{display:inline-block;background:#fff0e5;color:#d2642e;border-radius:20px;padding:8px 14px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#4a4a68;color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:22px;padding:22px;max-width:400px;width:100%;text-align:center}
+.readcard{background:linear-gradient(160deg,#fffdf6,#fff1df);border:2px dashed #ffc98c;border-radius:20px;padding:24px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.readcard .txt{font-size:19px;line-height:1.7;margin:10px 0}
+.heart{color:#ff7a9c}
+img.album{width:100%;border-radius:14px;border:2px solid #ffe0c4}
+@media print{body *{visibility:hidden}.printonly,.printonly *{visibility:visible}.printonly{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <span class="title">感恩罐家庭版</span>
+    <button class="sound" id="sound" title="朗读开关">🔊</button>
+  </div>
+  <div id="screen"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="printonly" id="printArea" style="display:none"></div>
+
+<script>
+/* ===== 全部可配置内容集中在 CONFIG ===== */
+const CONFIG = {
+  gameId: 'f1',
+  gameName: '感恩罐家庭版',
+  parentGuide: '家长引导语：先由家长口头约定——纸条写好后全家都会看到，请只写让别人听了舒服的话；第一张请家长先示范。',
+  dailyMax: 3,
+  people: ['爸爸','妈妈','爷爷','奶奶','孩子','其他家人'],
+  templates: [
+    {key:'normal', label:'谢谢 TA 做…因为…', make:(p,a,r)=>'谢谢'+p+'做'+a+'，因为'+r+'。'},
+    {key:'self', label:'谢谢自己（高年级）', make:(p,a,r)=>'谢谢自己'+a+'，因为'+r+'。'}
+  ],
+  hardThemes: ['谢谢帮倒忙的人','谢谢自己'],
+  jar: {width:320, height:270, fill:'#ffb35c', glow:'#ff8fab'}
+};
+
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'f1', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+
+let muted = false;
+function speak(text){
+  if(muted) return;
+  try{
+    if('speechSynthesis' in window){
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.95;
+      speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+document.getElementById('sound').onclick=function(){
+  muted=!muted; this.textContent=muted?'🔇':'🔊';
+  if(muted){try{speechSynthesis.cancel();}catch(e){}}
+};
+
+const $=(id)=>document.getElementById(id);
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1900);
+  speak(msg);
+}
+function today(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function loadNotes(){ try{return JSON.parse(localStorage.getItem('eq_f1_notes')||'[]');}catch(e){return [];} }
+function saveNotes(){ try{localStorage.setItem('eq_f1_notes',JSON.stringify(state.notes));}catch(e){} }
+
+let state={};
+let albumUrl='';
+window.addEventListener('pagehide',function(){track('exit');});
+
+/* ===== ① 规则说明页 ===== */
+function showRules(){
+  state={me:'',grade:'basic',theme:'普通',notes:loadNotes(),mode:'normal',person:'妈妈',act:'',reason:'',free:'',readIndex:0,openTaps:0};
+  const chips=CONFIG.people.map(p=>'<button class="chip'+(p==='妈妈'?' on':'')+'" data-p="'+p+'">'+p+'</button>').join('');
+  $('screen').innerHTML=
+    '<div class="card">'+
+      '<h2>🫙 感恩罐家庭版</h2>'+
+      '<p>全家每人每天可以写 0～3 张感谢纸条，写好拖进罐子里，罐子会一点点亮起来。周末开罐日，大家围坐一起读出来。</p>'+
+      '<p class="hint">'+CONFIG.parentGuide+'</p>'+
+      '<p class="small">不比谁写得多，只记录家里暖暖的小事。内容只保存在这台设备上。</p>'+
+    '</div>'+
+    '<div class="card">'+
+      '<h2>我是</h2>'+
+      '<input id="meInput" placeholder="填你的称呼，例如：小宇" maxlength="12">'+
+      '<p class="hint" style="margin-top:12px">学段设置</p>'+
+      '<div class="row"><button class="chip on" data-g="basic">低年级 · 选模板</button><button class="chip" data-g="advanced">高年级 · 自由写＋难点主题</button></div>'+
+      '<div id="themeBox" style="display:none;margin-top:12px">'+
+        '<p class="hint">本周主题（感恩的难点）</p>'+
+        '<div class="row">'+CONFIG.hardThemes.map(t=>'<button class="chip" data-t="'+t+'">'+t+'</button>').join('')+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="card center"><button class="btn" id="start">▶ 开始写纸条</button>'+
+      '<p class="small" style="margin-top:10px">今天已有 '+todayCount('')+' 张纸条</p></div>';
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=function(){
+    document.querySelectorAll('[data-g]').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on'); state.grade=this.dataset.g;
+    $('themeBox').style.display=state.grade==='advanced'?'block':'none';
+  });
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=function(){
+    document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on'); state.theme=this.dataset.t;
+    state.mode=state.theme==='谢谢自己'?'self':'normal';
+  });
+  $('start').onclick=function(){
+    const me=$('meInput').value.trim();
+    if(!me){toast('先写下你的称呼吧～');return;}
+    state.me=me;
+    track('start',{grade:state.grade,theme:state.theme});
+    renderWrite();
+  };
+}
+function todayCount(author){
+  return state.notes.filter(n=>n.date===today() && (!author||n.author===author)).length;
+}
+
+/* ===== ② 游戏主流程：写纸条 + 感恩罐 ===== */
+function noteText(){
+  if(state.mode==='free') return state.free.trim();
+  const p = state.mode==='self' ? '自己' : state.person;
+  if(!state.act.trim()||!state.reason.trim()) return '';
+  const tpl=CONFIG.templates.find(t=>t.key===state.mode)||CONFIG.templates[0];
+  return tpl.make(p,state.act.trim(),state.reason.trim());
+}
+function renderWrite(){
+  const text=noteText();
+  const mine=todayCount(state.me);
+  $('screen').innerHTML=
+    '<div class="card">'+
+      '<h2>✍️ 写一张感谢纸条</h2>'+
+      '<div class="row">'+
+        '<button class="chip'+(state.mode==='normal'?' on':'')+'" data-m="normal">模板：谢谢TA做…因为…</button>'+
+        '<button class="chip'+(state.mode==='free'?' on':'')+'" data-m="free">自由写</button>'+
+      '</div>'+
+      (state.mode==='free' ?
+        '<textarea id="freeInput" placeholder="谢谢……因为……" style="margin-top:12px">'+escapeHtml(state.free)+'</textarea>' :
+        '<div style="margin-top:12px">'+
+          '<p class="hint">想谢谢谁</p>'+
+          '<div class="row">'+CONFIG.people.map(p=>'<button class="chip'+(p===state.person?' on':'')+'" data-p="'+p+'">'+p+'</button>').join('')+'</div>'+
+          '<p class="hint" style="margin-top:10px">TA 做了什么</p><input id="actInput" placeholder="例如：给我煮了热粥" value="'+escapeHtml(state.act)+'">'+
+          '<p class="hint" style="margin-top:10px">因为什么让我感谢</p><input id="reasonInput" placeholder="例如：我那天很冷，喝完暖暖的" value="'+escapeHtml(state.reason)+'">'+
+        '</div>')+
+      '<div style="margin-top:12px" class="note" id="dragNote" draggable="true">📝 '+(text||'（写好后在上面预览）')+'</div>'+
+      '<p class="hint" style="margin-top:8px">把纸条拖进下面的罐子，或点按钮放入</p>'+
+      '<div class="row"><button class="btn" id="putBtn">🫙 放入感恩罐</button>'+
+        '<span class="count">今天我写了 '+mine+'/'+CONFIG.dailyMax+' 张</span></div>'+
+    '</div>'+
+    '<div class="card jarwrap" id="jarWrap">'+
+      '<canvas id="jar" width="'+CONFIG.jar.width+'" height="'+CONFIG.jar.height+'"></canvas>'+
+      '<p class="hint">罐子里已有 <b>'+state.notes.length+'</b> 张纸条 ✨</p>'+
+      '<div class="row" style="justify-content:center">'+
+        '<button class="btn ghost" id="openBtn">🎉 周末开罐日</button>'+
+        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+      '</div>'+
+    '</div>';
+  bindWrite();
+  if(!_raf) _raf=requestAnimationFrame(drawJar);
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function bindWrite(){
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=function(){
+    state.mode=this.dataset.m; renderWrite();
+  });
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=function(){
+    state.person=this.dataset.p; renderWrite();
+  });
+  if($('freeInput')) $('freeInput').oninput=function(){state.free=this.value;refreshPreview();};
+  if($('actInput')) $('actInput').oninput=function(){state.act=this.value;refreshPreview();};
+  if($('reasonInput')) $('reasonInput').oninput=function(){state.reason=this.value;refreshPreview();};
+  $('putBtn').onclick=addNote;
+  $('openBtn').onclick=showOpening;
+  const drag=$('dragNote');
+  drag.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','note');});
+  drag.addEventListener('dragend',()=>$('jarWrap').classList.remove('drop'));
+  const wrap=$('jarWrap');
+  wrap.addEventListener('dragover',e=>{e.preventDefault();wrap.classList.add('drop');});
+  wrap.addEventListener('dragleave',()=>wrap.classList.remove('drop'));
+  wrap.addEventListener('drop',e=>{e.preventDefault();wrap.classList.remove('drop');addNote();});
+}
+function refreshPreview(){
+  const t=noteText(); $('dragNote').textContent='📝 '+(t||'（写好后在上面预览）');
+}
+function addNote(){
+  const text=noteText();
+  if(!text){toast('还差一点点，把句子写完整试试～');return;}
+  if(todayCount(state.me)>=CONFIG.dailyMax){
+    toast('今天你已经写了 '+CONFIG.dailyMax+' 张啦，明天再来吧～');return;
+  }
+  const note={id:Date.now()+''+Math.floor(Math.random()*1000),author:state.me,text,theme:state.theme,date:today(),ts:Date.now()};
+  state.notes.push(note); saveNotes();
+  track('answer',{mode:state.mode,author:state.me,theme:state.theme});
+  track('feedback',{ok:true,count:state.notes.length});
+  toast('纸条飞进罐子里啦！✨');
+  state.act='';state.reason='';state.free='';
+  renderWrite();
+}
+
+/* ===== Canvas 感恩罐动画 ===== */
+let _raf=0;
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawJar(){
+  const c=$('jar');
+  if(c && c.isConnected){
+    const ctx=c.getContext('2d'),W=c.width,H=c.height,n=state.notes.length;
+    const t=Date.now()/1000;
+    ctx.clearRect(0,0,W,H);
+    const light=Math.min(1,n/12);
+    const g=ctx.createRadialGradient(W/2,H-70,10,W/2,H-70,180);
+    g.addColorStop(0,'rgba(255,143,171,'+(0.12+0.35*light)+')');
+    g.addColorStop(1,'rgba(255,179,92,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // 罐身
+    ctx.lineWidth=5;ctx.strokeStyle='#ffd0a6';ctx.fillStyle='rgba(255,255,255,.65)';
+    rr(ctx,70,70,180,172,28);ctx.fill();ctx.stroke();
+    // 罐盖
+    ctx.fillStyle='#ffb35c';rr(ctx,92,50,136,26,12);ctx.fill();
+    // 液面
+    const level=Math.min(1,n/12)*(150);
+    if(level>0){
+      ctx.save();rr(ctx,74,74,172,164,24);ctx.clip();
+      const lg=ctx.createLinearGradient(0,H-level,0,H);
+      lg.addColorStop(0,'rgba(255,179,92,.85)');lg.addColorStop(1,'rgba(255,122,156,.85)');
+      ctx.fillStyle=lg;ctx.fillRect(74,H-238-level+164,172,level+80);
+      ctx.restore();
+    }
+    // 漂浮爱心
+    for(let i=0;i<Math.min(n,8);i++){
+      const x=95+((i*47)%140),y=H-60-((t*22+i*31)%140);
+      ctx.fillStyle='rgba(255,122,156,'+(0.45+0.4*Math.sin(t+i))+')';
+      ctx.font='18px serif';ctx.fillText('♥',x,y);
+    }
+    ctx.fillStyle='#8a8aa0';ctx.font='15px sans-serif';ctx.textAlign='center';
+    ctx.fillText(n?'罐子亮起来了！':'等第一张纸条…',W/2,H-12);
+  }
+  _raf=requestAnimationFrame(drawJar);
+}
+
+/* ===== 开罐日：共同开启 ===== */
+function showOpening(){
+  if(!state.notes.length){toast('罐子还空着，先写一张吧～');return;}
+  state.readIndex=0;state.openTaps=0;
+  $('screen').innerHTML=
+    '<div class="card center">'+
+      '<h2>🎉 周末开罐日</h2>'+
+      '<p class="hint">全家围坐，一起开启。请家长喊“一、二、三”，小朋友点三下按钮。</p>'+
+      '<div style="font-size:60px">🫙✨</div>'+
+      '<button class="btn" id="openTap">全家一起开罐（'+(3-state.openTaps)+'）</button>'+
+    '</div>';
+  $('openTap').onclick=function(){
+    state.openTaps++;
+    if(state.openTaps>=3){renderRead();}else{this.textContent='全家一起开罐（'+(3-state.openTaps)+'）';}
+  };
+}
+function renderRead(){
+  const n=state.notes[state.readIndex];
+  $('screen').innerHTML=
+    '<div class="card">'+
+      '<h2>📖 一起读出第 '+(state.readIndex+1)+' / '+state.notes.length+' 张</h2>'+
+      '<div class="readcard"><div style="font-size:34px">💛</div>'+
+        '<div class="txt">'+escapeHtml(n.text)+'</div>'+
+        '<div class="small">—— '+escapeHtml(n.author)+' 写的</div></div>'+
+      '<div class="row" style="margin-top:14px">'+
+        '<button class="btn" id="next">'+(state.readIndex<state.notes.length-1?'下一张 ➜':'读完，生成合集 🎉')+'</button>'+
+        '<button class="btn ghost" id="readAloud">🔊 读出来</button>'+
+      '</div>'+
+    '</div>';
+  speak(n.text);
+  $('next').onclick=function(){
+    if(state.readIndex<state.notes.length-1){state.readIndex++;renderRead();}
+    else{showAlbum();}
+  };
+  $('readAloud').onclick=function(){speak(n.text);};
+}
+
+/* ===== 合集长图 + 导出（家长确认）+ 打印 ===== */
+function wrapText(ctx,text,maxW){
+  const lines=[];let cur='';
+  for(const ch of text){ if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch; }
+  if(cur)lines.push(cur);return lines;
+}
+function buildAlbum(){
+  const c=document.createElement('canvas');c.width=640;
+  const ctx=c.getContext('2d');
+  ctx.font='16px sans-serif';
+  const rows=[];
+  state.notes.forEach(n=>wrapText(ctx,'💛 '+n.text+' —— '+n.author,560).forEach(l=>rows.push(l)));
+  c.height=180+rows.length*30+60;
+  const g=ctx.createLinearGradient(0,0,0,c.height);
+  g.addColorStop(0,'#fff7ec');g.addColorStop(1,'#ffeef4');
+  ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
+  ctx.textAlign='center';ctx.fillStyle='#d2642e';ctx.font='bold 30px sans-serif';
+  ctx.fillText('✨ 本周感恩合集 ✨',320,66);
+  ctx.fillStyle='#8a8aa0';ctx.font='15px sans-serif';
+  ctx.fillText('只保存在本机 · '+new Date().toLocaleDateString('zh-CN'),320,100);
+  ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#5a5a6a';
+  rows.forEach((line,i)=>ctx.fillText(line,40,150+i*30));
+  ctx.textAlign='center';ctx.fillStyle='#ff7a9c';ctx.font='20px sans-serif';
+  ctx.fillText('谢谢你们，让家更暖 💗',320,c.height-30);
+  return c.toDataURL('image/png');
+}
+function finish(){
+  track('end',{notes:state.notes.length});
+  try{localStorage.setItem('eq_f1',JSON.stringify(window.__telemetry));}catch(e){}
+  console.log('[感恩罐家庭版] 埋点汇总',window.__telemetry);
+}
+function showAlbum(){
+  albumUrl=buildAlbum();finish();
+  $('screen').innerHTML=
+    '<div class="card center">'+
+      '<h2>🌈 本周感恩合集</h2>'+
+      '<img class="album" id="albumImg" src="'+albumUrl+'" alt="本周感恩合集长图">'+
+      '<div class="row" style="justify-content:center;margin-top:12px">'+
+        '<button class="btn" id="dl">⬇ 下载长图</button>'+
+        '<button class="btn ghost" id="pr">🖨 打印</button>'+
+        '<button class="btn ghost" id="again">🔄 再写一轮</button>'+
+        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+      '</div>'+
+    '</div>';
+  $('dl').onclick=function(){
+    $('modalBox').innerHTML='<h2>请家长确认</h2><p>下载的长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>'+
+      '<div class="row" style="justify-content:center"><button class="btn" id="okDl">家长确认下载</button><button class="btn ghost" id="noDl">取消</button></div>';
+    $('modal').classList.add('show');
+    $('okDl').onclick=function(){
+      const a=document.createElement('a');a.href=albumUrl;a.download='本周感恩合集.png';a.click();
+      $('modal').classList.remove('show');
+    };
+    $('noDl').onclick=function(){$('modal').classList.remove('show');};
+  };
+  $('pr').onclick=function(){
+    $('printArea').style.display='block';
+    $('printArea').innerHTML='<img style="width:100%" src="'+albumUrl+'">';
+    try{window.print();}catch(e){}
+    setTimeout(()=>{$('printArea').style.display='none';},800);
+  };
+  $('again').onclick=showRules;
+}
+
+showRules();
+</script>
+</body>
+</html>
