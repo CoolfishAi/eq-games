@@ -129,11 +129,29 @@ const SFX = (function(){
     ]
   };
 
+  /* opt.dur（毫秒）覆盖整个音效的时长：
+     按配方内各层相对比例缩放 dur / sweep，
+     使"呼吸"类音效能与页面节奏秒数严格对齐（吸气 3s → 气流与音高都走 3s）。
+     未传 opt.dur 时行为完全不变。 */
+  function scaleByDur(recipe, ms){
+    if(!recipe || !recipe.length) return recipe;
+    let span=0;
+    recipe.forEach(p => { span = Math.max(span, p.dur||0); });
+    if(!span) return recipe;
+    const k = (ms/1000) / span;
+    return recipe.map(p => {
+      const q = Object.assign({}, p);
+      if(p.dur) q.dur = p.dur * k;
+      if(p.sweep) q.sweep = p.sweep * k;
+      return q;
+    });
+  }
+
   function play(name, opt){
     const r = RECIPES[name];
     if(!r) return;
     try{
-      const parts = opt && opt.dur ? r.map(p=>Object.assign({},p,{dur:p.n?Math.min(p.dur,opt.dur/1000):p.dur})) : r;
+      const parts = opt && opt.dur ? scaleByDur(r, opt.dur) : r;
       parts.forEach(p => (p.n ? noise(p) : tone(p)));
     }catch(e){}
   }

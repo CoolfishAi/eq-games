@@ -12,7 +12,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:#5a6b8c;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #00000012}
 .title{font-size:20px;font-weight:800;color:#4a4a68}
-.sound{margin-left:auto;min-width:48px;min-height:48px;border:none;border-radius:50%;background:var(--surface);font-size:20px;box-shadow:0 2px 8px #00000012;cursor:pointer}
 .card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px #0000000d;margin-bottom:14px}
 h2{font-size:19px;margin:0 0 10px;color:#4a4a68}
 p{margin:6px 0}
@@ -44,8 +43,6 @@ input{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;b
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal.show{display:flex}
 .modal .box{background:var(--surface);border-radius:22px;padding:22px;max-width:420px;width:100%}
-.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#2f6b57;color:var(--surface);padding:12px 20px;border-radius:24px;font-size:15px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
-.toast.show{opacity:1}
 .confetti{position:fixed;top:-24px;width:10px;height:16px;z-index:120;animation:fall 2.3s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}
 img.album{width:100%;border-radius:14px;border:2px solid #cceedd}
@@ -319,13 +316,268 @@ header h1,.topbar h1,.top h1{
   <div class="top">
     <a class="back" href="../index.html">← 返回大厅</a>
     <span class="title">家务合作闯关</span>
-    <button class="sound" id="sound" title="朗读开关">🔊</button>
   </div>
   <div id="screen"></div>
 </div>
-<div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="请家长确认"><div class="box" id="modalBox" aria-live="polite"></div></div>
 
+<script id="eq-sfx">
+/* ============================================================
+   eq-games SFX · WebAudio 实时合成（零音频文件）
+   接口：SFX.play(name, opt) / SFX.unlock() / SFX.setEnabled(v) / SFX.isOn()
+   伦理：不提供 "wrong" 错误音，统一用 gentle 温和提示音
+   ============================================================ */
+const SFX = (function(){
+  let ctx=null, master=null, enabled=true, unlocked=false;
+
+  function ensure(){
+    if(ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+    }catch(e){ ctx=null; }
+    return ctx;
+  }
+
+  /* 浏览器自动播放策略：必须在用户手势内解锁 */
+  function unlock(){
+    const c = ensure();
+    if(!c) return;
+    if(c.state === 'suspended'){ try{ c.resume(); }catch(e){} }
+    if(!unlocked){
+      try{
+        const b = c.createBuffer(1, 1, c.sampleRate);
+        const s = c.createBufferSource();
+        s.buffer = b; s.connect(c.destination); s.start(0);
+        unlocked = true;
+      }catch(e){}
+    }
+  }
+  ['pointerdown','touchstart','keydown'].forEach(ev=>{
+    document.addEventListener(ev, unlock, {once:true, passive:true});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!ctx) return;
+    try{
+      if(document.hidden) ctx.suspend();
+      else if(enabled) ctx.resume();
+    }catch(e){}
+  });
+  window.addEventListener('pagehide', function(){
+    if(ctx){ try{ ctx.close(); }catch(e){} }
+  });
+
+  /* 单音：波形 + 频率包络 + ADSR */
+  function tone(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0);
+      const dur = o.dur || 0.2;
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f0, t0);
+      if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1,o.f1), t0 + (o.sweep || dur));
+      const A = o.attack || 0.008, D = dur, R = o.release || 0.06;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(o.vol || 0.12, t0 + A);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + A + D + R);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); osc.stop(t0 + A + D + R + 0.02);
+    }catch(e){}
+  }
+
+  /* 噪声：滤波白噪（翻牌/抽卡/呼吸气流） */
+  function noise(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0), dur = o.dur || 0.2;
+      const len = Math.max(1, Math.ceil(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i] = (Math.random()*2-1);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const bp = c.createBiquadFilter();
+      bp.type = o.filter || 'bandpass';
+      bp.frequency.setValueAtTime(o.f0 || 1200, t0);
+      if(o.f1) bp.frequency.exponentialRampToValueAtTime(o.f1, t0 + dur);
+      bp.Q.value = o.q || 1.2;
+      const g = c.createGain();
+      g.gain.setValueAtTime(o.vol || 0.08, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    }catch(e){}
+  }
+
+  const RECIPES = {
+    click:    [{n:0, type:'sine', f0:880, f1:1180, sweep:.06, dur:.06, vol:.10}],
+    tap:      [{n:0, type:'triangle', f0:520, f1:660, sweep:.05, dur:.05, vol:.09}],
+    flip:     [{n:1, filter:'bandpass', q:1.4, f0:2600, f1:700, dur:.18, vol:.10}],
+    correct:  [
+      {n:0, type:'sine',     f0:660,  dur:.30, vol:.13, delay:0},
+      {n:0, type:'triangle', f0:880,  dur:.30, vol:.11, delay:.07},
+      {n:0, type:'sine',     f0:1320, dur:.30, vol:.10, delay:.14}
+    ],
+    /* 温和下行音，替代"错误音"——避免惩罚性听觉信号 */
+    gentle:   [{n:0, type:'sine', f0:392, f1:330, sweep:.26, dur:.26, vol:.07}],
+    star:     [
+      {n:0, type:'triangle', f0:1200, dur:.25, vol:.11, delay:0},
+      {n:0, type:'triangle', f0:1800, dur:.25, vol:.09, delay:.08}
+    ],
+    lamp:     [{n:0, type:'triangle', f0:660, f1:990, sweep:.35, dur:.40, vol:.10}],
+    tick:     [{n:0, type:'sine', f0:800, dur:.03, vol:.07}],
+    draw:     [
+      {n:1, filter:'bandpass', q:1.2, f0:1200, f1:2400, dur:.28, vol:.09},
+      {n:0, type:'sine', f0:880, dur:.12, vol:.08, delay:.02}
+    ],
+    celebrate:[
+      {n:0, type:'sine', f0:523, dur:.30, vol:.12, delay:0},
+      {n:0, type:'sine', f0:587, dur:.30, vol:.12, delay:.06},
+      {n:0, type:'sine', f0:659, dur:.30, vol:.11, delay:.12},
+      {n:0, type:'sine', f0:784, dur:.35, vol:.11, delay:.18},
+      {n:0, type:'sine', f0:880, dur:.40, vol:.10, delay:.24}
+    ],
+    breatheIn: [
+      {n:1, filter:'lowpass', q:.8, f0:400, f1:1400, dur:4.0, vol:.05},
+      {n:0, type:'sine', f0:196, f1:262, sweep:4.0, dur:4.0, vol:.05}
+    ],
+    breatheHold: [{n:0, type:'sine', f0:440, dur:.15, vol:.06}],
+    breatheOut: [
+      {n:1, filter:'lowpass', q:.8, f0:1400, f1:350, dur:6.0, vol:.05},
+      {n:0, type:'sine', f0:262, f1:196, sweep:6.0, dur:6.0, vol:.05}
+    ]
+  };
+
+  /* opt.dur（毫秒）覆盖整个音效的时长：
+     按配方内各层相对比例缩放 dur / sweep，
+     使"呼吸"类音效能与页面节奏秒数严格对齐（吸气 3s → 气流与音高都走 3s）。
+     未传 opt.dur 时行为完全不变。 */
+  function scaleByDur(recipe, ms){
+    if(!recipe || !recipe.length) return recipe;
+    let span=0;
+    recipe.forEach(p => { span = Math.max(span, p.dur||0); });
+    if(!span) return recipe;
+    const k = (ms/1000) / span;
+    return recipe.map(p => {
+      const q = Object.assign({}, p);
+      if(p.dur) q.dur = p.dur * k;
+      if(p.sweep) q.sweep = p.sweep * k;
+      return q;
+    });
+  }
+
+  function play(name, opt){
+    const r = RECIPES[name];
+    if(!r) return;
+    try{
+      const parts = opt && opt.dur ? scaleByDur(r, opt.dur) : r;
+      parts.forEach(p => (p.n ? noise(p) : tone(p)));
+    }catch(e){}
+  }
+
+  return {
+    play, unlock, ensure,
+    isOn: ()=>enabled,
+    setEnabled(v){ enabled = !!v; if(ctx){ try{ enabled ? ctx.resume() : ctx.suspend(); }catch(e){} } },
+    toggle(){ this.setEnabled(!enabled); return enabled; }
+  };
+})();
+
+/* ============================================================
+   偏好持久化（全局开关，跨 16 页共享）
+   键名 eq_sound / eq_haptics —— 与现有 27 个 eq_* 键无冲突
+   ============================================================ */
+const PREF = {
+  get(k, d){
+    try{ const v = localStorage.getItem(k); return v === null ? d : (v === '1'); }
+    catch(e){ return d; }
+  },
+  set(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+};
+
+/* 音效总开关初始化 */
+SFX.setEnabled(PREF.get('eq_sound', true));
+
+/* ============================================================
+   统一震动反馈 —— 只用于正向/中性操作，"再试一次"路径不震动
+   ============================================================ */
+const HAP = {
+  tap:12, ok:[28,50,28], flip:18, draw:[16,40,16],
+  star:[20,60,20,60,40], calm:20
+};
+function buzz(pattern){
+  if(!PREF.get('eq_haptics', true)) return;
+  if(!navigator.vibrate) return;
+  try{ navigator.vibrate(pattern); }catch(e){}
+}
+
+/* ============================================================
+   统一朗读（rate 0.92，a1/a3 也可用）
+   ============================================================ */
+function speak(text, opt){
+  if(!SFX.isOn() || !text) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'zh-CN';
+    u.rate = (opt && opt.rate) || 0.92;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============================================================
+   统一 toast（带 aria-live）
+   ============================================================ */
+let __toastTimer = null;
+function toast(msg, tone){
+  try{
+    let el = document.getElementById('toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role','status');
+      el.setAttribute('aria-live','polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = 'toast' + (tone ? ' toast--' + tone : '');
+    el.classList.add('show');
+    clearTimeout(__toastTimer);
+    __toastTimer = setTimeout(()=>{ el.classList.remove('show'); }, 1900);
+  }catch(e){}
+}
+
+/* ============================================================
+   音效开关按钮（每页一个，状态全局共享）
+   用法：container.insertAdjacentHTML('beforeend', soundToggleHTML())
+   ============================================================ */
+function soundToggleHTML(){
+  const on = SFX.isOn();
+  return '<button class="sound-btn" id="soundBtn" type="button" aria-label="声音开关（朗读与音效）" aria-pressed="'+(on?'true':'false')+'" '+
+    'style="margin-left:auto;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;'+
+    'border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);cursor:pointer;font-size:20px">'+
+    (on ? '🔊' : '🔇') + '</button>';
+}
+function bindSoundToggle(root){
+  const btn = (root || document).querySelector('#soundBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    const on = SFX.toggle();
+    PREF.set('eq_sound', on);
+    btn.textContent = on ? '🔊' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on) SFX.play('tap');
+  });
+}
+</script>
 <script>
 /* ===== 全部可配置内容集中在 CONFIG ===== */
 const CONFIG = {
@@ -357,15 +609,22 @@ const CONFIG = {
 window.__telemetry = { gameId: 'f4', version: 1, events: [] };
 function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
 
-let muted=false;
-function speak(text){
-  if(muted)return;
-  try{ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.95;speechSynthesis.speak(u);} }catch(e){}
-}
-document.getElementById('sound').onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊';if(muted){try{speechSynthesis.cancel();}catch(e){}}};
-
 const $=(id)=>document.getElementById(id);
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900);speak(msg);}
+const screenEl=$('screen');
+
+/* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
+const view={ set html(v){ screenEl.innerHTML='<div class="view-enter">'+v+'</div>'; } };
+
+/* 统一提示：全局 toast + 朗读（保留"提示即朗读"的原有行为） */
+function notify(msg,tone){ toast(msg,tone); speak(msg); }
+
+/* ===== 统一交互基座：静音开关 + 音效 ===== */
+(function(){
+  const top=document.querySelector('.top');
+  if(top) top.insertAdjacentHTML('beforeend', soundToggleHTML());
+  bindSoundToggle();
+})();
+
 function escapeHtml(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 let state={};
 window.addEventListener('pagehide',function(){track('exit');});
@@ -377,7 +636,7 @@ function loadState(){try{return JSON.parse(localStorage.getItem('eq_f4_state')||
 function showRules(){
   const saved=loadState();
   state={view:'rules',members:saved?saved.members:[],assignments:saved?saved.assignments:[],weekKey:saved?saved.weekKey:new Date().toLocaleDateString('zh-CN'),tab:'low',pick:'',newName:'',newGrade:'low'};
-  $('screen').innerHTML=
+  view.html=
     '<div class="card">'+
       '<h2>🧹 家务合作闯关</h2>'+
       '<p>全家在周会上分工认领家务任务卡，每天真的做完、请家长确认后点亮。其他家人可以给 TA 点一颗感谢星，附上“谢谢＋原因”。周末我们一起看劳动周报。</p>'+
@@ -387,7 +646,7 @@ function showRules(){
     '<div class="card center">'+
       '<button class="btn" id="start">▶ '+(state.assignments.length?'继续本周闯关':'开始周会分工')+'</button>'+
     '</div>';
-  $('start').onclick=function(){track('start',{tasks:state.assignments.length});showPlan();};
+  $('start').onclick=function(){track('start',{tasks:state.assignments.length});SFX.play('click');showPlan();};
 }
 
 /* ===== ② 周会分工 ===== */
@@ -402,7 +661,7 @@ function showPlan(){
   const assignHtml=state.assignments.length?state.assignments.map((a,i)=>
     '<div class="member">'+findTask(a.grade,a.taskId).em+' '+escapeHtml(a.taskId)+' → '+escapeHtml(memberName(a.memberId))+
     '<button class="x" data-ra="'+i+'">×</button></div>').join(''):'<p class="small">还没有认领任务。</p>';
-  $('screen').innerHTML=
+  view.html=
     '<div class="card">'+
       '<h2>👨‍👩‍👧 周会分工</h2>'+
       '<p class="hint">1. 添加家人（按年龄档）</p>'+
@@ -410,7 +669,7 @@ function showPlan(){
         '<button class="chip'+(state.newGrade==='low'?' on':'')+'" data-ng="low">6-8岁</button>'+
         '<button class="chip'+(state.newGrade==='high'?' on':'')+'" data-ng="high">9-12岁</button>'+
         '<button class="btn" id="addMember">＋添加</button></div>'+
-      '<div style="margin-top:10px">'+memberHtml+'</div>'+
+      '<div style="margin-top:10px" aria-live="polite">'+memberHtml+'</div>'+
     '</div>'+
     '<div class="card">'+
       '<h2>🗂 任务库（共 '+(CONFIG.grades.low.tasks.length+CONFIG.grades.high.tasks.length)+' 张）</h2>'+
@@ -431,29 +690,33 @@ function showPlan(){
 function bindPlan(){
   $('newName').oninput=function(){state.newName=this.value;};
   $('addMember').onclick=function(){
-    const n=state.newName.trim();if(!n){toast('先写家人称呼吧～');return;}
+    /* 直接取输入框当前值，避免依赖 oninput 回写导致读不到 */
+    const n=($('newName').value||state.newName||'').trim();
+    if(!n){notify('先写家人称呼吧～','gentle');SFX.play('gentle');return;}
     state.members.push({id:Date.now()+''+Math.floor(Math.random()*99),name:n,grade:state.newGrade});
-    state.newName='';saveState();track('answer',{action:'addMember'});showPlan();
+    state.newName='';saveState();track('answer',{action:'addMember'});SFX.play('tap');showPlan();
   };
-  document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=function(){state.newGrade=this.dataset.ng;showPlan();});
+  document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=function(){state.newGrade=this.dataset.ng;SFX.play('tap');showPlan();});
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=function(){
     const id=this.dataset.rm;state.members=state.members.filter(m=>m.id!==id);
-    state.assignments=state.assignments.filter(a=>a.memberId!==id);saveState();showPlan();
+    state.assignments=state.assignments.filter(a=>a.memberId!==id);saveState();SFX.play('click');showPlan();
   });
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=function(){state.tab=this.dataset.tab;showPlan();});
-  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=function(){state.pick=this.dataset.pick;showPlan();});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=function(){state.tab=this.dataset.tab;SFX.play('tap');showPlan();});
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=function(){state.pick=this.dataset.pick;SFX.play('tap');showPlan();});
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=function(){
-    if(!state.members.length){toast('先添加家人吧～');return;}
+    if(!state.members.length){notify('先添加家人吧～','gentle');SFX.play('gentle');return;}
     if(!state.pick)state.pick=state.members[0].id;
     const name=this.dataset.task;
     state.assignments.push({id:Date.now()+''+Math.floor(Math.random()*99),memberId:state.pick,grade:state.tab,taskId:name,confirmed:false,stars:[]});
-    saveState();track('answer',{action:'assign',task:name});track('feedback',{ok:true});toast('认领成功！');showPlan();
+    saveState();track('answer',{action:'assign',task:name});track('feedback',{ok:true});
+    SFX.play('tap'); notify('认领成功！','ok'); showPlan();
   });
   document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=function(){
-    state.assignments.splice(Number(this.dataset.ra),1);saveState();showPlan();
+    state.assignments.splice(Number(this.dataset.ra),1);saveState();SFX.play('click');showPlan();
   });
   $('goBoard').onclick=function(){
-    if(!state.assignments.length){toast('先认领至少一张任务卡吧～');return;}
+    if(!state.assignments.length){notify('先认领至少一张任务卡吧～','gentle');SFX.play('gentle');return;}
+    SFX.play('click');
     showBoard();
   };
 }
@@ -480,10 +743,10 @@ function showBoard(){
       '</div>'+stars+
     '</div>';
   }).join('');
-  $('screen').innerHTML=
+  view.html=
     '<div class="card">'+
       '<h2>🚀 本周闯关板</h2>'+
-      '<p>已完成 <b>'+done+'</b> / '+total+' 项家务</p>'+
+      '<p aria-live="polite">已完成 <b>'+done+'</b> / '+total+' 项家务</p>'+
       '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
       '<p class="hint">任务要真的做完，由家长确认后才能点亮哦。</p>'+
     '</div>'+cards+
@@ -492,10 +755,10 @@ function showBoard(){
       '<button class="btn ghost" id="backPlan">← 重新分工</button>'+
       '<a class="btn ghost" href="../index.html">返回大厅</a>'+
     '</div></div>';
-  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=function(){askConfirm(Number(this.dataset.done));});
-  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=function(){askStar(Number(this.dataset.star));});
+  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=function(){SFX.play('click');askConfirm(Number(this.dataset.done));});
+  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=function(){SFX.play('click');askStar(Number(this.dataset.star));});
   $('report').onclick=showReport;
-  $('backPlan').onclick=showPlan;
+  $('backPlan').onclick=function(){SFX.play('click');showPlan();};
 }
 function askConfirm(i){
   const a=state.assignments[i];
@@ -510,15 +773,16 @@ function askConfirm(i){
     a.confirmed=true;saveState();
     track('answer',{action:'confirm',task:a.taskId});
     track('feedback',{ok:true});
-    celebrate('🎊');toast('任务点亮啦！真棒！');speak('任务点亮啦，真棒！');
+    SFX.play('correct'); buzz(HAP.ok);
+    celebrate('🎊');notify('任务点亮啦！真棒！','ok');
     showBoard();
   };
-  $('no').onclick=function(){$('modal').classList.remove('show');toast('没关系的，做完再来点亮～');};
+  $('no').onclick=function(){SFX.play('gentle');$('modal').classList.remove('show');notify('没关系的，做完再来点亮～','gentle');};
 }
 function askStar(i){
   const a=state.assignments[i];
   const others=state.members.filter(m=>m.id!==a.memberId);
-  if(!others.length){toast('再添加一位家人，就可以送感谢星啦～');return;}
+  if(!others.length){notify('再添加一位家人，就可以送感谢星啦～','gentle');SFX.play('gentle');return;}
   $('modalBox').innerHTML=
     '<h2>⭐ 点亮一颗感谢星</h2>'+
     '<p>给 '+escapeHtml(memberName(a.memberId))+' 的「'+escapeHtml(a.taskId)+'」送一颗感谢星</p>'+
@@ -529,15 +793,16 @@ function askStar(i){
     '<div class="row"><button class="btn" id="okStar">⭐ 点亮</button><button class="btn ghost" id="noStar">取消</button></div>';
   $('modal').classList.add('show');
   let from=others[0].id;
-  document.querySelectorAll('[data-from]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-from]').forEach(x=>x.classList.remove('on'));this.classList.add('on');from=this.dataset.from;});
+  document.querySelectorAll('[data-from]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-from]').forEach(x=>x.classList.remove('on'));this.classList.add('on');from=this.dataset.from;SFX.play('tap');});
   $('okStar').onclick=function(){
     const msg=$('starMsg').value.trim();
     a.stars.push({from:memberName(from),msg});saveState();
     track('answer',{action:'star',task:a.taskId});track('feedback',{ok:true});
-    $('modal').classList.remove('show');celebrate('⭐');toast('感谢星亮起来啦！');
+    SFX.play('star'); buzz(HAP.star);
+    $('modal').classList.remove('show');celebrate('⭐');notify('感谢星亮起来啦！','ok');
     showBoard();
   };
-  $('noStar').onclick=function(){$('modal').classList.remove('show');};
+  $('noStar').onclick=function(){SFX.play('click');$('modal').classList.remove('show');};
 }
 function celebrate(icon){
   const colors=['#ffcf5c','#5bd6a8','#ff7a9c','#7c8cff','#ff9f6b'];
@@ -583,9 +848,10 @@ function showReport(){
   const done=state.assignments.filter(a=>a.confirmed).length,total=state.assignments.length;
   const thanks=state.assignments.reduce((s,a)=>s+a.stars.length,0);
   const url=buildReport();finish();celebrate('🎊');
-  $('screen').innerHTML=
+  SFX.play('celebrate');
+  view.html=
     '<div class="card center">'+
-      '<div style="font-size:50px">🏅</div>'+
+      '<div style="font-size:50px" aria-hidden="true">🏅</div>'+
       '<h2>全家一起庆祝！</h2>'+
       '<p>本周你们合作完成了 <b>'+done+'</b> 项家务，互相送出了 <b>'+thanks+'</b> 颗感谢星。每一件小事都让家更好。</p>'+
       '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
@@ -596,8 +862,9 @@ function showReport(){
         '<a class="btn ghost" href="../index.html">返回大厅</a>'+
       '</div>'+
     '</div>';
-  $('dl').onclick=function(){const a=document.createElement('a');a.href=url;a.download='本周家庭劳动周报.png';a.click();};
+  $('dl').onclick=function(){SFX.play('draw');const a=document.createElement('a');a.href=url;a.download='本周家庭劳动周报.png';a.click();};
   $('again').onclick=function(){
+    SFX.play('click');
     state.assignments.forEach(a=>{a.confirmed=false;a.stars=[];});
     state.weekKey=new Date().toLocaleDateString('zh-CN');saveState();showBoard();
   };

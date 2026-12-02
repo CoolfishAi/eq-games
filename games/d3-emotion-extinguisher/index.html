@@ -321,11 +321,268 @@ header h1,.topbar h1,.top h1{
   <header>
     <a class="back" href="../index.html">← 返回大厅</a>
     <h1>🧯 情绪灭火器</h1>
+    <div id="soundSlot" style="margin-left:auto;display:flex;align-items:center;gap:8px"></div>
   </header>
-  <div class="toprow"><button class="mini" id="soundBtn">🔊 声音：开</button></div>
   <main id="screen"></main>
   <footer></footer>
 </div>
+<script id="eq-sfx">
+/* ============================================================
+   eq-games SFX · WebAudio 实时合成（零音频文件）
+   接口：SFX.play(name, opt) / SFX.unlock() / SFX.setEnabled(v) / SFX.isOn()
+   伦理：不提供 "wrong" 错误音，统一用 gentle 温和提示音
+   ============================================================ */
+const SFX = (function(){
+  let ctx=null, master=null, enabled=true, unlocked=false;
+
+  function ensure(){
+    if(ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+    }catch(e){ ctx=null; }
+    return ctx;
+  }
+
+  /* 浏览器自动播放策略：必须在用户手势内解锁 */
+  function unlock(){
+    const c = ensure();
+    if(!c) return;
+    if(c.state === 'suspended'){ try{ c.resume(); }catch(e){} }
+    if(!unlocked){
+      try{
+        const b = c.createBuffer(1, 1, c.sampleRate);
+        const s = c.createBufferSource();
+        s.buffer = b; s.connect(c.destination); s.start(0);
+        unlocked = true;
+      }catch(e){}
+    }
+  }
+  ['pointerdown','touchstart','keydown'].forEach(ev=>{
+    document.addEventListener(ev, unlock, {once:true, passive:true});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!ctx) return;
+    try{
+      if(document.hidden) ctx.suspend();
+      else if(enabled) ctx.resume();
+    }catch(e){}
+  });
+  window.addEventListener('pagehide', function(){
+    if(ctx){ try{ ctx.close(); }catch(e){} }
+  });
+
+  /* 单音：波形 + 频率包络 + ADSR */
+  function tone(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0);
+      const dur = o.dur || 0.2;
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f0, t0);
+      if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1,o.f1), t0 + (o.sweep || dur));
+      const A = o.attack || 0.008, D = dur, R = o.release || 0.06;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(o.vol || 0.12, t0 + A);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + A + D + R);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); osc.stop(t0 + A + D + R + 0.02);
+    }catch(e){}
+  }
+
+  /* 噪声：滤波白噪（翻牌/抽卡/呼吸气流） */
+  function noise(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0), dur = o.dur || 0.2;
+      const len = Math.max(1, Math.ceil(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i] = (Math.random()*2-1);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const bp = c.createBiquadFilter();
+      bp.type = o.filter || 'bandpass';
+      bp.frequency.setValueAtTime(o.f0 || 1200, t0);
+      if(o.f1) bp.frequency.exponentialRampToValueAtTime(o.f1, t0 + dur);
+      bp.Q.value = o.q || 1.2;
+      const g = c.createGain();
+      g.gain.setValueAtTime(o.vol || 0.08, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    }catch(e){}
+  }
+
+  const RECIPES = {
+    click:    [{n:0, type:'sine', f0:880, f1:1180, sweep:.06, dur:.06, vol:.10}],
+    tap:      [{n:0, type:'triangle', f0:520, f1:660, sweep:.05, dur:.05, vol:.09}],
+    flip:     [{n:1, filter:'bandpass', q:1.4, f0:2600, f1:700, dur:.18, vol:.10}],
+    correct:  [
+      {n:0, type:'sine',     f0:660,  dur:.30, vol:.13, delay:0},
+      {n:0, type:'triangle', f0:880,  dur:.30, vol:.11, delay:.07},
+      {n:0, type:'sine',     f0:1320, dur:.30, vol:.10, delay:.14}
+    ],
+    /* 温和下行音，替代"错误音"——避免惩罚性听觉信号 */
+    gentle:   [{n:0, type:'sine', f0:392, f1:330, sweep:.26, dur:.26, vol:.07}],
+    star:     [
+      {n:0, type:'triangle', f0:1200, dur:.25, vol:.11, delay:0},
+      {n:0, type:'triangle', f0:1800, dur:.25, vol:.09, delay:.08}
+    ],
+    lamp:     [{n:0, type:'triangle', f0:660, f1:990, sweep:.35, dur:.40, vol:.10}],
+    tick:     [{n:0, type:'sine', f0:800, dur:.03, vol:.07}],
+    draw:     [
+      {n:1, filter:'bandpass', q:1.2, f0:1200, f1:2400, dur:.28, vol:.09},
+      {n:0, type:'sine', f0:880, dur:.12, vol:.08, delay:.02}
+    ],
+    celebrate:[
+      {n:0, type:'sine', f0:523, dur:.30, vol:.12, delay:0},
+      {n:0, type:'sine', f0:587, dur:.30, vol:.12, delay:.06},
+      {n:0, type:'sine', f0:659, dur:.30, vol:.11, delay:.12},
+      {n:0, type:'sine', f0:784, dur:.35, vol:.11, delay:.18},
+      {n:0, type:'sine', f0:880, dur:.40, vol:.10, delay:.24}
+    ],
+    breatheIn: [
+      {n:1, filter:'lowpass', q:.8, f0:400, f1:1400, dur:4.0, vol:.05},
+      {n:0, type:'sine', f0:196, f1:262, sweep:4.0, dur:4.0, vol:.05}
+    ],
+    breatheHold: [{n:0, type:'sine', f0:440, dur:.15, vol:.06}],
+    breatheOut: [
+      {n:1, filter:'lowpass', q:.8, f0:1400, f1:350, dur:6.0, vol:.05},
+      {n:0, type:'sine', f0:262, f1:196, sweep:6.0, dur:6.0, vol:.05}
+    ]
+  };
+
+  /* opt.dur（毫秒）覆盖整个音效的时长：
+     按配方内各层相对比例缩放 dur / sweep，
+     使"呼吸"类音效能与页面节奏秒数严格对齐（吸气 3s → 气流与音高都走 3s）。
+     未传 opt.dur 时行为完全不变。 */
+  function scaleByDur(recipe, ms){
+    if(!recipe || !recipe.length) return recipe;
+    let span=0;
+    recipe.forEach(p => { span = Math.max(span, p.dur||0); });
+    if(!span) return recipe;
+    const k = (ms/1000) / span;
+    return recipe.map(p => {
+      const q = Object.assign({}, p);
+      if(p.dur) q.dur = p.dur * k;
+      if(p.sweep) q.sweep = p.sweep * k;
+      return q;
+    });
+  }
+
+  function play(name, opt){
+    const r = RECIPES[name];
+    if(!r) return;
+    try{
+      const parts = opt && opt.dur ? scaleByDur(r, opt.dur) : r;
+      parts.forEach(p => (p.n ? noise(p) : tone(p)));
+    }catch(e){}
+  }
+
+  return {
+    play, unlock, ensure,
+    isOn: ()=>enabled,
+    setEnabled(v){ enabled = !!v; if(ctx){ try{ enabled ? ctx.resume() : ctx.suspend(); }catch(e){} } },
+    toggle(){ this.setEnabled(!enabled); return enabled; }
+  };
+})();
+
+/* ============================================================
+   偏好持久化（全局开关，跨 16 页共享）
+   键名 eq_sound / eq_haptics —— 与现有 27 个 eq_* 键无冲突
+   ============================================================ */
+const PREF = {
+  get(k, d){
+    try{ const v = localStorage.getItem(k); return v === null ? d : (v === '1'); }
+    catch(e){ return d; }
+  },
+  set(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+};
+
+/* 音效总开关初始化 */
+SFX.setEnabled(PREF.get('eq_sound', true));
+
+/* ============================================================
+   统一震动反馈 —— 只用于正向/中性操作，"再试一次"路径不震动
+   ============================================================ */
+const HAP = {
+  tap:12, ok:[28,50,28], flip:18, draw:[16,40,16],
+  star:[20,60,20,60,40], calm:20
+};
+function buzz(pattern){
+  if(!PREF.get('eq_haptics', true)) return;
+  if(!navigator.vibrate) return;
+  try{ navigator.vibrate(pattern); }catch(e){}
+}
+
+/* ============================================================
+   统一朗读（rate 0.92，a1/a3 也可用）
+   ============================================================ */
+function speak(text, opt){
+  if(!SFX.isOn() || !text) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'zh-CN';
+    u.rate = (opt && opt.rate) || 0.92;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============================================================
+   统一 toast（带 aria-live）
+   ============================================================ */
+let __toastTimer = null;
+function toast(msg, tone){
+  try{
+    let el = document.getElementById('toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role','status');
+      el.setAttribute('aria-live','polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = 'toast' + (tone ? ' toast--' + tone : '');
+    el.classList.add('show');
+    clearTimeout(__toastTimer);
+    __toastTimer = setTimeout(()=>{ el.classList.remove('show'); }, 1900);
+  }catch(e){}
+}
+
+/* ============================================================
+   音效开关按钮（每页一个，状态全局共享）
+   用法：container.insertAdjacentHTML('beforeend', soundToggleHTML())
+   ============================================================ */
+function soundToggleHTML(){
+  const on = SFX.isOn();
+  return '<button class="sound-btn" id="soundBtn" type="button" aria-label="声音开关（朗读与音效）" aria-pressed="'+(on?'true':'false')+'" '+
+    'style="margin-left:auto;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;'+
+    'border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);cursor:pointer;font-size:20px">'+
+    (on ? '🔊' : '🔇') + '</button>';
+}
+function bindSoundToggle(root){
+  const btn = (root || document).querySelector('#soundBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    const on = SFX.toggle();
+    PREF.set('eq_sound', on);
+    btn.textContent = on ? '🔊' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on) SFX.play('tap');
+  });
+}
+</script>
 <script>
 /* ===== 情境库、策略卡库与难度参数，集中配置 ===== */
 const CONFIG = {
@@ -392,17 +649,13 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 
 const $ = function(s){ return document.querySelector(s); };
 const screen = $('#screen');
-const state = { view:'intro', grade:'low', place:'school', scenario:0, selected:[], reasonIndex:0, choices:[], order:[], ended:false, muted:false };
-$('#soundBtn').addEventListener('click',function(){
-  state.muted=!state.muted;
-  if(state.muted&&window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
-  $('#soundBtn').textContent=state.muted?'🔇 声音：关':'🔊 声音：开';
-});
-function speak(text){
-  if(state.muted || !window.speechSynthesis) return;
-  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.9; window.speechSynthesis.speak(u); }catch(e){}
-}
-function buzz(){ if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} }
+const state = { view:'intro', grade:'low', place:'school', scenario:0, selected:[], reasonIndex:0, choices:[], order:[], ended:false };
+/* ===== 统一音效基座：声音开关 + 音效/朗读/震动均走全局 SFX 模块 ===== */
+(function(){
+  const slot = document.querySelector('#soundSlot');
+  if(slot) slot.insertAdjacentHTML('beforeend', soundToggleHTML());
+  bindSoundToggle();
+})();
 function manual(){ try{ return JSON.parse(localStorage.getItem('eq_d3_manual')||'[]'); }catch(e){ return []; } }
 function cardById(id){ return CONFIG.cards.find(function(c){ return c.id===id; }); }
 function pool(){
@@ -415,7 +668,7 @@ function scenario(){
 
 function showIntro(){
   state.view='intro';
-  screen.innerHTML='<section class="card">'+
+  screen.innerHTML='<div class="view-enter"><section class="card">'+
     '<p class="title">给怒火找两把小灭火器</p>'+
     '<p class="text">看到生气情景，选两张灭火卡，再想一想"为什么有用"。配对好了，怒火就被浇灭啦。</p>'+
     '<p class="pill">'+CONFIG.line+'</p>'+
@@ -427,11 +680,11 @@ function showIntro(){
     '<button class="tab'+(state.grade==='low'?' on':'')+'" data-grade="low">低年级 · 5 张卡</button>'+
     '<button class="tab'+(state.grade==='high'?' on':'')+'" data-grade="high">高年级 · 10 张卡</button></div>'+
     '<p class="small">灭火手册里已有 '+manual().length+' 张方案卡。</p>'+
-    '<button class="btn" id="startBtn">开始灭火</button></section>';
-  screen.querySelectorAll('[data-place]').forEach(function(b){ b.addEventListener('click',function(){ state.place=b.dataset.place; showIntro(); }); });
-  screen.querySelectorAll('[data-grade]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=b.dataset.grade; showIntro(); }); });
+    '<button class="btn" id="startBtn">开始灭火</button></section></div>';
+  screen.querySelectorAll('[data-place]').forEach(function(b){ b.addEventListener('click',function(){ state.place=b.dataset.place; SFX.play('click'); showIntro(); }); });
+  screen.querySelectorAll('[data-grade]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=b.dataset.grade; SFX.play('click'); showIntro(); }); });
   $('#startBtn').addEventListener('click',function(){
-    track('start',{grade:state.grade,place:state.place}); buzz();
+    track('start',{grade:state.grade,place:state.place}); SFX.play('click'); buzz(HAP.tap);
     state.selected=[]; state.choices=[]; state.reasonIndex=0; state.ended=false; showDeck();
   });
 }
@@ -449,14 +702,14 @@ function showDeck(){
   pool().forEach(function(c){
     html+='<button class="cardbtn '+c.type+'" data-id="'+c.id+'">'+c.icon+' '+c.name+'<small>'+(c.type==='adult'?'需要大人帮忙':'自己能用')+'</small></button>';
   });
-  html+='</div><p class="small" id="pickTip">已选 0/2</p><button class="btn" id="confirmBtn" disabled>就选这两张</button></section>';
-  screen.innerHTML=html;
+  html+='</div><p class="small" id="pickTip" aria-live="polite">已选 0/2</p><button class="btn" id="confirmBtn" disabled>就选这两张</button></section>';
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
   screen.querySelectorAll('.cardbtn').forEach(function(b){
     b.addEventListener('click',function(){
       const id=b.dataset.id, i=state.selected.indexOf(id);
-      if(i>=0){ state.selected.splice(i,1); b.classList.remove('on'); }
-      else if(state.selected.length<2){ state.selected.push(id); b.classList.add('on'); buzz(); }
-      else { toast('先取消一张，再换新的吧'); return; }
+      if(i>=0){ state.selected.splice(i,1); b.classList.remove('on'); SFX.play('tap'); }
+      else if(state.selected.length<2){ state.selected.push(id); b.classList.add('on'); SFX.play('draw'); buzz(HAP.draw); }
+      else { SFX.play('gentle'); toast('先取消一张，再换新的吧','gentle'); return; }
       $('#pickTip').textContent='已选 '+state.selected.length+'/2';
       $('#confirmBtn').disabled=state.selected.length!==2;
       track('answer',{kind:'pick-card',card:id,scenario:sc.id,selected:state.selected.slice()});
@@ -465,14 +718,9 @@ function showDeck(){
   $('#confirmBtn').addEventListener('click',function(){
     track('answer',{kind:'confirm-pair',scenario:sc.id,cards:state.selected.slice()});
     track('feedback',{kind:'pair-ok',message:'两张灭火卡选好啦'});
+    SFX.play('correct'); buzz(HAP.ok);
     showReason();
   });
-}
-let toastTimer=null;
-function toast(msg){
-  const old=document.querySelector('.toast'); if(old) old.remove();
-  const el=document.createElement('div'); el.className='toast'; el.textContent=msg; document.body.appendChild(el);
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.remove(); },1700);
 }
 function showReason(){
   if(state.reasonIndex>=state.selected.length){
@@ -484,13 +732,14 @@ function showReason(){
   let html='<section class="card"><p class="title">为什么「'+c.name+'」有用？</p><p class="small">选一句你同意的话，没有标准答案。</p>';
   c.reasons.forEach(function(r,i){ html+='<button class="reason" data-i="'+i+'">'+r.text+'</button>'; });
   html+='</section>';
-  screen.innerHTML=html;
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
   screen.querySelectorAll('.reason').forEach(function(b){
     b.addEventListener('click',function(){
       const r=c.reasons[+b.dataset.i];
       state.choices.push({card:c.id,reason:r.text,note:r.note});
       track('answer',{kind:'reason',card:c.id,scenario:scenario().id,reason:r.text});
       track('feedback',{kind:'reason-note',card:c.id,note:r.note});
+      SFX.play('tap');
       toast(r.note);
       state.reasonIndex++;
       setTimeout(showReason,700);
@@ -500,16 +749,17 @@ function showReason(){
 function showOrder(){
   state.view='order';
   const a=cardById(state.selected[0]), b=cardById(state.selected[1]);
-  screen.innerHTML='<section class="card"><p class="title">哪一张先做？</p>'+
+  screen.innerHTML='<div class="view-enter"><section class="card"><p class="title">哪一张先做？</p>'+
     '<p class="small">高年级小挑战：给这两张卡排个顺序，怎么舒服怎么来。</p>'+
     '<button class="reason" data-first="0">先 '+a.icon+' '+a.name+'，再 '+b.icon+' '+b.name+'</button>'+
-    '<button class="reason" data-first="1">先 '+b.icon+' '+b.name+'，再 '+a.icon+' '+a.name+'</button></section>';
+    '<button class="reason" data-first="1">先 '+b.icon+' '+b.name+'，再 '+a.icon+' '+a.name+'</button></section></div>';
   screen.querySelectorAll('[data-first]').forEach(function(btn){
     btn.addEventListener('click',function(){
       const f=+btn.dataset.first;
       state.order=f===0?[a.id,b.id]:[b.id,a.id];
       track('answer',{kind:'order',scenario:scenario().id,order:state.order.slice()});
       track('feedback',{kind:'order-ok',message:'两种顺序都可以，你选的适合你'});
+      SFX.play('tap');
       toast('两种顺序都可以，你选的适合你');
       setTimeout(showExtinguish,600);
     });
@@ -518,9 +768,8 @@ function showOrder(){
 function showExtinguish(){
   state.view='extinguish';
   const sc=scenario();
-  screen.innerHTML='<section class="card" style="text-align:center"><p class="title">呼——怒火被浇灭啦</p>'+
-    fireSVG()+'<p class="text" id="fireText">你找到了 '+state.selected.length+' 个办法。</p></section>';
-  buzz();
+  screen.innerHTML='<div class="view-enter"><section class="card" style="text-align:center"><p class="title">呼——怒火被浇灭啦</p>'+
+    fireSVG()+'<p class="text" id="fireText">你找到了 '+state.selected.length+' 个办法。</p></section></div>';
   setTimeout(function(){
     const fire=$('#fire'); if(fire) fire.classList.add('out');
     const drops=$('#drops');
@@ -530,6 +779,7 @@ function showExtinguish(){
     }
     const t=$('#fireText'); if(t) t.textContent='火小了，心里也松了一点。';
     speak('火小了，心里也松了一点');
+    SFX.play('celebrate');
     track('feedback',{kind:'fire-out',scenario:sc.id});
     setTimeout(showPlan,1500);
   },450);
@@ -548,19 +798,21 @@ function showPlan(){
   });
   html+='</div><p class="small">方案只会保存在这台设备的"灭火手册"里。</p>'+
     '<button class="btn" id="saveBtn">保存到灭火手册</button>'+
-    '<p class="small" id="savedTip"></p>'+
+    '<p class="small" id="savedTip" aria-live="polite"></p>'+
     '<button class="btn ghost" id="nextBtn">再玩一次（换个情景）</button>'+
     '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section>';
-  screen.innerHTML=html;
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
+  SFX.play('star');
   $('#saveBtn').addEventListener('click',function(){
     const list=manual(); list.push(plan);
     try{ localStorage.setItem('eq_d3_manual',JSON.stringify(list.slice(-50))); }catch(e){}
     $('#savedTip').textContent='已保存！灭火手册现在有 '+manual().length+' 张方案卡。';
     track('answer',{kind:'save-plan',scenario:sc.id});
     track('feedback',{kind:'saved',count:manual().length});
-    buzz();
+    SFX.play('correct'); buzz(HAP.ok);
   });
   $('#nextBtn').addEventListener('click',function(){
+    SFX.play('click');
     state.scenario++; state.selected=[]; state.choices=[]; state.reasonIndex=0; state.order=[];
     showDeck();
   });

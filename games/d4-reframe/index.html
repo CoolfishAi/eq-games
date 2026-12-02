@@ -315,11 +315,268 @@ header h1,.topbar h1,.top h1{
   <header>
     <a class="back" href="../index.html">← 返回大厅</a>
     <h1>🔄 想法变变变</h1>
+    <div id="soundSlot" style="margin-left:auto;display:flex;align-items:center;gap:8px"></div>
   </header>
-  <div class="toprow"><button class="mini" id="soundBtn">🔊 声音：开</button></div>
   <main id="screen"></main>
   <footer></footer>
 </div>
+<script id="eq-sfx">
+/* ============================================================
+   eq-games SFX · WebAudio 实时合成（零音频文件）
+   接口：SFX.play(name, opt) / SFX.unlock() / SFX.setEnabled(v) / SFX.isOn()
+   伦理：不提供 "wrong" 错误音，统一用 gentle 温和提示音
+   ============================================================ */
+const SFX = (function(){
+  let ctx=null, master=null, enabled=true, unlocked=false;
+
+  function ensure(){
+    if(ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+    }catch(e){ ctx=null; }
+    return ctx;
+  }
+
+  /* 浏览器自动播放策略：必须在用户手势内解锁 */
+  function unlock(){
+    const c = ensure();
+    if(!c) return;
+    if(c.state === 'suspended'){ try{ c.resume(); }catch(e){} }
+    if(!unlocked){
+      try{
+        const b = c.createBuffer(1, 1, c.sampleRate);
+        const s = c.createBufferSource();
+        s.buffer = b; s.connect(c.destination); s.start(0);
+        unlocked = true;
+      }catch(e){}
+    }
+  }
+  ['pointerdown','touchstart','keydown'].forEach(ev=>{
+    document.addEventListener(ev, unlock, {once:true, passive:true});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!ctx) return;
+    try{
+      if(document.hidden) ctx.suspend();
+      else if(enabled) ctx.resume();
+    }catch(e){}
+  });
+  window.addEventListener('pagehide', function(){
+    if(ctx){ try{ ctx.close(); }catch(e){} }
+  });
+
+  /* 单音：波形 + 频率包络 + ADSR */
+  function tone(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0);
+      const dur = o.dur || 0.2;
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f0, t0);
+      if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(1,o.f1), t0 + (o.sweep || dur));
+      const A = o.attack || 0.008, D = dur, R = o.release || 0.06;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(o.vol || 0.12, t0 + A);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + A + D + R);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); osc.stop(t0 + A + D + R + 0.02);
+    }catch(e){}
+  }
+
+  /* 噪声：滤波白噪（翻牌/抽卡/呼吸气流） */
+  function noise(o){
+    const c = ensure();
+    if(!c || !enabled || c.state !== 'running') return;
+    try{
+      const t0 = c.currentTime + (o.delay||0), dur = o.dur || 0.2;
+      const len = Math.max(1, Math.ceil(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i] = (Math.random()*2-1);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const bp = c.createBiquadFilter();
+      bp.type = o.filter || 'bandpass';
+      bp.frequency.setValueAtTime(o.f0 || 1200, t0);
+      if(o.f1) bp.frequency.exponentialRampToValueAtTime(o.f1, t0 + dur);
+      bp.Q.value = o.q || 1.2;
+      const g = c.createGain();
+      g.gain.setValueAtTime(o.vol || 0.08, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    }catch(e){}
+  }
+
+  const RECIPES = {
+    click:    [{n:0, type:'sine', f0:880, f1:1180, sweep:.06, dur:.06, vol:.10}],
+    tap:      [{n:0, type:'triangle', f0:520, f1:660, sweep:.05, dur:.05, vol:.09}],
+    flip:     [{n:1, filter:'bandpass', q:1.4, f0:2600, f1:700, dur:.18, vol:.10}],
+    correct:  [
+      {n:0, type:'sine',     f0:660,  dur:.30, vol:.13, delay:0},
+      {n:0, type:'triangle', f0:880,  dur:.30, vol:.11, delay:.07},
+      {n:0, type:'sine',     f0:1320, dur:.30, vol:.10, delay:.14}
+    ],
+    /* 温和下行音，替代"错误音"——避免惩罚性听觉信号 */
+    gentle:   [{n:0, type:'sine', f0:392, f1:330, sweep:.26, dur:.26, vol:.07}],
+    star:     [
+      {n:0, type:'triangle', f0:1200, dur:.25, vol:.11, delay:0},
+      {n:0, type:'triangle', f0:1800, dur:.25, vol:.09, delay:.08}
+    ],
+    lamp:     [{n:0, type:'triangle', f0:660, f1:990, sweep:.35, dur:.40, vol:.10}],
+    tick:     [{n:0, type:'sine', f0:800, dur:.03, vol:.07}],
+    draw:     [
+      {n:1, filter:'bandpass', q:1.2, f0:1200, f1:2400, dur:.28, vol:.09},
+      {n:0, type:'sine', f0:880, dur:.12, vol:.08, delay:.02}
+    ],
+    celebrate:[
+      {n:0, type:'sine', f0:523, dur:.30, vol:.12, delay:0},
+      {n:0, type:'sine', f0:587, dur:.30, vol:.12, delay:.06},
+      {n:0, type:'sine', f0:659, dur:.30, vol:.11, delay:.12},
+      {n:0, type:'sine', f0:784, dur:.35, vol:.11, delay:.18},
+      {n:0, type:'sine', f0:880, dur:.40, vol:.10, delay:.24}
+    ],
+    breatheIn: [
+      {n:1, filter:'lowpass', q:.8, f0:400, f1:1400, dur:4.0, vol:.05},
+      {n:0, type:'sine', f0:196, f1:262, sweep:4.0, dur:4.0, vol:.05}
+    ],
+    breatheHold: [{n:0, type:'sine', f0:440, dur:.15, vol:.06}],
+    breatheOut: [
+      {n:1, filter:'lowpass', q:.8, f0:1400, f1:350, dur:6.0, vol:.05},
+      {n:0, type:'sine', f0:262, f1:196, sweep:6.0, dur:6.0, vol:.05}
+    ]
+  };
+
+  /* opt.dur（毫秒）覆盖整个音效的时长：
+     按配方内各层相对比例缩放 dur / sweep，
+     使"呼吸"类音效能与页面节奏秒数严格对齐（吸气 3s → 气流与音高都走 3s）。
+     未传 opt.dur 时行为完全不变。 */
+  function scaleByDur(recipe, ms){
+    if(!recipe || !recipe.length) return recipe;
+    let span=0;
+    recipe.forEach(p => { span = Math.max(span, p.dur||0); });
+    if(!span) return recipe;
+    const k = (ms/1000) / span;
+    return recipe.map(p => {
+      const q = Object.assign({}, p);
+      if(p.dur) q.dur = p.dur * k;
+      if(p.sweep) q.sweep = p.sweep * k;
+      return q;
+    });
+  }
+
+  function play(name, opt){
+    const r = RECIPES[name];
+    if(!r) return;
+    try{
+      const parts = opt && opt.dur ? scaleByDur(r, opt.dur) : r;
+      parts.forEach(p => (p.n ? noise(p) : tone(p)));
+    }catch(e){}
+  }
+
+  return {
+    play, unlock, ensure,
+    isOn: ()=>enabled,
+    setEnabled(v){ enabled = !!v; if(ctx){ try{ enabled ? ctx.resume() : ctx.suspend(); }catch(e){} } },
+    toggle(){ this.setEnabled(!enabled); return enabled; }
+  };
+})();
+
+/* ============================================================
+   偏好持久化（全局开关，跨 16 页共享）
+   键名 eq_sound / eq_haptics —— 与现有 27 个 eq_* 键无冲突
+   ============================================================ */
+const PREF = {
+  get(k, d){
+    try{ const v = localStorage.getItem(k); return v === null ? d : (v === '1'); }
+    catch(e){ return d; }
+  },
+  set(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+};
+
+/* 音效总开关初始化 */
+SFX.setEnabled(PREF.get('eq_sound', true));
+
+/* ============================================================
+   统一震动反馈 —— 只用于正向/中性操作，"再试一次"路径不震动
+   ============================================================ */
+const HAP = {
+  tap:12, ok:[28,50,28], flip:18, draw:[16,40,16],
+  star:[20,60,20,60,40], calm:20
+};
+function buzz(pattern){
+  if(!PREF.get('eq_haptics', true)) return;
+  if(!navigator.vibrate) return;
+  try{ navigator.vibrate(pattern); }catch(e){}
+}
+
+/* ============================================================
+   统一朗读（rate 0.92，a1/a3 也可用）
+   ============================================================ */
+function speak(text, opt){
+  if(!SFX.isOn() || !text) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'zh-CN';
+    u.rate = (opt && opt.rate) || 0.92;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============================================================
+   统一 toast（带 aria-live）
+   ============================================================ */
+let __toastTimer = null;
+function toast(msg, tone){
+  try{
+    let el = document.getElementById('toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      el.setAttribute('role','status');
+      el.setAttribute('aria-live','polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = 'toast' + (tone ? ' toast--' + tone : '');
+    el.classList.add('show');
+    clearTimeout(__toastTimer);
+    __toastTimer = setTimeout(()=>{ el.classList.remove('show'); }, 1900);
+  }catch(e){}
+}
+
+/* ============================================================
+   音效开关按钮（每页一个，状态全局共享）
+   用法：container.insertAdjacentHTML('beforeend', soundToggleHTML())
+   ============================================================ */
+function soundToggleHTML(){
+  const on = SFX.isOn();
+  return '<button class="sound-btn" id="soundBtn" type="button" aria-label="声音开关（朗读与音效）" aria-pressed="'+(on?'true':'false')+'" '+
+    'style="margin-left:auto;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;'+
+    'border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);cursor:pointer;font-size:20px">'+
+    (on ? '🔊' : '🔇') + '</button>';
+}
+function bindSoundToggle(root){
+  const btn = (root || document).querySelector('#soundBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    const on = SFX.toggle();
+    PREF.set('eq_sound', on);
+    btn.textContent = on ? '🔊' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on) SFX.play('tap');
+  });
+}
+</script>
 <script>
 /* ===== 事件库（按年龄分级）、灵感卡与规则参数，集中配置 ===== */
 const CONFIG = {
@@ -384,23 +641,13 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 
 const $ = function(s){ return document.querySelector(s); };
 const screen = $('#screen');
-const state = { view:'intro', mode:'single', grade:1, event:null, emo:null, idea:'', firstTemp:6, afterCompare:null, rank:[], rankItems:[], used:[], duoRound:0, duoData:[], ended:false, muted:false };
-$('#soundBtn').addEventListener('click',function(){
-  state.muted=!state.muted;
-  if(state.muted&&window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
-  $('#soundBtn').textContent=state.muted?'🔇 声音：关':'🔊 声音：开';
-});
-let toastTimer=null;
-function toast(msg){
-  const old=document.querySelector('.toast'); if(old) old.remove();
-  const el=document.createElement('div'); el.className='toast'; el.textContent=msg; document.body.appendChild(el);
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.remove(); },1800);
-}
-function speak(text){
-  if(state.muted || !window.speechSynthesis) return;
-  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.9; window.speechSynthesis.speak(u); }catch(e){}
-}
-function buzz(){ if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){} }
+const state = { view:'intro', mode:'single', grade:1, event:null, emo:null, idea:'', firstTemp:6, afterCompare:null, rank:[], rankItems:[], used:[], duoRound:0, duoData:[], ended:false };
+/* ===== 统一音效基座：声音开关 + 音效/朗读/震动均走全局 SFX 模块 ===== */
+(function(){
+  const slot = document.querySelector('#soundSlot');
+  if(slot) slot.insertAdjacentHTML('beforeend', soundToggleHTML());
+  bindSoundToggle();
+})();
 function pickEvent(){
   const list=CONFIG.events.filter(function(e){ return e.age===state.grade && state.used.indexOf(e.id)<0; });
   const pool=list.length?list:CONFIG.events.filter(function(e){ return e.age===state.grade; });
@@ -410,7 +657,7 @@ function pickEvent(){
 
 function showIntro(){
   state.view='intro';
-  screen.innerHTML='<section class="card">'+
+  screen.innerHTML='<div class="view-enter"><section class="card">'+
     '<p class="title">同一件事，可以有不同的想法</p>'+
     '<p class="text">先选第一感觉，再试着"变"出第二种解释。看看两种想法下的心情温度有什么不一样。</p>'+
     '<p class="pill">'+CONFIG.line+'</p>'+
@@ -422,11 +669,11 @@ function showIntro(){
     '<p class="small">玩法：</p><div class="tabs">'+
     '<button class="tab'+(state.mode==='single'?' on':'')+'" data-m="single">🙋 自己玩</button>'+
     '<button class="tab'+(state.mode==='duo'?' on':'')+'" data-m="duo">👨‍👩‍👧 双人互出</button></div>'+
-    '<button class="btn" id="startBtn">开始变想法</button></section>';
-  screen.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=+b.dataset.g; showIntro(); }); });
-  screen.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ state.mode=b.dataset.m; showIntro(); }); });
+    '<button class="btn" id="startBtn">开始变想法</button></section></div>';
+  screen.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=+b.dataset.g; SFX.play('click'); showIntro(); }); });
+  screen.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ state.mode=b.dataset.m; SFX.play('click'); showIntro(); }); });
   $('#startBtn').addEventListener('click',function(){
-    track('start',{mode:state.mode,grade:state.grade}); buzz(); state.ended=false;
+    track('start',{mode:state.mode,grade:state.grade}); SFX.play('click'); buzz(HAP.tap); state.ended=false;
     if(state.mode==='duo'){ state.duoRound=0; state.duoData=[]; showDuoPrompt(); }
     else showEvent();
   });
@@ -440,7 +687,7 @@ function showEvent(){
     '<p class="small">你的第一感觉是什么？选一个就好。</p><div class="emos">';
   CONFIG.emotions.forEach(function(e){ html+='<button class="emo" data-k="'+e.key+'">'+e.name+'</button>'; });
   html+='</div></section>';
-  screen.innerHTML=html;
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
   screen.querySelectorAll('.emo').forEach(function(b){
     b.addEventListener('click',function(){
       const key=b.dataset.k;
@@ -448,7 +695,7 @@ function showEvent(){
       state.firstTemp=state.emo.temp;
       track('answer',{kind:'first-emotion',event:state.event.id,emotion:key,temp:state.firstTemp});
       track('feedback',{kind:'emotion-ok',message:'这就是第一感觉，很正常'});
-      buzz(); toast('这就是第一感觉，很正常');
+      SFX.play('tap'); buzz(HAP.tap); toast('这就是第一感觉，很正常');
       showIdea();
     });
   });
@@ -464,27 +711,28 @@ function showIdea(){
   CONFIG.inspiration.forEach(function(c,i){ html+='<button class="minicard" data-card="'+i+'">'+c.icon+' '+c.name+'</button>'; });
   html+='</div><textarea class="idea" id="ideaText" rows="3" placeholder="我还可以这样想……"></textarea>'+
     '<button class="btn" id="ideaBtn">变好了，看看心情</button></section>';
-  screen.innerHTML=html;
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
   screen.querySelectorAll('[data-alt]').forEach(function(b){
     b.addEventListener('click',function(){
       const t=$('#ideaText'), a=state.event.alts[+b.dataset.alt];
-      t.value=t.value.trim()?t.value.trim()+'；'+a:a; t.focus(); buzz();
+      t.value=t.value.trim()?t.value.trim()+'；'+a:a; t.focus(); SFX.play('tap');
     });
   });
   screen.querySelectorAll('[data-card]').forEach(function(b){
     b.addEventListener('click',function(){
       const c=CONFIG.inspiration[+b.dataset.card];
       const t=$('#ideaText'); t.value=t.value.trim()?t.value.trim()+' '+c.prompt:c.prompt; t.focus();
+      SFX.play('draw'); buzz(HAP.draw);
       toast(c.name+'：'+c.prompt); speak(c.prompt);
     });
   });
   $('#ideaBtn').addEventListener('click',function(){
     const v=$('#ideaText').value.trim();
-    if(!v){ toast('随便写一句也可以，试试看'); return; }
+    if(!v){ SFX.play('gentle'); toast('随便写一句也可以，试试看','gentle'); return; }
     state.idea=v;
     track('answer',{kind:'reframe',event:state.event.id,idea:v});
     track('feedback',{kind:'reframe-ok',message:'又多了一个想法'});
-    buzz(); toast('又多了一个想法');
+    SFX.play('correct'); buzz(HAP.ok); toast('又多了一个想法','ok');
     state.afterCompare=function(){ singleResult(); };
     showCompare(false);
   });
@@ -499,15 +747,15 @@ function showCompare(duo){
     '<div class="thermo"><div class="tube"><i id="fillB"></i></div><b id="valB">6</b><span>新的想法</span></div></div>'+
     '<p class="small" style="margin-top:14px">拖动滑块：新想法下，你现在的心情温度是多少？</p>'+
     '<input type="range" min="0" max="10" value="6" id="tempSlider">'+
-    '<p class="text" id="compareText"></p>';
+    '<p class="text" id="compareText" aria-live="polite"></p>';
   if(rankOn){
     html+='<div class="tip"><p class="small">高年级小挑战：下面哪一句"最有可能"？按可能性从高到低点一点。想法没有对错，只是猜一猜。</p></div>';
     state.rankItems=[state.idea].concat(state.event.alts);
     state.rankItems.forEach(function(t,i){ html+='<button class="rankitem" data-r="'+i+'">'+(i+1)+'. '+t+'</button>'; });
-    html+='<p class="small" id="rankTip">已排 0/3</p><button class="btn ghost" id="rankBtn" disabled>排好了</button>';
+    html+='<p class="small" id="rankTip" aria-live="polite">已排 0/3</p><button class="btn ghost" id="rankBtn" disabled>排好了</button>';
   }
   html+='<button class="btn" id="contBtn">'+(duo?'继续':'看看结果')+'</button></section>';
-  screen.innerHTML=html;
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
   function update(){
     const v=+$('#tempSlider').value;
     $('#fillA').style.height=(state.firstTemp*10)+'%';
@@ -524,6 +772,7 @@ function showCompare(duo){
     track('answer',{kind:'temperature',event:state.event?state.event.id:'duo',value:+$('#tempSlider').value});
   });
   update();
+  SFX.play('click');
   if(rankOn){
     state.rank=[];
     screen.querySelectorAll('.rankitem').forEach(function(b){
@@ -533,18 +782,20 @@ function showCompare(duo){
         b.textContent=state.rank.length+'. '+state.rankItems[+b.dataset.r];
         $('#rankTip').textContent='已排 '+state.rank.length+'/3';
         $('#rankBtn').disabled=state.rank.length!==3;
-        buzz();
+        SFX.play('tap');
       });
     });
     $('#rankBtn').addEventListener('click',function(){
       track('answer',{kind:'rank',event:state.event.id,order:state.rank.map(function(i){return state.rankItems[i];})});
       track('feedback',{kind:'rank-ok',message:'每种想法都有可能，排序只是 guesses'});
       toast('每种想法都有可能，排序只是猜一猜');
+      SFX.play('correct');
       $('#rankBtn').disabled=true;
     });
   }
   $('#contBtn').addEventListener('click',function(){
     track('feedback',{kind:'compare-shown',first:state.firstTemp,second:+$('#tempSlider').value});
+    SFX.play('click');
     const fn=state.afterCompare; state.afterCompare=null; if(fn) fn();
   });
 }
@@ -557,55 +808,59 @@ function singleResult(){
     try{ localStorage.setItem('eq_d4',JSON.stringify(window.__telemetry)); }catch(e){}
     console.log('[想法变变变] 埋点汇总',window.__telemetry);
   }
-  screen.innerHTML='<section class="card" style="text-align:center">'+
+  screen.innerHTML='<div class="view-enter"><section class="card" style="text-align:center">'+
     '<p class="title">你让想法转了个弯</p>'+
     '<div class="plan"><b>原来的事：</b>'+state.event.text+'<br><b>第一种想法：</b>'+state.emo.name+'<br><b>新想法：</b>'+state.idea+'</div>'+
     '<p class="text">想法没有标准答案。你多找到一种可能，就很棒。</p>'+
     '<p class="pill">'+CONFIG.line+'</p>'+
     '<button class="btn ghost" id="saveBtn">把这次想法存到本机</button>'+
-    '<p class="small" id="savedTip">只保存在这台设备，不会上传。</p>'+
+    '<p class="small" id="savedTip" aria-live="polite">只保存在这台设备，不会上传。</p>'+
     '<button class="btn" id="againBtn">再玩一次</button>'+
-    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section>';
+    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section></div>';
+  SFX.play('celebrate'); buzz(HAP.ok);
   $('#saveBtn').addEventListener('click',function(){
     let notes=[]; try{ notes=JSON.parse(localStorage.getItem('eq_d4_notes')||'[]'); }catch(e){}
     notes.push({event:state.event.text,emotion:state.emo.name,idea:state.idea,date:new Date().toISOString().slice(0,10)});
     try{ localStorage.setItem('eq_d4_notes',JSON.stringify(notes.slice(-50))); }catch(e){}
     $('#savedTip').textContent='已存好，本机共有 '+notes.length+' 条想法。';
     track('answer',{kind:'save-note'}); track('feedback',{kind:'saved'});
+    SFX.play('star');
   });
-  $('#againBtn').addEventListener('click',function(){ location.reload(); });
+  $('#againBtn').addEventListener('click',function(){ SFX.play('click'); location.reload(); });
 }
 
 function showDuoPrompt(){
   state.view='duo-prompt';
   const who=state.duoRound===0?'家长':'孩子';
-  screen.innerHTML='<section class="card"><p class="title">第 '+(state.duoRound+1)+'/2 轮 · '+who+'出题</p>'+
+  screen.innerHTML='<div class="view-enter"><section class="card"><p class="title">第 '+(state.duoRound+1)+'/2 轮 · '+who+'出题</p>'+
     '<p class="small">系统只提示要素：谁？在哪里？发生了什么？当时怎么想？写一个小小的事件就好。</p>'+
     '<textarea class="idea" id="duoEvent" rows="3" placeholder="例如：好朋友今天没跟我打招呼……"></textarea>'+
-    '<button class="btn" id="duoOk">出题完成，请对方写想法</button></section>';
+    '<button class="btn" id="duoOk">出题完成，请对方写想法</button></section></div>';
   $('#duoOk').addEventListener('click',function(){
     const v=$('#duoEvent').value.trim();
-    if(!v){ toast('写一句就好，哪怕很短'); return; }
+    if(!v){ SFX.play('gentle'); toast('写一句就好，哪怕很短','gentle'); return; }
     state.duoData.push({ maker:who, event:v, idea:'' });
     track('answer',{kind:'duo-event',round:state.duoRound,maker:who});
+    SFX.play('tap');
     showDuoIdea(who);
   });
 }
 function showDuoIdea(who){
   state.view='duo-idea';
   const other=who==='家长'?'孩子':'家长';
-  screen.innerHTML='<section class="card"><p class="title">'+other+'来编一个新想法</p>'+
+  screen.innerHTML='<div class="view-enter"><section class="card"><p class="title">'+other+'来编一个新想法</p>'+
     '<p class="text">'+state.duoData[state.duoRound].event+'</p>'+
     '<p class="small">可以换时间、换地点、换角度，写一句你自己的想法。</p>'+
     '<textarea class="idea" id="duoIdea" rows="3" placeholder="我还可以这样想……"></textarea>'+
-    '<button class="btn" id="duoIdeaOk">写好了，看看心情</button></section>';
+    '<button class="btn" id="duoIdeaOk">写好了，看看心情</button></section></div>';
   $('#duoIdeaOk').addEventListener('click',function(){
     const v=$('#duoIdea').value.trim();
-    if(!v){ toast('随便写一句也可以'); return; }
+    if(!v){ SFX.play('gentle'); toast('随便写一句也可以','gentle'); return; }
     state.duoData[state.duoRound].idea=v;
     state.firstTemp=6; state.idea=v; state.event=null;
     track('answer',{kind:'duo-idea',round:state.duoRound,other:other,idea:v});
     track('feedback',{kind:'duo-idea-ok',message:'两个人一起想，办法更多'});
+    SFX.play('correct'); buzz(HAP.ok);
     state.afterCompare=duoContinue;
     showCompare(true);
   });
@@ -630,8 +885,9 @@ function duoResult(){
     '<p class="pill">'+CONFIG.line+'</p>'+
     '<button class="btn" id="againBtn">再玩一次</button>'+
     '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section>';
-  screen.innerHTML=html;
-  $('#againBtn').addEventListener('click',function(){ location.reload(); });
+  screen.innerHTML='<div class="view-enter">'+html+'</div>';
+  SFX.play('celebrate'); buzz(HAP.ok);
+  $('#againBtn').addEventListener('click',function(){ SFX.play('click'); location.reload(); });
 }
 showIntro();
 </script>
