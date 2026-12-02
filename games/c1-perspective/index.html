@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>换位眼镜</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:#4a4358;background:#fff6ec;min-height:100vh;touch-action:manipulation}
+.app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:14px;background:#fff;color:#7a6a8a;text-decoration:none;font-size:15px;box-shadow:0 2px 8px rgba(120,90,60,.08)}
+h1{font-size:21px;margin:0;flex:1;color:#5a4a6a}
+.sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(120,90,60,.08)}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(120,90,60,.08)}
+.hidden{display:none!important}
+.big-emoji{font-size:46px;text-align:center}
+h2{font-size:20px;margin:8px 0;color:#5a4a6a}
+p{margin:8px 0}
+.parent-tip{background:#fff8e6;border-left:4px solid #ffc86b;border-radius:10px;padding:10px 12px;font-size:15px;color:#8a6a3a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:none;border-radius:16px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn-primary{background:#ff9a76;color:#fff;box-shadow:0 4px 0 #e07d5c}
+.btn-ghost{background:#f1ecf7;color:#6a5a7a}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1;min-width:140px}
+.level-picker{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.level-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;padding:8px 14px;border:2px solid #eadcf0;border-radius:16px;background:#fbf7ff;text-align:left;font-family:inherit;color:#5a4a6a}
+.level-btn strong{font-size:16px}
+.level-btn span{font-size:14px;color:#8a7a9a}
+.level-btn.active{border-color:#ff9a76;background:#fff2ea}
+.scene-label{font-size:14px;color:#b08a6a;font-weight:600}
+.scene-text{font-size:17px;line-height:1.7;margin:6px 0}
+.scene-progress{font-size:13px;color:#9a8a9a;text-align:right}
+.glasses-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.glasses-wrap{grid-template-columns:1fr 1fr}}
+.glass-card{border-radius:20px;padding:14px;background:#fff;border:3px solid transparent;box-shadow:0 4px 16px rgba(120,90,60,.08)}
+.glass-card.active{border-color:#ff9a76}
+.glass-head{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer}
+.glass-emoji{font-size:26px}
+.glass-tag{margin-left:auto;font-size:12px;color:#b0a0b0}
+.glass-card.active .glass-tag{color:#ff7a4f;font-weight:600}
+.mono-input{width:100%;min-height:48px;margin-top:8px;padding:10px 12px;border:2px solid #e8ddf0;border-radius:14px;font-size:16px;font-family:inherit;color:#4a4358;background:#fff}
+.mono-input:focus{outline:none;border-color:#ff9a76}
+.card-title{font-weight:600;font-size:16px;margin-bottom:8px}
+.candidate-list{display:flex;flex-wrap:wrap;gap:8px}
+.candidate{min-height:48px;padding:8px 14px;border:2px solid #dcd0ef;border-radius:14px;background:#faf6ff;font-size:15px;font-family:inherit;color:#6a5a7a}
+.candidate:active{background:#efe6ff}
+.review{border-radius:16px;padding:12px;margin:10px 0;background:#fff9f4}
+.review-head{font-weight:700;font-size:16px;color:#5a4a6a}
+.review-line{margin:6px 0;font-size:16px}
+.reason{font-size:15px;color:#8a6a3a;background:#fff4dc;border-radius:10px;padding:8px 10px}
+.comment{font-size:17px;font-weight:600;color:#e07d5c;text-align:center;padding:12px}
+.muted{color:#b0a0a0}
+.center{text-align:center}
+.tip-small{font-size:14px;color:#9a8a9a}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← 返回大厅</a>
+    <h1>换位眼镜</h1>
+    <button id="soundBtn" class="sound-btn" aria-label="朗读开关">🔊</button>
+  </div>
+
+  <!-- ① 规则说明页 -->
+  <section id="stageIntro" class="stage">
+    <div class="card intro">
+      <div class="big-emoji">👓</div>
+      <h2 class="center">换位眼镜</h2>
+      <p>戴上不同的眼镜，就能看见每个人心里的想法。</p>
+      <p>读一个小场景，给里面的两个人各写 2 句心里话。不想打字也可以点句子填进去。</p>
+      <p class="parent-tip">家长引导语：先别急着讲道理，陪孩子说说“如果我是他，我会怎么想”。</p>
+      <div class="level-picker" id="levelPicker"></div>
+      <button class="btn btn-primary" id="startBtn" style="width:100%">开始</button>
+    </div>
+  </section>
+
+  <!-- ② 游戏主流程 -->
+  <section id="stageGame" class="stage hidden">
+    <div class="card scene-card">
+      <div class="scene-label">小场景</div>
+      <p id="sceneText" class="scene-text"></p>
+      <div class="scene-progress" id="sceneProgress"></div>
+    </div>
+    <div id="glassesWrap" class="glasses-wrap"></div>
+    <div class="card candidate-card" id="candidateCard">
+      <div class="card-title">点一句填进去（先点一副眼镜选中它）</div>
+      <div id="candidateList" class="candidate-list"></div>
+    </div>
+    <button class="btn btn-primary" id="submitBtn" style="width:100%">看看两副眼镜 👀</button>
+    <p class="center"><button class="btn btn-ghost" id="skipBtn" style="margin-top:10px">这一题先跳过</button></p>
+  </section>
+
+  <!-- 反馈页 -->
+  <section id="stageFeedback" class="stage hidden">
+    <div id="feedbackContent"></div>
+    <button class="btn btn-primary" id="nextBtn" style="width:100%">下一个场景 ➜</button>
+  </section>
+
+  <!-- ③ 鼓励性结算页 -->
+  <section id="stageEnd" class="stage hidden">
+    <div class="card end-card">
+      <div class="big-emoji">🎉</div>
+      <h2 class="center">你戴过了好几副眼镜！</h2>
+      <p id="endMsg"></p>
+      <p class="parent-tip">两边都有自己的道理。能看见别人的想法，就已经很棒了。</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="againBtn">再玩一次</button>
+        <a class="btn btn-ghost" href="../index.html">返回大厅</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== 统一埋点（固定写法） ===== */
+window.__telemetry = { gameId: 'c1', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+
+/* ===== 全部可配置内容集中在此 ===== */
+const CONFIG = {
+  levels: [
+    { id:1, name:'入门 · 面对面', desc:'1 对 1，照着句式写两句' },
+    { id:2, name:'进阶 · 三角关系', desc:'多人小场景，点句子更省力' },
+    { id:3, name:'挑战 · 第三只眼镜', desc:'自由写，还多一位旁观者' }
+  ],
+  comment: '两边都有自己的道理，这就是换位眼镜看到的。',
+  praise: [
+    '你认真替两个人想了，真棒！',
+    '你能看见不同的心情，很了不起。',
+    '两副眼镜都戴过了，你真仔细。'
+  ],
+  scenes: [
+    {
+      id:'s1', level:1,
+      situation:'你和小伙伴约好一起搭积木，可小伙伴中途跑去画画了。',
+      roles:[
+        { name:'你', emoji:'🧒', reason:'想一起把作品搭完，是很自然的期待。', starters:['我心里其实在想…','我之所以不开心是因为…'] },
+        { name:'小伙伴', emoji:'🖍️', reason:'被画画吸引过去，也很正常。', starters:['我心里其实在想…','我之所以去画画是因为…'] }
+      ],
+      candidates:['我本来很期待我们一起搭完','画画我也超喜欢，有点忍不住','我等了好久，有点失落','我不是故意的，就是被吸引过去了']
+    },
+    {
+      id:'s2', level:1,
+      situation:'你排练了很久的节目，好朋友中途去玩了。',
+      roles:[
+        { name:'你', emoji:'🎤', reason:'练了很久，想把它演好，这很正常。', starters:['我心里其实在想…','我之所以有点难过是因为…'] },
+        { name:'好朋友', emoji:'⚽', reason:'想去玩也很正常，并不是不在乎你。', starters:['我心里其实在想…','我之所以去玩是因为…'] }
+      ],
+      candidates:['我练了好久，想演好它','我也有点想玩，没忍住','有点失望，但我不怪他','我不是故意走开的']
+    },
+    {
+      id:'s3', level:2,
+      situation:'你和小美约好一起看书，小美又邀请了小丽，你觉得自己被冷落了。',
+      roles:[
+        { name:'你', emoji:'📖', reason:'想被好朋友优先想起，是人之常情。', starters:['我心里其实在想…','我之所以有点失落是因为…'] },
+        { name:'小美', emoji:'🤝', reason:'想让大家都开心，也是一份好意。', starters:['我心里其实在想…','我之所以叫上小丽是因为…'] }
+      ],
+      candidates:['我以为就我们俩','我想三个人一起也挺好','我有点被忽略的感觉','我不是不想带你，是想一起玩']
+    },
+    {
+      id:'s4', level:2,
+      situation:'小组做海报，你想用红彩笔，另一位同学也想用，第三个同学提议轮流。',
+      roles:[
+        { name:'你', emoji:'🖌️', reason:'想用喜欢的颜色完成自己的部分。', starters:['我心里其实在想…','我之所以想用这支笔是因为…'] },
+        { name:'同学', emoji:'🎨', reason:'他也想画出自己的创意，很正常。', starters:['我心里其实在想…','我之所以也想用是因为…'] }
+      ],
+      candidates:['我真的很想用这支','我也想画我的那部分','轮流好像也公平','我不是要抢，就是太想用了']
+    },
+    {
+      id:'s5', level:3,
+      situation:'你借给同学的书被他折了角，你有点心疼。',
+      roles:[
+        { name:'你', emoji:'📚', reason:'爱惜自己的书，是很自然的。', starters:['我心里其实在想…'] },
+        { name:'同学', emoji:'🙈', reason:'可能没注意到，并不是故意的。', starters:['我心里其实在想…'] }
+      ],
+      candidates:['这是我的书，我有点心疼','我没注意到折角，对不起','我想下次小心一点','我们可以一起把书压平'],
+      thirdEye:{ name:'旁边的同学', emoji:'👀', reason:'旁观者看到两个人都在乎这本书。', starters:['我看见…','我想说…'] }
+    },
+    {
+      id:'s6', level:3,
+      situation:'午餐时你分享的零食，同学没说谢谢就走开了。',
+      roles:[
+        { name:'你', emoji:'🍱', reason:'付出后想被回应，很正常。', starters:['我心里其实在想…'] },
+        { name:'同学', emoji:'🏃', reason:'可能太急着去玩，忘了说。', starters:['我心里其实在想…'] }
+      ],
+      candidates:['我有点期待一句谢谢','我刚才太急了，忘了说','其实我很开心你分享','下次我会记得说谢谢'],
+      thirdEye:{ name:'老师', emoji:'👩‍🏫', reason:'老师看到你很慷慨，也看到同学可能忘了。', starters:['我看见…','我想说…'] }
+    }
+  ]
+};
+
+/* ===== 状态与工具 ===== */
+var muted=false, currentLevel=1, sceneList=[], sceneIndex=0, answers={}, activeSide='a', stage='stageIntro';
+function $(s){ return document.querySelector(s); }
+function setStage(id){
+  ['stageIntro','stageGame','stageFeedback','stageEnd'].forEach(function(x){ $('#'+x).classList.toggle('hidden', x!==id); });
+  stage=id;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function speak(text){
+  if(muted) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=0.95;
+    window.speechSynthesis.speak(u);
+  }catch(e){/* 不支持时静默降级 */}
+}
+
+/* ===== 规则页 ===== */
+function renderLevels(){
+  $('#levelPicker').innerHTML=CONFIG.levels.map(function(l){
+    return '<button class="level-btn'+(l.id===currentLevel?' active':'')+'" data-level="'+l.id+'"><strong>'+l.name+'</strong><span>'+l.desc+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.level-btn'),function(b){
+    b.addEventListener('click',function(){ currentLevel=+this.getAttribute('data-level'); renderLevels(); });
+  });
+}
+
+/* ===== 游戏主流程 ===== */
+function renderScene(){
+  var sc=sceneList[sceneIndex];
+  $('#sceneText').textContent=sc.situation;
+  $('#sceneProgress').textContent='场景 '+(sceneIndex+1)+' / '+sceneList.length;
+  answers={a:['',''],b:['',''],c:['','']};
+  activeSide='a';
+  var roles=sc.roles.slice();
+  if(currentLevel===3 && sc.thirdEye) roles.push(sc.thirdEye);
+  var html='';
+  roles.forEach(function(r,idx){
+    var key=idx===0?'a':(idx===1?'b':'c');
+    html+='<div class="glass-card'+(activeSide===key?' active':'')+'" data-card="'+key+'">';
+    html+='<div class="glass-head" data-side="'+key+'"><span class="glass-emoji">'+r.emoji+'</span><strong>'+r.name+'</strong><span class="glass-tag">'+(activeSide===key?'已选中 ✓':'点我选中')+'</span></div>';
+    r.starters.forEach(function(st,i){
+      html+='<input type="text" class="mono-input" data-side="'+key+'" data-i="'+i+'" placeholder="'+st+'" aria-label="'+r.name+'的第'+(i+1)+'句">';
+    });
+    html+='</div>';
+  });
+  $('#glassesWrap').innerHTML=html;
+  $('#candidateList').innerHTML=sc.candidates.map(function(c,i){ return '<button class="candidate" data-i="'+i+'">'+c+'</button>'; }).join('');
+  $('#candidateCard').classList.toggle('hidden', currentLevel===3);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.glass-head'),function(h){
+    h.addEventListener('click',function(){
+      activeSide=this.getAttribute('data-side');
+      Array.prototype.forEach.call(document.querySelectorAll('.glass-card'),function(g){
+        var sel=g.getAttribute('data-card')===activeSide;
+        g.classList.toggle('active',sel);
+        g.querySelector('.glass-tag').textContent=sel?'已选中 ✓':'点我选中';
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mono-input'),function(inp){
+    inp.addEventListener('input',function(){ answers[this.getAttribute('data-side')][+this.getAttribute('data-i')]=this.value; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.candidate'),function(b){
+    b.addEventListener('click',function(){
+      var text=sc.candidates[+this.getAttribute('data-i')];
+      var arr=answers[activeSide], idx=0;
+      while(idx<arr.length && arr[idx].trim()) idx++;
+      if(idx>=arr.length) idx=arr.length-1;
+      arr[idx]=text;
+      var input=document.querySelector('.mono-input[data-side="'+activeSide+'"][data-i="'+idx+'"]');
+      if(input) input.value=text;
+      speak(text);
+    });
+  });
+}
+
+/* ===== 反馈 ===== */
+function renderFeedback(){
+  var sc=sceneList[sceneIndex];
+  var roles=sc.roles.slice();
+  if(currentLevel===3 && sc.thirdEye) roles.push(sc.thirdEye);
+  var html='<div class="card"><h2>👓 两副眼镜看到的</h2>';
+  roles.forEach(function(r,idx){
+    var key=idx===0?'a':(idx===1?'b':'c');
+    html+='<div class="review"><div class="review-head">'+r.emoji+' '+r.name+'</div>';
+    [0,1].forEach(function(i){
+      var v=answers[key]&&answers[key][i]?answers[key][i].trim():'';
+      html+='<p class="review-line">'+(v?'“'+escapeHtml(v)+'”':'<span class="muted">（这次没写，也没关系）</span>')+'</p>';
+    });
+    html+='<p class="reason">💡 '+r.reason+'</p></div>';
+  });
+  html+='<p class="comment">'+CONFIG.comment+'</p></div>';
+  $('#feedbackContent').innerHTML=html;
+  $('#nextBtn').textContent=(sceneIndex===sceneList.length-1)?'看看小结 🎉':'下一个场景 ➜';
+}
+
+/* ===== 结算 ===== */
+function finish(){
+  track('end',{level:currentLevel, scenes:sceneList.length});
+  try{ localStorage.setItem('eq_c1',JSON.stringify(window.__telemetry)); }catch(e){}
+  console.log('[换位眼镜] 埋点汇总',window.__telemetry);
+  $('#endMsg').textContent=CONFIG.praise[Math.floor(Math.random()*CONFIG.praise.length)]+' 你一共试着看了 '+sceneList.length+' 个小场景。';
+  setStage('stageEnd');
+}
+
+/* ===== 事件绑定 ===== */
+$('#startBtn').addEventListener('click',function(){
+  track('start',{level:currentLevel});
+  sceneList=CONFIG.scenes.filter(function(s){ return s.level===currentLevel; }).slice(0,3);
+  if(!sceneList.length) sceneList=CONFIG.scenes.slice(0,2);
+  sceneIndex=0;
+  setStage('stageGame'); renderScene();
+});
+$('#submitBtn').addEventListener('click',function(){
+  var filled=0;
+  Object.keys(answers).forEach(function(k){ answers[k].forEach(function(v){ if(v.trim()) filled++; }); });
+  track('answer',{scene:sceneList[sceneIndex].id, level:currentLevel, filled:filled});
+  renderFeedback();
+  track('feedback',{scene:sceneList[sceneIndex].id, kind:'reason'});
+  setStage('stageFeedback');
+});
+$('#skipBtn').addEventListener('click',function(){
+  track('answer',{scene:sceneList[sceneIndex].id, skipped:true});
+  if(sceneIndex<sceneList.length-1){ sceneIndex++; setStage('stageGame'); renderScene(); }
+  else finish();
+});
+$('#nextBtn').addEventListener('click',function(){
+  if(sceneIndex<sceneList.length-1){ sceneIndex++; setStage('stageGame'); renderScene(); }
+  else finish();
+});
+$('#againBtn').addEventListener('click',function(){ setStage('stageIntro'); renderLevels(); });
+$('#soundBtn').addEventListener('click',function(){
+  muted=!muted; this.textContent=muted?'🔇':'🔊';
+  if(!muted) speak('朗读已打开');
+});
+window.addEventListener('pagehide',function(){ track('exit',{stage:stage}); });
+
+renderLevels();
+</script>
+</body>
+</html>
