@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>我信息广播站</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#FFF3F0;color:#4A3B3B;touch-action:manipulation;font-size:16px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.back{font-size:15px;color:#8A6F6F;text-decoration:none;background:#FFE0D8;padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+h1{font-size:21px;margin:0;color:#D96A5A}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(190,120,100,.15);margin-bottom:14px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:#F08070;color:#fff;font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#FFE0D8;color:#A85448;text-decoration:none;display:block;text-align:center}
+.hint{font-size:15px;color:#8A6F6F}
+.parent{background:#FFF0E8;border-left:5px solid #FFAE9E;padding:12px 14px;border-radius:12px;font-size:15px;color:#8A5A4A}
+.original{background:#FFE9E4;border-radius:14px;padding:12px 14px;font-size:18px;font-weight:700;color:#B9523F}
+.slots{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.slot{min-height:66px;border:2px dashed #F0B8AC;border-radius:14px;padding:8px 12px;background:#FFF9F7;cursor:pointer;touch-action:manipulation}
+.slot.filled{border-style:solid;border-color:#F08070;background:#fff}
+.slot-label{font-size:13px;color:#C07A6A}
+.slot-val{font-size:16px;font-weight:700;color:#7A4A42;min-height:26px;display:flex;align-items:center}
+.pool{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.block{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid #F0B8AC;background:#fff;color:#7A4A42;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.block.sel{background:#F08070;color:#fff;border-color:#F08070}
+.stars{font-size:30px;color:#FFB020;text-align:center;letter-spacing:4px}
+.cmp-row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.cmp-face{font-size:32px;width:44px;text-align:center}
+.cmp-body{flex:1}
+.cmp-name{font-size:14px;color:#8A6F6F}
+.cmp-bar{height:14px;background:#F1E6E2;border-radius:999px;overflow:hidden;margin:4px 0}
+.cmp-bar>div{height:100%;border-radius:999px}
+.cmp-note{font-size:14px;color:#7A5A52}
+label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#F08070}
+.scene{font-size:14px;color:#C07A6A;font-weight:700}
+.said{background:#FFF6F2;border-radius:14px;padding:10px 12px;font-size:17px;color:#8A4A3E;font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="back" href="../index.html">← 返回大厅</a><h1>我信息广播站</h1></header>
+<div id="app"></div>
+</div>
+<script>
+/* ===== 统一埋点（逐字落实） ===== */
+window.__telemetry = { gameId: 'b1', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+/* ===== 全部参数集中在此 ===== */
+const CONFIG = {
+  gameName:'我信息广播站', gameId:'b1',
+  levels:[
+    {
+      scene:'第 1 关 · 在家里', original:'你总是抢我的玩具！',
+      slots:[{label:'我感到…',type:'emotion'},{label:'因为…',type:'fact'},{label:'我希望…',type:'request'}],
+      blocks:[
+        {id:'e1',type:'emotion',text:'我很生气'},
+        {id:'e2',type:'emotion',text:'我有点难过'},
+        {id:'f1',type:'fact',text:'因为我的玩具被拿走了'},
+        {id:'f2',type:'fact',text:'因为你没有先问我'},
+        {id:'r1',type:'request',text:'我希望你先问我一下'},
+        {id:'r2',type:'request',text:'我希望玩完还给我'},
+        {id:'l1',type:'label',text:'你总是抢东西'}
+      ],
+      parent:'家长引导语：先肯定孩子说出了感受，再问一句"你希望对方怎么做？"，不必追求标准答案。'
+    },
+    {
+      scene:'第 2 关 · 在学校', original:'你写字太丑了！',
+      slots:[{label:'我感到…',type:'emotion'},{label:'因为…',type:'fact'},{label:'我希望…',type:'request'}],
+      blocks:[
+        {id:'e1',type:'emotion',text:'我有点不好意思'},
+        {id:'e2',type:'emotion',text:'我有点沮丧'},
+        {id:'f1',type:'fact',text:'因为我的字还在练习'},
+        {id:'f2',type:'fact',text:'因为这次写得很着急'},
+        {id:'r1',type:'request',text:'我希望你告诉我哪里能写好'},
+        {id:'r2',type:'request',text:'我希望你陪我练一练'},
+        {id:'l1',type:'label',text:'你写字真难看'}
+      ],
+      parent:'家长引导语：可以和孩子聊聊"听到哪句话会舒服一点"，让孩子自己体会语言的力量。'
+    },
+    {
+      scene:'第 3 关 · 挑战关：说事实，不贴标签', original:'你真笨，都不等我！',
+      slots:[{label:'我感到…',type:'emotion'},{label:'因为…',type:'fact'},{label:'我希望…',type:'request'},{label:'换个说法（不说标签）',type:'soften'}],
+      blocks:[
+        {id:'e1',type:'emotion',text:'我有点着急'},
+        {id:'e2',type:'emotion',text:'我觉得孤单'},
+        {id:'f1',type:'fact',text:'因为你先走了，我一个人跟上'},
+        {id:'f2',type:'fact',text:'因为队伍走得比较快'},
+        {id:'r1',type:'request',text:'我希望我们等一等彼此'},
+        {id:'r2',type:'request',text:'我希望下次一起走'},
+        {id:'s1',type:'soften',text:'你走得快一些，我跟不上'},
+        {id:'s2',type:'soften',text:'我们步调不一样，我想一起走'},
+        {id:'l1',type:'label',text:'你真笨'}
+      ],
+      parent:'家长引导语：挑战关没有唯一答案。只要孩子说的是事实和感受，就值得被听见；贴标签的话可以温和地换成描述。'
+    }
+  ],
+  muteDefault:false
+};
+
+const app=document.getElementById('app');
+let state={phase:'rule',levelIndex:0,placed:[],selected:null,rated:false,muted:CONFIG.muteDefault};
+
+function level(){ return CONFIG.levels[state.levelIndex]; }
+function blockById(id){ return level().blocks.find(function(b){return b.id===id;}); }
+
+function showRule(){
+  state.phase='rule';
+  app.innerHTML='<div class="card">'+
+    '<p>有些话听起来像在指责。我们来当一次"广播员"，把句子块拼成 <b>我感到… 因为… 我希望…</b>，说清楚自己的感受和请求。</p>'+
+    '<p class="hint">改写没有唯一正确答案，说清楚几个部分，就得几颗星。</p>'+
+    '<div class="parent">家长引导语：'+CONFIG.levels[0].parent+'</div>'+
+    '</div>'+
+    '<div class="card"><label class="chk"><input type="checkbox" id="mute" '+(state.muted?'checked':'')+'> 静音（关闭朗读）</label>'+
+    '<button class="btn" id="startBtn">开始广播</button></div>';
+  document.getElementById('mute').onchange=function(){ state.muted=this.checked; };
+  document.getElementById('startBtn').onclick=function(){ state.levelIndex=0; startGame(); };
+}
+
+function startGame(){
+  state.phase='game'; state.placed=[]; state.selected=null; state.rated=false;
+  track('start',{level:state.levelIndex,levels:CONFIG.levels.length});
+  renderLevel();
+}
+
+function renderLevel(){
+  const lv=level();
+  state.placed=lv.slots.map(function(){return null;}); state.selected=null; state.rated=false;
+  app.innerHTML='<div class="card">'+
+    '<div class="scene">'+lv.scene+'</div>'+
+    '<div class="hint">原来的说法：</div>'+
+    '<div class="original">'+lv.original+'</div>'+
+    '<div class="hint" style="margin-top:12px">把下面的句子块点一下选中，再点上面的空位放进去；点已放好的空位可以拿回来。</div>'+
+    '<div class="slots" id="slots"></div>'+
+    '</div>'+
+    '<div class="card"><div class="hint">句子块（点选 / 拖动都可以）</div><div class="pool" id="pool"></div></div>'+
+    '<div class="card"><label class="chk"><input type="checkbox" id="mute2" '+(state.muted?'checked':'')+'> 静音（关闭朗读）</label>'+
+    '<button class="btn" id="broadcastBtn">广播我的说法</button></div>'+
+    '<div id="after"></div>';
+  document.getElementById('mute2').onchange=function(){ state.muted=this.checked; };
+  document.getElementById('broadcastBtn').onclick=broadcast;
+  renderSlots(); renderPool();
+}
+
+function renderSlots(){
+  const area=document.getElementById('slots'); if(!area) return;
+  const lv=level();
+  area.innerHTML=lv.slots.map(function(s,i){
+    const b=state.placed[i]?blockById(state.placed[i]):null;
+    return '<div class="slot'+(b?' filled':'')+'" data-i="'+i+'">'+
+      '<div class="slot-label">'+s.label+'</div>'+
+      '<div class="slot-val">'+(b?b.text:'把句子块放这里')+'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call(area.querySelectorAll('.slot'),function(el){
+    el.onclick=function(){
+      const i=parseInt(el.getAttribute('data-i'),10);
+      if(state.selected){
+        const id=state.selected; state.placed[i]=id; state.selected=null;
+        track('answer',{action:'place',slot:i,block:id});
+      }else if(state.placed[i]){
+        const id=state.placed[i]; state.placed[i]=null;
+        track('answer',{action:'remove',slot:i,block:id});
+      }
+      renderSlots(); renderPool();
+    };
+    el.ondragover=function(e){ e.preventDefault(); };
+    el.ondrop=function(e){
+      e.preventDefault(); if(!state.selected) return;
+      const i=parseInt(el.getAttribute('data-i'),10);
+      state.placed[i]=state.selected; const id=state.selected; state.selected=null;
+      track('answer',{action:'drag-place',slot:i,block:id});
+      renderSlots(); renderPool();
+    };
+  });
+}
+
+function renderPool(){
+  const area=document.getElementById('pool'); if(!area) return;
+  const lv=level();
+  let blocks=lv.blocks.filter(function(b){ return state.placed.indexOf(b.id)===-1; });
+  if(!blocks.length) blocks=lv.blocks.slice();
+  area.innerHTML=blocks.map(function(b){
+    return '<button class="block'+(state.selected===b.id?' sel':'')+'" data-id="'+b.id+'" draggable="true">'+b.text+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(area.querySelectorAll('.block'),function(el){
+    const id=el.getAttribute('data-id');
+    el.onclick=function(){ state.selected=(state.selected===id?null:id); renderPool(); };
+    el.ondragstart=function(){ state.selected=id; };
+  });
+}
+
+function assemble(){
+  const lv=level();
+  const parts=lv.slots.map(function(s,i){ const b=state.placed[i]?blockById(state.placed[i]):null; return b?b.text:''; }).filter(Boolean);
+  return parts.length? parts.join('，')+'。' : '';
+}
+
+function speak(text){
+  if(state.muted||!text) return;
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.9;
+      window.speechSynthesis.speak(u);
+    }
+  }catch(e){ /* 不支持时静默降级 */ }
+}
+
+function broadcast(){
+  const lv=level(), text=assemble();
+  let stars=0;
+  lv.slots.forEach(function(s,i){ const b=state.placed[i]?blockById(state.placed[i]):null; if(b&&b.type===s.type) stars++; });
+  const max=lv.slots.length;
+  state.rated=true;
+  track('feedback',{result:'rated',stars:stars,max:max,level:state.levelIndex});
+  speak(text);
+  const after=document.getElementById('after');
+  let tip;
+  if(stars===0) tip='再把句子块试着放一放，把感受、事实和请求都说出来就更清楚啦。';
+  else if(stars<max) tip='已经说清楚 '+stars+' 个部分啦，看看还差哪一块？';
+  else tip='全部部分都说清楚啦，你把心里话说得很明白！';
+  after.innerHTML='<div class="card">'+
+    '<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(max-stars)+'</div>'+
+    '<div class="hint" style="text-align:center">'+tip+'</div>'+
+    '<div class="said">你说：'+text+'</div>'+
+    '<div class="hint" style="margin-top:14px">两句话带给别人的感觉</div>'+
+    listenerChart(stars,max)+
+    '<div class="parent">'+lv.parent+'</div>'+
+    '<button class="btn" id="nextBtn">'+(state.levelIndex===CONFIG.levels.length-1?'完成所有关卡':'下一关')+'</button>'+
+    '</div>';
+  document.getElementById('nextBtn').onclick=function(){
+    if(state.levelIndex===CONFIG.levels.length-1){ endGame(); }
+    else { state.levelIndex++; renderLevel(); }
+  };
+}
+
+function listenerChart(stars,max){
+  const good=Math.round(stars/max*100), pct=20+Math.round(good*0.8);
+  return '<div class="cmp-row"><div class="cmp-face">😟</div><div class="cmp-body">'+
+      '<div class="cmp-name">原来的说法</div><div class="cmp-bar"><div style="width:82%;background:#FFB3A7"></div></div>'+
+      '<div class="cmp-note">听的人可能觉得：被指责、有点想躲开</div></div></div>'+
+    '<div class="cmp-row"><div class="cmp-face">🙂</div><div class="cmp-body">'+
+      '<div class="cmp-name">你的新说法</div><div class="cmp-bar"><div style="width:'+pct+'%;background:#A8E6A1"></div></div>'+
+      '<div class="cmp-note">听的人可能觉得：被听见、愿意一起想办法</div></div></div>'+
+    '<div class="hint">两句话会带来不一样的感觉。原来的说法只是还没说清楚，不是你不好。</div>';
+}
+
+function endGame(){
+  state.phase='end';
+  track('end',{result:'complete',levels:CONFIG.levels.length});
+  localStorage.setItem('eq_b1',JSON.stringify(window.__telemetry));
+  console.log('[我信息广播站] 埋点汇总',window.__telemetry);
+  app.innerHTML='<div class="card" style="text-align:center">'+
+    '<h2 style="color:#D96A5A">广播完成！</h2>'+
+    '<p>你练习了把心里的感受、事实和请求说清楚。每一种认真表达都值得被听见。</p>'+
+    '<div class="parent" style="text-align:left">'+CONFIG.levels[CONFIG.levels.length-1].parent+'</div>'+
+    '<button class="btn" id="replayBtn">再玩一次</button>'+
+    '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+    '</div>';
+  document.getElementById('replayBtn').onclick=function(){ state.levelIndex=0; startGame(); };
+}
+
+showRule();
+</script>
+</body>
+</html>
