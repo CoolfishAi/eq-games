@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>家庭会议小主持人</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);font-size:16px;line-height:1.55;touch-action:manipulation}
+.app{max-width:640px;margin:0 auto;padding:10px 14px 56px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:#5a6b8c;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #00000012}
+.title{font-size:20px;font-weight:800;color:#4a4a68}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px #0000000d;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px;color:#4a4a68}
+p{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:none;border-radius:26px;background:linear-gradient(135deg,var(--brand),var(--brand));color:var(--surface);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #7c8cff44;margin:5px 4px 0 0}
+.btn.ghost{background:#f0f3ff;color:#5a6b8c;box-shadow:none}
+.btn.warn{background:linear-gradient(135deg,var(--brand),#ff8fab)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:48px;padding:8px 14px;border-radius:24px;background:#f5f6ff;border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:#555}
+.chip.on{border-color:var(--brand);background:#eef1ff;color:#4a48c8;font-weight:800}
+input,textarea{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;border-radius:14px;width:100%;background:#fafbff;min-height:48px}
+textarea{min-height:80px;resize:vertical}
+.hint{font-size:14px;color:var(--ink-2)}
+.small{font-size:14px;color:#999}
+.center{text-align:center}
+.phasehead{display:flex;align-items:center;gap:12px}
+.phaseicon{font-size:38px}
+.clock{margin-left:auto;font-size:26px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.clock.over{color:var(--brand)}
+.prompt{background:#f5f7ff;border-left:4px solid var(--brand);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
+.stuck{min-height:48px;margin-top:6px}
+.dots{display:flex;gap:5px;margin:12px 0}
+.dot{flex:1;height:8px;border-radius:6px;background:#e8ebf8}
+.dot.on{background:var(--brand)}.dot.done{background:#b9c2ff}
+.item{background:#f7f8ff;border-radius:14px;padding:10px 14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item .del{border:none;background:#ffedf3;color:#d2648e;border-radius:50%;min-width:48px;min-height:48px;font-size:18px;cursor:pointer;flex:none}
+.vote{border:2px solid #e8ebfa;cursor:pointer}.vote.on{border-color:var(--brand);background:#eef1ff;font-weight:800}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:var(--surface);border-radius:22px;padding:22px;max-width:420px;width:100%}
+img.album{width:100%;border-radius:14px;border:2px solid #dbe1ff}
+.notice{background:#fff6e8;border-radius:14px;padding:12px;font-size:14px;color:#a86b2e;margin-top:10px}
+</style>
+</head>
+<body data-brand="f">
+<div class="app">
+  <div class="top">
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <span class="title">家庭会议小主持人</span>
+  </div>
+  <div id="screen"></div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="主持人提示"><div class="box" id="modalBox" aria-live="polite"></div></div>
+
+<script>
+/* ===== 全部可配置内容集中在 CONFIG ===== */
+const CONFIG = {
+  gameId: 'f2',
+  gameName: '家庭会议小主持人',
+  parentGuide: '家长须遵守：孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
+  rotationTip: '主持人轮换提醒：这次是孩子主持，下次可以换另一位家人当主持人。',
+  modes:{
+    short:{label:'3 环节 · 短版', phases:['thanks','topic','fun']},
+    full:{label:'5 环节 · 完整版', phases:['thanks','topic','brain','vote','fun']}
+  },
+  phases:{
+    thanks:{name:'感谢轮',icon:'💐',secs:180,prompt:'主持人邀请每人说一件感谢的事，把它记下来。',stuck:'卡壳引导：“我想先听你说，我来记。”也可以自己先说一句做示范。'},
+    topic:{name:'本周议题',icon:'📋',secs:180,prompt:'从议题卡里选一张，或自己写一件本周想商量的事。',stuck:'卡壳引导：“我们这周想一起解决哪件小事？”先选一张卡也可以。'},
+    brain:{name:'办法脑暴',icon:'💡',secs:240,prompt:'每人提一个办法，主持人先全部记下，不评价好不好。',stuck:'卡壳引导：“哪怕是很奇怪的办法也可以说，我们先收集起来。”'},
+    vote:{name:'大家表决',icon:'✋',secs:180,prompt:'轮流点选大家同意的办法，可以选不止一个。',stuck:'卡壳引导：“你觉得哪个办法大家都愿意试试？”没有正确答案。'},
+    fun:{name:'娱乐决定',icon:'🎮',secs:120,prompt:'投票决定周末一起做的一项活动。',stuck:'卡壳引导：“周末最想和家人一起做什么？投票最多的就定下来。”'}
+  },
+  topicCards:{
+    low:['周末去哪里玩','今晚一起读哪本书','谁来帮助整理玩具','晚饭想吃些什么'],
+    mid:['零花钱怎么安排','屏幕时间怎么定','周末安排怎么商量','家里的宠物谁照顾'],
+    high:['零花钱与储蓄计划','屏幕时间约定','周末家庭活动安排','家务分工怎么调整']
+  },
+  funOptions:['🎬 一起看一部电影','🌳 去公园散步','🍳 一起做顿饭','🎲 玩桌游','📚 家庭读书会'],
+  blameWords:['总是','从来','就是懒','不听话','讨厌','骂','都怪','每天都','你什么都不']
+};
+
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'f2', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+
+const $=(id)=>document.getElementById(id);
+const screenEl=$('screen');
+
+/* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
+const view={ set html(v){ screenEl.innerHTML='<div class="view-enter">'+v+'</div>'; } };
+
+/* 统一提示：全局 toast + 朗读（保留"提示即朗读"的原有行为） */
+function notify(msg,tone){ toast(msg,tone); speak(msg); }
+
+/* ===== 统一交互基座：静音开关 + 音效 ===== */
+(function(){
+  const top=document.querySelector('.top');
+  if(top) top.insertAdjacentHTML('beforeend', soundToggleHTML());
+  bindSoundToggle();
+})();
+
+function escapeHtml(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let state={},timerId=null,stuckTimer=null,minutesUrl='';
+window.addEventListener('pagehide',function(){track('exit');stopTimer();});
+
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function startTimer(){
+  stopTimer();
+  timerId=setInterval(function(){
+    if(!state.running)return;
+    state.left--;
+    const el=$('clock');
+    if(el){el.textContent=fmt(state.left);el.classList.toggle('over',state.left<=0);}
+    if(state.left===1) SFX.play('tick');
+    if(state.left<=0){state.running=false;notify('这个环节的时间到啦，可以进入下一环节～','gentle');}
+  },1000);
+}
+function fmt(s){const m=Math.floor(Math.max(0,s)/60),ss=Math.max(0,s)%60;return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
+
+/* ===== ① 规则说明页 ===== */
+function showRules(){
+  stopTimer();
+  state={mode:'full',grade:'mid',host:'',phaseIdx:0,data:{thanks:[],topic:'',ideas:[],votes:[],fun:''},left:0,running:false};
+  view.html=
+    '<div class="card">'+
+      '<h2>🙋 家庭会议小主持人</h2>'+
+      '<p>今天由你当主持人，按流程引导全家开一个 15 分钟的小会议：感谢 → 议题 → 想办法 → 表决 → 娱乐决定。每个环节都有倒计时和提示词。</p>'+
+      '<p class="hint">'+CONFIG.parentGuide+'</p>'+
+      '<p class="small">'+CONFIG.rotationTip+' 会议记录只保存在这台设备上。</p>'+
+    '</div>'+
+    '<div class="card">'+
+      '<h2>会议设置</h2>'+
+      '<p class="hint">今天的主持人是</p><input id="hostInput" placeholder="例如：小宇" maxlength="12">'+
+      '<p class="hint" style="margin-top:12px">议程版本</p>'+
+      '<div class="row">'+Object.keys(CONFIG.modes).map(k=>'<button class="chip'+(k==='full'?' on':'')+'" data-mode="'+k+'">'+CONFIG.modes[k].label+'</button>').join('')+'</div>'+
+      '<p class="hint" style="margin-top:12px">议题卡学段</p>'+
+      '<div class="row"><button class="chip" data-grade="low">低年级</button><button class="chip on" data-grade="mid">中年级</button><button class="chip" data-grade="high">高年级</button></div>'+
+    '</div>'+
+    '<div class="card center"><button class="btn" id="start">▶ 开始主持会议</button></div>';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('on'));this.classList.add('on');state.mode=this.dataset.mode;SFX.play('tap');});
+  document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-grade]').forEach(x=>x.classList.remove('on'));this.classList.add('on');state.grade=this.dataset.grade;SFX.play('tap');});
+  $('start').onclick=function(){
+    state.host=$('hostInput').value.trim()||'小主持人';
+    track('start',{mode:state.mode,grade:state.grade});
+    SFX.play('click');
+    enterPhase(0);
+  };
+}
+
+/* ===== ② 会议主流程 ===== */
+function phaseKey(){return CONFIG.modes[state.mode].phases[state.phaseIdx];}
+function enterPhase(i,silent){
+  state.phaseIdx=i;
+  state.left=CONFIG.phases[phaseKey()].secs;
+  state.running=true;
+  startTimer();
+  if(!silent) SFX.play('click');
+  renderPhase();
+}
+function renderPhase(){
+  const key=phaseKey(),ph=CONFIG.phases[key],keys=CONFIG.modes[state.mode].phases;
+  const dots=keys.map((k,i)=>'<div class="dot '+(i===state.phaseIdx?'on':(i<state.phaseIdx?'done':''))+'"></div>').join('');
+  let body='';
+  if(key==='thanks'){
+    body='<p class="hint">主持人 '+escapeHtml(state.host)+'，请邀请每位家人说一件感谢的事，并记下来。</p>'+
+      '<input id="in" placeholder="例如：谢谢爸爸今天接送我" maxlength="60">'+
+      '<button class="btn" id="add">＋ 记下这一件</button>'+
+      listItems(state.data.thanks,'thanks');
+  }else if(key==='topic'){
+    body='<p class="hint">选一张议题卡，或自己写一件想商量的事。</p>'+
+      '<div class="row">'+CONFIG.topicCards[state.grade].map(t=>'<button class="chip" data-topic="'+t+'">'+t+'</button>').join('')+'</div>'+
+      '<input id="in" placeholder="也可以自己写一个本周议题" maxlength="60" style="margin-top:12px">'+
+      '<div id="neutralBox"></div>'+
+      '<button class="btn" id="setTopic">✓ 确定议题</button>'+
+      (state.data.topic?'<p style="margin-top:10px">📌 本周议题：<b>'+escapeHtml(state.data.topic)+'</b></p>':'');
+  }else if(key==='brain'){
+    body='<p class="hint">每人提一个办法，先全部记下，不评价。</p>'+
+      '<input id="in" placeholder="例如：把看动画的时间定在作业后" maxlength="60">'+
+      '<button class="btn" id="add">＋ 记下这个办法</button>'+
+      listItems(state.data.ideas,'brain');
+  }else if(key==='vote'){
+    body='<p class="hint">轮流点选大家同意的办法（可多选），没有对错。</p>';
+    if(!state.data.ideas.length) body+='<p class="hint">上一环节还没有办法，可以先记一个：</p><input id="in" placeholder="写一个办法" maxlength="60"><button class="btn" id="add">＋ 记下</button>';
+    body+='<div id="voteList">'+state.data.ideas.map((idea,i)=>
+      '<div class="item vote '+(state.data.votes.indexOf(i)>=0?'on':'')+'" data-vote="'+i+'">✋ '+escapeHtml(idea)+(state.data.votes.indexOf(i)>=0?' ✓':'')+'</div>').join('')+'</div>';
+  }else{
+    body='<p class="hint">投票决定周末活动，票数最多的就是本周决定（并列也没关系）。</p>'+
+      '<div class="row">'+CONFIG.funOptions.map(f=>'<button class="chip '+(state.data.fun===f?'on':'')+'" data-fun="'+f+'">'+f+'</button>').join('')+'</div>'+
+      (state.data.fun?'<p style="margin-top:10px">🎉 周末决定：<b>'+escapeHtml(state.data.fun)+'</b></p>':'');
+  }
+  view.html=
+    '<div class="card">'+
+      '<div class="dots">'+dots+'</div>'+
+      '<div class="phasehead"><span class="phaseicon" aria-hidden="true">'+ph.icon+'</span>'+
+        '<div><h2 style="margin:0">第 '+(state.phaseIdx+1)+' / '+keys.length+' 环节 · '+ph.name+'</h2>'+
+        '<div class="small">主持人：'+escapeHtml(state.host)+'</div></div>'+
+        '<span class="clock'+(state.left<=0?' over':'')+'" id="clock" aria-live="off">'+fmt(state.left)+'</span></div>'+
+      '<div class="prompt" aria-live="polite">主持人提示词：'+ph.prompt+'</div>'+
+      '<div class="row"><button class="btn ghost small stuck" id="pause">'+(state.running?'⏸ 暂停计时':'▶ 继续计时')+'</button>'+
+      '<button class="btn ghost small stuck" id="stuck">🆘 卡壳怎么办（长按查看）</button></div>'+
+    '</div>'+
+    '<div class="card">'+body+'</div>'+
+    '<div class="card">'+
+      '<div class="notice">'+CONFIG.parentGuide+'（家长最后发言）</div>'+
+      '<div class="row" style="margin-top:12px">'+
+        '<button class="btn ghost" id="prev" '+(state.phaseIdx===0?'disabled':'')+'>← 上一环节</button>'+
+        '<button class="btn" id="next">'+(state.phaseIdx===keys.length-1?'🏁 结束会议，生成纪要':'下一环节 ➜')+'</button>'+
+      '</div>'+
+    '</div>';
+  bindPhase();
+  speak(ph.name+'。'+ph.prompt);
+}
+function listItems(arr,kind){
+  if(!arr.length)return '<p class="small">还没有记录，先写一条吧～</p>';
+  return arr.map((v,i)=>'<div class="item"><span>'+(kind==='thanks'?'💐 ':'💡 ')+escapeHtml(v)+'</span><button class="del" data-del="'+i+'">×</button></div>').join('');
+}
+function bindPhase(){
+  if($('pause'))$('pause').onclick=function(){state.running=!state.running;this.textContent=state.running?'⏸ 暂停计时':'▶ 继续计时';SFX.play('click');};
+  const st=$('stuck');
+  if(st){
+    const show=()=>{$('modalBox').innerHTML='<h2>🆘 卡壳怎么办</h2><p>'+CONFIG.phases[phaseKey()].stuck+'</p><div class="row"><button class="btn" id="stuckOk">知道啦</button></div>';$('modal').classList.add('show');$('stuckOk').onclick=()=>{SFX.play('click');$('modal').classList.remove('show');};};
+    st.addEventListener('pointerdown',()=>{SFX.play('tap');stuckTimer=setTimeout(show,600);});
+    ['pointerup','pointerleave','pointercancel'].forEach(e=>st.addEventListener(e,()=>clearTimeout(stuckTimer)));
+  }
+  if($('add'))$('add').onclick=function(){
+    const v=$('in').value.trim();if(!v){notify('先写一条再记下吧～','gentle');SFX.play('gentle');return;}
+    const key=phaseKey();const arr=key==='thanks'?state.data.thanks:state.data.ideas;
+    arr.push(v);track('answer',{phase:key,text:v});track('feedback',{phase:key,ok:true});
+    SFX.play('tap');
+    $('in').value='';renderPhase();
+  };
+  if($('setTopic'))$('setTopic').onclick=function(){
+    const v=$('in').value.trim();if(!v){notify('先选一张卡或写一个议题吧～','gentle');SFX.play('gentle');return;}
+    const bad=CONFIG.blameWords.find(w=>v.includes(w));
+    if(bad){
+      const neutral='我想和你商量：关于这件事，我希望我们一起想个办法，而不是责怪谁。';
+      $('neutralBox').innerHTML='<div class="notice" aria-live="polite">💡 主持人小提示：出现了“'+bad+'”这样的词，会议容易变成批斗会。可以换成中性说法：<br><b>'+neutral+'</b><br><button class="btn ghost small" id="useNeutral">用这个说法</button></div>';
+      $('useNeutral').onclick=function(){SFX.play('tap');$('in').value=neutral;$('neutralBox').innerHTML='';};
+      SFX.play('gentle');
+      return;
+    }
+    state.data.topic=v;track('answer',{phase:'topic',text:v});track('feedback',{phase:'topic',ok:true});
+    SFX.play('tap');
+    renderPhase();
+  };
+  document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=function(){SFX.play('tap');$('in').value=this.dataset.topic;});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){
+    const key=phaseKey(),arr=key==='thanks'?state.data.thanks:state.data.ideas;
+    arr.splice(Number(this.dataset.del),1);
+    if(key==='vote')state.data.votes=state.data.votes.filter(i=>i<arr.length);
+    SFX.play('click');
+    renderPhase();
+  });
+  document.querySelectorAll('[data-vote]').forEach(el=>el.onclick=function(){
+    const i=Number(this.dataset.vote),idx=state.data.votes.indexOf(i);
+    if(idx>=0)state.data.votes.splice(idx,1);else state.data.votes.push(i);
+    track('answer',{phase:'vote',idea:i});
+    SFX.play('tap');
+    renderPhase();
+  });
+  document.querySelectorAll('[data-fun]').forEach(b=>b.onclick=function(){
+    state.data.fun=this.dataset.fun;track('answer',{phase:'fun',text:state.data.fun});track('feedback',{phase:'fun',ok:true});
+    SFX.play('tap');
+    renderPhase();
+  });
+  if($('prev'))$('prev').onclick=function(){if(state.phaseIdx>0)enterPhase(state.phaseIdx-1);};
+  $('next').onclick=function(){
+    const keys=CONFIG.modes[state.mode].phases;
+    if(state.phaseIdx<keys.length-1){
+      /* 表决环节结束 = 表决完成，给正向反馈音 + 轻震动 */
+      if(phaseKey()==='vote'){ SFX.play('correct'); buzz(HAP.tap); enterPhase(state.phaseIdx+1,true); }
+      else enterPhase(state.phaseIdx+1);
+    }
+    else showResult();
+  };
+}
+
+/* ===== ③ 鼓励性结算页 + 纪要长图 ===== */
+function wrapText(ctx,text,maxW){const lines=[];let cur='';for(const ch of text){if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch;}if(cur)lines.push(cur);return lines;}
+function buildMinutes(){
+  const c=document.createElement('canvas');c.width=640;const ctx=c.getContext('2d');ctx.font='16px sans-serif';
+  const lines=[];
+  lines.push('🙋 主持人：'+state.host);
+  lines.push('📌 本周议题：'+(state.data.topic||'（未定）'));
+  lines.push('');
+  lines.push('💐 感谢轮：');state.data.thanks.forEach(v=>lines.push('  · '+v));
+  if(state.mode==='full'){
+    lines.push('💡 办法脑暴：');state.data.ideas.forEach(v=>lines.push('  · '+v));
+    lines.push('✋ 大家同意的办法：');state.data.votes.forEach(i=>lines.push('  ✓ '+state.data.ideas[i]));
+  }
+  lines.push('🎮 周末决定：'+(state.data.fun||'（未定）'));
+  lines.push('');lines.push(CONFIG.rotationTip);
+  const rows=[];lines.forEach(l=>wrapText(ctx,l,560).forEach(x=>rows.push(x)));
+  c.height=180+rows.length*30+60;
+  const g=ctx.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#f6f8ff');g.addColorStop(1,'#eef1ff');
+  ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
+  ctx.textAlign='center';ctx.fillStyle='#6a6ee8';ctx.font='bold 28px sans-serif';ctx.fillText('本周家庭会议纪要',320,64);
+  ctx.fillStyle='#8a8aa0';ctx.font='14px sans-serif';ctx.fillText(new Date().toLocaleDateString('zh-CN')+' · 仅保存在本机',320,94);
+  ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#5a5a6a';
+  rows.forEach((l,i)=>ctx.fillText(l,40,140+i*30));
+  ctx.textAlign='center';ctx.fillStyle='#7c8cff';ctx.font='18px sans-serif';ctx.fillText('谢谢每一位发言的家人 💙',320,c.height-28);
+  return c.toDataURL('image/png');
+}
+function finish(){
+  track('end',{mode:state.mode,phaseCount:CONFIG.modes[state.mode].phases.length});stopTimer();
+  try{localStorage.setItem('eq_f2',JSON.stringify(window.__telemetry));localStorage.setItem('eq_f2_minutes',JSON.stringify(state.data));}catch(e){}
+  console.log('[家庭会议小主持人] 埋点汇总',window.__telemetry);
+}
+function showResult(){
+  minutesUrl=buildMinutes();finish();
+  SFX.play('celebrate'); buzz(HAP.ok);
+  view.html=
+    '<div class="card center">'+
+      '<div style="font-size:46px" aria-hidden="true">🎉</div>'+
+      '<h2>会议顺利结束啦！</h2>'+
+      '<p>你认真主持、记录了每个人的想法，还带领大家一起做决定。谢谢你，小主持人！</p>'+
+      '<img class="album" id="minutesImg" src="'+minutesUrl+'" alt="本周家庭会议纪要">'+
+      '<div class="row" style="justify-content:center;margin-top:12px">'+
+        '<button class="btn" id="dl">⬇ 下载会议纪要</button>'+
+        '<button class="btn ghost" id="again">🔄 再开一次</button>'+
+        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+      '</div>'+
+    '</div>';
+  $('dl').onclick=function(){SFX.play('draw');const a=document.createElement('a');a.href=minutesUrl;a.download='本周家庭会议纪要.png';a.click();};
+  $('again').onclick=function(){SFX.play('click');showRules();};
+}
+
+showRules();
+</script>
+</body>
+</html>

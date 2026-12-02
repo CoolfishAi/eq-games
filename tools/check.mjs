@@ -21,14 +21,18 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1'), '..');
 const GAMES = path.join(ROOT, 'games');
+const args = process.argv.slice(2);
+const SRC_MODE = args.includes('--src');
 
 /* ---------- 收集文件 ---------- */
 function collect() {
   const files = [];
-  const lobby = path.join(GAMES, 'index.html');
+  const base = args.includes('--src') ? path.join(GAMES, 'src') : GAMES;
+  const lobby = path.join(base, 'index.html');
   if (fs.existsSync(lobby)) files.push({ key: 'lobby', file: lobby });
-  for (const d of fs.readdirSync(GAMES).sort()) {
-    const f = path.join(GAMES, d, 'index.html');
+  for (const d of fs.readdirSync(base).sort()) {
+    if (d === 'src') continue;
+    const f = path.join(base, d, 'index.html');
     if (fs.existsSync(f)) files.push({ key: d, file: f });
   }
   return files;
@@ -79,12 +83,20 @@ function checkFile({ key, file }) {
   report(key, 'emoji', emos.length === 0,
     emos.length ? `${emos.length} 个: ${[...new Set(emos)].slice(0, 12).join('')}` : '0');
 
-  /* 5. 设计系统 */
-  const root = (src.match(/--[a-z0-9-]+\s*:/gi) || []).length;
-  const focus = src.includes(':focus-visible');
-  const rm = src.includes('prefers-reduced-motion');
-  report(key, 'design', root >= 30 && focus && rm,
-    `令牌${root} focus-visible:${focus ? 'Y' : 'N'} reduced-motion:${rm ? 'Y' : 'N'}`);
+  /* 4b. 源码模式：不应含母版块 */
+  if (SRC_MODE) {
+    const hasMaster = /id="eq-(tokens|sfx|art)"/.test(src);
+    report(key, 'no-master', !hasMaster, hasMaster ? '源码中混入母版块' : '干净源码');
+  }
+
+  /* 5. 设计系统（仅产物模式校验，源码不含母版） */
+  if (!SRC_MODE) {
+    const root = (src.match(/--[a-z0-9-]+\s*:/gi) || []).length;
+    const focus = src.includes(':focus-visible');
+    const rm = src.includes('prefers-reduced-motion');
+    report(key, 'design', root >= 30 && focus && rm,
+      `令牌${root} focus-visible:${focus ? 'Y' : 'N'} reduced-motion:${rm ? 'Y' : 'N'}`);
+  }
 
   /* 6. 触区（静态启发：找 height/min-height 小于 48px 的可点选择器） */
   const small = [];
@@ -112,7 +124,6 @@ function checkFile({ key, file }) {
 }
 
 /* ---------- 主流程 ---------- */
-const args = process.argv.slice(2);
 const quiet = args.includes('--quiet');
 const files = collect();
 
@@ -127,7 +138,7 @@ for (const r of results) {
   (byName[r.name] ||= []).push(r);
 }
 let failed = 0;
-const ORDER = ['js-syntax', 'zero-dep', 'telemetry', 'emoji', 'design', 'tap-target', 'icons'];
+const ORDER = ['js-syntax', 'zero-dep', 'telemetry', 'emoji', 'no-master', 'design', 'tap-target', 'icons'];
 
 for (const name of ORDER) {
   const list = byName[name];
@@ -135,7 +146,7 @@ for (const name of ORDER) {
   const bad = list.filter(r => !r.pass);
   failed += bad.length;
   if (quiet && !bad.length) continue;
-  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
+  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零', 'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
   console.log(`\n【${label}】 ${list.length - bad.length}/${list.length} 通过`);
   for (const r of list) {
     if (!r.pass) console.log(`  ✗ ${r.key.padEnd(24)} ${r.detail}`);

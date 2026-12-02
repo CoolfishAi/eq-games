@@ -489,3 +489,5 @@ const ART = (function(){
     ICONS, ROLES, dark, light, hsl, drawArt, svgToImage
   };
 })();
+/* 挂载到 window，便于调试与自动化验证 */
+window.ART = ART;

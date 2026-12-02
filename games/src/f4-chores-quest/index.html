@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>家务合作闯关</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);font-size:16px;line-height:1.55;touch-action:manipulation}
+.app{max-width:640px;margin:0 auto;padding:10px 14px 56px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:#5a6b8c;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #00000012}
+.title{font-size:20px;font-weight:800;color:#4a4a68}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px #0000000d;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px;color:#4a4a68}
+p{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:none;border-radius:26px;background:linear-gradient(135deg,var(--brand),var(--brand));color:var(--surface);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #2fb98b44;margin:5px 4px 0 0}
+.btn.ghost{background:#eef7f2;color:#437a63;box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#ffcf5c,#ffa940);color:var(--surface);box-shadow:0 4px 12px #ffa94055}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:48px;padding:8px 14px;border-radius:24px;background:#f3f7f5;border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:#555}
+.chip.on{border-color:var(--brand);background:#e7f8f0;color:#1f8a66;font-weight:800}
+input{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;border-radius:14px;width:100%;background:#fafbff;min-height:48px}
+.hint{font-size:14px;color:var(--ink-2)}
+.small{font-size:14px;color:#999}
+.center{text-align:center}
+.task{background:#f6faf8;border:2px solid #e3f0e9;border-radius:16px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.task .em{font-size:26px;flex:none}
+.task .nm{font-weight:700;flex:1;min-width:0}
+.task .add{border:none;background:var(--brand);color:var(--surface);border-radius:20px;min-width:52px;min-height:44px;font-weight:800;cursor:pointer;flex:none}
+.safety{font-size:13px;color:#c4691f;background:#fff2e0;border-radius:10px;padding:6px 8px;margin-top:6px}
+.member{display:flex;align-items:center;gap:8px;background:#f0f8f4;border-radius:14px;padding:8px 12px;margin:6px 0}
+.member .x{margin-left:auto;border:none;background:#ffe8ee;color:#c4527a;border-radius:50%;min-width:48px;min-height:48px;font-size:18px;cursor:pointer}
+.quest{background:var(--surface);border:2px solid #e6f2eb;border-radius:18px;padding:14px;margin:10px 0}
+.quest.done{border-color:#9ce0c2;background:#f4fcf8}
+.bar{height:10px;border-radius:8px;background:#e5f2eb;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#7ce0b8,var(--brand));width:0;transition:.5s}
+.star{font-size:26px;color:#ffcf5c;cursor:pointer;min-height:48px;min-width:48px;border:none;background:none}
+.star-pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+.thanks{background:#fff8e6;border-radius:12px;padding:8px 10px;font-size:14px;margin-top:6px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:var(--surface);border-radius:22px;padding:22px;max-width:420px;width:100%}
+.confetti{position:fixed;top:-24px;width:10px;height:16px;z-index:120;animation:fall 2.3s linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}
+img.album{width:100%;border-radius:14px;border:2px solid #cceedd}
+.notice{background:#fff6e8;border-radius:14px;padding:12px;font-size:14px;color:#a86b2e;margin-top:10px}
+</style>
+</head>
+<body data-brand="f">
+<div class="app">
+  <div class="top">
+    <a class="back" href="../index.html">← 返回大厅</a>
+    <span class="title">家务合作闯关</span>
+  </div>
+  <div id="screen"></div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="请家长确认"><div class="box" id="modalBox" aria-live="polite"></div></div>
+
+<script>
+/* ===== 全部可配置内容集中在 CONFIG ===== */
+const CONFIG = {
+  gameId: 'f4',
+  gameName: '家务合作闯关',
+  parentGuide: '家长引导语：家务是全家的事。任务要真的完成、由家长确认后才能点亮；我们不加物质奖励，也不排名，周末一起庆祝就好。',
+  safetyNote: '⚠️ 安全提示：涉及刀具／明火／电器的任务，必须在家长陪同下完成，用完及时收好。',
+  grades:{
+    low:{label:'6-8 岁',tasks:[
+      {em:'🧽',name:'擦桌子'},{em:'👕',name:'叠自己的衣服'},{em:'🗑️',name:'倒垃圾'},
+      {em:'🥢',name:'摆碗筷'},{em:'🌱',name:'给植物浇水'},{em:'🧸',name:'收好玩具'},
+      {em:'📚',name:'整理绘本'},{em:'👟',name:'把鞋子摆整齐'},{em:'🛏️',name:'自己铺床'},
+      {em:'🐶',name:'喂宠物（家长备好食物）'},{em:'🧺',name:'把脏衣服放进篮子'},{em:'🎒',name:'整理书包'},
+      {em:'🧦',name:'配对袜子'},{em:'🪑',name:'擦干净自己的小桌椅'},{em:'🪟',name:'擦够得到的窗台'},{em:'📦',name:'把快递盒压扁回收'}
+    ]},
+    high:{label:'9-12 岁',tasks:[
+      {em:'📝',name:'整理书桌'},{em:'🍽️',name:'洗碗'},{em:'🧹',name:'扫地'},{em:'🧽',name:'拖地'},
+      {em:'🥬',name:'洗菜'},{em:'🍳',name:'做一顿简单的饭（用火／刀）',safe:true},
+      {em:'🍎',name:'切水果（用刀）',safe:true},{em:'🥚',name:'煮鸡蛋（用火）',safe:true},
+      {em:'👕',name:'用洗衣机洗衣服'},{em:'🧷',name:'晾衣服'},{em:'🧊',name:'整理冰箱'},
+      {em:'🗑️',name:'倒厨余垃圾'},{em:'🧴',name:'擦厨房台面'},{em:'🥪',name:'做三明治（用刀）',safe:true},
+      {em:'🍜',name:'煮面条（用火）',safe:true},{em:'🚽',name:'打扫卫生间'}
+    ]}
+  },
+  weekdays:['周一','周二','周三','周四','周五','周六','周日']
+};
+
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'f4', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+
+const $=(id)=>document.getElementById(id);
+const screenEl=$('screen');
+
+/* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
+const view={ set html(v){ screenEl.innerHTML='<div class="view-enter">'+v+'</div>'; } };
+
+/* 统一提示：全局 toast + 朗读（保留"提示即朗读"的原有行为） */
+function notify(msg,tone){ toast(msg,tone); speak(msg); }
+
+/* ===== 统一交互基座：静音开关 + 音效 ===== */
+(function(){
+  const top=document.querySelector('.top');
+  if(top) top.insertAdjacentHTML('beforeend', soundToggleHTML());
+  bindSoundToggle();
+})();
+
+function escapeHtml(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let state={};
+window.addEventListener('pagehide',function(){track('exit');});
+
+function saveState(){try{localStorage.setItem('eq_f4_state',JSON.stringify({members:state.members,assignments:state.assignments,weekKey:state.weekKey}));}catch(e){}}
+function loadState(){try{return JSON.parse(localStorage.getItem('eq_f4_state')||'null');}catch(e){return null;}}
+
+/* ===== ① 规则说明页 ===== */
+function showRules(){
+  const saved=loadState();
+  state={view:'rules',members:saved?saved.members:[],assignments:saved?saved.assignments:[],weekKey:saved?saved.weekKey:new Date().toLocaleDateString('zh-CN'),tab:'low',pick:'',newName:'',newGrade:'low'};
+  view.html=
+    '<div class="card">'+
+      '<h2>🧹 家务合作闯关</h2>'+
+      '<p>全家在周会上分工认领家务任务卡，每天真的做完、请家长确认后点亮。其他家人可以给 TA 点一颗感谢星，附上“谢谢＋原因”。周末我们一起看劳动周报。</p>'+
+      '<p class="hint">'+CONFIG.parentGuide+'</p>'+
+      '<p class="small">'+CONFIG.safetyNote+' 所有记录只保存在这台设备上。</p>'+
+    '</div>'+
+    '<div class="card center">'+
+      '<button class="btn" id="start">▶ '+(state.assignments.length?'继续本周闯关':'开始周会分工')+'</button>'+
+    '</div>';
+  $('start').onclick=function(){track('start',{tasks:state.assignments.length});SFX.play('click');showPlan();};
+}
+
+/* ===== ② 周会分工 ===== */
+function showPlan(){
+  state.view='plan';
+  const memberHtml=state.members.length?state.members.map(m=>
+    '<div class="member">👤 '+escapeHtml(m.name)+' <span class="small">('+CONFIG.grades[m.grade].label+')</span>'+
+    '<button class="x" data-rm="'+m.id+'">×</button></div>').join(''):'<p class="small">还没有家人，先添加吧～</p>';
+  const taskHtml=CONFIG.grades[state.tab].tasks.map(t=>
+    '<div class="task"><span class="em">'+t.em+'</span><div class="nm">'+t.name+(t.safe?'<div class="safety">'+CONFIG.safetyNote+'</div>':'')+'</div>'+
+    '<button class="add" data-task="'+t.name+'">认领</button></div>').join('');
+  const assignHtml=state.assignments.length?state.assignments.map((a,i)=>
+    '<div class="member">'+findTask(a.grade,a.taskId).em+' '+escapeHtml(a.taskId)+' → '+escapeHtml(memberName(a.memberId))+
+    '<button class="x" data-ra="'+i+'">×</button></div>').join(''):'<p class="small">还没有认领任务。</p>';
+  view.html=
+    '<div class="card">'+
+      '<h2>👨‍👩‍👧 周会分工</h2>'+
+      '<p class="hint">1. 添加家人（按年龄档）</p>'+
+      '<div class="row"><input id="newName" placeholder="家人称呼" maxlength="10" style="width:62%">'+
+        '<button class="chip'+(state.newGrade==='low'?' on':'')+'" data-ng="low">6-8岁</button>'+
+        '<button class="chip'+(state.newGrade==='high'?' on':'')+'" data-ng="high">9-12岁</button>'+
+        '<button class="btn" id="addMember">＋添加</button></div>'+
+      '<div style="margin-top:10px" aria-live="polite">'+memberHtml+'</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<h2>🗂 任务库（共 '+(CONFIG.grades.low.tasks.length+CONFIG.grades.high.tasks.length)+' 张）</h2>'+
+      '<div class="row"><button class="chip'+(state.tab==='low'?' on':'')+'" data-tab="low">6-8 岁</button>'+
+        '<button class="chip'+(state.tab==='high'?' on':'')+'" data-tab="high">9-12 岁（含工具任务）</button></div>'+
+      '<p class="hint" style="margin-top:10px">2. 先点家人，再点任务“认领”</p>'+
+      '<div class="row" style="margin-top:6px">'+state.members.map(m=>'<button class="chip'+(state.pick===m.id?' on':'')+'" data-pick="'+m.id+'">'+escapeHtml(m.name)+'</button>').join('')+'</div>'+
+      '<div style="margin-top:8px">'+taskHtml+'</div>'+
+    '</div>'+
+    '<div class="card"><h2>📌 本周已认领</h2>'+assignHtml+
+      '<div class="row" style="margin-top:12px">'+
+        '<button class="btn" id="goBoard">🚀 进入本周闯关</button>'+
+        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+      '</div>'+
+    '</div>';
+  bindPlan();
+}
+function bindPlan(){
+  $('newName').oninput=function(){state.newName=this.value;};
+  $('addMember').onclick=function(){
+    /* 直接取输入框当前值，避免依赖 oninput 回写导致读不到 */
+    const n=($('newName').value||state.newName||'').trim();
+    if(!n){notify('先写家人称呼吧～','gentle');SFX.play('gentle');return;}
+    state.members.push({id:Date.now()+''+Math.floor(Math.random()*99),name:n,grade:state.newGrade});
+    state.newName='';saveState();track('answer',{action:'addMember'});SFX.play('tap');showPlan();
+  };
+  document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=function(){state.newGrade=this.dataset.ng;SFX.play('tap');showPlan();});
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=function(){
+    const id=this.dataset.rm;state.members=state.members.filter(m=>m.id!==id);
+    state.assignments=state.assignments.filter(a=>a.memberId!==id);saveState();SFX.play('click');showPlan();
+  });
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=function(){state.tab=this.dataset.tab;SFX.play('tap');showPlan();});
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=function(){state.pick=this.dataset.pick;SFX.play('tap');showPlan();});
+  document.querySelectorAll('[data-task]').forEach(b=>b.onclick=function(){
+    if(!state.members.length){notify('先添加家人吧～','gentle');SFX.play('gentle');return;}
+    if(!state.pick)state.pick=state.members[0].id;
+    const name=this.dataset.task;
+    state.assignments.push({id:Date.now()+''+Math.floor(Math.random()*99),memberId:state.pick,grade:state.tab,taskId:name,confirmed:false,stars:[]});
+    saveState();track('answer',{action:'assign',task:name});track('feedback',{ok:true});
+    SFX.play('tap'); notify('认领成功！','ok'); showPlan();
+  });
+  document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=function(){
+    state.assignments.splice(Number(this.dataset.ra),1);saveState();SFX.play('click');showPlan();
+  });
+  $('goBoard').onclick=function(){
+    if(!state.assignments.length){notify('先认领至少一张任务卡吧～','gentle');SFX.play('gentle');return;}
+    SFX.play('click');
+    showBoard();
+  };
+}
+function findTask(grade,name){const t=CONFIG.grades[grade].tasks.find(t=>t.name===name);return t||{em:'✅',name:name};}
+function memberName(id){const m=state.members.find(m=>m.id===id);return m?m.name:'家人';}
+
+/* ===== ③ 闯关板：完成确认 + 感谢星 ===== */
+function showBoard(){
+  state.view='board';
+  const done=state.assignments.filter(a=>a.confirmed).length;
+  const total=state.assignments.length;
+  const cards=state.assignments.map((a,i)=>{
+    const t=findTask(a.grade,a.taskId);
+    const stars=a.stars.map(s=>'<div class="thanks">⭐ '+escapeHtml(s.from)+'：'+escapeHtml(s.msg||'谢谢你！')+'</div>').join('');
+    return '<div class="quest '+(a.confirmed?'done':'')+'">'+
+      '<div class="row"><span style="font-size:28px">'+t.em+'</span>'+
+        '<div style="flex:1;min-width:0"><b>'+escapeHtml(a.taskId)+'</b><div class="small">'+escapeHtml(memberName(a.memberId))+' · '+CONFIG.grades[a.grade].label+'</div></div>'+
+        '<span style="font-size:20px">'+(a.confirmed?'✅':'⏳')+'</span></div>'+
+      (t.safe?'<div class="safety">'+CONFIG.safetyNote+'</div>':'')+
+      '<div class="bar"><i style="width:'+(a.confirmed?100:0)+'%"></i></div>'+
+      '<div class="row">'+
+        (a.confirmed?'<span class="small">已完成并确认</span>':'<button class="btn" data-done="'+i+'">✓ 我完成了（请家长确认）</button>')+
+        '<button class="star" data-star="'+i+'" title="点亮感谢星">⭐'+(a.stars.length?' '+a.stars.length:'')+'</button>'+
+      '</div>'+stars+
+    '</div>';
+  }).join('');
+  view.html=
+    '<div class="card">'+
+      '<h2>🚀 本周闯关板</h2>'+
+      '<p aria-live="polite">已完成 <b>'+done+'</b> / '+total+' 项家务</p>'+
+      '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
+      '<p class="hint">任务要真的做完，由家长确认后才能点亮哦。</p>'+
+    '</div>'+cards+
+    '<div class="card"><div class="row">'+
+      '<button class="btn gold" id="report">🎉 周末家庭劳动周报</button>'+
+      '<button class="btn ghost" id="backPlan">← 重新分工</button>'+
+      '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+    '</div></div>';
+  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=function(){SFX.play('click');askConfirm(Number(this.dataset.done));});
+  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=function(){SFX.play('click');askStar(Number(this.dataset.star));});
+  $('report').onclick=showReport;
+  $('backPlan').onclick=function(){SFX.play('click');showPlan();};
+}
+function askConfirm(i){
+  const a=state.assignments[i];
+  $('modalBox').innerHTML=
+    '<h2>👨‍👩‍👧 请家长确认</h2>'+
+    '<p>「'+escapeHtml(a.taskId)+'」真的完成了吗？请家长看一眼，再点确认。</p>'+
+    '<div class="row"><button class="btn" id="ok">家长确认完成</button>'+
+    '<button class="btn ghost" id="no">还没完成</button></div>';
+  $('modal').classList.add('show');
+  $('ok').onclick=function(){
+    $('modal').classList.remove('show');
+    a.confirmed=true;saveState();
+    track('answer',{action:'confirm',task:a.taskId});
+    track('feedback',{ok:true});
+    SFX.play('correct'); buzz(HAP.ok);
+    celebrate('🎊');notify('任务点亮啦！真棒！','ok');
+    showBoard();
+  };
+  $('no').onclick=function(){SFX.play('gentle');$('modal').classList.remove('show');notify('没关系的，做完再来点亮～','gentle');};
+}
+function askStar(i){
+  const a=state.assignments[i];
+  const others=state.members.filter(m=>m.id!==a.memberId);
+  if(!others.length){notify('再添加一位家人，就可以送感谢星啦～','gentle');SFX.play('gentle');return;}
+  $('modalBox').innerHTML=
+    '<h2>⭐ 点亮一颗感谢星</h2>'+
+    '<p>给 '+escapeHtml(memberName(a.memberId))+' 的「'+escapeHtml(a.taskId)+'」送一颗感谢星</p>'+
+    '<p class="hint">谁送的</p>'+
+    '<div class="row">'+others.map((m,k)=>'<button class="chip'+(k===0?' on':'')+'" data-from="'+escapeHtml(m.id)+'">'+escapeHtml(m.name)+'</button>').join('')+'</div>'+
+    '<p class="hint" style="margin-top:10px">谢谢＋原因（选填）</p>'+
+    '<input id="starMsg" placeholder="例如：谢谢你洗碗，我才能早点休息" maxlength="60">'+
+    '<div class="row"><button class="btn" id="okStar">⭐ 点亮</button><button class="btn ghost" id="noStar">取消</button></div>';
+  $('modal').classList.add('show');
+  let from=others[0].id;
+  document.querySelectorAll('[data-from]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-from]').forEach(x=>x.classList.remove('on'));this.classList.add('on');from=this.dataset.from;SFX.play('tap');});
+  $('okStar').onclick=function(){
+    const msg=$('starMsg').value.trim();
+    a.stars.push({from:memberName(from),msg});saveState();
+    track('answer',{action:'star',task:a.taskId});track('feedback',{ok:true});
+    SFX.play('star'); buzz(HAP.star);
+    $('modal').classList.remove('show');celebrate('⭐');notify('感谢星亮起来啦！','ok');
+    showBoard();
+  };
+  $('noStar').onclick=function(){SFX.play('click');$('modal').classList.remove('show');};
+}
+function celebrate(icon){
+  const colors=['#ffcf5c','#5bd6a8','#ff7a9c','#7c8cff','#ff9f6b'];
+  for(let i=0;i<28;i++){
+    const d=document.createElement('div');d.className='confetti';
+    d.style.left=(Math.random()*100)+'vw';d.style.background=colors[i%colors.length];
+    d.style.animationDelay=(Math.random()*.4)+'s';d.textContent=i%5===0?icon:'';
+    d.style.fontSize='20px';document.body.appendChild(d);
+    setTimeout(()=>d.remove(),2800);
+  }
+}
+
+/* ===== ④ 周末劳动周报 + 导出 ===== */
+function wrapText(ctx,text,maxW){const lines=[];let cur='';for(const ch of text){if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch;}if(cur)lines.push(cur);return lines;}
+function buildReport(){
+  const c=document.createElement('canvas');c.width=640;const ctx=c.getContext('2d');ctx.font='16px sans-serif';
+  const done=state.assignments.filter(a=>a.confirmed).length,total=state.assignments.length;
+  const thanks=state.assignments.reduce((s,a)=>s+a.stars.length,0);
+  const lines=['🧹 本周家庭劳动周报','','完成家务：'+done+' / '+total+' 项','收到感谢星：'+thanks+' 颗',''];
+  state.assignments.forEach(a=>{
+    lines.push((a.confirmed?'✅ ':'⏳ ')+memberName(a.memberId)+' · '+a.taskId);
+    a.stars.forEach(s=>lines.push('    ⭐ '+s.from+'：'+(s.msg||'谢谢你！')));
+  });
+  lines.push('');lines.push('不设物质奖励，不排名 —— 全家一起庆祝 💚');
+  const rows=[];lines.forEach(l=>wrapText(ctx,l,560).forEach(x=>rows.push(x)));
+  c.height=200+rows.length*30+60;
+  const g=ctx.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#f1fff8');g.addColorStop(1,'#e6f8ef');
+  ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
+  ctx.textAlign='center';ctx.fillStyle='#1f8a66';ctx.font='bold 30px sans-serif';ctx.fillText('🎉 本周家庭劳动周报',320,66);
+  ctx.fillStyle='#8a8aa0';ctx.font='14px sans-serif';ctx.fillText(state.weekKey+' · 仅保存在本机',320,98);
+  ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#4a6b5c';
+  rows.forEach((l,i)=>ctx.fillText(l,40,145+i*30));
+  ctx.textAlign='center';ctx.fillStyle='#2fb98b';ctx.font='18px sans-serif';ctx.fillText('谢谢每一位认真做事的家人 💚',320,c.height-28);
+  return c.toDataURL('image/png');
+}
+function finish(){
+  track('end',{done:state.assignments.filter(a=>a.confirmed).length,total:state.assignments.length});
+  try{localStorage.setItem('eq_f4',JSON.stringify(window.__telemetry));}catch(e){}
+  console.log('[家务合作闯关] 埋点汇总',window.__telemetry);
+}
+function showReport(){
+  state.view='report';
+  const done=state.assignments.filter(a=>a.confirmed).length,total=state.assignments.length;
+  const thanks=state.assignments.reduce((s,a)=>s+a.stars.length,0);
+  const url=buildReport();finish();celebrate('🎊');
+  SFX.play('celebrate');
+  view.html=
+    '<div class="card center">'+
+      '<div style="font-size:50px" aria-hidden="true">🏅</div>'+
+      '<h2>全家一起庆祝！</h2>'+
+      '<p>本周你们合作完成了 <b>'+done+'</b> 项家务，互相送出了 <b>'+thanks+'</b> 颗感谢星。每一件小事都让家更好。</p>'+
+      '<div class="bar"><i style="width:'+(total?done/total*100:0)+'%"></i></div>'+
+      '<img class="album" id="reportImg" src="'+url+'" alt="本周家庭劳动周报">'+
+      '<div class="row" style="justify-content:center;margin-top:12px">'+
+        '<button class="btn" id="dl">⬇ 下载周报</button>'+
+        '<button class="btn ghost" id="again">🔄 开启新一周</button>'+
+        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
+      '</div>'+
+    '</div>';
+  $('dl').onclick=function(){SFX.play('draw');const a=document.createElement('a');a.href=url;a.download='本周家庭劳动周报.png';a.click();};
+  $('again').onclick=function(){
+    SFX.play('click');
+    state.assignments.forEach(a=>{a.confirmed=false;a.stars=[];});
+    state.weekKey=new Date().toLocaleDateString('zh-CN');saveState();showBoard();
+  };
+}
+
+showRules();
+</script>
+</body>
+</html>

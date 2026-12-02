@@ -163,6 +163,8 @@ const SFX = (function(){
     toggle(){ this.setEnabled(!enabled); return enabled; }
   };
 })();
+/* 挂载到 window，便于调试与自动化验证 */
+window.SFX = SFX;
 
 /* ============================================================
    偏好持久化（全局开关，跨 16 页共享）
@@ -175,6 +177,7 @@ const PREF = {
   },
   set(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
 };
+window.PREF = PREF;
 
 /* 音效总开关初始化 */
 SFX.setEnabled(PREF.get('eq_sound', true));
