@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>情绪魔法镜</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
+h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
+.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--surface);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
+.btn.plain{background:var(--surface-2);color:var(--ink-2);border:2px solid var(--paper-edge);box-shadow:none}
+.hint{font-size:15px;color:var(--ink-2)}
+.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-2);margin-bottom:10px}
+.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
+.mirror{position:relative;width:100%;aspect-ratio:4/3;background:#2A2622;border-radius:20px;overflow:hidden;margin:8px 0}
+.mirror video,.mirror .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mirror video{transform:scaleX(-1)}
+.mirror .ph{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#EDE3D2;background:radial-gradient(circle at 50% 35%,#4A423A,#221F1B);font-size:14px;text-align:center;padding:10px}
+.mirror .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.45);color:#FFF;font-size:12px;border-radius:999px;padding:3px 10px}
+.demo{display:flex;align-items:center;gap:12px;background:linear-gradient(170deg,#FFF6E8,#FDF0EE);border:2px dashed var(--brand-soft);border-radius:16px;padding:10px 12px}
+.demo svg{width:96px;height:96px;flex:none;background:#FFF7EA;border-radius:14px}
+.demo .info .name{font-size:22px;font-weight:800;color:var(--brand-deep)}
+.demo .info .cue{font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.check{min-height:54px;border-radius:12px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:14px;color:var(--ink-2);cursor:pointer}
+.check.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
+.fb{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6;margin-top:12px;background:var(--brand-tint);color:var(--ink-2);border-left:4px solid var(--brand)}
+.fb b{color:var(--brand-deep)}
+.mid{text-align:center}
+.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
+</style>
+</head>
+<body data-brand="a">
+<div class="wrap">
+<header>
+  <a class="back" href="../index.html">← 返回大厅</a>
+  <h1>情绪魔法镜</h1>
+  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
+</header>
+<div id="app"></div>
+</div>
+
+<script>
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'a6', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); stopCam(); });
+
+/* ===== 全部参数集中在此（本地模仿，不做情绪识别） ===== */
+const CONFIG = {
+  gameName: '情绪魔法镜',
+  gameId: 'a6',
+  rounds: [
+    { name:'开心', brow:'up', eye:'narrow', mouth:'bigsmile', cue:'眉毛抬一抬，嘴角往上，眼睛弯成月牙。' },
+    { name:'生气', brow:'down', eye:'open', mouth:'tight', cue:'眉头往下压，嘴唇抿紧，下巴微微抬起。' },
+    { name:'难过', brow:'inner-up', eye:'teary', mouth:'down', cue:'眉毛内侧往上，眼角下垂，嘴角往下。' },
+    { name:'害怕', brow:'up', eye:'wide', mouth:'open', cue:'眼睛睁大，眉毛抬高，嘴巴微微张开。' },
+    { name:'惊讶', brow:'up', eye:'wide', mouth:'round', cue:'眉毛高高抬起，嘴巴张成一个小圆。' },
+    { name:'害羞', brow:'up', eye:'down', mouth:'small', cue:'眼睛往下看，嘴角轻轻上扬，脸有点热。' },
+    { name:'疲惫', brow:'flat', eye:'half', mouth:'flat', cue:'眼皮往下垂，嘴角平平的，肩膀也放松。' },
+    { name:'骄傲', brow:'up', eye:'open', mouth:'smile', cue:'下巴微抬，眼睛有神，嘴角带着笑。' }
+  ]
+};
+
+/* ===== 表情 SVG ===== */
+function faceSVG(f){
+  const ink='#4A3B33', skin='#F6CEA8', lip='#C2584E';
+  let s='<circle cx="120" cy="122" r="78" fill="'+skin+'" stroke="'+ink+'" stroke-width="3"/>';
+  s+='<path d="M44 108 q4 -48 76 -46 q72 -2 76 46 q-20 -26 -76 -24 q-56 -2 -76 24 z" fill="#4A3728"/>';
+  if(f.brow==='up') s+='<path d="M76 86 q14 -9 30 -3 M134 83 q16 -6 30 3" stroke="'+ink+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  else if(f.brow==='down') s+='<path d="M76 78 L104 88 M136 88 L164 78" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>';
+  else if(f.brow==='inner-up') s+='<path d="M76 90 q14 -14 30 2 M134 92 q16 -16 30 -2" stroke="'+ink+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+  else s+='<path d="M76 86 h28 M136 86 h28" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
+  if(f.eye==='wide') s+='<circle cx="92" cy="112" r="15" fill="#FFF"/><circle cx="148" cy="112" r="15" fill="#FFF"/><circle cx="92" cy="112" r="7" fill="'+ink+'"/><circle cx="148" cy="112" r="7" fill="'+ink+'"/>';
+  else if(f.eye==='narrow') s+='<path d="M79 112 q13 -11 26 0 M135 112 q13 -11 26 0" stroke="'+ink+'" stroke-width="5" fill="none"/>';
+  else if(f.eye==='half') s+='<path d="M79 108 q13 10 26 0 M135 104 q13 9 26 0" stroke="'+ink+'" stroke-width="4" fill="none"/><circle cx="92" cy="114" r="3.5" fill="'+ink+'"/><circle cx="148" cy="112" r="3.5" fill="'+ink+'"/>';
+  else if(f.eye==='teary') s+='<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/><path d="M79 124 q13 6 26 0 M135 124 q13 6 26 0" stroke="#8FB6D9" stroke-width="4" fill="none"/>';
+  else if(f.eye==='down') s+='<path d="M80 114 q12 8 26 4 M136 118 q12 -6 26 -4" stroke="'+ink+'" stroke-width="4.5" fill="none"/>';
+  else s+='<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/><circle cx="90" cy="109" r="3" fill="#FFF"/><circle cx="146" cy="109" r="3" fill="#FFF"/>';
+  if(f.mouth==='bigsmile') s+='<path d="M92 148 q28 24 56 0 q-6 30 -28 30 q-22 0 -28 -30 z" fill="'+lip+'"/>';
+  else if(f.mouth==='smile') s+='<path d="M100 152 q20 16 40 0" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  else if(f.mouth==='flat') s+='<path d="M100 154 h40" stroke="'+lip+'" stroke-width="5" stroke-linecap="round"/>';
+  else if(f.mouth==='down') s+='<path d="M100 160 q20 -16 40 0" stroke="'+lip+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
+  else if(f.mouth==='small') s+='<ellipse cx="120" cy="156" rx="9" ry="11" fill="'+lip+'"/>';
+  else if(f.mouth==='round') s+='<circle cx="120" cy="158" r="14" fill="'+lip+'"/>';
+  else if(f.mouth==='tight') s+='<path d="M98 156 q22 -6 44 0" stroke="'+lip+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  else s+='<path d="M100 152 q20 16 40 0" stroke="'+lip+'" stroke-width="6" fill="none"/>';
+  return '<svg viewBox="0 0 240 240" role="img" aria-label="表情示范">'+s+'</svg>';
+}
+
+/* ===== 状态 ===== */
+const app=document.getElementById('app');
+let state={ phase:'rule', idx:0, stars:0, camOn:false, stream:null, checked:null };
+
+function stopCam(){
+  if(state.stream){ state.stream.getTracks().forEach(function(t){ t.stop(); }); state.stream=null; }
+}
+
+/* ===== 规则页 ===== */
+function showRule(){
+  state.phase='rule';
+  app.innerHTML='<div class="card">'+
+    '<p>镜子会给你一张<b>表情示范</b>。照着做一遍，自己判断像不像。</p>'+
+    '<p>可以打开摄像头当镜子，也可以不开，对着屏幕或家人做。</p>'+
+    '<p class="hint">这里<b>不识别、不拍照、不上传</b>。摄像头画面只在你眼前显示，关掉页面就停止。</p>'+
+    '<div class="parent">家长引导语：重点是让孩子体验“脸怎么动”，不评价像不像、好不好看。</div>'+
+    '</div>'+
+    '<div class="card"><button class="btn" id="startBtn">不用摄像头，直接玩</button>'+
+    '<button class="btn ghost" id="camStart">打开镜子（需要摄像头）</button></div>';
+  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(false); };
+  document.getElementById('camStart').onclick=function(){ startGame(true); };
+}
+
+async function startGame(withCam){
+  state.phase='game'; state.idx=0; state.stars=0; state.camOn=false;
+  if(withCam){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+      state.stream=stream; state.camOn=true;
+    }catch(e){
+      toast('没有打开摄像头，先用示范图练习','gentle');
+      state.camOn=false;
+    }
+  }
+  track('start',{camera:state.camOn,rounds:CONFIG.rounds.length});
+  renderRound();
+}
+
+/* ===== 单轮 ===== */
+function renderRound(){
+  const r=CONFIG.rounds[state.idx];
+  state.checked=null;
+  const pct=Math.round(state.idx/CONFIG.rounds.length*100);
+  app.innerHTML='<div class="card">'+
+    '<div class="topline"><span>第 '+(state.idx+1)+' / '+CONFIG.rounds.length+' 个表情</span>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+state.stars+' 颗星</span></div>'+
+    '<div class="mirror" id="mirror">'+
+      (state.camOn? '<video id="vid" autoplay playsinline muted></video>':'<div class="ph"><div style="font-size:26px">'+ART.icon('star',{color:'#EDE3D2'})+'</div><div>这里是镜子的位置<br>对着屏幕，或请家人当你的镜子</div></div>')+
+      '<div class="badge">不拍照 · 不识别 · 不上传</div>'+
+    '</div>'+
+    '<div class="demo">'+faceSVG(r)+'<div class="info"><div class="name">'+r.name+'</div><div class="cue">'+r.cue+'</div></div></div>'+
+    '<div class="hint" style="text-align:center;margin-top:10px">照着做一次，再照照镜子。像不像？</div>'+
+    '<div class="checks" id="checks">'+
+      '<button class="check" data-v="like">做到啦</button>'+
+      '<button class="check" data-v="half">有点像</button>'+
+      '<button class="check" data-v="again">再试一次</button>'+
+    '</div>'+
+    '<div id="fbSlot"></div>'+
+    '</div>';
+  if(state.camOn){
+    const v=document.getElementById('vid');
+    if(v) v.srcObject=state.stream;
+  }
+  app.querySelectorAll('.check').forEach(function(b){
+    b.onclick=function(){ check(b.dataset.v); };
+  });
+}
+
+function check(v){
+  if(v==='again'){ SFX.play('tap'); toast('没关系，再来一次，慢慢做','gentle'); return; }
+  if(state.checked) return;
+  state.checked=v;
+  const stars=v==='like'?2:1;
+  state.stars+=stars;
+  track('answer',{round:state.idx+1,value:v});
+  track('feedback',{round:state.idx+1,value:v,stars:stars});
+  SFX.play('correct'); buzz(HAP.ok);
+  const last=state.idx===CONFIG.rounds.length-1;
+  document.getElementById('fbSlot').innerHTML='<div class="fb view-enter">'+
+    '<div style="font-size:20px;letter-spacing:2px;color:var(--brand)">'+(stars===2?'★★':'★')+'</div>'+
+    '<b>'+(v==='like'?'这个表情你抓住了。':'已经很像了，再调一点点就更准。')+'</b>'+
+    '<div style="margin-top:4px">'+CONFIG.rounds[state.idx].cue+'</div></div>'+
+    '<div class="fb" style="border-left-color:var(--brand-soft)">没有“标准表情”。同一份心情，每个人的脸都不太一样。</div>'+
+    '<button class="btn" id="nextBtn">'+(last?'看看我的表情记录':'下一个表情')+'</button>';
+  document.getElementById('nextBtn').onclick=function(){
+    SFX.play('click');
+    state.idx++;
+    if(state.idx>=CONFIG.rounds.length) endGame(); else renderRound();
+  };
+}
+
+/* ===== 结算 ===== */
+function endGame(){
+  state.phase='end';
+  stopCam(); state.camOn=false;
+  track('end',{rounds:CONFIG.rounds.length,stars:state.stars});
+  localStorage.setItem('eq_a6', JSON.stringify(window.__telemetry));
+  console.log('[情绪魔法镜] 埋点汇总',window.__telemetry);
+  SFX.play('celebrate');
+  app.innerHTML='<div class="card mid view-enter">'+
+    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">表情练习完成</h2>'+
+    '<p class="hint">你做了 '+CONFIG.rounds.length+' 个表情，得到 '+state.stars+' 颗星。</p>'+
+    '<div class="big">'+state.stars+'</div>'+
+    '<p class="hint">表情是给别人看的信号，也是给自己看的信号。做表情的时候，心情也会跟着变一点点。</p>'+
+    '<button class="btn" id="againBtn">再练一次</button>'+
+    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+    '</div>';
+  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(false); };
+}
+
+/* ===== 静音开关 ===== */
+(function(){
+  var slot=document.getElementById('soundSlot');
+  if(!slot) return;
+  slot.innerHTML=soundToggleHTML();
+  bindSoundToggle(slot);
+})();
+
+showRule();
+</script>
+</body>
+</html>
