@@ -41,12 +41,23 @@ textarea{min-height:88px;resize:vertical}
 .treaty .t{font-size:17px;font-weight:800;color:#e07a3c;margin-bottom:8px}
 .treaty .li{font-size:15px;margin:6px 0;color:#5a5a6a}
 .small{font-size:14px;color:#999}
+/* ===== 插画尺寸（母版 .art-* 默认 1em，这里按场景放大） ===== */
+.back-ico{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:5px;vertical-align:-3px}
+.back-ico .art-icon{width:16px;height:16px}
+.chip .art-icon{width:19px;height:19px;vertical-align:-5px;margin-right:5px}
+h2 .art-icon{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+.dot .art-icon{width:24px;height:24px}
+.opt .art-icon{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+.treaty .li .art-icon{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.result-ico{display:flex;justify-content:center;margin-bottom:8px}
+.result-ico .art-icon{width:64px;height:64px}
+.btn .art-icon{width:18px;height:18px;vertical-align:-4px;margin-right:5px}
 </style>
 </head>
 <body data-brand="e">
 <div class="app">
   <div class="top">
-    <a class="back" href="../index.html">← 返回大厅</a>
+    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
     <span class="title">和平桌五步棋</span>
   </div>
   <div id="screen"></div>
@@ -60,7 +71,7 @@ const CONFIG = {
   parentGuide: '家长引导语：冲突没有输赢，我们一起练习把心里的想法好好说出来。',
   situations: [
     {
-      icon:'🎒', label:'同学之间', title:'同学借走了你的橡皮，一直没还',
+      icon:'\uD83C\uDF92', art:'backpack', label:'同学之间', title:'同学借走了你的橡皮，一直没还',
       mood:['有点生气','有点委屈','有点着急','还能平静'],
       myFeel:[
         {t:'你借了我的橡皮好久没还，我有点着急。',good:true},
@@ -80,7 +91,7 @@ const CONFIG = {
       planHint:'可以写：我们一起……'
     },
     {
-      icon:'📚', label:'手足之间', title:'弟弟抢了你的漫画书',
+      icon:'\uD83D\uDCDA', art:'books', label:'手足之间', title:'弟弟抢了你的漫画书',
       mood:['有点生气','有点委屈','有点着急','还能平静'],
       myFeel:[
         {t:'弟弟，漫画书我正在看，你直接抢走我会难过。',good:true},
@@ -100,7 +111,7 @@ const CONFIG = {
       planHint:'可以写：我们轮流……'
     },
     {
-      icon:'📺', label:'与长辈', title:'妈妈让你关掉动画片，你还没看完',
+      icon:'\uD83D\uDCFA', art:'movie', label:'与长辈', title:'妈妈让你关掉动画片，你还没看完',
       mood:['有点生气','有点委屈','有点着急','还能平静'],
       myFeel:[
         {t:'妈妈，我还想看完这一集，被中断我有点失落。',good:true},
@@ -121,16 +132,16 @@ const CONFIG = {
     }
   ],
   steps:[
-    {name:'冷静',icon:'🧘',desc:'先吸一口气，选一个此刻的情绪词'},
-    {name:'说我的感受',icon:'💬',desc:'选一句把自己的感受说清楚的话'},
-    {name:'听对方',icon:'👂',desc:'猜猜对方可能有什么感受'},
-    {name:'一起想办法',icon:'🤝',desc:'写出一个双方都同意的办法'},
-    {name:'和好行动',icon:'💛',desc:'选一个具体的和好动作'}
+    {name:'冷静',icon:'🧘',art:'cool_down',desc:'先吸一口气，选一个此刻的情绪词'},
+    {name:'说我的感受',icon:'💬',art:'talk',desc:'选一句把自己的感受说清楚的话'},
+    {name:'听对方',icon:'👂',art:'ear',desc:'猜猜对方可能有什么感受'},
+    {name:'一起想办法',icon:'🤝',art:'think',desc:'写出一个双方都同意的办法'},
+    {name:'和好行动',icon:'💛',art:'heart',desc:'选一个具体的和好动作'}
   ],
   peaceActions:[
-    {t:'🤝 和对方握握手',good:true},
-    {t:'🎮 邀请对方一起玩',good:true},
-    {t:'💌 写一张和好小卡片',good:true}
+    {t:'\uD83E\uDD1D 和对方握握手',art:'handshake',label:'和对方握握手',good:true},
+    {t:'\uD83C\uDFAE 邀请对方一起玩',art:'play_together',label:'邀请对方一起玩',good:true},
+    {t:'\uD83D\uDC8C 写一张和好小卡片',art:'peace_note',label:'写一张和好小卡片',good:true}
   ]
 };
 
@@ -141,6 +152,7 @@ function track(type, extra){ window.__telemetry.events.push(Object.assign({type,
 let state = {};
 const $ = (id) => document.getElementById(id);
 const screenEl = $('screen');
+(function(){ const b=$('backIco'); if(b) b.innerHTML=ART.symbol('back',{color:'currentColor'}); })();
 
 /* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
 const view = { set html(v){ screenEl.innerHTML = '<div class="view-enter">'+v+'</div>'; } };
@@ -167,10 +179,10 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 function showRules(){
   state = {grade:'basic', sit:0, useReal:false, realTitle:'', step:0, answers:[], stack:[]};
   const chips = CONFIG.situations.map((s,i)=>
-    '<button class="chip'+(i===0?' on':'')+'" data-sit="'+i+'">'+s.icon+' '+s.label+'</button>').join('');
+    '<button class="chip'+(i===0?' on':'')+'" data-sit="'+i+'">'+ART.icon(s.art)+s.label+'</button>').join('');
   view.html =
     '<div class="card">'+
-      '<h2>🧘 和平桌五步棋</h2>'+
+      '<h2>'+ART.icon('cool_down')+'和平桌五步棋</h2>'+
       '<p>遇到冲突时，我们一起走完五步棋：冷静 → 说感受 → 听对方 → 想办法 → 和好行动。每一步都可以回到上一步，重新开始不扣分。</p>'+
       '<p class="hint">'+CONFIG.parentGuide+'</p>'+
       '<p class="small">这里只是练习，不必对应真实发生的事；想聊真实小事也可以，但不会被记录或评价。</p>'+
@@ -218,10 +230,10 @@ function renderBoard(){
   CONFIG.steps.forEach((s,i)=>{
     const cls = i===state.step ? 'current' : (i<state.step ? 'done' : '');
     html += '<div class="node '+cls+'">'+(i<CONFIG.steps.length-1?'<div class="line"></div>':'')+
-      '<div class="dot">'+(i<state.step?'✓':s.icon)+'</div><div class="lab">'+s.name+'</div></div>';
+      '<div class="dot">'+(i<state.step?'✓':ART.icon(s.art))+'</div><div class="lab">'+s.name+'</div></div>';
   });
   html += '</div>';
-  html += '<div class="piece" aria-hidden="true" style="transform:translateX('+(state.step*20)+'px)">♟️</div>';
+  html += '<div class="piece" aria-hidden="true" style="transform:translateX('+(state.step*20)+'px)">'+ART.icon('flag')+'</div>';
   return html;
 }
 function renderGame(){
@@ -231,31 +243,31 @@ function renderGame(){
   let onPick = null;
 
   if(state.step===0){
-    body = '<h2>① '+step.icon+' '+step.name+'</h2><p>'+sit.title+'</p><p class="hint">'+step.desc+'</p>'+
+    body = '<h2>① '+ART.icon(step.art)+' '+step.name+'</h2><p>'+sit.title+'</p><p class="hint">'+step.desc+'</p>'+
       sit.mood.map(m=>'<button class="opt" data-v="'+m+'">'+m+'</button>').join('');
     onPick = (v)=>({v, good:true});
   }else if(state.step===1){
-    body = '<h2>② '+step.icon+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
+    body = '<h2>② '+ART.icon(step.art)+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
       sit.myFeel.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('');
     onPick = (v)=>{ const o=sit.myFeel[Number(v)]; return {v:o.t, good:o.good}; };
   }else if(state.step===2){
-    body = '<h2>③ '+step.icon+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
+    body = '<h2>③ '+ART.icon(step.art)+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
       sit.theirFeel.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('');
     onPick = (v)=>{ const o=sit.theirFeel[Number(v)]; return {v:o.t, good:o.good}; };
   }else if(state.step===3){
     if(state.grade==='basic'){
-      body = '<h2>④ '+step.icon+' '+step.name+'</h2><p class="hint">选一个双方都同意的办法</p>'+
+      body = '<h2>④ '+ART.icon(step.art)+' '+step.name+'</h2><p class="hint">选一个双方都同意的办法</p>'+
         sit.plans.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('');
       onPick = (v)=>{ const o=sit.plans[Number(v)]; return {v:o.t, good:o.good}; };
     }else{
-      body = '<h2>④ '+step.icon+' '+step.name+'</h2><p class="hint">'+step.desc+'（'+sit.planHint+'）</p>'+
+      body = '<h2>④ '+ART.icon(step.art)+' '+step.name+'</h2><p class="hint">'+step.desc+'（'+sit.planHint+'）</p>'+
         '<textarea id="planInput" placeholder="写下你想到的办法……"></textarea>'+
         '<button class="btn" id="planBtn">提交办法</button>';
     }
   }else{
-    body = '<h2>⑤ '+step.icon+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
-      CONFIG.peaceActions.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o.t+'</button>').join('');
-    onPick = (v)=>{ const o=CONFIG.peaceActions[Number(v)]; return {v:o.t, good:o.good}; };
+    body = '<h2>⑤ '+ART.icon(step.art)+' '+step.name+'</h2><p class="hint">'+step.desc+'</p>'+
+      CONFIG.peaceActions.map((o,i)=>'<button class="opt" data-i="'+i+'">'+ART.icon(o.art)+o.label+'</button>').join('');
+    onPick = (v)=>{ const o=CONFIG.peaceActions[Number(v)]; return {v:o.label, good:o.good}; };
   }
 
   view.html =
@@ -305,18 +317,18 @@ function submit(res){
 function showResult(){
   const sit = currentSituation();
   const labels = ['我的情绪','我的感受','对方的感受','共同办法','和好行动'];
-  const items = state.answers.map((a,i)=>'<div class="li">'+CONFIG.steps[i].icon+' '+labels[i]+'：'+a+'</div>').join('');
+  const items = state.answers.map((a,i)=>'<div class="li">'+ART.icon(CONFIG.steps[i].art)+labels[i]+'：'+a+'</div>').join('');
   view.html =
     '<div class="card center">'+
-      '<div style="font-size:46px">🏆</div>'+
+      '<div class="result-ico">'+ART.icon('trophy')+'</div>'+
       '<h2>五步棋走完啦！</h2>'+
       '<p>你认真地听见了自己，也听见了对方，这就是很棒的一步。</p>'+
       '<div class="treaty" style="margin-top:12px">'+
-        '<div class="t">📜 和平条约（'+sit.title+'）</div>'+items+
+        '<div class="t">'+ART.icon('peace_note')+'和平条约（'+sit.title+'）</div>'+items+
         '<div class="li" style="margin-top:10px;color:#e07a3c">—— 由你亲手拟定，记得好好保存 ——</div>'+
       '</div>'+
       '<div class="row" style="justify-content:center;margin-top:16px">'+
-        '<button class="btn" id="again">🔄 再玩一次</button>'+
+        '<button class="btn" id="again">'+ART.icon('refresh')+'再玩一次</button>'+
         '<a class="btn ghost" href="../index.html">返回大厅</a>'+
       '</div>'+
     '</div>';

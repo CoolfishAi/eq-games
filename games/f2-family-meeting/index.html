@@ -27,7 +27,8 @@ textarea{min-height:80px;resize:vertical}
 .small{font-size:14px;color:#999}
 .center{text-align:center}
 .phasehead{display:flex;align-items:center;gap:12px}
-.phaseicon{font-size:38px}
+.phaseicon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.phaseicon .art-icon{width:42px;height:42px}
 .clock{margin-left:auto;font-size:26px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
 .clock.over{color:var(--brand)}
 .prompt{background:#f5f7ff;border-left:4px solid var(--brand);border-radius:12px;padding:12px;margin:10px 0;font-size:15px}
@@ -43,6 +44,22 @@ textarea{min-height:80px;resize:vertical}
 .modal .box{background:var(--surface);border-radius:22px;padding:22px;max-width:420px;width:100%}
 img.album{width:100%;border-radius:14px;border:2px solid #dbe1ff}
 .notice{background:#fff6e8;border-radius:14px;padding:12px;font-size:14px;color:#a86b2e;margin-top:10px}
+/* —— 插画排版：行内图标 / 场景主视觉 —— */
+/* 母版 .art 是 display:block，图标在文字流里需要显式改回 inline */
+.art.art-icon{display:inline-block;vertical-align:-.18em}
+.art-in{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.2em;margin-right:.34em}
+.art-in.end{margin-right:0;margin-left:.34em}
+.art-in .art-icon{width:1.3em;height:1.3em}
+.btn .art-in{margin-right:.42em}
+h2 .art-in .art-icon{width:1.4em;height:1.4em}
+.chip .art-icon{width:1.45em;height:1.45em;margin-right:.4em;flex:none}
+.item .art-icon{width:1.25em;height:1.25em;margin-right:.32em;vertical-align:-.2em}
+.host-role{display:inline-flex;align-items:flex-end;vertical-align:-.45em;margin-right:.36em}
+.host-role .art-person{width:28px;height:37px}
+.hero-art{margin:2px 0 10px}
+.hero-art .art-scene{width:100%;max-width:230px;height:auto}
+.end-art{display:flex;justify-content:center;margin:2px 0 6px}
+.end-art .art-scene{width:100%;max-width:190px;height:auto}
 </style>
 <style id="eq-tokens">
 /* ============================================================
@@ -321,7 +338,7 @@ header h1,.topbar h1,.top h1{
 <body data-brand="f">
 <div class="app">
   <div class="top">
-    <a class="back" href="../index.html">← 返回大厅</a>
+    <a class="back" href="../index.html"><span class="art-in" id="backIco"></span>返回大厅</a>
     <span class="title">家庭会议小主持人</span>
   </div>
   <div id="screen"></div>
@@ -578,6 +595,7 @@ const ART = (function(){
     stretch:[['circle',{cx:24,cy:12,r:5}],['path',{d:'M24 18 v10 M24 22 l-12 -6 M24 22 l12 -6 M24 28 l-8 10 M24 28 l8 10'}]],
     /* —— e1 和好用 —— */
     peace_note:[['path',{d:'M13 8 h22 v32 h-22 z'}],['path',{d:'M17 16 h14 M17 23 h14 M17 30 h9'}],['path',{d:'M31 34 l5 5'}]],
+    ear:[['path',{d:'M24 40 q-14 -8 -14 -20 a14 14 0 0 1 28 0 q0 12 -14 20 z'}],['path',{d:'M24 26 a6 6 0 0 0 -6 6 a6 6 0 0 0 6 6'}]],
     /* —— 大厅缩略图专用 —— */
     emotion_cards:[['rect',{x:7,y:12,width:16,height:24,rx:3}],['rect',{x:25,y:12,width:16,height:24,rx:3}],['path',{d:'M12 22 q3 -4 6 0 M15 22 q-3 -4 -6 0'}]],
     speech_bubbles:[['path',{d:'M8 10 h20 q3 0 3 3 v11 q0 3 -3 3 h-12 l-6 5 v-5 h-2 q-3 0 -3 -3 v-11 q0 -3 3 -3 z'}],['path',{d:'M26 22 h12 q3 0 3 3 v9 q0 3 -3 3 h-2 v4 l-5 -4 h-5 q-3 0 -3 -3 v-6'}]],
@@ -599,7 +617,12 @@ const ART = (function(){
     medal:[['circle',{cx:12,cy:14,r:6}],['path',{d:'M9 19 l-2 5 M15 19 l2 5'}],['path',{d:'M12 11 l1 2 2 .3 -1.5 1.4 .4 2.3 -1.9 -1.1 -1.9 1.1 .4 -2.3 L9 13.3 l2 -.3 z'}]],
     firework:[['path',{d:'M12 3 v5 M12 16 v5 M3 12 h5 M16 12 h5 M5.6 5.6 l3.5 3.5 M14.9 14.9 l3.5 3.5 M18.4 5.6 l-3.5 3.5 M9.1 14.9 l-3.5 3.5'}],['circle',{cx:12,cy:12,r:3}]],
     flag:[['path',{d:'M6 4 v17'}],['path',{d:'M6 5 h12 l-3 4 3 4 h-12 z'}]],
-    rocket:[['path',{d:'M12 3 q4 4 4 9 v5 h-8 v-5 q0 -5 4 -9 z'}],['circle',{cx:12,cy:10,r:2}],['path',{d:'M8 17 l-2 4 M16 17 l2 4'}]]
+    rocket:[['path',{d:'M12 3 q4 4 4 9 v5 h-8 v-5 q0 -5 4 -9 z'}],['circle',{cx:12,cy:10,r:2}],['path',{d:'M8 17 l-2 4 M16 17 l2 4'}]],
+    /* —— 新增 15 款大厅缩略图专用 —— */
+    thermometer:[['rect',{x:20,y:8,width:8,height:24,rx:4}],['circle',{cx:24,cy:34,r:7}],['path',{d:'M24 18 v16'}],['path',{d:'M10 12 h5 M10 18 h5 M10 24 h5'}]],
+    tower:[['path',{d:'M11 35 h26'}],['rect',{x:14,y:28,width:20,height:7,rx:1.5}],['rect',{x:17,y:22,width:14,height:6,rx:1.5}],['rect',{x:20,y:16,width:8,height:6,rx:1.5}],['path',{d:'M20 16 l4 -5 l4 5'}]],
+    mirror_face:[['ellipse',{cx:24,cy:20,rx:11,ry:13}],['path',{d:'M18 17 q3 -3 6 0 M30 17 q-3 -3 -6 0'}],['path',{d:'M19 25 q5 4 10 0'}],['path',{d:'M18 34 l-4 9 M30 34 l4 9'}]],
+    emotion_words:[['path',{d:'M8 12 h26 q4 0 4 4 v14 q0 4 -4 4 h-12 l-7 6 v-6 h-7 q-4 0 -4 -4 v-14 q0 -4 4 -4 z'}],['path',{d:'M20 20 l2 4 4.2 .6 -3 2.9 .7 4.2 -3.9 -2.1 -3.9 2.1 .7 -4.2 -3 -2.9 4.2 -.6 z'}]]
   };
 
   function icon(name, opt){
@@ -608,18 +631,43 @@ const ART = (function(){
     const def = ICONS[name];
     if(!def) return svg(48, 48, '<circle cx="24" cy="24" r="12" fill="'+P.cloth+'" stroke="'+dark(P.cloth)+'" stroke-width="2.6"/>',
       'class="art art-icon" aria-hidden="true" focusable="false"');
+
+    /* 24² 设计的符号类 key：自动用 24² viewBox 渲染并居中放大，
+       否则会在 48² 画布里缩在左上角 */
+    if(SYMBOL_KEYS.has(name)){
+      const body = renderBody(def, opt, P, true);
+      /* 24² 坐标 → 48² 画布：放大 2 倍并居中（translate(0,0) scale(2)） */
+      return svg(48, 48, '<g transform="scale(2)">' + body + '</g>',
+        'class="art art-icon" aria-hidden="true" focusable="false"');
+    }
+
+    const body = renderBody(def, opt, P, false);
+    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+  }
+
+  /* 24² 符号类 key 清单（这些图形是按 24×24 坐标设计的） */
+  const SYMBOL_KEYS = new Set([
+    'back','check','clock','star','lock','heart','undo','plus','close','bulb','hand',
+    'play','refresh','eye','question','arrow_left','arrow_right','volume_on','volume_off',
+    'rocket','firework','medal','trophy','download','flag'
+  ]);
+
+  /* 渲染 ICONS 定义的图形体 */
+  function renderBody(def, opt, P, mono){
     const fill = opt.fill || P.cloth;
     const stroke = opt.stroke || dark(P.cloth);
     const accent = opt.accent || P.accent;
     let body = '';
     def.forEach(([tag, attrs], i)=>{
       const isMain = i === 0;
-      const isAcc = i === def.length - 1 && def.length > 2 && tag !== 'path' ? false : (i === def.length-1 && def.length>2);
+      const isAcc = i === def.length - 1 && def.length > 2;
       const a = Object.assign({}, attrs);
       let st = 'none';
       let sw = 2;
       let sc = stroke;
-      if(isMain){ st = fill; sw = 2.6; }
+      if(mono){
+        st = 'none'; sw = 2.2; sc = opt.color || 'currentColor';
+      } else if(isMain){ st = fill; sw = 2.6; }
       else if(isAcc){ st = accent; sw = 2; sc = dark(accent); }
       else { sc = P.ink; }
       const attrStr = Object.keys(a).map(k=>k+'="'+a[k]+'"').join(' ');
@@ -628,7 +676,7 @@ const ART = (function(){
         : ' fill="'+st+'" stroke="'+sc+'" stroke-width="'+sw+'"';
       body += '<' + tag + ' ' + attrStr + style + '/>';
     });
-    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+    return body;
   }
 
   function symbol(name, opt){
@@ -899,7 +947,22 @@ const ART = (function(){
     e1:{icon:'peace_note',    tint:'#FBEDF2', main:'#C77B9C'},
     f1:{icon:'heart',         tint:'#FDF0EE', main:'#E4736F'},
     f2:{icon:'agenda',        tint:'#EEF0FC', main:'#9C5476'},
-    f4:{icon:'chores_broom',  tint:'#E9F6F0', main:'#9C5476'}
+    f4:{icon:'chores_broom',  tint:'#E9F6F0', main:'#9C5476'},
+    a2:{icon:'emotion_words', tint:'#FBE9E7', main:'#E4736F'},
+    a4:{icon:'hand',          tint:'#FBEDE4', main:'#E2A93B'},
+    a5:{icon:'think',         tint:'#FBEDF2', main:'#C77B9C'},
+    a6:{icon:'mirror_face',   tint:'#FDF0EE', main:'#E4736F'},
+    b3:{icon:'movie',         tint:'#FBF3DC', main:'#E2A93B'},
+    b4:{icon:'palette',       tint:'#F0EDFB', main:'#9C5476'},
+    b5:{icon:'microphone',    tint:'#E9F6F3', main:'#3E9C8C'},
+    c2:{icon:'magnifier',     tint:'#E7F4F7', main:'#3E9C8C'},
+    c5:{icon:'books',         tint:'#EEF0FC', main:'#6E8CD6'},
+    c6:{icon:'hug',           tint:'#FDF0EE', main:'#E4736F'},
+    d5:{icon:'thermometer',   tint:'#EAF3EC', main:'#6E8CD6'},
+    e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
+    e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
+    e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};
@@ -1212,19 +1275,22 @@ const CONFIG = {
     short:{label:'3 环节 · 短版', phases:['thanks','topic','fun']},
     full:{label:'5 环节 · 完整版', phases:['thanks','topic','brain','vote','fun']}
   },
+  /* icon 字段保留原有取值（转义写法，避免源文件混入 emoji 字面量）；
+     界面渲染统一改用 art 字段对应的 ART 插画 */
   phases:{
-    thanks:{name:'感谢轮',icon:'💐',secs:180,prompt:'主持人邀请每人说一件感谢的事，把它记下来。',stuck:'卡壳引导：“我想先听你说，我来记。”也可以自己先说一句做示范。'},
-    topic:{name:'本周议题',icon:'📋',secs:180,prompt:'从议题卡里选一张，或自己写一件本周想商量的事。',stuck:'卡壳引导：“我们这周想一起解决哪件小事？”先选一张卡也可以。'},
-    brain:{name:'办法脑暴',icon:'💡',secs:240,prompt:'每人提一个办法，主持人先全部记下，不评价好不好。',stuck:'卡壳引导：“哪怕是很奇怪的办法也可以说，我们先收集起来。”'},
-    vote:{name:'大家表决',icon:'✋',secs:180,prompt:'轮流点选大家同意的办法，可以选不止一个。',stuck:'卡壳引导：“你觉得哪个办法大家都愿意试试？”没有正确答案。'},
-    fun:{name:'娱乐决定',icon:'🎮',secs:120,prompt:'投票决定周末一起做的一项活动。',stuck:'卡壳引导：“周末最想和家人一起做什么？投票最多的就定下来。”'}
+    thanks:{name:'感谢轮',icon:'\uD83D\uDC90',art:'flowers',secs:180,prompt:'主持人邀请每人说一件感谢的事，把它记下来。',stuck:'卡壳引导：“我想先听你说，我来记。”也可以自己先说一句做示范。'},
+    topic:{name:'本周议题',icon:'\uD83D\uDCCB',art:'agenda',secs:180,prompt:'从议题卡里选一张，或自己写一件本周想商量的事。',stuck:'卡壳引导：“我们这周想一起解决哪件小事？”先选一张卡也可以。'},
+    brain:{name:'办法脑暴',icon:'\uD83D\uDCA1',art:'bulb',secs:240,prompt:'每人提一个办法，主持人先全部记下，不评价好不好。',stuck:'卡壳引导：“哪怕是很奇怪的办法也可以说，我们先收集起来。”'},
+    vote:{name:'大家表决',icon:'\u270B',art:'hand',secs:180,prompt:'轮流点选大家同意的办法，可以选不止一个。',stuck:'卡壳引导：“你觉得哪个办法大家都愿意试试？”没有正确答案。'},
+    fun:{name:'娱乐决定',icon:'\uD83C\uDFAE',art:'fun',secs:120,prompt:'投票决定周末一起做的一项活动。',stuck:'卡壳引导：“周末最想和家人一起做什么？投票最多的就定下来。”'}
   },
   topicCards:{
     low:['周末去哪里玩','今晚一起读哪本书','谁来帮助整理玩具','晚饭想吃些什么'],
     mid:['零花钱怎么安排','屏幕时间怎么定','周末安排怎么商量','家里的宠物谁照顾'],
     high:['零花钱与储蓄计划','屏幕时间约定','周末家庭活动安排','家务分工怎么调整']
   },
-  funOptions:['🎬 一起看一部电影','🌳 去公园散步','🍳 一起做顿饭','🎲 玩桌游','📚 家庭读书会'],
+  funOptions:['一起看一部电影','去公园散步','一起做顿饭','玩桌游','家庭读书会'],
+  funIcons:['movie','park','cook2','boardgame','reading'],
   blameWords:['总是','从来','就是懒','不听话','讨厌','骂','都怪','每天都','你什么都不']
 };
 
@@ -1272,8 +1338,9 @@ function showRules(){
   state={mode:'full',grade:'mid',host:'',phaseIdx:0,data:{thanks:[],topic:'',ideas:[],votes:[],fun:''},left:0,running:false};
   view.html=
     '<div class="card">'+
-      '<h2>🙋 家庭会议小主持人</h2>'+
-      '<p>今天由你当主持人，按流程引导全家开一个 15 分钟的小会议：感谢 → 议题 → 想办法 → 表决 → 娱乐决定。每个环节都有倒计时和提示词。</p>'+
+      '<div class="hero-art" aria-hidden="true">'+ART.scene('meeting',{label:'家庭会议'})+'</div>'+
+      '<h2><span class="host-role">'+ART.role('adult_a',{label:'小主持人'})+'</span>家庭会议小主持人</h2>'+
+      '<p>今天由你当主持人，按流程引导全家开一个 15 分钟的小会议：感谢 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 议题 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 想办法 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 表决 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 娱乐决定。每个环节都有倒计时和提示词。</p>'+
       '<p class="hint">'+CONFIG.parentGuide+'</p>'+
       '<p class="small">'+CONFIG.rotationTip+' 会议记录只保存在这台设备上。</p>'+
     '</div>'+
@@ -1285,7 +1352,7 @@ function showRules(){
       '<p class="hint" style="margin-top:12px">议题卡学段</p>'+
       '<div class="row"><button class="chip" data-grade="low">低年级</button><button class="chip on" data-grade="mid">中年级</button><button class="chip" data-grade="high">高年级</button></div>'+
     '</div>'+
-    '<div class="card center"><button class="btn" id="start">▶ 开始主持会议</button></div>';
+    '<div class="card center"><button class="btn" id="start"><span class="art-in">'+ART.icon('play')+'</span>开始主持会议</button></div>';
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('on'));this.classList.add('on');state.mode=this.dataset.mode;SFX.play('tap');});
   document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=function(){document.querySelectorAll('[data-grade]').forEach(x=>x.classList.remove('on'));this.classList.add('on');state.grade=this.dataset.grade;SFX.play('tap');});
   $('start').onclick=function(){
@@ -1320,8 +1387,8 @@ function renderPhase(){
       '<div class="row">'+CONFIG.topicCards[state.grade].map(t=>'<button class="chip" data-topic="'+t+'">'+t+'</button>').join('')+'</div>'+
       '<input id="in" placeholder="也可以自己写一个本周议题" maxlength="60" style="margin-top:12px">'+
       '<div id="neutralBox"></div>'+
-      '<button class="btn" id="setTopic">✓ 确定议题</button>'+
-      (state.data.topic?'<p style="margin-top:10px">📌 本周议题：<b>'+escapeHtml(state.data.topic)+'</b></p>':'');
+      '<button class="btn" id="setTopic"><span class="art-in">'+ART.icon('check')+'</span>确定议题</button>'+
+      (state.data.topic?'<p style="margin-top:10px"><span class="art-in">'+ART.icon('pin',{fill:'#E4736F'})+'</span>本周议题：<b>'+escapeHtml(state.data.topic)+'</b></p>':'');
   }else if(key==='brain'){
     body='<p class="hint">每人提一个办法，先全部记下，不评价。</p>'+
       '<input id="in" placeholder="例如：把看动画的时间定在作业后" maxlength="60">'+
@@ -1331,29 +1398,29 @@ function renderPhase(){
     body='<p class="hint">轮流点选大家同意的办法（可多选），没有对错。</p>';
     if(!state.data.ideas.length) body+='<p class="hint">上一环节还没有办法，可以先记一个：</p><input id="in" placeholder="写一个办法" maxlength="60"><button class="btn" id="add">＋ 记下</button>';
     body+='<div id="voteList">'+state.data.ideas.map((idea,i)=>
-      '<div class="item vote '+(state.data.votes.indexOf(i)>=0?'on':'')+'" data-vote="'+i+'">✋ '+escapeHtml(idea)+(state.data.votes.indexOf(i)>=0?' ✓':'')+'</div>').join('')+'</div>';
+      '<div class="item vote '+(state.data.votes.indexOf(i)>=0?'on':'')+'" data-vote="'+i+'"><span>'+ART.icon('hand')+escapeHtml(idea)+(state.data.votes.indexOf(i)>=0?ART.icon('check'):'')+'</span></div>').join('')+'</div>';
   }else{
     body='<p class="hint">投票决定周末活动，票数最多的就是本周决定（并列也没关系）。</p>'+
-      '<div class="row">'+CONFIG.funOptions.map(f=>'<button class="chip '+(state.data.fun===f?'on':'')+'" data-fun="'+f+'">'+f+'</button>').join('')+'</div>'+
-      (state.data.fun?'<p style="margin-top:10px">🎉 周末决定：<b>'+escapeHtml(state.data.fun)+'</b></p>':'');
+      '<div class="row">'+CONFIG.funOptions.map((f,i)=>'<button class="chip '+(state.data.fun===f?'on':'')+'" data-fun="'+f+'">'+ART.icon(CONFIG.funIcons[i],{fill:'#E4736F'})+f+'</button>').join('')+'</div>'+
+      (state.data.fun?'<p style="margin-top:10px"><span class="art-in">'+ART.icon('firework')+'</span>周末决定：<b>'+escapeHtml(state.data.fun)+'</b></p>':'');
   }
   view.html=
     '<div class="card">'+
       '<div class="dots">'+dots+'</div>'+
-      '<div class="phasehead"><span class="phaseicon" aria-hidden="true">'+ph.icon+'</span>'+
+      '<div class="phasehead"><span class="phaseicon" aria-hidden="true">'+ART.icon(ph.art,{fill:'#E4736F',color:'#E4736F'})+'</span>'+
         '<div><h2 style="margin:0">第 '+(state.phaseIdx+1)+' / '+keys.length+' 环节 · '+ph.name+'</h2>'+
         '<div class="small">主持人：'+escapeHtml(state.host)+'</div></div>'+
         '<span class="clock'+(state.left<=0?' over':'')+'" id="clock" aria-live="off">'+fmt(state.left)+'</span></div>'+
       '<div class="prompt" aria-live="polite">主持人提示词：'+ph.prompt+'</div>'+
-      '<div class="row"><button class="btn ghost small stuck" id="pause">'+(state.running?'⏸ 暂停计时':'▶ 继续计时')+'</button>'+
-      '<button class="btn ghost small stuck" id="stuck">🆘 卡壳怎么办（长按查看）</button></div>'+
+      '<div class="row"><button class="btn ghost small stuck" id="pause"><span class="art-in">'+ART.icon('clock')+'</span>'+(state.running?'暂停计时':'继续计时')+'</button>'+
+      '<button class="btn ghost small stuck" id="stuck"><span class="art-in">'+ART.icon('bulb')+'</span>卡壳怎么办（长按查看）</button></div>'+
     '</div>'+
     '<div class="card">'+body+'</div>'+
     '<div class="card">'+
       '<div class="notice">'+CONFIG.parentGuide+'（家长最后发言）</div>'+
       '<div class="row" style="margin-top:12px">'+
-        '<button class="btn ghost" id="prev" '+(state.phaseIdx===0?'disabled':'')+'>← 上一环节</button>'+
-        '<button class="btn" id="next">'+(state.phaseIdx===keys.length-1?'🏁 结束会议，生成纪要':'下一环节 ➜')+'</button>'+
+        '<button class="btn ghost" id="prev" '+(state.phaseIdx===0?'disabled':'')+'><span class="art-in">'+ART.icon('arrow_left')+'</span>上一环节</button>'+
+        '<button class="btn" id="next">'+(state.phaseIdx===keys.length-1?'<span class="art-in">'+ART.icon('flag')+'</span>结束会议，生成纪要':'下一环节 <span class="art-in end">'+ART.icon('arrow_right')+'</span>')+'</button>'+
       '</div>'+
     '</div>';
   bindPhase();
@@ -1361,13 +1428,18 @@ function renderPhase(){
 }
 function listItems(arr,kind){
   if(!arr.length)return '<p class="small">还没有记录，先写一条吧～</p>';
-  return arr.map((v,i)=>'<div class="item"><span>'+(kind==='thanks'?'💐 ':'💡 ')+escapeHtml(v)+'</span><button class="del" data-del="'+i+'">×</button></div>').join('');
+  const mark=kind==='thanks'?ART.icon('flowers',{fill:'#E4736F'}):ART.icon('bulb',{color:'#E4736F'});
+  return arr.map((v,i)=>'<div class="item"><span>'+mark+escapeHtml(v)+'</span><button class="del" data-del="'+i+'">×</button></div>').join('');
 }
 function bindPhase(){
-  if($('pause'))$('pause').onclick=function(){state.running=!state.running;this.textContent=state.running?'⏸ 暂停计时':'▶ 继续计时';SFX.play('click');};
+  if($('pause'))$('pause').onclick=function(){
+    state.running=!state.running;
+    this.innerHTML='<span class="art-in">'+ART.icon(state.running?'clock':'play')+'</span>'+(state.running?'暂停计时':'继续计时');
+    SFX.play('click');
+  };
   const st=$('stuck');
   if(st){
-    const show=()=>{$('modalBox').innerHTML='<h2>🆘 卡壳怎么办</h2><p>'+CONFIG.phases[phaseKey()].stuck+'</p><div class="row"><button class="btn" id="stuckOk">知道啦</button></div>';$('modal').classList.add('show');$('stuckOk').onclick=()=>{SFX.play('click');$('modal').classList.remove('show');};};
+    const show=()=>{$('modalBox').innerHTML='<h2><span class="art-in">'+ART.icon('bulb',{color:'#E4736F'})+'</span>卡壳怎么办</h2><p>'+CONFIG.phases[phaseKey()].stuck+'</p><div class="row"><button class="btn" id="stuckOk">知道啦</button></div>';$('modal').classList.add('show');$('stuckOk').onclick=()=>{SFX.play('click');$('modal').classList.remove('show');};};
     st.addEventListener('pointerdown',()=>{SFX.play('tap');stuckTimer=setTimeout(show,600);});
     ['pointerup','pointerleave','pointercancel'].forEach(e=>st.addEventListener(e,()=>clearTimeout(stuckTimer)));
   }
@@ -1383,7 +1455,7 @@ function bindPhase(){
     const bad=CONFIG.blameWords.find(w=>v.includes(w));
     if(bad){
       const neutral='我想和你商量：关于这件事，我希望我们一起想个办法，而不是责怪谁。';
-      $('neutralBox').innerHTML='<div class="notice" aria-live="polite">💡 主持人小提示：出现了“'+bad+'”这样的词，会议容易变成批斗会。可以换成中性说法：<br><b>'+neutral+'</b><br><button class="btn ghost small" id="useNeutral">用这个说法</button></div>';
+      $('neutralBox').innerHTML='<div class="notice" aria-live="polite"><span class="art-in">'+ART.icon('bulb',{color:'#E4736F'})+'</span>主持人小提示：出现了“'+bad+'”这样的词，会议容易变成批斗会。可以换成中性说法：<br><b>'+neutral+'</b><br><button class="btn ghost small" id="useNeutral">用这个说法</button></div>';
       $('useNeutral').onclick=function(){SFX.play('tap');$('in').value=neutral;$('neutralBox').innerHTML='';};
       SFX.play('gentle');
       return;
@@ -1413,41 +1485,57 @@ function bindPhase(){
     renderPhase();
   });
   if($('prev'))$('prev').onclick=function(){if(state.phaseIdx>0)enterPhase(state.phaseIdx-1);};
-  $('next').onclick=function(){
+  $('next').onclick=async function(){
     const keys=CONFIG.modes[state.mode].phases;
     if(state.phaseIdx<keys.length-1){
       /* 表决环节结束 = 表决完成，给正向反馈音 + 轻震动 */
       if(phaseKey()==='vote'){ SFX.play('correct'); buzz(HAP.tap); enterPhase(state.phaseIdx+1,true); }
       else enterPhase(state.phaseIdx+1);
     }
-    else showResult();
+    else await showResult();
   };
 }
 
 /* ===== ③ 鼓励性结算页 + 纪要长图 ===== */
 function wrapText(ctx,text,maxW){const lines=[];let cur='';for(const ch of text){if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch;}if(cur)lines.push(cur);return lines;}
-function buildMinutes(){
+async function buildMinutes(){
   const c=document.createElement('canvas');c.width=640;const ctx=c.getContext('2d');ctx.font='16px sans-serif';
-  const lines=[];
-  lines.push('🙋 主持人：'+state.host);
-  lines.push('📌 本周议题：'+(state.data.topic||'（未定）'));
-  lines.push('');
-  lines.push('💐 感谢轮：');state.data.thanks.forEach(v=>lines.push('  · '+v));
+  /* 每行：文字 + 左侧小插画 */
+  const items=[];
+  items.push({t:'主持人：'+state.host, i:ART.role('adult_a',{label:'主持人'}), w:20, h:27});
+  items.push({t:'本周议题：'+(state.data.topic||'（未定）'), i:ART.icon('pin',{fill:'#9C5476'})});
+  items.push({t:''});
+  items.push({t:'感谢轮：', i:ART.icon('flowers',{fill:'#E4736F'})});
+  state.data.thanks.forEach(v=>items.push({t:'  · '+v}));
   if(state.mode==='full'){
-    lines.push('💡 办法脑暴：');state.data.ideas.forEach(v=>lines.push('  · '+v));
-    lines.push('✋ 大家同意的办法：');state.data.votes.forEach(i=>lines.push('  ✓ '+state.data.ideas[i]));
+    items.push({t:'办法脑暴：', i:ART.icon('bulb',{color:'#E2A93B'})});
+    state.data.ideas.forEach(v=>items.push({t:'  · '+v}));
+    items.push({t:'大家同意的办法：', i:ART.icon('hand',{color:'#3E9C8C'})});
+    state.data.votes.forEach(i=>items.push({t:'  '+state.data.ideas[i], i:ART.symbol('check',{color:'#3E9C8C'})}));
   }
-  lines.push('🎮 周末决定：'+(state.data.fun||'（未定）'));
-  lines.push('');lines.push(CONFIG.rotationTip);
-  const rows=[];lines.forEach(l=>wrapText(ctx,l,560).forEach(x=>rows.push(x)));
+  items.push({t:'周末决定：'+(state.data.fun||'（未定）'), i:ART.icon('fun',{fill:'#9C5476'})});
+  items.push({t:''});
+  items.push({t:CONFIG.rotationTip});
+  const rows=[];
+  items.forEach(it=>{
+    if(!it.t){rows.push({t:'',i:null});return;}
+    wrapText(ctx,it.t,528).forEach((x,k)=>rows.push({t:x,i:k===0?it.i:null,w:it.w,h:it.h}));
+  });
   c.height=180+rows.length*30+60;
   const g=ctx.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#f6f8ff');g.addColorStop(1,'#eef1ff');
   ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
   ctx.textAlign='center';ctx.fillStyle='#6a6ee8';ctx.font='bold 28px sans-serif';ctx.fillText('本周家庭会议纪要',320,64);
   ctx.fillStyle='#8a8aa0';ctx.font='14px sans-serif';ctx.fillText(new Date().toLocaleDateString('zh-CN')+' · 仅保存在本机',320,94);
   ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#5a5a6a';
-  rows.forEach((l,i)=>ctx.fillText(l,40,140+i*30));
-  ctx.textAlign='center';ctx.fillStyle='#7c8cff';ctx.font='18px sans-serif';ctx.fillText('谢谢每一位发言的家人 💙',320,c.height-28);
+  for(let i=0;i<rows.length;i++){
+    ctx.fillText(rows[i].t,74,140+i*30);
+    if(rows[i].i){
+      const h=rows[i].h||24,w=rows[i].w||24;
+      await ART.drawArt(ctx,rows[i].i,42,140+i*30-5-h/2,w,h);
+    }
+  }
+  ctx.textAlign='center';ctx.fillStyle='#7c8cff';ctx.font='18px sans-serif';ctx.fillText('谢谢每一位发言的家人',300,c.height-28);
+  await ART.drawArt(ctx,ART.icon('heart',{color:'#7c8cff'}),410,c.height-42,26,26);
   return c.toDataURL('image/png');
 }
 function finish(){
@@ -1455,18 +1543,18 @@ function finish(){
   try{localStorage.setItem('eq_f2',JSON.stringify(window.__telemetry));localStorage.setItem('eq_f2_minutes',JSON.stringify(state.data));}catch(e){}
   console.log('[家庭会议小主持人] 埋点汇总',window.__telemetry);
 }
-function showResult(){
-  minutesUrl=buildMinutes();finish();
+async function showResult(){
+  minutesUrl=await buildMinutes();finish();
   SFX.play('celebrate'); buzz(HAP.ok);
   view.html=
     '<div class="card center">'+
-      '<div style="font-size:46px" aria-hidden="true">🎉</div>'+
+      '<div class="end-art" aria-hidden="true">'+ART.scene('sparkle',{label:'会议顺利结束'})+'</div>'+
       '<h2>会议顺利结束啦！</h2>'+
       '<p>你认真主持、记录了每个人的想法，还带领大家一起做决定。谢谢你，小主持人！</p>'+
       '<img class="album" id="minutesImg" src="'+minutesUrl+'" alt="本周家庭会议纪要">'+
       '<div class="row" style="justify-content:center;margin-top:12px">'+
-        '<button class="btn" id="dl">⬇ 下载会议纪要</button>'+
-        '<button class="btn ghost" id="again">🔄 再开一次</button>'+
+        '<button class="btn" id="dl"><span class="art-in">'+ART.icon('download')+'</span>下载会议纪要</button>'+
+        '<button class="btn ghost" id="again"><span class="art-in">'+ART.icon('refresh')+'</span>再开一次</button>'+
         '<a class="btn ghost" href="../index.html">返回大厅</a>'+
       '</div>'+
     '</div>';
@@ -1475,6 +1563,7 @@ function showResult(){
 }
 
 showRules();
+document.getElementById('backIco').innerHTML=ART.symbol('back',{color:'currentColor'});
 </script>
 </body>
 </html>

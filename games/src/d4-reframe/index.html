@@ -46,14 +46,28 @@ input[type=range]{width:100%;height:48px;accent-color:var(--brand)}
 .toprow{display:flex;justify-content:flex-end;margin-top:8px}
 .mini{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid #c6bcf0;background:var(--surface);color:var(--brand-deep);font-size:15px;font-weight:700;cursor:pointer}
 footer{height:10px}
+/* ===== 插画尺寸（母版 .art-* 默认 1em，这里按场景放大对齐） ===== */
+.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:5px}
+.back-ico .art-icon{width:18px;height:18px}
+.h1-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:7px;vertical-align:-5px}
+.h1-ico .art-icon{width:26px;height:26px}
+.tab .art-icon{width:19px;height:19px;vertical-align:-5px}
+.tab-ico{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-right:5px;vertical-align:-4px}
+.tab-ico .art-icon{width:19px;height:19px}
+.emo-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px}
+.emo-ico .art-face{width:34px;height:34px}
+.sug-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:5px;vertical-align:-4px}
+.sug-ico .art-icon{width:18px;height:18px}
+.minicard .art-icon{width:26px;height:26px;vertical-align:-6px}
+.minicard .art-person{width:22px;height:29px;vertical-align:-9px}
 </style>
 
 </head>
 <body data-brand="d">
 <div id="app">
   <header>
-    <a class="back" href="../index.html">← 返回大厅</a>
-    <h1>🔄 想法变变变</h1>
+    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
+    <h1><span class="h1-ico" id="h1Ico"></span>想法变变变</h1>
     <div id="soundSlot" style="margin-left:auto;display:flex;align-items:center;gap:8px"></div>
   </header>
   <main id="screen"></main>
@@ -67,20 +81,20 @@ const CONFIG = {
   parentTip: '家长引导语：先听孩子说第一反应，再一起猜猜还有哪些可能，不必急着纠正。',
   line: '想法没有对错，找找更可能、也更舒服的那一个。',
   emotions: [
-    { key:'angry',  name:'😠 生气', temp:8 },
-    { key:'sad',    name:'🥺 委屈', temp:6 },
-    { key:'worry',  name:'😟 担心', temp:5 },
-    { key:'ok',     name:'🙂 还好', temp:3 }
+    { key:'angry',  name:'\uD83D\uDE20 生气', label:'生气', face:'angry', temp:8 },
+    { key:'sad',    name:'\uD83E\uDD7A 委屈', label:'委屈', face:'sad', temp:6 },
+    { key:'worry',  name:'\uD83D\uDE1F 担心', label:'担心', face:'worry', temp:5 },
+    { key:'ok',     name:'\uD83D\uDE42 还好', label:'还好', face:'ok', temp:3 }
   ],
   inspiration: [
-    { icon:'⏰', name:'换时间', prompt:'如果是另一个时间，事情会怎样？' },
-    { icon:'📍', name:'换地点', prompt:'换个地方想，情况会不会不同？' },
-    { icon:'👀', name:'换角度', prompt:'站到对方那边看一眼？' },
-    { icon:'🧒', name:'换当事人', prompt:'如果是别人遇到，我会怎么说？' },
-    { icon:'🎯', name:'换目的', prompt:'他真正想做的是什么？' },
-    { icon:'ℹ️', name:'换信息', prompt:'是不是还有我不知道的事？' },
-    { icon:'🪞', name:'换自己', prompt:'我当时的心情会影响看法吗？' },
-    { icon:'➡️', name:'换下次', prompt:'下次可以怎么做？' }
+    { icon:'⏰', art:'clock', name:'换时间', prompt:'如果是另一个时间，事情会怎样？' },
+    { icon:'📍', art:'pin', name:'换地点', prompt:'换个地方想，情况会不会不同？' },
+    { icon:'👀', art:'eye', name:'换角度', prompt:'站到对方那边看一眼？' },
+    { icon:'🧒', role:'kid_b', name:'换当事人', prompt:'如果是别人遇到，我会怎么说？' },
+    { icon:'🎯', art:'think', name:'换目的', prompt:'他真正想做的是什么？' },
+    { icon:'ℹ️', art:'question', name:'换信息', prompt:'是不是还有我不知道的事？' },
+    { icon:'🪞', art:'change', name:'换自己', prompt:'我当时的心情会影响看法吗？' },
+    { icon:'➡️', art:'arrow_right', name:'换下次', prompt:'下次可以怎么做？' }
   ],
   events: [
     { id:'e01', age:1, text:'好朋友今天没跟我打招呼。', alts:['他可能没听见','他也许在赶作业'] },
@@ -117,6 +131,15 @@ const CONFIG = {
     { id:'e32', age:3, text:'我发现朋友和别人玩得很开心。', alts:['朋友可以有好几个伙伴','下次也能一起玩'] }
   ]
 };
+/* ===== 情绪脸定义（供 ART.face 使用，与 ART 母版参数一致） ===== */
+const FACE_DEFS = {
+  angry:{ eyes:'narrow', brow:'angry', mouth:'flat' },
+  sad:{ eyes:'teary', brow:'sad', mouth:'smallfrown' },
+  worry:{ eyes:'wide', brow:'sad', mouth:'smallo' },
+  ok:{ eyes:'normal', mouth:'smallsmile', cheek:1 }
+};
+/* 复用 d3 的 cardArt：有 role 走人物，否则走图标 */
+function cardArt(c){ return c.role ? ART.role(c.role,{label:c.name}) : ART.icon(c.art); }
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'd4', version: 1, events: [] };
 function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
@@ -124,6 +147,12 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 
 const $ = function(s){ return document.querySelector(s); };
 const screen = $('#screen');
+/* header 插画注入（占位已在 HTML 中） */
+(function(){
+  const b=$('#backIco'), h=$('#h1Ico');
+  if(b) b.innerHTML=ART.symbol('back',{color:'currentColor'});
+  if(h) h.innerHTML=ART.icon('refresh');
+})();
 const state = { view:'intro', mode:'single', grade:1, event:null, emo:null, idea:'', firstTemp:6, afterCompare:null, rank:[], rankItems:[], used:[], duoRound:0, duoData:[], ended:false };
 /* ===== 统一音效基座：声音开关 + 音效/朗读/震动均走全局 SFX 模块 ===== */
 (function(){
@@ -150,8 +179,8 @@ function showIntro(){
     '<button class="tab'+(state.grade===2?' on':'')+'" data-g="2">中年级</button>'+
     '<button class="tab'+(state.grade===3?' on':'')+'" data-g="3">高年级</button></div>'+
     '<p class="small">玩法：</p><div class="tabs">'+
-    '<button class="tab'+(state.mode==='single'?' on':'')+'" data-m="single">🙋 自己玩</button>'+
-    '<button class="tab'+(state.mode==='duo'?' on':'')+'" data-m="duo">👨‍👩‍👧 双人互出</button></div>'+
+    '<button class="tab'+(state.mode==='single'?' on':'')+'" data-m="single"><span class="tab-ico">'+ART.icon('fun')+'</span>自己玩</button>'+
+    '<button class="tab'+(state.mode==='duo'?' on':'')+'" data-m="duo"><span class="tab-ico">'+ART.icon('family')+'</span>双人互出</button></div>'+
     '<button class="btn" id="startBtn">开始变想法</button></section></div>';
   screen.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=+b.dataset.g; SFX.play('click'); showIntro(); }); });
   screen.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ state.mode=b.dataset.m; SFX.play('click'); showIntro(); }); });
@@ -168,7 +197,7 @@ function showEvent(){
   let html='<section class="card"><p class="title">这件事发生了……</p>'+
     '<div class="event">'+state.event.text+'</div>'+
     '<p class="small">你的第一感觉是什么？选一个就好。</p><div class="emos">';
-  CONFIG.emotions.forEach(function(e){ html+='<button class="emo" data-k="'+e.key+'">'+e.name+'</button>'; });
+  CONFIG.emotions.forEach(function(e){ html+='<button class="emo" data-k="'+e.key+'"><span class="emo-ico">'+ART.face(e.face,0,{defs:FACE_DEFS,label:e.label})+'</span>'+e.label+'</button>'; });
   html+='</div></section>';
   screen.innerHTML='<div class="view-enter">'+html+'</div>';
   screen.querySelectorAll('.emo').forEach(function(b){
@@ -187,11 +216,11 @@ function showIdea(){
   state.view='idea';
   let html='<section class="card"><p class="title">想法变变变</p>'+
     '<p class="text">原来的事：'+state.event.text+'</p>'+
-    '<p class="small">第一感觉：'+state.emo.name+'（温度 '+state.firstTemp+'）</p>'+
+    '<p class="small">第一感觉：'+state.emo.label+'（温度 '+state.firstTemp+'）</p>'+
     '<p class="small">还有别的可能吗？点一句试试，或自己写。</p>';
-  state.event.alts.forEach(function(a,i){ html+='<button class="sug" data-alt="'+i+'">💡 '+a+'</button>'; });
+  state.event.alts.forEach(function(a,i){ html+='<button class="sug" data-alt="'+i+'"><span class="sug-ico">'+ART.icon('bulb')+'</span>'+a+'</button>'; });
   html+='<div class="cards">';
-  CONFIG.inspiration.forEach(function(c,i){ html+='<button class="minicard" data-card="'+i+'">'+c.icon+' '+c.name+'</button>'; });
+  CONFIG.inspiration.forEach(function(c,i){ html+='<button class="minicard" data-card="'+i+'">'+cardArt(c)+' '+c.name+'</button>'; });
   html+='</div><textarea class="idea" id="ideaText" rows="3" placeholder="我还可以这样想……"></textarea>'+
     '<button class="btn" id="ideaBtn">变好了，看看心情</button></section>';
   screen.innerHTML='<div class="view-enter">'+html+'</div>';
@@ -293,7 +322,7 @@ function singleResult(){
   }
   screen.innerHTML='<div class="view-enter"><section class="card" style="text-align:center">'+
     '<p class="title">你让想法转了个弯</p>'+
-    '<div class="plan"><b>原来的事：</b>'+state.event.text+'<br><b>第一种想法：</b>'+state.emo.name+'<br><b>新想法：</b>'+state.idea+'</div>'+
+    '<div class="plan"><b>原来的事：</b>'+state.event.text+'<br><b>第一种想法：</b>'+state.emo.label+'<br><b>新想法：</b>'+state.idea+'</div>'+
     '<p class="text">想法没有标准答案。你多找到一种可能，就很棒。</p>'+
     '<p class="pill">'+CONFIG.line+'</p>'+
     '<button class="btn ghost" id="saveBtn">把这次想法存到本机</button>'+
