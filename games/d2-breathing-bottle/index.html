@@ -587,6 +587,7 @@ const ART = (function(){
     stretch:[['circle',{cx:24,cy:12,r:5}],['path',{d:'M24 18 v10 M24 22 l-12 -6 M24 22 l12 -6 M24 28 l-8 10 M24 28 l8 10'}]],
     /* —— e1 和好用 —— */
     peace_note:[['path',{d:'M13 8 h22 v32 h-22 z'}],['path',{d:'M17 16 h14 M17 23 h14 M17 30 h9'}],['path',{d:'M31 34 l5 5'}]],
+    ear:[['path',{d:'M24 40 q-14 -8 -14 -20 a14 14 0 0 1 28 0 q0 12 -14 20 z'}],['path',{d:'M24 26 a6 6 0 0 0 -6 6 a6 6 0 0 0 6 6'}]],
     /* —— 大厅缩略图专用 —— */
     emotion_cards:[['rect',{x:7,y:12,width:16,height:24,rx:3}],['rect',{x:25,y:12,width:16,height:24,rx:3}],['path',{d:'M12 22 q3 -4 6 0 M15 22 q-3 -4 -6 0'}]],
     speech_bubbles:[['path',{d:'M8 10 h20 q3 0 3 3 v11 q0 3 -3 3 h-12 l-6 5 v-5 h-2 q-3 0 -3 -3 v-11 q0 -3 3 -3 z'}],['path',{d:'M26 22 h12 q3 0 3 3 v9 q0 3 -3 3 h-2 v4 l-5 -4 h-5 q-3 0 -3 -3 v-6'}]],
@@ -608,7 +609,12 @@ const ART = (function(){
     medal:[['circle',{cx:12,cy:14,r:6}],['path',{d:'M9 19 l-2 5 M15 19 l2 5'}],['path',{d:'M12 11 l1 2 2 .3 -1.5 1.4 .4 2.3 -1.9 -1.1 -1.9 1.1 .4 -2.3 L9 13.3 l2 -.3 z'}]],
     firework:[['path',{d:'M12 3 v5 M12 16 v5 M3 12 h5 M16 12 h5 M5.6 5.6 l3.5 3.5 M14.9 14.9 l3.5 3.5 M18.4 5.6 l-3.5 3.5 M9.1 14.9 l-3.5 3.5'}],['circle',{cx:12,cy:12,r:3}]],
     flag:[['path',{d:'M6 4 v17'}],['path',{d:'M6 5 h12 l-3 4 3 4 h-12 z'}]],
-    rocket:[['path',{d:'M12 3 q4 4 4 9 v5 h-8 v-5 q0 -5 4 -9 z'}],['circle',{cx:12,cy:10,r:2}],['path',{d:'M8 17 l-2 4 M16 17 l2 4'}]]
+    rocket:[['path',{d:'M12 3 q4 4 4 9 v5 h-8 v-5 q0 -5 4 -9 z'}],['circle',{cx:12,cy:10,r:2}],['path',{d:'M8 17 l-2 4 M16 17 l2 4'}]],
+    /* —— 新增 15 款大厅缩略图专用 —— */
+    thermometer:[['rect',{x:20,y:8,width:8,height:24,rx:4}],['circle',{cx:24,cy:34,r:7}],['path',{d:'M24 18 v16'}],['path',{d:'M10 12 h5 M10 18 h5 M10 24 h5'}]],
+    tower:[['path',{d:'M11 35 h26'}],['rect',{x:14,y:28,width:20,height:7,rx:1.5}],['rect',{x:17,y:22,width:14,height:6,rx:1.5}],['rect',{x:20,y:16,width:8,height:6,rx:1.5}],['path',{d:'M20 16 l4 -5 l4 5'}]],
+    mirror_face:[['ellipse',{cx:24,cy:20,rx:11,ry:13}],['path',{d:'M18 17 q3 -3 6 0 M30 17 q-3 -3 -6 0'}],['path',{d:'M19 25 q5 4 10 0'}],['path',{d:'M18 34 l-4 9 M30 34 l4 9'}]],
+    emotion_words:[['path',{d:'M8 12 h26 q4 0 4 4 v14 q0 4 -4 4 h-12 l-7 6 v-6 h-7 q-4 0 -4 -4 v-14 q0 -4 4 -4 z'}],['path',{d:'M20 20 l2 4 4.2 .6 -3 2.9 .7 4.2 -3.9 -2.1 -3.9 2.1 .7 -4.2 -3 -2.9 4.2 -.6 z'}]]
   };
 
   function icon(name, opt){
@@ -617,18 +623,43 @@ const ART = (function(){
     const def = ICONS[name];
     if(!def) return svg(48, 48, '<circle cx="24" cy="24" r="12" fill="'+P.cloth+'" stroke="'+dark(P.cloth)+'" stroke-width="2.6"/>',
       'class="art art-icon" aria-hidden="true" focusable="false"');
+
+    /* 24² 设计的符号类 key：自动用 24² viewBox 渲染并居中放大，
+       否则会在 48² 画布里缩在左上角 */
+    if(SYMBOL_KEYS.has(name)){
+      const body = renderBody(def, opt, P, true);
+      /* 24² 坐标 → 48² 画布：放大 2 倍并居中（translate(0,0) scale(2)） */
+      return svg(48, 48, '<g transform="scale(2)">' + body + '</g>',
+        'class="art art-icon" aria-hidden="true" focusable="false"');
+    }
+
+    const body = renderBody(def, opt, P, false);
+    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+  }
+
+  /* 24² 符号类 key 清单（这些图形是按 24×24 坐标设计的） */
+  const SYMBOL_KEYS = new Set([
+    'back','check','clock','star','lock','heart','undo','plus','close','bulb','hand',
+    'play','refresh','eye','question','arrow_left','arrow_right','volume_on','volume_off',
+    'rocket','firework','medal','trophy','download','flag'
+  ]);
+
+  /* 渲染 ICONS 定义的图形体 */
+  function renderBody(def, opt, P, mono){
     const fill = opt.fill || P.cloth;
     const stroke = opt.stroke || dark(P.cloth);
     const accent = opt.accent || P.accent;
     let body = '';
     def.forEach(([tag, attrs], i)=>{
       const isMain = i === 0;
-      const isAcc = i === def.length - 1 && def.length > 2 && tag !== 'path' ? false : (i === def.length-1 && def.length>2);
+      const isAcc = i === def.length - 1 && def.length > 2;
       const a = Object.assign({}, attrs);
       let st = 'none';
       let sw = 2;
       let sc = stroke;
-      if(isMain){ st = fill; sw = 2.6; }
+      if(mono){
+        st = 'none'; sw = 2.2; sc = opt.color || 'currentColor';
+      } else if(isMain){ st = fill; sw = 2.6; }
       else if(isAcc){ st = accent; sw = 2; sc = dark(accent); }
       else { sc = P.ink; }
       const attrStr = Object.keys(a).map(k=>k+'="'+a[k]+'"').join(' ');
@@ -637,7 +668,7 @@ const ART = (function(){
         : ' fill="'+st+'" stroke="'+sc+'" stroke-width="'+sw+'"';
       body += '<' + tag + ' ' + attrStr + style + '/>';
     });
-    return svg(48, 48, body, 'class="art art-icon" aria-hidden="true" focusable="false"');
+    return body;
   }
 
   function symbol(name, opt){
@@ -908,7 +939,22 @@ const ART = (function(){
     e1:{icon:'peace_note',    tint:'#FBEDF2', main:'#C77B9C'},
     f1:{icon:'heart',         tint:'#FDF0EE', main:'#E4736F'},
     f2:{icon:'agenda',        tint:'#EEF0FC', main:'#9C5476'},
-    f4:{icon:'chores_broom',  tint:'#E9F6F0', main:'#9C5476'}
+    f4:{icon:'chores_broom',  tint:'#E9F6F0', main:'#9C5476'},
+    a2:{icon:'emotion_words', tint:'#FBE9E7', main:'#E4736F'},
+    a4:{icon:'hand',          tint:'#FBEDE4', main:'#E2A93B'},
+    a5:{icon:'think',         tint:'#FBEDF2', main:'#C77B9C'},
+    a6:{icon:'mirror_face',   tint:'#FDF0EE', main:'#E4736F'},
+    b3:{icon:'movie',         tint:'#FBF3DC', main:'#E2A93B'},
+    b4:{icon:'palette',       tint:'#F0EDFB', main:'#9C5476'},
+    b5:{icon:'microphone',    tint:'#E9F6F3', main:'#3E9C8C'},
+    c2:{icon:'magnifier',     tint:'#E7F4F7', main:'#3E9C8C'},
+    c5:{icon:'books',         tint:'#EEF0FC', main:'#6E8CD6'},
+    c6:{icon:'hug',           tint:'#FDF0EE', main:'#E4736F'},
+    d5:{icon:'thermometer',   tint:'#EAF3EC', main:'#6E8CD6'},
+    e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
+    e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
+    e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};
