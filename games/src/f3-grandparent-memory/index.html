@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>长辈记忆收藏馆</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
+h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
+.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--surface);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
+.btn.plain{background:var(--surface-2);color:var(--ink-2);border:2px solid var(--paper-edge);box-shadow:none}
+.hint{font-size:15px;color:var(--ink-2)}
+.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-2);margin-bottom:10px}
+.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
+.chap{display:inline-block;font-size:12px;color:var(--surface);background:var(--brand);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.question{background:linear-gradient(170deg,#FFF6E8,#FDF0EE);border-radius:18px;padding:18px 14px;border:2px dashed var(--brand-soft);font-size:20px;line-height:1.6;font-weight:700;color:var(--ink);margin-bottom:8px}
+.follow{font-size:14px;color:var(--ink-3);margin-bottom:10px}
+textarea{width:100%;min-height:100px;border-radius:12px;border:2px solid var(--paper-edge);padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--surface);resize:vertical}
+.row2{display:flex;gap:10px;margin-top:8px}
+.row2 .btn{margin-top:0}
+.album{display:grid;grid-template-columns:1fr;gap:10px}
+.mem{background:var(--surface-2);border:2px solid var(--paper-edge);border-radius:14px;padding:12px 14px}
+.mem .q{font-size:13px;color:var(--brand-deep);font-weight:700;margin-bottom:4px}
+.mem .a{font-size:15px;color:var(--ink)}
+.mem.empty .a{color:var(--ink-3)}
+select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--paper-edge);padding:8px 10px;font-family:inherit;font-size:15px;background:var(--surface);color:var(--ink);margin-top:6px}
+.gift{background:linear-gradient(160deg,#FFF9EC,#FFF1F2);border:2px solid var(--brand-soft);border-radius:20px;padding:20px 16px;text-align:center;margin-top:10px}
+.gift .to{font-size:13px;color:var(--ink-3);letter-spacing:2px}
+.gift .memTxt{font-size:17px;color:var(--ink);line-height:1.8;margin:10px 0}
+.gift .msg{font-size:18px;font-weight:700;color:var(--brand-deep);line-height:1.6;margin-top:10px}
+.mid{text-align:center}
+.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
+</style>
+</head>
+<body data-brand="f">
+<div class="wrap">
+<header>
+  <a class="back" href="../index.html">← 返回大厅</a>
+  <h1>长辈记忆收藏馆</h1>
+  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
+</header>
+<div id="app"></div>
+</div>
+
+<script>
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'f3', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+/* ===== 全部参数集中在此（原创访谈提纲） ===== */
+const CONFIG = {
+  gameName: '长辈记忆收藏馆',
+  gameId: 'f3',
+  chapters: [
+    { name:'童年', role:'爷爷 / 奶奶', qs:[
+      { q:'您小时候住的房子，是什么样子的？', follow:'可以追问：屋顶是什么颜色？冬天冷不冷？' },
+      { q:'小时候最开心的一天，是哪一天？', follow:'可以追问：那天吃了什么？和谁在一起？' },
+      { q:'小时候最怕的东西是什么？', follow:'可以追问：后来还怕吗？' }
+    ] },
+    { name:'成家', role:'爷爷 / 奶奶', qs:[
+      { q:'您和奶奶（爷爷）是怎么认识的？', follow:'可以追问：第一次见面在哪里？说了什么？' },
+      { q:'家里最老的一件东西是什么？', follow:'可以追问：它是谁留下的？为什么一直没扔？' },
+      { q:'您年轻时做过什么工作？最累的一天是怎样的？', follow:'可以追问：那时候几点起床？' }
+    ] },
+    { name:'现在', role:'爷爷 / 奶奶', qs:[
+      { q:'您现在最喜欢做什么？', follow:'可以追问：做这件事的时候，心里在想什么？' },
+      { q:'您最想对我说的一句话，是什么？', follow:'这句话可以原样记下来，不用改。' },
+      { q:'有没有一样东西，您一直舍不得扔？', follow:'可以追问：它背后有什么故事？' }
+    ] }
+  ]
+};
+
+/* ===== 状态 ===== */
+const app=document.getElementById('app');
+let state={ phase:'rule', idx:0, memories:[], cur:null };
+
+/* ===== 规则页 ===== */
+function showRule(){
+  state.phase='rule';
+  app.innerHTML='<div class="card">'+
+    '<p>这是一次和长辈的<b>访谈任务</b>。九张问题卡，分三个小章节：童年、成家、现在。</p>'+
+    '<p>问完一个问题，把听到的记一句关键词就好。不方便当场问，也可以先跳过，之后再补。</p>'+
+    '<p class="hint">记录只保存在这台设备上，不会上传。</p>'+
+    '<div class="parent">家长引导语：不要替长辈“润色”，原话往往最有力量。孩子记不下来时，可以帮他用手机录音（需征得长辈同意）。</div>'+
+    '</div>'+
+    '<div class="card"><button class="btn" id="startBtn">开始访谈</button></div>';
+  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+}
+
+function startGame(){
+  state.phase='game'; state.idx=0; state.memories=[];
+  track('start',{total:9});
+  renderQuestion();
+}
+
+/* ===== 问题卡 ===== */
+function renderQuestion(){
+  const total=9;
+  const chapter=state.idx<3?0:(state.idx<6?1:2);
+  const qi=state.idx%3;
+  const ch=CONFIG.chapters[chapter], item=ch.qs[qi];
+  state.cur={chapter:chapter,qi:qi,item:item};
+  const pct=Math.round(state.idx/total*100);
+  app.innerHTML='<div class="card">'+
+    '<div class="topline"><span>第 '+(state.idx+1)+' / '+total+' 张卡</span>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>已收藏 '+state.memories.filter(function(m){ return m.a; }).length+' 条</span></div>'+
+    '<div class="chap">'+ch.name+' · '+ch.role+'</div>'+
+    '<div class="question">'+item.q+'</div>'+
+    '<div class="follow">'+item.follow+'</div>'+
+    '<textarea id="ans" maxlength="120" placeholder="记一句你听到的话，或者关键词……"></textarea>'+
+    '<div class="row2">'+
+      '<button class="btn plain" id="skipBtn" style="flex:1">还没机会问</button>'+
+      '<button class="btn" id="saveBtn" style="flex:2">记下来了</button>'+
+    '</div>'+
+    '<p class="hint" style="margin-top:8px">不用写完整，能让你想起当时的语气就够了。</p>'+
+    '</div>';
+  document.getElementById('saveBtn').onclick=function(){
+    const v=document.getElementById('ans').value.trim();
+    if(!v){ toast('可以记一个关键词，或者先跳过','gentle'); return; }
+    state.memories.push({chapter:ch.name,q:item.q,a:v});
+    track('answer',{card:state.idx+1,chapter:ch.name,recorded:true,len:v.length});
+    SFX.play('tap'); nextCard();
+  };
+  document.getElementById('skipBtn').onclick=function(){
+    state.memories.push({chapter:ch.name,q:item.q,a:''});
+    track('answer',{card:state.idx+1,chapter:ch.name,recorded:false});
+    SFX.play('click'); nextCard();
+  };
+}
+
+function nextCard(){
+  state.idx++;
+  if(state.idx>=9) renderAlbum(); else renderQuestion();
+}
+
+/* ===== 收藏馆 ===== */
+function renderAlbum(){
+  state.phase='album';
+  const filled=state.memories.filter(function(m){ return m.a; });
+  track('feedback',{action:'album',filled:filled.length});
+  SFX.play('success');
+  app.innerHTML='<div class="card">'+
+    '<h2 style="color:var(--brand-deep);text-align:center;margin:4px 0 6px">记忆收藏馆</h2>'+
+    '<p class="hint" style="text-align:center">9 张卡里，你收藏了 '+filled.length+' 条记忆。</p>'+
+    '<div class="album" style="margin-top:10px">'+state.memories.map(function(m,i){
+      return '<div class="mem'+(m.a?'':' empty')+'"><div class="q">'+m.chapter+' · '+m.q+'</div>'+
+        '<div class="a">'+(m.a? m.a.replace(/</g,'&lt;') : '还没问，之后可以补上。')+'</div></div>';
+    }).join('')+'</div>'+
+    '<p class="hint" style="margin-top:12px">没问到的，可以下次回家再补。记忆不怕晚。</p>'+
+    '</div>'+
+    '<div class="card">'+
+    '<div class="hint">挑一条记忆，做一张卡片送给长辈</div>'+
+    '<select id="pickMem">'+state.memories.map(function(m,i){
+      return m.a? '<option value="'+i+'">'+m.chapter+'：'+m.a.slice(0,24)+'</option>' : '';
+    }).join('')+'</select>'+
+    '<textarea id="msg" maxlength="60" style="margin-top:8px;min-height:70px" placeholder="想对TA说的一句话，例如：谢谢您把这些讲给我听。"></textarea>'+
+    '<button class="btn" id="makeBtn">做一张感谢卡</button>'+
+    '<a class="btn plain" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+    '</div>';
+  document.getElementById('makeBtn').onclick=function(){
+    const sel=document.getElementById('pickMem');
+    const msg=document.getElementById('msg').value.trim();
+    if(!sel || !sel.value){ toast('先记录一条记忆，才能做成卡片','gentle'); return; }
+    if(!msg){ toast('写一句想对TA说的话吧','gentle'); return; }
+    renderGift(state.memories[+sel.value], msg);
+    SFX.play('click');
+  };
+}
+
+/* ===== 感谢卡 ===== */
+function renderGift(mem, msg){
+  state.phase='gift';
+  track('answer',{action:'make_card',chapter:mem.chapter});
+  app.innerHTML='<div class="card view-enter">'+
+    '<div class="gift">'+
+      '<div class="to">给 '+mem.chapter+' 的记忆</div>'+
+      '<div class="memTxt">“'+mem.a.replace(/</g,'&lt;')+'”</div>'+
+      '<div class="msg">'+msg.replace(/</g,'&lt;')+'</div>'+
+    '</div>'+
+    '<button class="btn ghost" id="readBtn">读给长辈听</button>'+
+    '<button class="btn" id="saveBtn">保存在这台设备上</button>'+
+    '<button class="btn plain" id="againBtn">再做一张</button>'+
+    '<a class="btn plain" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+    '</div>';
+  document.getElementById('readBtn').onclick=function(){ SFX.play('tap'); speak(mem.a+'。'+msg); };
+  document.getElementById('saveBtn').onclick=function(){
+    try{
+      localStorage.setItem('eq_f3', JSON.stringify({memories:state.memories, card:{mem:mem,msg:msg}, at:Date.now()}));
+      track('end',{action:'save'});
+      toast('已保存在这台设备上','ok');
+    }catch(e){ toast('保存失败，可以先截图','gentle'); }
+    SFX.play('tap');
+  };
+  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); renderAlbum(); };
+  console.log('[长辈记忆收藏馆] 埋点汇总',window.__telemetry);
+  SFX.play('celebrate');
+}
+
+/* ===== 静音开关 ===== */
+(function(){
+  var slot=document.getElementById('soundSlot');
+  if(!slot) return;
+  slot.innerHTML=soundToggleHTML();
+  bindSoundToggle(slot);
+})();
+
+showRule();
+</script>
+</body>
+</html>
