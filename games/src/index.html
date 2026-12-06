@@ -49,6 +49,10 @@
   .name{font-size:16px;font-weight:700}
   .p0{font-size:10px;color:#e07a3f;background:#fff2e8;border:1px solid #ffd9bd;
     border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
+  .p1{font-size:10px;color:#3f7d5c;background:#eef8f1;border:1px solid #cfe8d8;
+    border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
+  .p2{font-size:10px;color:#7a5f96;background:#f5effa;border:1px solid #e2d5f0;
+    border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
   .desc{font-size:13px;color:var(--sub);min-height:38px}
   .card-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
   .age{font-size:12px;color:#8a86a3;background:#f6f4fc;border-radius:6px;padding:3px 8px}
@@ -62,6 +66,9 @@
     .hero{flex-direction:column;gap:6px;text-align:center}
     .hero-art .art-scene{width:180px;max-width:180px}
     .grid{grid-template-columns:1fr}
+    .group-head{flex-wrap:wrap;row-gap:4px}
+    .group-title{white-space:nowrap}
+    .group-desc{flex-basis:100%;margin-left:24px;line-height:1.5}
   }
 </style>
 </head>
@@ -72,7 +79,7 @@
     <span class="hero-art" id="heroArt" aria-hidden="true"></span>
     <div class="hero-text">
       <div class="logo">心情小乐园</div>
-      <div class="subtitle">15 个情商小游戏 · 认识情绪、好好说话、和朋友相处</div>
+      <div class="subtitle">30 个情商小游戏 · 认识情绪、好好说话、和朋友相处</div>
     </div>
   </div>
   <div class="privacy"><span class="lock-ico" id="lockIco" aria-hidden="true"></span>所有记录只保存在这台设备上，不上传、不联网</div>
@@ -90,31 +97,46 @@ track('start');
 
 const GAMES = [
   { g:'A', c:'#ff8fa3', title:'情绪识别与命名', desc:'认识各种情绪，学会说出“我现在是什么感觉”', items:[
-    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
-    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', dir:'a3-mood-quadrant' }
+    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', pr:'P0', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
+    { id:'a2', no:'A2', name:'情绪星球词汇收集', age:'7-10岁', pr:'P1', desc:'收集情绪词，把说不清的感受说清楚', dir:'a2-emotion-words' },
+    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', pr:'P0', desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', dir:'a3-mood-quadrant' },
+    { id:'a4', no:'A4', name:'身体信号侦探', age:'6-9岁', pr:'P1', desc:'从心跳、拳头、肩膀找到情绪的身体线索', dir:'a4-body-signals' },
+    { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', pr:'P1', desc:'没有表情图，只凭文字情境和证据猜心情', dir:'a5-situation-guess' },
+    { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', pr:'P2', desc:'照着示范做表情，用镜子看见自己的脸', dir:'a6-emotion-mirror' }
   ]},
   { g:'B', c:'#ffd166', title:'情绪表达与沟通', desc:'把心里的感受说出来、说清楚', items:[
-    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', desc:'把“你总是…”改写成“我感到…我希望…”', dir:'b1-i-message' },
-    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', desc:'用天气符号播报心情，攒出一周家庭情绪周报', dir:'b2-emotion-weather' }
+    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', pr:'P0', desc:'把“你总是…”改写成“我感到…我希望…”', dir:'b1-i-message' },
+    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', pr:'P0', desc:'用天气符号播报心情，攒出一周家庭情绪周报', dir:'b2-emotion-weather' },
+    { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', pr:'P1', desc:'分角色读剧本，再互换角色体会对方', dir:'b3-story-theater' },
+    { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', pr:'P1', desc:'把一件小事画成起因到结果的五格漫画', dir:'b4-five-panel-comic' },
+    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', pr:'P1', desc:'同一句“我回来了”，听出不同的语气', dir:'b5-voice-theater' }
   ]},
   { g:'C', c:'#7bdff2', title:'同理心与换位思考', desc:'试着站到别人角度，理解不同的感受', items:[
-    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', desc:'同一个冲突，写出双方的的内心独白', dir:'c1-perspective' },
-    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', desc:'先复述、再说感受、最后才轮到自己回应', dir:'c3-active-listening' },
-    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', desc:'每天抽一个善意小任务，点亮你的善意地图', dir:'c4-kindness-box' }
+    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', pr:'P0', desc:'同一个冲突，写出双方的内心独白', dir:'c1-perspective' },
+    { id:'c2', no:'C2', name:'表情竞猜小侦探', age:'6-9岁', pr:'P2', desc:'看手绘表情猜心情，并说出关键线索', dir:'c2-face-detective' },
+    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', pr:'P0', desc:'先复述、再说感受、最后才轮到自己回应', dir:'c3-active-listening' },
+    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', pr:'P0', desc:'每天抽一个善意小任务，点亮你的善意地图', dir:'c4-kindness-box' },
+    { id:'c5', no:'C5', name:'心理理论故事接龙', age:'7-11岁', pr:'P1', desc:'猜故事里的人知道什么、接下来会怎么做', dir:'c5-tom-story' },
+    { id:'c6', no:'C6', name:'安慰话术实验室', age:'6-10岁', pr:'P1', desc:'练习先接住感受，而不是急着给建议', dir:'c6-comfort-lab' }
   ]},
   { g:'D', c:'#a0e7a0', title:'情绪调节与冷静', desc:'生气、着急的时候，有办法让自己慢下来', items:[
-    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', desc:'先停、再缩壳、然后想办法，再做选择', dir:'d1-turtle-technique' },
-    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', dir:'d2-breathing-bottle' },
-    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', desc:'给生气情景配上合适的“灭火”办法', dir:'d3-emotion-extinguisher' },
-    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' }
+    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', pr:'P0', desc:'先停、再缩壳、然后想办法，再做选择', dir:'d1-turtle-technique' },
+    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', pr:'P0', desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', dir:'d2-breathing-bottle' },
+    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', pr:'P0', desc:'给生气情景配上合适的“灭火”办法', dir:'d3-emotion-extinguisher' },
+    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', pr:'P0', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' },
+    { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', pr:'P1', desc:'给情绪标 1-10 级，按温度选降温做法', dir:'d5-emotion-thermometer' }
   ]},
   { g:'E', c:'#b39ddb', title:'冲突解决与合作', desc:'吵架之后怎么办，一步步找到和好的路', items:[
-    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' }
+    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', pr:'P0', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' },
+    { id:'e2', no:'E2', name:'双赢实验室', age:'8-12岁', pr:'P1', desc:'找到双方真正需要，想出第三种办法', dir:'e2-win-win-lab' },
+    { id:'e3', no:'E3', name:'道歉四步闯关', age:'7-12岁', pr:'P1', desc:'事实·感受·责任·弥补，拼出一张道歉卡', dir:'e3-apology-steps' },
+    { id:'e4', no:'E4', name:'合作搭塔挑战', age:'6-12岁', pr:'P2', desc:'轮流放积木，把重心一直留在中间', dir:'e4-tower-challenge' }
   ]},
   { g:'F', c:'#ffab76', title:'家庭应用与综合场景', desc:'把好的表达带回家，和家人一起练习', items:[
-    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
-    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', desc:'当一次主持人，带全家开15分钟家庭会议', dir:'f2-family-meeting' },
-    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
+    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', pr:'P0', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
+    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', pr:'P0', desc:'当一次主持人，带全家开15分钟家庭会议', dir:'f2-family-meeting' },
+    { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', pr:'P1', desc:'九张访谈卡，收藏长辈的童年与现在', dir:'f3-grandparent-memory' },
+    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', pr:'P0', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
   ]}
 ];
 
@@ -138,7 +160,7 @@ GAMES.forEach(grp=>{
       '<div class="art-slot card-slot">'+ART.thumb(it.id, {label: it.name})+'</div>'+
       '<div class="card-body">'+
       '<div class="card-top"><span class="badge">'+it.no+'</span>'+
-      '<span class="name">'+it.name+'</span><span class="p0">P0</span></div>'+
+      '<span class="name">'+it.name+'</span><span class="'+(it.pr==='P1'?'p1':it.pr==='P2'?'p2':'p0')+'">'+it.pr+'</span></div>'+
       '<div class="desc">'+it.desc+'</div>'+
       '<div class="card-foot"><span class="age">'+it.age+'</span>'+
       '<a class="play" href="./'+it.dir+'/index.html" data-id="'+it.id+'">开始玩</a></div>'+
