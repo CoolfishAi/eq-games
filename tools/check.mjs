@@ -38,8 +38,16 @@ function collect() {
   return files;
 }
 
-/* ---------- emoji 正则 ---------- */
-const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{25A0}-\u{25FF}\u{2705}\u{23F3}\u{2B50}\u{2728}\u{FE0F}\u{200D}]/gu;
+/* ---------- emoji 正则：只报显示型，放行功能符号/数据字段/已知豁免 ---------- */
+const DATA_FIELD_RE = /\b(?:em|emo|emoji|icon|art|role|face|name|t)\s*:\s*(['"])(?:\\.|(?!\1)[^\\])*\1/g;
+const FUNCTIONAL_RE = /[←→↑↓↔↩↪⇒⇨▶◀▲▼★☆✓✔✕✖⚠✅❌⛔✨⭐⏳⌛♟♞☀☁🔊🔇🔉\uFE0F\u200D]/g;
+const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{23E9}-\u{23FA}]/gu;
+/* 用户明确保留的显示型 emoji（白名单精确匹配，表外一律报错） */
+const KNOWN_WAIVER = {
+  'b1-i-message': ['😟','🙂'],
+  'd1-turtle-technique': ['🐢','📣','🔎'],
+  'd2-breathing-bottle': ['🫧','📳','🚫','🏅']
+};
 
 /* ---------- 检查器 ---------- */
 const results = [];
@@ -78,10 +86,15 @@ function checkFile({ key, file }) {
   report(key, 'telemetry', ok,
     `gameId:${tele ? 'Y' : 'N'} track:${trackFn ? 'Y' : 'N'} ls:${ls ? 'Y' : 'N'} 时机[${times.join(',')}]${times.length < 5 ? ' ⚠缺' + 5 - times.length : ''}`);
 
-  /* 4. emoji */
-  const emos = src.match(EMOJI_RE) || [];
-  report(key, 'emoji', emos.length === 0,
-    emos.length ? `${emos.length} 个: ${[...new Set(emos)].slice(0, 12).join('')}` : '0');
+  /* 4. emoji（显示型） */
+  const scan = src.replace(DATA_FIELD_RE, '').replace(FUNCTIONAL_RE, '');
+  const found = [...new Set(scan.match(EMOJI_RE) || [])];
+  const waived = KNOWN_WAIVER[key] || [];
+  const bad = found.filter(e => !waived.includes(e));
+  const kept = found.filter(e => waived.includes(e));
+  report(key, 'emoji', bad.length === 0,
+    bad.length ? `${bad.length} 个未豁免: ${bad.slice(0, 12).join('')}`
+    : kept.length ? `0 新增（已知豁免 ${kept.join('')}）` : '0');
 
   /* 4b. 源码模式：不应含母版块 */
   if (SRC_MODE) {
@@ -105,6 +118,8 @@ function checkFile({ key, file }) {
   while ((m = re.exec(src))) {
     const sel = m[1].trim();
     const body = m[2];
+    /* 图标/脸/人物的尺寸规则不是可点区域，跳过（避免 .chip .art-icon 误报） */
+    if (/\.art-(icon|face|person|scene|thumb)/.test(sel)) continue;
     if (!/button|\.btn|\.opt|\.chip|\.del|\.x\b|\.node|\.lamp/i.test(sel)) continue;
     const h = body.match(/(?:min-)?height\s*:\s*(\d+)px/);
     if (h && parseInt(h[1]) < 48) small.push(`${sel.slice(0, 24)}:${h[1]}px`);
@@ -146,7 +161,7 @@ for (const name of ORDER) {
   const bad = list.filter(r => !r.pass);
   failed += bad.length;
   if (quiet && !bad.length) continue;
-  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零', 'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
+  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零(符号/字段/豁免)', 'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
   console.log(`\n【${label}】 ${list.length - bad.length}/${list.length} 通过`);
   for (const r of list) {
     if (!r.pass) console.log(`  ✗ ${r.key.padEnd(24)} ${r.detail}`);
