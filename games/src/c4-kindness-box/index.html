@@ -2,372 +2,357 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>善意任务盲盒</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface-2);min-height:100vh;touch-action:manipulation}
-.app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
-.back-ico .art-icon{width:18px;height:18px}
-h1{font-size:21px;margin:0;flex:1;color:var(--brand-deep)}
-.sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(120,80,90,.08)}
-.card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(120,80,90,.08)}
-/* 舞台切换：改用 opacity/visibility 过渡，display:none 只留给非舞台元素 */
-.hidden:not(.stage){display:none!important}
-.stage{transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out)}
-.stage.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);height:0;overflow:hidden}
-.stage:not(.hidden){transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out),visibility 0s}
-.big-emoji{font-size:46px;text-align:center}
-.big-art{display:flex;justify-content:center;margin:2px 0 8px}
-.big-art .art-scene{width:100%;max-width:230px;height:auto}
-.big-art .art-icon{width:64px;height:64px}
-h2{font-size:20px;margin:8px 0;color:var(--brand-deep)}
-p{margin:8px 0}
-.parent-tip{background:var(--surface-2);border-left:4px solid var(--warm);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btn-row .btn{flex:1;min-width:140px}
-.hint{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
-.msg{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink-2);margin-bottom:12px}
-.box-art{font-size:64px;text-align:center;line-height:1.2}
-.box-art .art-scene{width:100%;max-width:200px;margin:0 auto}
-.box-art .art-icon{display:block;width:56px;height:56px;margin:0 auto}
-.title-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-.22em;margin-right:4px}
-.title-ico .art-icon{width:22px;height:22px}
-.ico-inline{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;vertical-align:-.24em;margin-right:5px}
-.ico-inline .art-icon{width:19px;height:19px}
-.task-card{border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--brand-tint),var(--brand-tint));border:2px solid var(--brand-soft);text-align:center}
-.cat-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--brand);color:var(--ink-inv);font-size:14px;margin-bottom:8px}
-.task-text{font-size:21px;font-weight:700;line-height:1.5;color:var(--brand-deep);margin:12px 0}
-.elder-badge{font-size:14px;color:var(--ink-3)}
-.reaction-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.reaction{min-height:56px;min-width:100px;padding:8px 12px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);font-size:15px;font-family:inherit;color:var(--brand-deep);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.reaction.active{border-color:var(--brand);background:var(--brand-soft)}
-.reaction .emo{font-size:26px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px}
-.reaction .emo .art-face{width:38px;height:38px}
-.map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.day{text-align:center;padding:8px 2px;border-radius:12px;background:var(--surface-2);font-size:14px;color:var(--ink-3)}
-.day .dot{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 4px;border-radius:50%;background:var(--paper-edge);color:var(--ink-3);font-weight:700}
-.day.lit{background:var(--brand-tint);color:var(--brand-deep)}
-.day.lit .dot{background:var(--brand);color:var(--ink-inv)}
-.report-line{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.tip-small{font-size:14px;color:var(--ink-3)}
-.mini-btn{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:var(--brand-deep)}
+  .tagline{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
+  .dateline{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 2px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
+  .dateline svg{width:14px;height:14px}
+
+  /* 盲盒 */
+  .boxstage{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin:auto 0;padding:6px 0 0;text-align:center}
+  .boxstage .gift{width:170px;filter:drop-shadow(0 16px 18px rgba(74,59,51,.16))}
+  .boxstage h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:16px 0 6px}
+  .boxstage .sub{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5;max-width:280px}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+
+  /* 周历 */
+  .weekbar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 4px}
+  .wkday{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
+  .wkday .wkdot{width:26px;height:26px;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;color:var(--ink-3);font-size:14px}
+  .wkday .wkdot svg{width:15px;height:15px}
+  .wkday.on{background:var(--c-green-t);border-color:var(--c-green);color:var(--c-green-d)}
+  .wkday.on .wkdot{background:var(--c-green);color:var(--ink-inv)}
+  .wkday.today{border-color:var(--c-blue);border-bottom-width:5px}
+  .wknote{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);text-align:center;margin-top:6px}
+
+  /* 任务卡 */
+  .taskwrap{display:flex;flex-direction:column;flex:1;justify-content:center;padding-top:4px}
+  .taskcard{position:relative;background:linear-gradient(165deg,var(--c-yellow-t) 0%,var(--surface) 78%);
+    border:2px solid var(--c-yellow);border-bottom:7px solid var(--c-yellow-d);
+    border-radius:var(--r-xl);padding:24px 20px;text-align:center}
+  .taskcard .catc{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--ink-inv);
+    background:var(--c-green);border-radius:var(--r-pill);padding:4px 12px;margin-bottom:6px}
+  .taskcard .catc.fam{background:var(--c-blue)}
+  .taskcard .catc.com{background:var(--brand)}
+  .taskcard .pic{width:120px;margin:6px auto 4px;display:block;
+    filter:drop-shadow(0 10px 12px rgba(74,59,51,.14))}
+  .taskcard .txt{font-size:24px;font-weight:900;line-height:1.45;letter-spacing:-.3px;color:var(--ink);margin:6px 0 8px}
+  .taskcard .elder{font-size:var(--fs-xs);font-weight:800;color:var(--c-yellow-d)}
+  .taskhint{text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:12px 0 0;line-height:1.5}
+
+  /* 反应 sheet */
+  .rwrap{padding:2px 0 4px}
+  .rtitle{font-size:19px;font-weight:900;margin:0 0 4px}
+  .rsub{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin:0 0 14px}
+  .rlist{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+  .rbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+  .rbtn img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  .rbtn.on{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
+
+  /* 小报 */
+  .rp{margin:0 0 10px}
+  .rpline{display:flex;gap:10px;background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;
+    margin-bottom:10px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
+  .rpline b{color:var(--brand-deep);font-size:17px}
+  .rpline .ri{flex:none;display:block;width:18px;height:18px;color:var(--c-yellow-d);margin-top:1px}
+  .rpline .ri svg{width:18px;height:18px}
+
+  /* 结算 */
+  .endwrap{display:flex;flex-direction:column;flex:1;justify-content:center;align-items:center;text-align:center}
+  .endwrap .hero{width:160px;filter:drop-shadow(0 14px 16px rgba(74,59,51,.16))}
+  .endwrap h2{font-size:25px;font-weight:900;letter-spacing:-.5px;margin:14px 0 6px}
+  .endwrap .sub{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.55;max-width:300px;margin-bottom:16px}
 </style>
 </head>
-<body data-brand="c">
+<body data-brand="c" data-ui="v2" data-need="prop-gift,cat-pose-cheer,cat-pose-wave,cat-happy,cat-surprise,cat-touched">
+
 <div class="app">
-  <div class="topbar">
-    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
-    <h1>善意任务盲盒</h1>
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tagline" id="ptext">善意盲盒</span>
   </div>
-
-  <!-- ① 规则说明页 -->
-  <section id="stageIntro" class="stage">
-    <div class="card">
-      <div class="big-art" id="introArt"></div>
-      <h2 class="center">善意任务盲盒</h2>
-      <p>每天抽一次善意盲盒，开出一张小小的任务卡。完成后回来打卡，点亮一周的善意地图。</p>
-      <p>任务都很容易，不用花钱、不用为难任何人。中断了也没关系，哪天想做就哪天点亮。</p>
-      <p class="parent-tip">家长引导语：重点是孩子愿意做、做了开心，不必追求“做得漂亮”。</p>
-      <button class="btn btn--primary" id="startBtn" style="width:100%">开始</button>
-    </div>
-  </section>
-
-  <!-- ② 游戏主流程 -->
-  <section id="stageGame" class="stage hidden">
-    <div id="msgBox" aria-live="polite"></div>
-    <div class="card">
-      <div class="box-art" id="boxArt"></div>
-      <h2 class="center">今天的善意盲盒</h2>
-      <p class="center tip-small">每天一次，抽到什么就做什么，做不到也没关系。</p>
-      <button class="btn btn--primary" id="drawBtn" style="width:100%">抽一个盲盒</button>
-    </div>
-    <div class="card">
-      <h2><span class="title-ico" id="mapIco"></span>本周善意地图</h2>
-      <div id="mapGame"></div>
-      <div class="btn-row">
-        <button class="btn btn--ghost" id="reportBtn"><span id="reportIco" class="title-ico"></span>本周善意小报</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 抽到的任务卡 -->
-  <section id="stageCard" class="stage hidden">
-    <div class="card">
-      <div class="task-card">
-        <span class="cat-badge" id="taskCat"></span>
-        <div class="box-art" id="taskArt"></div>
-        <div class="task-text" id="taskText"></div>
-        <p class="elder-badge" id="taskElder"></p>
-      </div>
-      <p class="tip-small center">做完了再回来点“完成打卡”。做不到也可以先放一放。</p>
-    </div>
-    <div class="card hidden" id="reactionPanel">
-      <h2>对方的反应（可选）</h2>
-      <p class="tip-small">回想一下，对方当时是什么样子？选一个就好。</p>
-      <div class="reaction-list" id="reactionList"></div>
-      <button class="btn btn--primary" id="confirmBtn" style="width:100%">收下这份善意</button>
-      <p class="center"><button class="mini-btn" id="skipReactionBtn" style="margin-top:10px">不选了，直接收下</button></p>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn--primary" id="checkinBtn">完成打卡</button>
-      <button class="btn btn--ghost" id="putBackBtn">先放一放</button>
-    </div>
-  </section>
-
-  <!-- 小报 -->
-  <section id="stageReport" class="stage hidden">
-    <div class="card">
-      <div class="big-art" id="reportArt"></div>
-      <h2 class="center">本周善意小报</h2>
-      <div id="reportContent" aria-live="polite"></div>
-      <p class="parent-tip">不排名、不比较，每一份小小的善意都值得被看见。</p>
-      <button class="btn btn--primary" id="closeReportBtn" style="width:100%">收好小报</button>
-    </div>
-  </section>
-
-  <!-- ③ 鼓励性结算页 -->
-  <section id="stageEnd" class="stage hidden">
-    <div class="card">
-      <div class="big-art" id="endArt"></div>
-      <h2 class="center">今天的善意已点亮！</h2>
-      <p id="endMsg" aria-live="polite"></p>
-      <div id="mapEnd"></div>
-      <p class="parent-tip">没有物质奖励，因为善意本身就是值得庆祝的事。明天想做，再来抽一次。</p>
-      <div class="btn-row">
-        <button class="btn btn--primary" id="againBtn">再玩一次</button>
-        <a class="btn btn--ghost" href="../index.html">返回大厅</a>
-      </div>
-    </div>
-  </section>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点（固定写法） ===== */
 window.__telemetry = { gameId: 'c4', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部可配置内容集中在此 ===== */
 const CONFIG = {
-  dailyDrawLimit: 1,
-  weekdays:['一','二','三','四','五','六','日'],
-  reactions:[
-    { id:'smile', face:'happy', label:'对方笑了' },
-    { id:'surprised', face:'surprise', label:'对方惊讶' },
-    { id:'helped', face:'calm', label:'对方也帮我了' }
+  weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+  reactions: [
+    { id:'smile', face:'cat-happy', label:'对方笑了' },
+    { id:'surprised', face:'cat-surprise', label:'对方惊讶' },
+    { id:'helped', face:'cat-touched', label:'对方也帮我' }
   ],
-  tasks:[
-    /* 家庭 · 长辈 15 条 */
-    { id:'e01', cat:'家庭', elder:true, art:'hug', text:'给爷爷奶奶捶捶背' },
-    { id:'e02', cat:'家庭', elder:true, art:'water_drink', text:'给外公外婆倒一杯水' },
-    { id:'e03', cat:'家庭', elder:true, art:'talk', text:'陪奶奶聊一件今天的小事' },
-    { id:'e04', cat:'家庭', elder:true, art:'note', text:'帮爷爷拿报纸或拖鞋' },
-    { id:'e05', cat:'家庭', elder:true, art:'thanks', text:'给姥姥姥爷说一句“谢谢您”' },
-    { id:'e06', cat:'家庭', elder:true, art:'basket', text:'帮奶奶择菜或递篮子' },
-    { id:'e07', cat:'家庭', elder:true, art:'reading', text:'给爷爷读一小段故事' },
-    { id:'e08', cat:'家庭', elder:true, art:'hug2', text:'帮外婆轻轻捏捏肩膀' },
-    { id:'e09', cat:'家庭', elder:true, art:'hug', text:'给外公捶捶腿' },
-    { id:'e10', cat:'家庭', elder:true, art:'walk', text:'陪爷爷奶奶在楼下散散步' },
-    { id:'e11', cat:'家庭', elder:true, art:'meal', text:'吃饭时给长辈夹一次菜' },
-    { id:'e12', cat:'家庭', elder:true, art:'dishes', text:'帮奶奶收拾碗筷' },
-    { id:'e13', cat:'家庭', elder:true, art:'palette', text:'给外公外婆画一张小画' },
-    { id:'e14', cat:'家庭', elder:true, art:'water', text:'帮爷爷给花浇浇水' },
-    { id:'e15', cat:'家庭', elder:true, art:'thanks', text:'对长辈说一句“您辛苦了”' },
-    /* 家庭 · 其他 8 条 */
-    { id:'f01', cat:'家庭', elder:false, art:'thanks', text:'对家人说一句真诚的感谢' },
-    { id:'f02', cat:'家庭', elder:false, art:'table_set', text:'帮爸爸妈妈摆好碗筷' },
-    { id:'f03', cat:'家庭', elder:false, art:'hug2', text:'给家人一个大大的拥抱' },
-    { id:'f04', cat:'家庭', elder:false, art:'fold_cloth', text:'帮妈妈叠一件衣服' },
-    { id:'f05', cat:'家庭', elder:false, art:'shoes', text:'给爸爸递一双拖鞋' },
-    { id:'f06', cat:'家庭', elder:false, art:'toy', text:'把一件玩具分享给家人一起玩' },
-    { id:'f07', cat:'家庭', elder:false, art:'sun', text:'早上对家人说一句暖暖的早安' },
-    { id:'f08', cat:'家庭', elder:false, art:'rest', text:'睡前帮家里关掉一盏灯' },
-    /* 学校 12 条 */
-    { id:'s01', cat:'学校', elder:false, art:'pencil', text:'帮同学捡起掉落的文具' },
-    { id:'s02', cat:'学校', elder:false, art:'package', text:'分享一件文具给需要的同学' },
-    { id:'s03', cat:'学校', elder:false, art:'idea', text:'真诚地夸奖一位同学' },
-    { id:'s04', cat:'学校', elder:false, art:'wipe_table', text:'帮老师擦一次黑板' },
-    { id:'s05', cat:'学校', elder:false, art:'books', text:'给同学讲一道你会的题' },
-    { id:'s06', cat:'学校', elder:false, art:'talk', text:'主动和同学说一声早安' },
-    { id:'s07', cat:'学校', elder:false, art:'chair', text:'帮同学扶起倒下的椅子' },
-    { id:'s08', cat:'学校', elder:false, art:'reading', text:'帮同学捡起掉落的书' },
-    { id:'s09', cat:'学校', elder:false, art:'play_together', text:'邀请一位同学一起玩' },
-    { id:'s10', cat:'学校', elder:false, art:'water_drink', text:'下课帮同学拿一下水杯' },
-    { id:'s11', cat:'学校', elder:false, art:'broom', text:'给值日的同学搭把手' },
-    { id:'s12', cat:'学校', elder:false, art:'family', text:'对保安叔叔说声谢谢' },
-    /* 社区 8 条 */
-    { id:'c01', cat:'社区', elder:false, art:'family', text:'帮邻居按下电梯按钮' },
-    { id:'c02', cat:'社区', elder:false, art:'package', text:'给快递员说一句谢谢' },
-    { id:'c03', cat:'社区', elder:false, art:'trash', text:'捡起地上的一片垃圾' },
-    { id:'c04', cat:'社区', elder:false, art:'thanks', text:'对清洁工阿姨问声好' },
-    { id:'c05', cat:'社区', elder:false, art:'hug', text:'帮邻居扶一下门' },
-    { id:'c06', cat:'社区', elder:false, art:'rest', text:'在公交车上给需要的人让座' },
-    { id:'c07', cat:'社区', elder:false, art:'meal', text:'对便利店店员说谢谢' },
-    { id:'c08', cat:'社区', elder:false, art:'family', text:'帮社区里的老人按一下电梯' }
+  tasks: [
+    { id:'e01', cat:'家庭', elder:true, text:'给爷爷奶奶捶捶背' },
+    { id:'e02', cat:'家庭', elder:true, text:'给外公外婆倒一杯水' },
+    { id:'e03', cat:'家庭', elder:true, text:'陪奶奶聊一件今天的小事' },
+    { id:'e04', cat:'家庭', elder:true, text:'帮爷爷拿报纸或拖鞋' },
+    { id:'e05', cat:'家庭', elder:true, text:'给姥姥姥爷说一句“谢谢您”' },
+    { id:'e06', cat:'家庭', elder:true, text:'帮奶奶择菜或递篮子' },
+    { id:'e07', cat:'家庭', elder:true, text:'给爷爷读一小段故事' },
+    { id:'e08', cat:'家庭', elder:true, text:'帮外婆轻轻捏捏肩膀' },
+    { id:'e09', cat:'家庭', elder:true, text:'给外公捶捶腿' },
+    { id:'e10', cat:'家庭', elder:true, text:'陪爷爷奶奶在楼下散散步' },
+    { id:'e11', cat:'家庭', elder:true, text:'吃饭时给长辈夹一次菜' },
+    { id:'e12', cat:'家庭', elder:true, text:'帮奶奶收拾碗筷' },
+    { id:'e13', cat:'家庭', elder:true, text:'给外公外婆画一张小画' },
+    { id:'e14', cat:'家庭', elder:true, text:'帮爷爷给花浇浇水' },
+    { id:'e15', cat:'家庭', elder:true, text:'对长辈说一句“您辛苦了”' },
+    { id:'f01', cat:'家庭', elder:false, text:'对家人说一句真诚的感谢' },
+    { id:'f02', cat:'家庭', elder:false, text:'帮爸爸妈妈摆好碗筷' },
+    { id:'f03', cat:'家庭', elder:false, text:'给家人一个大大的拥抱' },
+    { id:'f04', cat:'家庭', elder:false, text:'帮妈妈叠一件衣服' },
+    { id:'f05', cat:'家庭', elder:false, text:'给爸爸递一双拖鞋' },
+    { id:'f06', cat:'家庭', elder:false, text:'把一件玩具分享给家人一起玩' },
+    { id:'f07', cat:'家庭', elder:false, text:'早上对家人说一句暖暖的早安' },
+    { id:'f08', cat:'家庭', elder:false, text:'睡前帮家里关掉一盏灯' },
+    { id:'s01', cat:'学校', elder:false, text:'帮同学捡起掉落的文具' },
+    { id:'s02', cat:'学校', elder:false, text:'分享一件文具给需要的同学' },
+    { id:'s03', cat:'学校', elder:false, text:'真诚地夸奖一位同学' },
+    { id:'s04', cat:'学校', elder:false, text:'帮老师擦一次黑板' },
+    { id:'s05', cat:'学校', elder:false, text:'给同学讲一道你会的题' },
+    { id:'s06', cat:'学校', elder:false, text:'主动和同学说一声早安' },
+    { id:'s07', cat:'学校', elder:false, text:'帮同学扶起倒下的椅子' },
+    { id:'s08', cat:'学校', elder:false, text:'帮同学捡起掉落的书' },
+    { id:'s09', cat:'学校', elder:false, text:'邀请一位同学一起玩' },
+    { id:'s10', cat:'学校', elder:false, text:'下课帮同学拿一下水杯' },
+    { id:'s11', cat:'学校', elder:false, text:'给值日的同学搭把手' },
+    { id:'s12', cat:'学校', elder:false, text:'对保安叔叔说声谢谢' },
+    { id:'c01', cat:'社区', elder:false, text:'帮邻居按下电梯按钮' },
+    { id:'c02', cat:'社区', elder:false, text:'给快递员说一句谢谢' },
+    { id:'c03', cat:'社区', elder:false, text:'捡起地上的一片垃圾' },
+    { id:'c04', cat:'社区', elder:false, text:'对清洁工阿姨问声好' },
+    { id:'c05', cat:'社区', elder:false, text:'帮邻居扶一下门' },
+    { id:'c06', cat:'社区', elder:false, text:'在公交车上给需要的人让座' },
+    { id:'c07', cat:'社区', elder:false, text:'对便利店店员说谢谢' },
+    { id:'c08', cat:'社区', elder:false, text:'帮社区里的老人按一下电梯' }
   ]
 };
 
-/* ===== 本机数据（全部只存 localStorage） ===== */
-var DATA_KEY='eq_c4_data';
-var currentTask=null, selectedReaction=null, stage='stageIntro', data=loadData();
-/* ===== 插画：情绪脸 defs（ART.face 用） ===== */
-var FACE_DEFS={
-  happy:{eyes:'curve',mouth:'smile',cheek:1},
-  surprise:{eyes:'wide',mouth:'o'},
-  calm:{eyes:'normal',mouth:'smile'}
-};
+const DATA_KEY = 'eq_c4_data';
+const screen = document.getElementById('screen');
+const state = { task: null, reaction: null, stage: 'home' };
+const data = loadData();
+
 function $(s){ return document.querySelector(s); }
-function setStage(id){
-  ['stageIntro','stageGame','stageCard','stageReport','stageEnd'].forEach(function(x){ $('#'+x).classList.toggle('hidden', x!==id); });
-  stage=id;
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-/* speak / toast / SFX / buzz 均由全局 eq-sfx 基座提供，此处不再重复定义 */
-function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 function weekKey(){
-  var d=new Date(), t=new Date(d.getFullYear(),d.getMonth(),d.getDate());
-  t.setDate(t.getDate()-((t.getDay()+6)%7));
-  return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();
+  const d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate();
 }
-function dayIndex(){ return (new Date().getDay()+6)%7; }
+function dayIndex(){ return (new Date().getDay() + 6) % 7; }
 function defaultData(){
-  return { lastDraw:'', done:[], week:{key:'',days:[false,false,false,false,false,false,false],count:0,tasks:0}, history:[] };
+  return { lastDraw:'', done:[], week:{ key:'', days:[false,false,false,false,false,false,false], count:0, tasks:0 }, history:[] };
 }
 function loadData(){
-  try{
-    var d=JSON.parse(localStorage.getItem(DATA_KEY));
-    if(d && d.week && Array.isArray(d.week.days) && d.week.days.length===7){
-      return { lastDraw:d.lastDraw||'', done:d.done||[], week:d.week, history:d.history||[] };
-    }
-  }catch(e){}
+  try {
+    const d = JSON.parse(localStorage.getItem(DATA_KEY));
+    if (d && d.week && Array.isArray(d.week.days) && d.week.days.length === 7)
+      return { lastDraw: d.lastDraw || '', done: d.done || [], week: d.week, history: d.history || [] };
+  } catch(e){}
   return defaultData();
 }
-function saveData(){ try{ localStorage.setItem(DATA_KEY,JSON.stringify(data)); }catch(e){} }
+function saveData(){ try { localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch(e){} }
 function normalizeWeek(){
-  var wk=weekKey();
-  if(data.week.key!==wk){ data.week={key:wk,days:[false,false,false,false,false,false,false],count:0,tasks:0}; saveData(); }
+  const wk = weekKey();
+  if (data.week.key !== wk){ data.week = { key: wk, days:[false,false,false,false,false,false,false], count:0, tasks:0 }; saveData(); }
 }
 
-/* ===== 地图与小报 ===== */
-function renderMap(sel){
+function weekStrip(){
   normalizeWeek();
-  var html='<div class="map">';
-  CONFIG.weekdays.forEach(function(w,i){
-    var lit=data.week.days[i];
-    html+='<div class="day'+(lit?' lit':'')+'"><span class="dot">'+(lit?ART.symbol('check',{color:'#FFFDF8'}):w)+'</span>'+w+'</div>';
-  });
-  html+='</div><p class="tip-small">本周点亮 '+data.week.count+' 天 · 完成 '+data.week.tasks+' 件小事。没点亮的只是还没做，没关系。</p>';
-  $(sel).innerHTML='<div class="view-enter">'+html+'</div>';
+  const today = dayIndex();
+  return '<div class="weekbar">' + CONFIG.weekdays.map(function(w, i){
+    const on = data.week.days[i];
+    return '<div class="wkday' + (on ? ' on' : '') + (i === today ? ' today' : '') + '">' +
+      '<span class="wkdot">' + (on ? UI.icon('check') : '·') + '</span>' + w + '</div>';
+  }).join('') + '</div>' +
+  '<div class="wknote">本周点亮 ' + data.week.count + ' 天 · 完成 ' + data.week.tasks + ' 件小事</div>';
 }
-function renderReport(){
-  normalizeWeek();
-  var t=data.week.tasks, c=data.week.count;
-  var elderDone=data.history.filter(function(h){ var tsk=CONFIG.tasks.filter(function(x){ return x.id===h.task; })[0]; return tsk&&tsk.elder; }).length;
-  $('#reportContent').innerHTML='<div class="view-enter">'+
-    '<div class="report-line">这一周，你完成了 <strong>'+t+'</strong> 件善意小事，点亮了 <strong>'+c+'</strong> 天。</div>'+
-    '<div class="report-line">其中有 <strong>'+elderDone+'</strong> 次是对长辈的小小关心。</div>'+
-    '<div class="report-line">'+(c>=5?'这一周你常常把善意带在身边，真好。':'每一件都算数，想做的时候随时可以再点亮。')+'</div>'+
+
+/* ---------- 首屏 ---------- */
+function renderHome(){
+  state.stage = 'home';
+  const drawn = data.lastDraw === todayStr();
+  screen.innerHTML =
+    '<div class="dateline">' + UI.icon('clock') + '<span>今天 · 周' + CONFIG.weekdays[dayIndex()] + '</span></div>' +
+    '<div class="boxstage">' +
+      '<img class="gift" src="' + UI.asset('prop-gift') + '" alt="">' +
+      '<h2>今天的善意盲盒</h2>' +
+      '<div class="sub">' + (drawn ? '今天已经开过啦，明天再来抽一次。' : '每天一次，抽到什么就做什么。<br>做不到也没关系。') + '</div>' +
+    '</div>' +
+    weekStrip() +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="draw"' + (drawn ? ' disabled' : '') + '>' + (drawn ? '今天的已开过' : '抽一个盲盒') + '</button>' +
+      '<button class="side" id="report">本周善意小报</button>' +
     '</div>';
+  document.getElementById('draw').onclick = drawBox;
+  document.getElementById('report').onclick = openReport;
 }
 
-/* ===== 抽盲盒与打卡 ===== */
-function showGameMsg(msg){
-  var d=new Date().getDay();
-  var weekend=(d===0||d===6)?'<div class="hint">周末到啦，可以点“本周善意小报”看看这一周</div>':'';
-  $('#msgBox').innerHTML=(msg?'<div class="view-enter msg">'+msg+'</div>':'')+weekend;
-  var drawn=data.lastDraw===todayStr();
-  $('#drawBtn').textContent=drawn?'今天的盲盒已开过，明天再来':'抽一个盲盒';
-  renderMap('#mapGame');
-}
 function drawBox(){
-  if(data.lastDraw===todayStr()){
-    track('answer',{action:'draw_blocked'});
-  showGameMsg('今天的盲盒已经开过啦，明天再来。先看看地图和小报吧');
-  toast('明天再来抽一次','gentle');
+  if (data.lastDraw === todayStr()){
     SFX.play('gentle');
+    UI.toast('今天的盲盒已经开过啦，明天再来', 'gentle');
+    track('answer', { action:'draw_blocked' });
     return;
   }
-  var pool=CONFIG.tasks.filter(function(x){ return data.done.indexOf(x.id)<0; });
-  if(!pool.length) pool=CONFIG.tasks.slice();
-  currentTask=pool[Math.floor(Math.random()*pool.length)];
-  data.lastDraw=todayStr(); saveData();
-  SFX.play('draw'); buzz(HAP.draw);
-  track('answer',{action:'draw', task:currentTask.id, cat:currentTask.cat});
-  $('#taskCat').textContent=currentTask.cat;
-  $('#taskText').textContent=currentTask.text;
-  $('#taskElder').textContent=currentTask.elder?'这是一件敬老小任务':'零成本小任务';
-  $('#taskArt').innerHTML=ART.icon(currentTask.art, {fill:'#E4736F'});
-  selectedReaction=null;
-  $('#reactionPanel').classList.add('hidden');
-  $('#reactionList').innerHTML=CONFIG.reactions.map(function(r){
-    return '<button class="reaction view-enter" data-id="'+r.id+'"><span class="emo">'+ART.face(r.face,0,{defs:FACE_DEFS, label:r.label})+'</span><span>'+r.label+'</span></button>';
-  }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.reaction'),function(b){
-    b.addEventListener('click',function(){
+  let pool = CONFIG.tasks.filter(function(x){ return data.done.indexOf(x.id) < 0; });
+  if (!pool.length) pool = CONFIG.tasks.slice();
+  state.task = pool[Math.floor(Math.random() * pool.length)];
+  data.lastDraw = todayStr(); saveData();
+  SFX.play('draw');
+  track('answer', { action:'draw', task: state.task.id, cat: state.task.cat });
+  renderTask();
+}
+
+/* ---------- 任务卡 ---------- */
+function renderTask(){
+  state.stage = 'task';
+  const t = state.task;
+  const cc = t.cat === '家庭' ? 'fam' : t.cat === '社区' ? 'com' : '';
+  screen.innerHTML =
+    '<div class="taskwrap">' +
+      '<div class="taskcard">' +
+        '<span class="catc ' + cc + '">' + t.cat + '小任务</span>' +
+        '<img class="pic" src="' + UI.asset('prop-gift') + '" alt="">' +
+        '<div class="txt">' + t.text + '</div>' +
+        '<div class="elder">' + (t.elder ? '这是一件敬老小任务' : '零成本，不用花钱') + '</div>' +
+      '</div>' +
+      '<div class="taskhint">做完了再回来点「完成打卡」，做不到就先放一放。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="checkin">完成打卡</button>' +
+      '<button class="side" id="later">先放一放</button>' +
+    '</div>';
+  document.getElementById('checkin').onclick = openReaction;
+  document.getElementById('later').onclick = function(){
+    SFX.play('click');
+    UI.toast('先放一放也没关系，想做的时候再回来', 'gentle');
+    renderHome();
+  };
+  UI.speak('今天的善意任务：' + t.text);
+}
+
+/* ---------- 反应 sheet ---------- */
+function openReaction(){
+  state.reaction = null;
+  SFX.play('click');
+  UI.sheet(
+    '<div class="rwrap">' +
+      '<div class="rtitle">对方的反应</div>' +
+      '<div class="rsub">回想一下，对方当时是什么样子？不选也行。</div>' +
+      '<div class="rlist" id="rlist">' + CONFIG.reactions.map(function(r){
+        return '<button class="rbtn" data-r="' + r.id + '"><img src="' + UI.asset(r.face) + '" alt="' + r.label + '">' + r.label + '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn btn--primary" id="rOk" style="width:100%">收下这份善意</button>' +
+      '<button class="side" id="rSkip" style="width:100%;margin-top:2px;background:none;border:0;font-family:inherit;font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px">不选了，直接收下</button>' +
+    '</div>'
+  );
+  Array.prototype.forEach.call(document.querySelectorAll('.rbtn'), function(b){
+    b.onclick = function(){
       SFX.play('tap');
-      selectedReaction=this.getAttribute('data-id');
-      Array.prototype.forEach.call(document.querySelectorAll('.reaction'),function(x){ x.classList.remove('active'); });
-      this.classList.add('active');
-      var r=CONFIG.reactions.filter(function(x){ return x.id===selectedReaction; })[0];
-      if(r) speak(r.label);
-    });
+      state.reaction = b.dataset.r;
+      Array.prototype.forEach.call(document.querySelectorAll('.rbtn'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      const r = CONFIG.reactions.filter(function(x){ return x.id === state.reaction; })[0];
+      if (r) UI.speak(r.label);
+    };
   });
-  setStage('stageCard');
-  speak('今天的善意任务：'+currentTask.text);
+  document.getElementById('rOk').onclick = function(){ checkin(state.reaction); };
+  document.getElementById('rSkip').onclick = function(){ checkin(null); };
 }
+
+/* ---------- 打卡结算 ---------- */
 function checkin(reaction){
-  if(data.done.indexOf(currentTask.id)<0) data.done.push(currentTask.id);
+  const t = state.task;
+  if (data.done.indexOf(t.id) < 0) data.done.push(t.id);
   normalizeWeek();
-  var di=dayIndex();
-  var newlyLit=!data.week.days[di];
-  if(!data.week.days[di]){ data.week.days[di]=true; data.week.count++; }
-  SFX.play('correct'); buzz(HAP.ok);
-  /* 点亮善意地图上的一颗星，叠在打卡音之后 */
-  if(newlyLit) setTimeout(function(){ SFX.play('star'); },280);
+  const di = dayIndex();
+  const newlyLit = !data.week.days[di];
+  if (newlyLit){ data.week.days[di] = true; data.week.count++; }
   data.week.tasks++;
-  data.history.push({date:todayStr(),task:currentTask.id,reaction:reaction||''});
+  data.history.push({ date: todayStr(), task: t.id, reaction: reaction || '' });
   saveData();
-  track('answer',{action:'checkin', task:currentTask.id, reaction:reaction||'skipped'});
-  track('feedback',{action:'celebrate', weekCount:data.week.count});
-  var lab=CONFIG.reactions.filter(function(r){ return r.id===reaction; })[0];
-  $('#endMsg').textContent='你完成了“'+currentTask.text+'”。'+(lab?'对方'+lab.label+'，这份善意被接住了。':'做完了就很棒，善意不需要被打分。');
-  renderMap('#mapEnd');
-  track('end',{weekTasks:data.week.tasks, weekDays:data.week.count});
-  try{ localStorage.setItem('eq_c4',JSON.stringify(window.__telemetry)); }catch(e){}
-  console.log('[善意任务盲盒] 埋点汇总',window.__telemetry);
-  setStage('stageEnd');
+  UI.closeSheet();
+  SFX.play('correct');
+  if (newlyLit) setTimeout(function(){ SFX.play('star'); }, 280);
+  track('feedback', { action:'celebrate', weekCount: data.week.count, reaction: reaction || 'skipped' });
+  track('end', { weekTasks: data.week.tasks, weekDays: data.week.count });
+  try { localStorage.setItem('eq_c4', JSON.stringify(window.__telemetry)); } catch(e){}
+  renderEnd(reaction);
 }
 
-/* ===== 事件绑定 ===== */
-$('#startBtn').addEventListener('click',function(){ SFX.play('click'); track('start',{}); showGameMsg(''); setStage('stageGame'); });
-$('#drawBtn').addEventListener('click',drawBox);
-$('#checkinBtn').addEventListener('click',function(){ SFX.play('click'); $('#reactionPanel').classList.remove('hidden'); });
-$('#confirmBtn').addEventListener('click',function(){ checkin(selectedReaction); });
-$('#skipReactionBtn').addEventListener('click',function(){ checkin(null); });
-$('#putBackBtn').addEventListener('click',function(){ SFX.play('click'); showGameMsg('先放一放也没关系，想做的时候再回来打卡。'); setStage('stageGame'); });
-$('#reportBtn').addEventListener('click',function(){ SFX.play('celebrate'); renderReport(); setStage('stageReport'); });
-$('#closeReportBtn').addEventListener('click',function(){ SFX.play('click'); showGameMsg(''); setStage('stageGame'); });
-$('#againBtn').addEventListener('click',function(){ SFX.play('click'); showGameMsg(''); setStage('stageGame'); });
-window.addEventListener('pagehide',function(){ track('exit',{stage:stage}); });
+function renderEnd(reaction){
+  state.stage = 'end';
+  const r = CONFIG.reactions.filter(function(x){ return x.id === reaction; })[0];
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: 3,
+    title: '今天的善意已点亮',
+    sub: '你完成了「' + state.task.text + '」。' + (r ? r.label + '，这份善意被接住了。' : '做完了就很棒，善意不需要被打分。'),
+    gains: [
+      { icon:'star', text: '本周点亮 ' + data.week.count + ' 天' },
+      { icon:'heart', text: '完成 ' + data.week.tasks + ' 件' }
+    ],
+    nextText: '回到盲盒',
+    retryText: '回大厅',
+    onNext: function(){ SFX.play('click'); renderHome(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
+  SFX.play('celebrate');
+}
 
-/* ===== 静音开关（统一基座，开关状态全站共享） ===== */
-$('.topbar').insertAdjacentHTML('beforeend', soundToggleHTML());
-bindSoundToggle();
+/* ---------- 小报 sheet ---------- */
+function openReport(){
+  normalizeWeek();
+  SFX.play('celebrate');
+  const t = data.week.tasks, c = data.week.count;
+  const elderDone = data.history.filter(function(h){
+    const tsk = CONFIG.tasks.filter(function(x){ return x.id === h.task; })[0];
+    return tsk && tsk.elder;
+  }).length;
+  UI.sheet(
+    '<h2 style="padding-right:44px">本周善意小报</h2>' +
+    '<div class="rp">' +
+      '<div class="rpline"><span class="ri">' + UI.icon('star') + '</span><span>这一周，你完成了 <b>' + t + '</b> 件善意小事，点亮了 <b>' + c + '</b> 天。</span></div>' +
+      '<div class="rpline"><span class="ri">' + UI.icon('heart') + '</span><span>其中有 <b>' + elderDone + '</b> 次是对长辈的小小关心。</span></div>' +
+      '<div class="rpline"><span class="ri">' + UI.icon('sparkle') + '</span><span>' + (c >= 5 ? '这一周你常常把善意带在身边，真好。' : '每一件都算数，想做的时候随时可以再点亮。') + '</span></div>' +
+      '<div class="parent">不排名、不比较，每一份小小的善意都值得被看见。</div>' +
+    '</div>' +
+    '<button class="btn btn--primary" id="rpOk" style="width:100%">收好小报</button>'
+  );
+  document.getElementById('rpOk').onclick = function(){ SFX.play('click'); UI.closeSheet(); };
+  track('feedback', { action:'report', weekTasks: t });
+}
 
-/* ===== 插画注入（盲盒 / 小报 / 庆祝 / 装饰图标） ===== */
-document.getElementById('introArt').innerHTML = ART.scene('blindbox', {label:'善意盲盒'});
-document.getElementById('boxArt').innerHTML = ART.scene('blindbox', {label:'今天的善意盲盒'});
-document.getElementById('reportArt').innerHTML = ART.icon('note', {fill:'#E4736F'});
-document.getElementById('endArt').innerHTML = ART.scene('sparkle', {label:'今天的善意已点亮'});
-document.getElementById('backIco').innerHTML = ART.symbol('back', {color:'currentColor'});
-document.getElementById('mapIco').innerHTML = ART.icon('pin', {fill:'#C77B9C'});
-document.getElementById('reportIco').innerHTML = ART.icon('note', {fill:'#C77B9C'});
-
-normalizeWeek();
+document.getElementById('quit').innerHTML = UI.icon('close');
+document.getElementById('bar').style.width = '100%';
+track('start', {});
+renderHome();
 </script>
 </body>
 </html>

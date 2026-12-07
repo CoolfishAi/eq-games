@@ -2,317 +2,244 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情绪脸谱翻翻乐</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:var(--brand-deep)}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--ink-2)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.opt{flex:1 1 140px}
-.sel,.inp{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--brand-soft);padding:0 10px;background:var(--surface);color:var(--ink)}
-label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:380px){.board{grid-template-columns:repeat(3,1fr)}}
-.flip{perspective:600px;aspect-ratio:1/1;min-height:72px;cursor:pointer}
-.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
-.flip.open .flip-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;background:linear-gradient(160deg,var(--brand-soft),var(--brand-soft));box-shadow:0 3px 8px rgba(0,0,0,.12);padding:4px;text-align:center}
-.backface{transform:rotateY(180deg);background:var(--surface);border:3px solid var(--brand-soft)}
-.face.q{font-size:34px;color:var(--ink-inv);font-weight:800}
-.word-art{font-size:18px;font-weight:700;color:var(--brand-deep)}
-.ctx-art{font-size:14px;color:var(--ink-3)}
-.lamps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
-.lamp{width:36px;height:48px;border-radius:50%;background:var(--paper-edge);display:flex;align-items:center;justify-content:center;font-size:18px;filter:grayscale(1);opacity:.55;transition:.3s;cursor:pointer}
-.lamp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.lamp.on{filter:none;opacity:1;box-shadow:0 0 12px var(--brand-soft);transform:scale(1.08)}
-.msg{min-height:32px;text-align:center;font-size:16px;color:var(--brand-deep);font-weight:700}
-.timer{text-align:center;font-size:16px;color:var(--ink-2)}
-.celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
-.conf{position:absolute;width:10px;height:10px;border-radius:2px;top:-20px;animation:fall 2.4s linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.small-faces{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.mini{width:62px;height:62px}
-.overlay{position:fixed;inset:0;background:rgba(74,59,51,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-.overlay .card{width:100%;max-width:400px;text-align:center}
+  /* 只写排布，卡牌/按钮/进度条全部来自母版 */
+  .qhead{display:flex;align-items:center;gap:12px;padding:10px 0 2px;flex:none}
+  .qhead .txt{flex:1;min-width:0}
+  .qhead h1{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .qhead p{margin:4px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .qhead>span{width:64px;height:64px}
+  .w{font-size:20px;font-weight:900;color:var(--brand-deep);letter-spacing:1px}
+  .pad{padding:2px}
+  .wd{background:var(--brand-tint);border-color:var(--brand-soft)}
+  #board{align-content:center;padding:10px 0}
+  .bagwrap{margin-top:auto;padding:10px 0 14px;flex:none}
+  .bagwrap h2{margin:0 0 8px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px}
+  .bag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .slot{aspect-ratio:1/1;border-radius:50%;background:var(--surface-2);border:2px dashed var(--line-d);
+    display:grid;place-items:center;overflow:hidden;color:var(--ink-3);font-size:14px;font-weight:900}
+  .slot.got{background:var(--brand-tint);border:2px solid var(--brand-soft);border-bottom-width:4px;color:transparent}
+  .slot img{width:100%;height:100%;object-fit:cover;object-position:center 26%}
+  .ck{position:absolute;right:5px;top:5px;width:24px;height:24px;border-radius:50%;
+    background:var(--c-green);color:#fff;display:grid;place-items:center}
+  .ck svg{width:15px;height:15px}
+  .hintpulse{animation:hintp 1.1s ease-in-out 2;border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
+  @keyframes hintp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
 </style>
-
 </head>
-<body data-brand="a">
-<div class="wrap">
-<header><a class="back" href="../index.html">← 返回大厅</a><h1>情绪脸谱翻翻乐</h1><div id="soundSlot" style="margin-left:auto;display:flex"></div></header>
-<div id="app"></div>
+<body data-brand="a" data-ui="v2" data-need="happy,sad,angry,surprise,fear,proud,calm,excited,wronged,shy,disappointed,touched,cat-pose-cheer">
+
+<div class="app" id="app">
+
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="cnt" id="cnt">0 / 12</span>
+  </div>
+
+  <div class="qhead">
+    <span class="avatar" id="cat"></span>
+    <div class="txt">
+      <h1 id="q">先点表情，再点情绪词</h1>
+      <p id="qs">第 1 组 · 一共 4 对</p>
+    </div>
+    <button class="speak" id="spk" aria-label="朗读题目"></button>
+  </div>
+
+  <div class="grid grid--4" id="board"></div>
+
+  <div class="bagwrap">
+    <h2 id="bagTitle">情绪收集袋 · 0 / 12</h2>
+    <div class="bag" id="bag"></div>
+  </div>
+
 </div>
 
 <script>
-/* ===== 统一埋点（逐字落实） ===== */
-window.__telemetry = { gameId: 'a1', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
-window.addEventListener('pagehide', function(){ track('exit'); });
+/* ===== 统一埋点 ===== */
+window.__telemetry = { gameId: 'a1_emotion_match', version: 1, events: [] };
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, data || {})); }
+track('start');
 
-/* ===== 全部参数集中在此 ===== */
+/* ===== 参数 ===== */
 const CONFIG = {
-  gameName:'情绪脸谱翻翻乐', gameId:'a1',
-  countOptions:[4,8,12], defaultCount:4,
-  matchDelay:1000, timedSeconds:90,
-  contextWords:['在公园','吃晚饭','下雨了','去上学'],
-  emotions:[
-    {key:'happy',word:'开心',color:'#FFD45E'},
-    {key:'sad',word:'难过',color:'#8FC7FF'},
-    {key:'angry',word:'生气',color:'#FF9B8E'},
-    {key:'fear',word:'害怕',color:'#C4A7E7'},
-    {key:'surprise',word:'惊讶',color:'#FFC08A'},
-    {key:'wronged',word:'委屈',color:'#A7D8C7'},
-    {key:'proud',word:'自豪',color:'#F7D08A'},
-    {key:'shy',word:'害羞',color:'#FFB3C6'},
-    {key:'calm',word:'平静',color:'#BFD8E8'},
-    {key:'excited',word:'兴奋',color:'#FFD86E'},
-    {key:'disappointed',word:'失望',color:'#AEBBD1'},
-    {key:'touched',word:'感动',color:'#F6A6B2'}
+  rounds: [
+    [['happy','开心'],['sad','难过'],['angry','生气'],['surprise','惊讶']],
+    [['fear','害怕'],['proud','自豪'],['calm','平静'],['excited','兴奋']],
+    [['wronged','委屈'],['shy','害羞'],['disappointed','失望'],['touched','感动']]
   ],
-  /* 表情程序化配置：难过提供两种不同表情，避免"哭=伤心"的刻板联结 */
-  defs:{
-    happy:{eyes:'curve',mouth:'smile',cheek:1},
-    sad:[{eyes:'droop',mouth:'frown',tear:1},{eyes:'half',mouth:'frown',brow:'sad'}],
-    angry:{eyes:'narrow',brow:'angry',mouth:'flat'},
-    fear:{eyes:'wide',mouth:'smallo'},
-    surprise:{eyes:'round',mouth:'o'},
-    wronged:{eyes:'teary',mouth:'pout',brow:'sad'},
-    proud:{eyes:'closed',mouth:'smile',cheek:1},
-    shy:{eyes:'down',mouth:'smallsmile',cheek:1},
-    calm:{eyes:'normal',mouth:'straight'},
-    excited:{eyes:'sparkle',mouth:'big',cheek:1},
-    disappointed:{eyes:'half',mouth:'smallfrown'},
-    touched:{eyes:'teary',mouth:'smile',cheek:1}
-  }
+  delay: 620,
+  hintAfter: 2
 };
 
-/* ===== 程序化 SVG 表情绘制 ===== */
-function faceInner(key, variant){
-  let d=CONFIG.defs[key]||CONFIG.defs.calm;
-  if(Array.isArray(d)) d=d[variant||0];
-  const ink='#4A3B33', lip='#C2584E';
-  let s='<circle cx="60" cy="60" r="44" fill="#FFE2AE" stroke="#E9B77A" stroke-width="3"/>';
-  if(d.brow==='angry') s+='<path d="M34 40 L54 47 M86 40 L66 47" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
-  if(d.brow==='sad') s+='<path d="M34 46 L54 40 M86 46 L66 40" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
-  switch(d.eyes){
-    case 'curve': s+='<path d="M38 52 q6 -10 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/><path d="M68 52 q6 -10 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/>'; break;
-    case 'droop': s+='<path d="M38 49 q7 7 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/><path d="M68 49 q7 7 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/>'; break;
-    case 'half': s+='<path d="M38 51 h14 M68 51 h14" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/>'; break;
-    case 'narrow': s+='<path d="M38 51 h14 M68 51 h14" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'wide': s+='<circle cx="45" cy="51" r="8" fill="#fff" stroke="'+ink+'" stroke-width="2.5"/><circle cx="75" cy="51" r="8" fill="#fff" stroke="'+ink+'" stroke-width="2.5"/><circle cx="45" cy="51" r="3" fill="'+ink+'"/><circle cx="75" cy="51" r="3" fill="'+ink+'"/>'; break;
-    case 'round': s+='<circle cx="45" cy="51" r="10" fill="#fff" stroke="'+ink+'" stroke-width="2.5"/><circle cx="75" cy="51" r="10" fill="#fff" stroke="'+ink+'" stroke-width="2.5"/><circle cx="45" cy="51" r="3.5" fill="'+ink+'"/><circle cx="75" cy="51" r="3.5" fill="'+ink+'"/>'; break;
-    case 'teary': s+='<circle cx="45" cy="51" r="4" fill="'+ink+'"/><circle cx="75" cy="51" r="4" fill="'+ink+'"/><ellipse cx="40" cy="60" rx="4" ry="6" fill="#7EC8F0"/>'; break;
-    case 'closed': s+='<path d="M38 52 q7 9 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/><path d="M68 52 q7 9 14 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/>'; break;
-    case 'down': s+='<circle cx="45" cy="53" r="3.5" fill="'+ink+'"/><circle cx="75" cy="53" r="3.5" fill="'+ink+'"/>'; break;
-    case 'sparkle': s+='<circle cx="45" cy="51" r="4" fill="'+ink+'"/><circle cx="75" cy="51" r="4" fill="'+ink+'"/><path d="M50 40 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#FFF3A6"/>'; break;
-    default: s+='<circle cx="45" cy="51" r="4" fill="'+ink+'"/><circle cx="75" cy="51" r="4" fill="'+ink+'"/>';
-  }
-  switch(d.mouth){
-    case 'smile': s+='<path d="M46 72 q14 14 28 0" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'big': s+='<path d="M42 70 q18 24 36 0 z" fill="'+lip+'"/>'; break;
-    case 'frown': s+='<path d="M46 80 q14 -14 28 0" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'smallfrown': s+='<path d="M50 76 q10 -8 20 0" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'flat': s+='<path d="M48 76 h24" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'smallo': s+='<ellipse cx="60" cy="77" rx="6" ry="8" fill="'+lip+'"/>'; break;
-    case 'o': s+='<ellipse cx="60" cy="77" rx="9" ry="11" fill="'+lip+'"/>'; break;
-    case 'pout': s+='<path d="M52 76 q8 -6 16 0" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    case 'smallsmile': s+='<path d="M52 74 q8 8 16 0" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>'; break;
-    default: s+='<path d="M50 75 h20" fill="none" stroke="'+lip+'" stroke-width="4" stroke-linecap="round"/>';
-  }
-  if(d.tear) s+='<ellipse cx="82" cy="62" rx="4" ry="6" fill="#7EC8F0"/>';
-  if(d.cheek) s+='<circle cx="34" cy="66" r="6" fill="#FF9AA2" opacity=".5"/><circle cx="86" cy="66" r="6" fill="#FF9AA2" opacity=".5"/>';
-  return s;
-}
-function faceSVG(key,variant){ return '<svg viewBox="0 0 120 120" width="100%" height="100%">'+faceInner(key,variant)+'</svg>'; }
-function sadDoubleSVG(){ return '<svg viewBox="0 0 240 120" width="100%" height="100%"><g>'+faceInner('sad',0)+'</g><g transform="translate(120,0)">'+faceInner('sad',1)+'</g></svg>'; }
-function backContent(card){
-  if(card.type==='face') return card.key==='sad' ? sadDoubleSVG() : faceSVG(card.key,0);
-  if(card.type==='word') return '<div class="word-art">'+card.word+'</div>';
-  return '<div class="ctx-art">'+card.word+'<br><small>情境卡</small></div>';
+const app = document.getElementById('app');
+const board = document.getElementById('board');
+const state = { r: 0, cards: [], first: null, lock: false, matched: 0, wrong: 0, wrongStreak: 0, startTime: Date.now() };
+
+/* ===== 画头部 ===== */
+document.getElementById('quit').innerHTML = UI.icon('close');
+document.getElementById('cat').innerHTML = UI.img(UI.mascot('happy'), '', '');
+document.getElementById('spk').innerHTML = UI.icon('sound') + '听一听';
+document.getElementById('spk').onclick = function(){ UI.speak('先点一张表情，再点它的情绪词'); };
+
+function setBar(){
+  document.getElementById('bar').style.width = (state.matched / 12 * 100) + '%';
+  document.getElementById('cnt').textContent = state.matched + ' / 12';
 }
 
-/* ===== 状态与流程 ===== */
-const app=document.getElementById('app');
-let state={phase:'rule',deck:[],first:null,second:null,lock:false,matched:0,startTime:0,timer:null,remaining:0,opts:{count:CONFIG.defaultCount,context:false,timed:false}};
-
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="view-enter"><div class="card">'+
-    '<p>把 <b>表情卡</b> 和 <b>情绪词卡</b> 配成一对。翻开两张，是同一种心情就点亮一盏情绪灯；不一样也没关系，我们 <b>再试一次</b>。</p>'+
-    '<p class="hint">同一种心情，可以有很多不一样的脸哦。</p>'+
-    '<div class="parent">家长引导语：和孩子聊聊"你什么时候会有这种心情"，听听孩子的想法，不必急着纠正表达。</div>'+
-    '</div>'+
-    '<div class="card">'+
-      '<div class="row"><div class="opt"><div class="hint">选择难度</div>'+
-      '<select id="cnt" class="sel">'+CONFIG.countOptions.map(function(n){return '<option value="'+n+'"'+(n===state.opts.count?' selected':'')+'>'+n+' 种情绪</option>';}).join('')+'</select></div></div>'+
-      '<label class="chk"><input type="checkbox" id="ctx" '+(state.opts.context?'checked':'')+'> 加入情境卡干扰（进阶）</label>'+
-      '<label class="chk"><input type="checkbox" id="timed" '+(state.opts.timed?'checked':'')+'> 开启限时模式（可选，时间到可重来）</label>'+
-      '<button class="btn" id="startBtn">开始翻牌</button>'+
-    '</div></div>';
-  document.getElementById('startBtn').onclick=function(){
-    SFX.play('click');
-    state.opts.count=parseInt(document.getElementById('cnt').value,10);
-    state.opts.context=document.getElementById('ctx').checked;
-    state.opts.timed=document.getElementById('timed').checked;
-    startGame();
-  };
-}
-
-function buildDeck(){
-  let deck=[];
-  CONFIG.emotions.slice(0,state.opts.count).forEach(function(e,i){
-    deck.push({id:'f'+i,type:'face',key:e.key,word:e.word});
-    deck.push({id:'w'+i,type:'word',key:e.key,word:e.word});
-  });
-  if(state.opts.context) CONFIG.contextWords.slice(0,Math.min(3,state.opts.count)).forEach(function(w,i){ deck.push({id:'c'+i,type:'context',key:null,word:w}); });
-  for(let i=deck.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let t=deck[i]; deck[i]=deck[j]; deck[j]=t; }
-  return deck;
-}
-
-function startGame(){
-  state.phase='game';
-  state.deck=buildDeck(); state.first=null; state.second=null; state.lock=false; state.matched=0;
-  state.startTime=Date.now();
-  track('start',{count:state.opts.count,context:state.opts.context,timed:state.opts.timed});
-  renderGame();
-  if(state.opts.timed) startTimer();
-}
-
-function renderGame(){
-  const emo=CONFIG.emotions.slice(0,state.opts.count);
-  app.innerHTML='<div class="view-enter"><div class="card">'+
-    '<div class="lamps">'+emo.map(function(e){return '<div class="lamp" data-key="'+e.key+'" title="'+e.word+'">💡</div>';}).join('')+'</div>'+
-    '<div class="msg" id="msg" aria-live="polite">点开两张卡片找一找吧～</div>'+
-    (state.opts.timed?'<div class="timer" id="timer"></div>':'')+
-    '</div>'+
-    '<div class="board" id="board"></div></div>';
-  renderBoard();
-  Array.prototype.forEach.call(app.querySelectorAll('.lamp'),function(el){
-    el.setAttribute('role','button');
-    el.setAttribute('tabindex','0');
-    el.setAttribute('aria-label','情绪灯：'+el.getAttribute('title'));
-    el.onclick=function(){ SFX.play('lamp'); };
-    el.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); SFX.play('lamp'); } };
-  });
-  if(state.opts.timed) updateTimer();
-}
-
-function renderBoard(){
-  const board=document.getElementById('board'); if(!board) return;
-  board.innerHTML=state.deck.map(function(c){
-    const open=c.open||c.matched;
-    return '<div class="flip'+(open?' open':'')+'" data-id="'+c.id+'">'+
-      '<div class="flip-inner"><div class="face">?</div>'+
-      '<div class="face backface">'+backContent(c)+'</div></div></div>';
+/* ===== 情绪收集袋：每配成一对，就收进一个 ===== */
+const ALL = CONFIG.rounds.reduce(function(a, b){ return a.concat(b); }, []);
+const got = {};
+function renderBag(){
+  const keys = Object.keys(got);
+  document.getElementById('bagTitle').textContent = '情绪收集袋 · ' + keys.length + ' / 12';
+  document.getElementById('bag').innerHTML = ALL.map(function(p){
+    return got[p[0]]
+      ? '<span class="slot got"><img src="' + UI.mascot(p[0]) + '" alt="' + p[1] + '"></span>'
+      : '<span class="slot">?</span>';
   }).join('');
-  Array.prototype.forEach.call(board.querySelectorAll('.flip'),function(el){
-    el.onclick=function(){ flip(el.getAttribute('data-id')); };
+}
+
+/* ===== 每轮发牌 ===== */
+function deal(){
+  const items = CONFIG.rounds[state.r];
+  const cards = [];
+  items.forEach(function(p, i){
+    cards.push({ k: p[0], w: p[1], type: 'face', id: 'f' + i });
+    cards.push({ k: p[0], w: p[1], type: 'word', id: 'w' + i });
+  });
+  state.cards = UI.shuffle(cards);
+  state.first = null; state.lock = false; state.wrongStreak = 0;
+  document.getElementById('q').textContent = '先点表情，再点情绪词';
+  document.getElementById('qs').textContent = '第 ' + (state.r + 1) + ' 组 · 一共 ' + items.length + ' 对';
+  document.getElementById('cat').innerHTML = UI.img(UI.mascot('calm'), '', '');
+  render();
+}
+
+function render(){
+  board.innerHTML = state.cards.map(function(c, i){
+    const done = c.done ? ' ok' : '';
+    const sel = (state.first && state.first === c) ? ' sel' : '';
+    const inner = c.type === 'face'
+      ? '<img src="' + UI.mascot(c.k) + '" alt="' + c.w + '的表情">'
+      : '<b class="w">' + c.w + '</b>';
+    return '<div class="tile pad' + (c.type === 'word' ? ' wd' : '') + done + sel + '" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
+      (c.type === 'face' ? c.w + '的表情' : '情绪词' + c.w) + '">' + inner +
+      (c.done ? '<span class="ck">' + UI.icon('check') + '</span>' : '') + '</div>';
+  }).join('');
+  Array.prototype.forEach.call(board.children, function(el){
+    const i = +el.dataset.i;
+    el.onclick = function(){ pick(i); };
+    el.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } };
+  });
+  setBar();
+}
+
+/* ===== 选牌 ===== */
+function pick(i){
+  const c = state.cards[i];
+  if (!c || c.done || state.lock) return;
+  if (state.first === c) { state.first = null; render(); return; }
+  SFX.play('click');
+  if (!state.first) { state.first = c; render(); return; }
+
+  const a = state.first, b = c;
+  if (a.type === b.type) { state.first = b; render(); return; }
+
+  if (a.k === b.k) {
+    a.done = b.done = true;
+    state.matched++; state.first = null; state.wrongStreak = 0;
+    SFX.play('correct');
+    document.getElementById('cat').innerHTML = UI.img(UI.mascot(a.k), '', '');
+    document.getElementById('q').textContent = a.w + '，对上了！';
+    track('answer', { result: 'match', emotion: a.k });
+    track('feedback', { result: 'good' });
+    got[a.k] = 1; renderBag();
+    render();
+    if (state.matched % 4 === 0) setTimeout(roundDone, 520);
+  } else {
+    state.lock = true; state.wrong++; state.wrongStreak++;
+    track('answer', { result: 'miss', a: a.k, b: b.k });
+    track('feedback', { result: 'retry' });
+    SFX.play('gentle');
+    const tiles = board.children;
+    const ai = state.cards.indexOf(a);
+    if (tiles[ai]) tiles[ai].classList.add('bad');
+    tiles[i].classList.add('bad');
+    document.getElementById('q').textContent = '这两个不是一对，再看看';
+    setTimeout(function(){
+      state.first = null; state.lock = false; render();
+      if (state.wrongStreak >= CONFIG.hintAfter) doHint();
+    }, CONFIG.delay);
+  }
+}
+
+/* 连错两次就给提示：把正确的那张闪一下 */
+function doHint(){
+  const first = state.cards.find(function(c){ return !c.done; });
+  const a = state.first || first;
+  const partner = state.cards.findIndex(function(c){ return !c.done && c.k === a.k && c !== a; });
+  if (partner < 0) return;
+  const el = board.children[partner];
+  if (!el) return;
+  el.classList.add('hintpulse');
+  setTimeout(function(){ el.classList.remove('hintpulse'); }, 2400);
+  UI.toast('小提示：两张的颜色一样哦', 'gentle');
+  state.wrongStreak = 0;
+}
+
+/* ===== 一轮结束 ===== */
+function roundDone(){
+  state.r++;
+  if (state.r >= CONFIG.rounds.length) return finish();
+  SFX.play('lamp');
+  UI.toast('这一组全对！准备下一组', 'ok');
+  document.getElementById('cat').innerHTML = '<img src="' + UI.pose('cheer') + '" alt="">';
+  setTimeout(deal, 780);
+}
+
+/* ===== 结算 ===== */
+function finish(){
+  const sec = Math.round((Date.now() - state.startTime) / 1000);
+  const stars = state.wrong <= 1 ? 3 : state.wrong <= 4 ? 2 : 1;
+  track('end', { result: 'complete', seconds: sec, wrong: state.wrong });
+  try { localStorage.setItem('eq_a1', JSON.stringify(window.__telemetry)); } catch(e){}
+  document.getElementById('bar').style.width = '100%';
+  document.getElementById('cnt').textContent = '12 / 12';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center';
+  app.appendChild(host);
+  board.style.display = 'none';
+  const bagBox = document.querySelector('.bagwrap');
+  if (bagBox) bagBox.style.display = 'none';
+  UI.mountResult(host, {
+    stars: stars,
+    title: '全部配对完成！',
+    sub: '你认出了 12 种心情。同一个词，可以有不一样的脸。',
+    gains: [{ icon: 'star', text: '12 对' }, { icon: 'clock', text: sec + ' 秒' }],
+    nextText: '下一关：情绪星球',
+    retryText: '再玩一次',
+    onNext: function(){ location.href = '../a2-emotion-words/index.html'; },
+    onRetry: function(){ location.reload(); }
   });
 }
 
-function flip(id){
-  if(state.lock) return;
-  const card=state.deck.find(function(c){return c.id===id;});
-  if(!card||card.open||card.matched) return;
-  card.open=true; renderBoard();
-  SFX.play('flip'); buzz(HAP.flip);
-  if(!state.first){ state.first=card; return; }
-  state.second=card; checkMatch();
-}
-
-function checkMatch(){
-  state.lock=true;
-  const a=state.first,b=state.second;
-  track('answer',{action:'flip',cards:[a.id,b.id],types:[a.type,b.type]});
-  const ok=((a.type==='face'&&b.type==='word')||(a.type==='word'&&b.type==='face'))&&a.key===b.key;
-  if(ok){
-    a.matched=b.matched=true; state.matched++;
-    track('feedback',{result:'match',emotion:a.key});
-    const lamp=document.querySelector('.lamp[data-key="'+a.key+'"]'); if(lamp) lamp.classList.add('on');
-    SFX.play('correct'); buzz(HAP.ok); speak('配对成功');
-    setMsg('配对成功！同一种心情，真的可以有不一样的表情。');
-    renderBoard();
-    state.first=null; state.second=null; state.lock=false;
-    if(state.matched===state.opts.count) endGame();
-  }else{
-    track('feedback',{result:'retry'});
-    SFX.play('gentle');
-    setMsg('再试一次，慢慢找～');
-    setTimeout(function(){
-      a.open=false; b.open=false; state.first=null; state.second=null; state.lock=false; renderBoard();
-    },CONFIG.matchDelay);
-  }
-}
-function setMsg(t){ const m=document.getElementById('msg'); if(m) m.textContent=t; }
-
-function startTimer(){
-  state.remaining=CONFIG.timedSeconds; updateTimer();
-  state.timer=setInterval(function(){
-    state.remaining--; updateTimer();
-    if(state.remaining<=0){ clearInterval(state.timer); timeUp(); }
-  },1000);
-}
-function updateTimer(){ const t=document.getElementById('timer'); if(t) t.textContent='剩余时间：'+state.remaining+' 秒（到时间也可以重来）'; }
-function timeUp(){
-  state.lock=true;
-  const ov=document.createElement('div'); ov.className='overlay';
-  ov.innerHTML='<div class="card"><h2 style="color:var(--warn)">时间到啦</h2><p class="hint">没关系，我们慢慢来，再玩一次就好。</p><button class="btn" id="againBtn">再玩一次</button></div>';
-  document.body.appendChild(ov);
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); ov.remove(); startGame(); };
-}
-
-function endGame(){
-  state.phase='end';
-  if(state.timer) clearInterval(state.timer);
-  const sec=Math.round((Date.now()-state.startTime)/1000);
-  track('end',{result:'complete',seconds:sec,mistakes:0});
-  localStorage.setItem('eq_a1',JSON.stringify(window.__telemetry));
-  console.log('[情绪脸谱翻翻乐] 埋点汇总',window.__telemetry);
-  celebrate();
-  SFX.play('celebrate');
-  const emo=CONFIG.emotions.slice(0,state.opts.count);
-  app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:var(--ok-deep)">全部配对完成！</h2>'+
-    '<p>你找到了 '+emo.length+' 种心情，还发现同一种心情可以有不同的表情。用时 '+sec+' 秒。</p>'+
-    '<div class="small-faces">'+emo.map(function(e){return '<div class="mini">'+backContent({type:'face',key:e.key})+'</div>';}).join('')+'</div>'+
-    '<p class="hint">每一种心情都值得被看见。</p>'+
-    '<button class="btn" id="replayBtn">再玩一次</button>'+
-    '<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="../index.html">返回大厅</a>'+
-    '</div></div>';
-  document.getElementById('replayBtn').onclick=function(){ SFX.play('click'); startGame(); };
-}
-function celebrate(){
-  const colors=['#FF9F43','#FFD45E','#8FC7FF','#FF9AA2','#A8E6A1','#C4A7E7'];
-  const box=document.createElement('div'); box.className='celebrate';
-  for(let i=0;i<28;i++){
-    const d=document.createElement('div'); d.className='conf';
-    d.style.left=Math.random()*100+'%'; d.style.background=colors[i%colors.length];
-    d.style.animationDelay=(Math.random()*2).toFixed(2)+'s'; box.appendChild(d);
-  }
-  document.body.appendChild(box);
-  setTimeout(function(){ box.remove(); },5000);
-}
-
-/* ===== 静音开关（全局共享 eq_sound 偏好） ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+/* ===== 走起 ===== */
+document.querySelector('.close').onclick = function(e){
+  e.preventDefault();
+  track('quit');
+  location.href = '../index.html';
+};
+deal();
+renderBag();
+window.addEventListener('pagehide', function(){
+  track('exit');
+  try { localStorage.setItem('eq_a1', JSON.stringify(window.__telemetry)); } catch(e){}
+});
 </script>
 </body>
 </html>

@@ -2,105 +2,145 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>想法变变变</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-size:16px;background:linear-gradient(180deg,var(--surface-2),var(--surface-2));touch-action:manipulation;min-height:100vh}
-#app{max-width:640px;margin:0 auto;padding:14px 16px 64px}
-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:24px;background:var(--surface);text-decoration:none;color:var(--brand-deep);font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(70,50,120,.12)}
-h1{font-size:21px;margin:0;color:var(--brand-deep)}
-.card{background:var(--surface);border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(70,50,120,.10);margin-top:14px}
-.title{font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.4}
-.text{font-size:17px;line-height:1.65;margin:6px 0}
-.small{font-size:15px;line-height:1.6;color:var(--ink-2)}
-.btn{min-height:56px;width:100%;border:0;border-radius:18px;padding:12px 18px;font-size:18px;font-weight:800;color:var(--ink-inv);background:var(--brand);box-shadow:0 4px 0 var(--brand-deep);cursor:pointer;margin-top:10px}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--brand-deep)}
-.btn.ghost{background:var(--surface);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.tab{min-height:50px;flex:1;min-width:100px;border:2px solid var(--brand-soft);background:var(--brand-tint);color:var(--brand-deep);border-radius:15px;font-size:16px;font-weight:800;cursor:pointer}
-.tab.on{background:var(--brand-tint);border-color:var(--brand)}
-.tip{background:var(--brand-tint);border-left:5px solid var(--brand);border-radius:12px;padding:12px 14px;margin-top:12px}
-.pill{display:inline-block;background:var(--brand-tint);color:var(--brand-deep);border-radius:999px;padding:7px 13px;font-size:15px;margin:6px 5px 0 0}
-.event{background:linear-gradient(135deg,var(--brand-tint),var(--warm-tint));border-radius:18px;padding:16px;font-size:20px;font-weight:800;line-height:1.5;margin-top:12px}
-.emos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.emo{min-height:60px;border:2px solid var(--brand-soft);background:var(--surface);border-radius:16px;font-size:18px;font-weight:800;color:var(--brand-deep);cursor:pointer}
-.idea{min-height:70px;width:100%;border:2px solid var(--brand-soft);border-radius:16px;padding:12px;font-size:17px;color:var(--ink);resize:vertical;background:var(--surface);margin-top:10px}
-.sug{min-height:50px;border:2px solid var(--brand-soft);background:var(--brand-tint);border-radius:14px;padding:10px 12px;font-size:15px;color:var(--brand-deep);text-align:left;cursor:pointer;margin:6px 5px 0 0}
-.cards{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
-.minicard{min-width:120px;min-height:70px;border:2px solid var(--brand-soft);background:var(--surface);border-radius:14px;padding:10px;font-size:15px;font-weight:700;color:var(--brand-deep);cursor:pointer;text-align:center}
-.thermos{display:flex;justify-content:space-around;gap:12px;margin-top:16px}
-.thermo{text-align:center;flex:1}
-.tube{width:42px;height:150px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative;overflow:hidden}
-.tube i{position:absolute;bottom:0;left:0;width:100%;height:50%;background:linear-gradient(0deg,var(--brand),var(--brand-soft));transition:height .7s ease}
-.thermo b{display:block;font-size:26px;margin-top:6px;color:var(--brand-deep)}
-.thermo span{font-size:15px;color:var(--ink-2)}
-input[type=range]{width:100%;height:48px;accent-color:var(--brand)}
-.rankitem{min-height:56px;width:100%;border:2px solid var(--brand-soft);background:var(--surface);border-radius:14px;padding:10px 12px;font-size:16px;color:var(--brand-deep);text-align:left;cursor:pointer;margin-top:8px}
-.rankitem.done{background:var(--brand-tint);border-color:var(--brand)}
-.plan{background:var(--brand-tint);border-radius:16px;padding:14px;margin-top:10px;font-size:16px;line-height:1.6}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--brand-deep);color:var(--ink-inv);padding:12px 18px;border-radius:999px;font-size:16px;font-weight:700;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center}
-.toprow{display:flex;justify-content:flex-end;margin-top:8px}
-.mini{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--brand-soft);background:var(--surface);color:var(--brand-deep);font-size:15px;font-weight:700;cursor:pointer}
-footer{height:10px}
-/* ===== 插画尺寸（母版 .art-* 默认 1em，这里按场景放大对齐） ===== */
-.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:5px}
-.back-ico .art-icon{width:18px;height:18px}
-.h1-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:7px;vertical-align:-5px}
-.h1-ico .art-icon{width:26px;height:26px}
-.tab .art-icon{width:19px;height:19px;vertical-align:-5px}
-.tab-ico{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-right:5px;vertical-align:-4px}
-.tab-ico .art-icon{width:19px;height:19px}
-.emo-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px}
-.emo-ico .art-face{width:34px;height:34px}
-.sug-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:5px;vertical-align:-4px}
-.sug-ico .art-icon{width:18px;height:18px}
-.minicard .art-icon{width:26px;height:26px;vertical-align:-6px}
-.minicard .art-person{width:22px;height:29px;vertical-align:-9px}
-</style>
+  #screen{display:flex;flex-direction:column;flex:1}
 
+  /* ---- 设置页 ---- */
+  .setup{display:flex;flex-direction:column;flex:1}
+  .setup h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
+  .setup .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:6px}
+  .setcat{display:flex;justify-content:center;margin:4px 0 10px}
+  .setcat img{width:132px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
+  .seclab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 8px}
+  .pickrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .pickrow.two{grid-template-columns:1fr 1fr}
+  .pickb{min-height:56px;font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;gap:6px}
+  .pickb svg{width:17px;height:17px}
+  .pickb.on{color:var(--c-blue-d);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);background:var(--c-blue-t)}
+  .setnote{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.5;margin-top:14px;
+    background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px}
+
+  /* ---- 事件页 ---- */
+  .evcard{background:linear-gradient(165deg,var(--c-blue-t) 0%,var(--surface) 80%);
+    border:2px solid var(--c-blue);border-bottom:7px solid var(--c-blue-d);border-radius:var(--r-xl);
+    padding:20px;margin:10px 0 0;text-align:center}
+  .evcard .lab{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--ink-inv);
+    background:var(--c-blue);border-radius:var(--r-pill);padding:4px 12px;margin-bottom:10px}
+  .evcard .txt{font-size:21px;font-weight:900;line-height:1.5;letter-spacing:-.2px}
+  .askline{font-size:var(--fs-h2);font-weight:900;margin:18px 0 10px}
+  #emos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #emos>button{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:64px;padding:0 12px;
+    font-size:16px;font-weight:900;background:var(--surface);border:2px solid var(--line);
+    border-bottom:5px solid var(--line-d);border-radius:var(--r-md);color:var(--ink);font-family:inherit}
+  #emos>button img{width:40px;aspect-ratio:1;border-radius:50%;flex:none}
+  #emos>button.on{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
+
+  /* ---- 想法页 ---- */
+  .miniev{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:10px 12px;font-size:15px;font-weight:800;line-height:1.45;color:var(--ink-2)}
+  .feel{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--c-yellow-t);
+    border:2px solid var(--c-yellow);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d)}
+  .feel img{width:24px;height:24px;border-radius:50%}
+  .altb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:inherit;
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:12px;margin-bottom:8px;font-size:15px;font-weight:800;color:var(--ink)}
+  .altb .plus{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c-green-t);
+    color:var(--c-green-d);display:grid;place-items:center;font-size:16px;font-weight:900}
+  .altb:active{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d)}
+  .cards{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+  .minicard{flex:none;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:10px 8px;font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+  .minicard svg{width:22px;height:22px;color:var(--brand-deep)}
+  .minicard:active{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep)}
+  #ideaText{width:100%;min-height:96px;border:2px dashed var(--line-d);border-radius:var(--r-md);
+    padding:12px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    background:var(--surface);resize:none;outline:none;line-height:1.5}
+  #ideaText:focus{border-style:solid;border-color:var(--c-blue)}
+
+  /* ---- 温度对比 ---- */
+  .thermos{display:flex;justify-content:space-around;gap:14px;margin:16px 0 6px}
+  .thermo{flex:1;text-align:center}
+  .tube{width:54px;height:170px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);
+    border-radius:var(--r-pill);box-shadow:inset 0 2px 6px rgba(74,59,51,.1);position:relative;overflow:hidden}
+  .tube i{position:absolute;bottom:0;left:0;width:100%;height:50%;transition:height .6s ease;
+    background:linear-gradient(0deg,var(--c-red),var(--c-yellow))}
+  .tube.cool i{background:linear-gradient(0deg,var(--c-blue),var(--c-green))}
+  .thermo b{display:block;font-size:26px;font-weight:900;margin-top:8px;color:var(--brand-deep)}
+  .thermo span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  #tempSlider{width:100%;height:48px;accent-color:var(--c-blue);margin:6px 0 0}
+  .cmpnote{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5;min-height:44px;text-align:center}
+  .rankitem{display:block;width:100%;text-align:left;font-family:inherit;background:var(--surface);
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d);border-radius:var(--r-md);
+    padding:12px;margin-bottom:8px;font-size:15px;font-weight:800;color:var(--ink)}
+  .rankitem.done{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
+  .rtip{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);text-align:center;margin:6px 0}
+  .seclab14{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 8px}
+  .howto{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .hintrow{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2)}
+  .hintrow .hi{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-blue-t);color:var(--c-blue-d);display:grid;place-items:center}
+  .hintrow .hi svg{width:17px;height:17px}
+  .fbcat{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding:14px 0 6px}
+  .fbcat img{width:88px;flex:none;filter:drop-shadow(0 8px 10px rgba(74,59,51,.14))}
+  .fbubble{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45}
+  .ideaquote{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
+    padding:10px 12px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.5;margin:10px 0 12px}
+  #tempSlider{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:6px 0 0}
+  #tempSlider::-webkit-slider-runnable-track{height:16px;border-radius:var(--r-pill);
+    background:linear-gradient(90deg,var(--c-green) 0%,var(--c-yellow) 52%,var(--c-red) 100%)}
+  #tempSlider::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;
+    background:var(--surface);border:4px solid var(--c-blue);margin-top:-9px}
+  .tag14{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact button{width:100%}
+</style>
 </head>
-<body data-brand="d">
-<div id="app">
-  <header>
-    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
-    <h1><span class="h1-ico" id="h1Ico"></span>想法变变变</h1>
-    <div id="soundSlot" style="margin-left:auto;display:flex;align-items:center;gap:8px"></div>
-  </header>
-  <main id="screen"></main>
-  <footer></footer>
+<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-wronged,cat-fear,cat-calm,cat-pose-think,cat-pose-point,cat-happy">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 事件库（按年龄分级）、灵感卡与规则参数，集中配置 ===== */
+window.__telemetry = { gameId: 'd4', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
 const CONFIG = {
-  gameId: 'd4',
-  parentTip: '家长引导语：先听孩子说第一反应，再一起猜猜还有哪些可能，不必急着纠正。',
   line: '想法没有对错，找找更可能、也更舒服的那一个。',
+  parentTip: '先听孩子说第一反应，再一起猜猜还有哪些可能，不必急着纠正。',
   emotions: [
-    { key:'angry',  name:'生气', label:'生气', face:'angry', temp:8 },
-    { key:'sad',    name:'委屈', label:'委屈', face:'sad', temp:6 },
-    { key:'worry',  name:'担心', label:'担心', face:'worry', temp:5 },
-    { key:'ok',     name:'还好', label:'还好', face:'ok', temp:3 }
+    { key:'angry', name:'生气', face:'cat-angry', temp:8 },
+    { key:'sad', name:'委屈', face:'cat-wronged', temp:6 },
+    { key:'worry', name:'担心', face:'cat-fear', temp:5 },
+    { key:'ok', name:'还好', face:'cat-calm', temp:3 }
   ],
   inspiration: [
-    { art:'clock', name:'换时间', prompt:'如果是另一个时间，事情会怎样？' },
-    { art:'pin', name:'换地点', prompt:'换个地方想，情况会不会不同？' },
-    { art:'eye', name:'换角度', prompt:'站到对方那边看一眼？' },
-    { role:'kid_b', name:'换当事人', prompt:'如果是别人遇到，我会怎么说？' },
-    { art:'think', name:'换目的', prompt:'他真正想做的是什么？' },
-    { art:'question', name:'换信息', prompt:'是不是还有我不知道的事？' },
-    { art:'change', name:'换自己', prompt:'我当时的心情会影响看法吗？' },
-    { art:'arrow_right', name:'换下次', prompt:'下次可以怎么做？' }
+    { icon:'clock', name:'换时间', prompt:'如果是另一个时间，事情会怎样？' },
+    { icon:'map', name:'换地点', prompt:'换个地方想，情况会不会不同？' },
+    { icon:'sparkle', name:'换角度', prompt:'站到对方那边看一眼？' },
+    { icon:'user', name:'换当事人', prompt:'如果是别人遇到，我会怎么说？' },
+    { icon:'bulb', name:'换目的', prompt:'他真正想做的是什么？' },
+    { icon:'book', name:'换信息', prompt:'是不是还有我不知道的事？' },
+    { icon:'heart', name:'换自己', prompt:'我当时的心情会影响看法吗？' },
+    { icon:'refresh', name:'换下次', prompt:'下次可以怎么做？' }
   ],
   events: [
     { id:'e01', age:1, text:'好朋友今天没跟我打招呼。', alts:['他可能没听见','他也许在赶作业'] },
     { id:'e02', age:1, text:'同桌把我的橡皮放到了他那边。', alts:['他可能想借一下','也许放错了位置'] },
     { id:'e03', age:1, text:'老师没有点我回答问题。', alts:['这次点的是别人','下次还有机会'] },
-    { id:'e04', age:1, text:'小伙伴说"我今天不想和你玩"。', alts:['他今天状态不好','可能只是那一会儿'] },
+    { id:'e04', age:1, text:'小伙伴说“我今天不想和你玩”。', alts:['他今天状态不好','可能只是那一会儿'] },
     { id:'e05', age:1, text:'我画的画被风吹掉在地上。', alts:['风有点大','捡起来就好啦'] },
     { id:'e06', age:1, text:'排队时有人站到了我前面。', alts:['他可能没看见队伍','也许他着急有事'] },
     { id:'e07', age:1, text:'大人忘了给我带水杯。', alts:['可能是出门太忙','可以借一个杯子'] },
@@ -122,7 +162,7 @@ const CONFIG = {
     { id:'e23', age:3, text:'朋友今天话很少，我不知道为什么。', alts:['他可能累了','也许家里有事想安静'] },
     { id:'e24', age:3, text:'我发的消息一直没有回复。', alts:['他可能还没看到','也许正在忙'] },
     { id:'e25', age:3, text:'大家选了别人当队长。', alts:['别人也很适合','我还能做别的重要的事'] },
-    { id:'e26', age:3, text:'有人说"随便你"，我不确定是什么意思。', alts:['他可能真觉得都行','可以再问一句'] },
+    { id:'e26', age:3, text:'有人说“随便你”，我不确定是什么意思。', alts:['他可能真觉得都行','可以再问一句'] },
     { id:'e27', age:3, text:'和朋友约好，他迟到了很久。', alts:['路上可能堵住了','也许记错了时间'] },
     { id:'e28', age:3, text:'我的想法被否定了，没说为什么。', alts:['可能时间不够解释','可以私下再问问'] },
     { id:'e29', age:3, text:'同学从我身边走过没有停。', alts:['他可能没注意到我','也许赶着去上课'] },
@@ -131,277 +171,315 @@ const CONFIG = {
     { id:'e32', age:3, text:'我发现朋友和别人玩得很开心。', alts:['朋友可以有好几个伙伴','下次也能一起玩'] }
   ]
 };
-/* ===== 情绪脸定义（供 ART.face 使用，与 ART 母版参数一致） ===== */
-const FACE_DEFS = {
-  angry:{ eyes:'narrow', brow:'angry', mouth:'flat' },
-  sad:{ eyes:'teary', brow:'sad', mouth:'smallfrown' },
-  worry:{ eyes:'wide', brow:'sad', mouth:'smallo' },
-  ok:{ eyes:'normal', mouth:'smallsmile', cheek:1 }
-};
-/* 复用 d3 的 cardArt：有 role 走人物，否则走图标 */
-function cardArt(c){ return c.role ? ART.role(c.role,{label:c.name}) : ART.icon(c.art); }
-/* ===== 统一埋点 ===== */
-window.__telemetry = { gameId: 'd4', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
-window.addEventListener('pagehide', function(){ track('exit'); });
 
-const $ = function(s){ return document.querySelector(s); };
-const screen = $('#screen');
-/* header 插画注入（占位已在 HTML 中） */
-(function(){
-  const b=$('#backIco'), h=$('#h1Ico');
-  if(b) b.innerHTML=ART.symbol('back',{color:'currentColor'});
-  if(h) h.innerHTML=ART.icon('refresh');
-})();
-const state = { view:'intro', mode:'single', grade:1, event:null, emo:null, idea:'', firstTemp:6, afterCompare:null, rank:[], rankItems:[], used:[], duoRound:0, duoData:[], ended:false };
-/* ===== 统一音效基座：声音开关 + 音效/朗读/震动均走全局 SFX 模块 ===== */
-(function(){
-  const slot = document.querySelector('#soundSlot');
-  if(slot) slot.insertAdjacentHTML('beforeend', soundToggleHTML());
-  bindSoundToggle();
-})();
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+const state = { grade:1, mode:'single', ev:null, emo:null, firstTemp:6, idea:'', newTemp:6, rank:[], ended:false, round:0, duo:[] };
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('bar').style.width = (pct * 100) + '%';
+  }
+}
 function pickEvent(){
-  const list=CONFIG.events.filter(function(e){ return e.age===state.grade && state.used.indexOf(e.id)<0; });
-  const pool=list.length?list:CONFIG.events.filter(function(e){ return e.age===state.grade; });
-  const ev=pool[Math.floor(Math.random()*pool.length)];
-  state.used.push(ev.id); return ev;
+  const pool = CONFIG.events.filter(function(e){ return e.age === state.grade; });
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
-function showIntro(){
-  state.view='intro';
-  screen.innerHTML='<div class="view-enter"><section class="card">'+
-    '<p class="title">同一件事，可以有不同的想法</p>'+
-    '<p class="text">先选第一感觉，再试着"变"出第二种解释。看看两种想法下的心情温度有什么不一样。</p>'+
-    '<p class="pill">'+CONFIG.line+'</p>'+
-    '<div class="tip"><p class="small">'+CONFIG.parentTip+'</p></div>'+
-    '<p class="small">年级（决定事件难度）：</p><div class="tabs">'+
-    '<button class="tab'+(state.grade===1?' on':'')+'" data-g="1">低年级</button>'+
-    '<button class="tab'+(state.grade===2?' on':'')+'" data-g="2">中年级</button>'+
-    '<button class="tab'+(state.grade===3?' on':'')+'" data-g="3">高年级</button></div>'+
-    '<p class="small">玩法：</p><div class="tabs">'+
-    '<button class="tab'+(state.mode==='single'?' on':'')+'" data-m="single"><span class="tab-ico">'+ART.icon('fun')+'</span>自己玩</button>'+
-    '<button class="tab'+(state.mode==='duo'?' on':'')+'" data-m="duo"><span class="tab-ico">'+ART.icon('family')+'</span>双人互出</button></div>'+
-    '<button class="btn" id="startBtn">开始变想法</button></section></div>';
-  screen.querySelectorAll('[data-g]').forEach(function(b){ b.addEventListener('click',function(){ state.grade=+b.dataset.g; SFX.play('click'); showIntro(); }); });
-  screen.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ state.mode=b.dataset.m; SFX.play('click'); showIntro(); }); });
-  $('#startBtn').addEventListener('click',function(){
-    track('start',{mode:state.mode,grade:state.grade}); SFX.play('click'); buzz(HAP.tap); state.ended=false;
-    if(state.mode==='duo'){ state.duoRound=0; state.duoData=[]; showDuoPrompt(); }
-    else showEvent();
+/* ---------- 设置页 ---------- */
+function renderSetup(){
+  head(false);
+  screen.innerHTML =
+    '<div class="setup">' +
+      '<h2>想法变变变</h2>' +
+      '<div class="lead">同一件事，可以有不同的想法。<br>先选第一感觉，再试着「变」出第二种解释。</div>' +
+      '<div class="setcat"><img src="' + UI.pose('think') + '" alt=""></div>' +
+      '<div class="seclab">事件难度</div>' +
+      '<div class="pickrow" id="grades">' +
+        '<button class="pickb' + (state.grade === 1 ? ' on' : '') + '" data-g="1">低年级</button>' +
+        '<button class="pickb' + (state.grade === 2 ? ' on' : '') + '" data-g="2">中年级</button>' +
+        '<button class="pickb' + (state.grade === 3 ? ' on' : '') + '" data-g="3">高年级</button>' +
+      '</div>' +
+      '<div class="seclab">怎么玩</div>' +
+      '<div class="pickrow two" id="modes">' +
+        '<button class="pickb' + (state.mode === 'single' ? ' on' : '') + '" data-m="single">' + UI.icon('play') + '自己玩</button>' +
+        '<button class="pickb' + (state.mode === 'duo' ? ' on' : '') + '" data-m="duo">' + UI.icon('user') + '双人互出</button>' +
+      '</div>' +
+      '<div class="setnote">' + CONFIG.parentTip + '</div>' +
+      '<div class="howto">' +
+        '<div class="hintrow"><span class="hi">' + UI.icon('book') + '</span><span>先看一件小事，选第一感觉。</span></div>' +
+        '<div class="hintrow"><span class="hi">' + UI.icon('bulb') + '</span><span>再点一句别的可能，或自己写。</span></div>' +
+        '<div class="hintrow"><span class="hi">' + UI.icon('clock') + '</span><span>最后比一比：心情温度降了吗？</span></div>' +
+      '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="go">开始变想法</button></div>' +
+    '</div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#grades .pickb'), function(b){
+    b.onclick = function(){ state.grade = +b.dataset.g; SFX.play('tap'); renderSetup(); };
   });
-}
-
-function showEvent(){
-  state.view='event';
-  state.event=pickEvent(); state.emo=null; state.idea=''; state.rank=[];
-  let html='<section class="card"><p class="title">这件事发生了……</p>'+
-    '<div class="event">'+state.event.text+'</div>'+
-    '<p class="small">你的第一感觉是什么？选一个就好。</p><div class="emos">';
-  CONFIG.emotions.forEach(function(e){ html+='<button class="emo" data-k="'+e.key+'"><span class="emo-ico">'+ART.face(e.face,0,{defs:FACE_DEFS,label:e.label})+'</span>'+e.label+'</button>'; });
-  html+='</div></section>';
-  screen.innerHTML='<div class="view-enter">'+html+'</div>';
-  screen.querySelectorAll('.emo').forEach(function(b){
-    b.addEventListener('click',function(){
-      const key=b.dataset.k;
-      state.emo=CONFIG.emotions.find(function(e){ return e.key===key; });
-      state.firstTemp=state.emo.temp;
-      track('answer',{kind:'first-emotion',event:state.event.id,emotion:key,temp:state.firstTemp});
-      track('feedback',{kind:'emotion-ok',message:'这就是第一感觉，很正常'});
-      SFX.play('tap'); buzz(HAP.tap); toast('这就是第一感觉，很正常');
-      showIdea();
-    });
+  Array.prototype.forEach.call(document.querySelectorAll('#modes .pickb'), function(b){
+    b.onclick = function(){ state.mode = b.dataset.m; SFX.play('tap'); renderSetup(); };
   });
-}
-function showIdea(){
-  state.view='idea';
-  let html='<section class="card"><p class="title">想法变变变</p>'+
-    '<p class="text">原来的事：'+state.event.text+'</p>'+
-    '<p class="small">第一感觉：'+state.emo.label+'（温度 '+state.firstTemp+'）</p>'+
-    '<p class="small">还有别的可能吗？点一句试试，或自己写。</p>';
-  state.event.alts.forEach(function(a,i){ html+='<button class="sug" data-alt="'+i+'"><span class="sug-ico">'+ART.icon('bulb')+'</span>'+a+'</button>'; });
-  html+='<div class="cards">';
-  CONFIG.inspiration.forEach(function(c,i){ html+='<button class="minicard" data-card="'+i+'">'+cardArt(c)+' '+c.name+'</button>'; });
-  html+='</div><textarea class="idea" id="ideaText" rows="3" placeholder="我还可以这样想……"></textarea>'+
-    '<button class="btn" id="ideaBtn">变好了，看看心情</button></section>';
-  screen.innerHTML='<div class="view-enter">'+html+'</div>';
-  screen.querySelectorAll('[data-alt]').forEach(function(b){
-    b.addEventListener('click',function(){
-      const t=$('#ideaText'), a=state.event.alts[+b.dataset.alt];
-      t.value=t.value.trim()?t.value.trim()+'；'+a:a; t.focus(); SFX.play('tap');
-    });
-  });
-  screen.querySelectorAll('[data-card]').forEach(function(b){
-    b.addEventListener('click',function(){
-      const c=CONFIG.inspiration[+b.dataset.card];
-      const t=$('#ideaText'); t.value=t.value.trim()?t.value.trim()+' '+c.prompt:c.prompt; t.focus();
-      SFX.play('draw'); buzz(HAP.draw);
-      toast(c.name+'：'+c.prompt); speak(c.prompt);
-    });
-  });
-  $('#ideaBtn').addEventListener('click',function(){
-    const v=$('#ideaText').value.trim();
-    if(!v){ SFX.play('gentle'); toast('随便写一句也可以，试试看','gentle'); return; }
-    state.idea=v;
-    track('answer',{kind:'reframe',event:state.event.id,idea:v});
-    track('feedback',{kind:'reframe-ok',message:'又多了一个想法'});
-    SFX.play('correct'); buzz(HAP.ok); toast('又多了一个想法','ok');
-    state.afterCompare=function(){ singleResult(); };
-    showCompare(false);
-  });
-}
-
-function showCompare(duo){
-  state.view='compare';
-  const rankOn=!duo && state.grade===3;
-  let html='<section class="card"><p class="title">两种想法，两种心情温度</p>'+
-    '<div class="thermos">'+
-    '<div class="thermo"><div class="tube"><i id="fillA"></i></div><b id="valA">'+state.firstTemp+'</b><span>第一种想法</span></div>'+
-    '<div class="thermo"><div class="tube"><i id="fillB"></i></div><b id="valB">6</b><span>新的想法</span></div></div>'+
-    '<p class="small" style="margin-top:14px">拖动滑块：新想法下，你现在的心情温度是多少？</p>'+
-    '<input type="range" min="0" max="10" value="6" id="tempSlider">'+
-    '<p class="text" id="compareText" aria-live="polite"></p>';
-  if(rankOn){
-    html+='<div class="tip"><p class="small">高年级小挑战：下面哪一句"最有可能"？按可能性从高到低点一点。想法没有对错，只是猜一猜。</p></div>';
-    state.rankItems=[state.idea].concat(state.event.alts);
-    state.rankItems.forEach(function(t,i){ html+='<button class="rankitem" data-r="'+i+'">'+(i+1)+'. '+t+'</button>'; });
-    html+='<p class="small" id="rankTip" aria-live="polite">已排 0/3</p><button class="btn ghost" id="rankBtn" disabled>排好了</button>';
-  }
-  html+='<button class="btn" id="contBtn">'+(duo?'继续':'看看结果')+'</button></section>';
-  screen.innerHTML='<div class="view-enter">'+html+'</div>';
-  function update(){
-    const v=+$('#tempSlider').value;
-    $('#fillA').style.height=(state.firstTemp*10)+'%';
-    $('#fillB').style.height=(v*10)+'%';
-    $('#valB').textContent=v;
-    let text='第一种想法：'+state.firstTemp+' 度；新想法：'+v+' 度。';
-    if(v<state.firstTemp) text+=' 新想法让你舒服一些。';
-    else if(v>state.firstTemp) text+=' 现在更不舒服也没关系，换个想法不一定马上有效。';
-    else text+=' 两种想法差不多，你可以都留着。';
-    $('#compareText').textContent=text;
-  }
-  $('#tempSlider').addEventListener('input',update);
-  $('#tempSlider').addEventListener('change',function(){
-    track('answer',{kind:'temperature',event:state.event?state.event.id:'duo',value:+$('#tempSlider').value});
-  });
-  update();
-  SFX.play('click');
-  if(rankOn){
-    state.rank=[];
-    screen.querySelectorAll('.rankitem').forEach(function(b){
-      b.addEventListener('click',function(){
-        if(state.rank.indexOf(+b.dataset.r)>=0) return;
-        state.rank.push(+b.dataset.r); b.classList.add('done');
-        b.textContent=state.rank.length+'. '+state.rankItems[+b.dataset.r];
-        $('#rankTip').textContent='已排 '+state.rank.length+'/3';
-        $('#rankBtn').disabled=state.rank.length!==3;
-        SFX.play('tap');
-      });
-    });
-    $('#rankBtn').addEventListener('click',function(){
-      track('answer',{kind:'rank',event:state.event.id,order:state.rank.map(function(i){return state.rankItems[i];})});
-      track('feedback',{kind:'rank-ok',message:'每种想法都有可能，排序只是 guesses'});
-      toast('每种想法都有可能，排序只是猜一猜');
-      SFX.play('correct');
-      $('#rankBtn').disabled=true;
-    });
-  }
-  $('#contBtn').addEventListener('click',function(){
-    track('feedback',{kind:'compare-shown',first:state.firstTemp,second:+$('#tempSlider').value});
+  document.getElementById('go').onclick = function(){
+    track('start', { mode: state.mode, grade: state.grade });
     SFX.play('click');
-    const fn=state.afterCompare; state.afterCompare=null; if(fn) fn();
-  });
+    state.ended = false; state.round = 0; state.duo = [];
+    if (state.mode === 'duo') renderDuoPrompt(); else renderEvent();
+  };
 }
 
-function singleResult(){
-  state.view='result';
-  if(!state.ended){
-    state.ended=true;
-    track('end',{mode:'single',event:state.event?state.event.id:'',grade:state.grade});
-    try{ localStorage.setItem('eq_d4',JSON.stringify(window.__telemetry)); }catch(e){}
-    console.log('[想法变变变] 埋点汇总',window.__telemetry);
+/* ---------- 事件 + 第一感觉 ---------- */
+function renderEvent(){
+  state.ev = pickEvent(); state.emo = null; state.duoMode = false;
+  head(true, '第 1 步 · 选感觉', .2);
+  screen.innerHTML =
+    '<div class="evcard"><span class="lab">这件事发生了</span><div class="txt">' + esc(state.ev.text) + '</div></div>' +
+    '<div class="askline">你的第一感觉是什么？</div>' +
+    '<div id="emos">' + CONFIG.emotions.map(function(e){
+      return '<button data-k="' + e.key + '"><img src="' + UI.asset(e.face) + '" alt="">' + e.name + '</button>';
+    }).join('') + '</div>' +
+    '<div class="bottomact"><div style="display:flex;gap:10px;align-items:center;padding:0 4px">' +
+      '<img src="' + UI.pose('point') + '" style="width:76px;flex:none" alt="">' +
+      '<span class="tag14" style="font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45">' +
+      '第一感觉没有对错，选最接近的那个就行。</span></div></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#emos>button'), function(b){
+    b.onclick = function(){
+      state.emo = CONFIG.emotions.filter(function(e){ return e.key === b.dataset.k; })[0];
+      state.firstTemp = state.emo.temp;
+      b.classList.add('on');
+      SFX.play('tap');
+      track('answer', { kind:'first-emotion', event: state.ev.id, emotion: state.emo.key });
+      setTimeout(renderIdea, 380);
+    };
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 变想法 ---------- */
+function renderIdea(){
+  head(true, '第 2 步 · 变想法', .5);
+  screen.innerHTML =
+    '<div class="miniev">' + esc(state.ev.text) + '</div>' +
+    '<div class="feel"><img src="' + UI.asset(state.emo.face) + '" alt="">第一感觉：' + state.emo.name + ' · ' + state.firstTemp + ' 度</div>' +
+    '<div class="askline">还有别的可能吗？</div>' +
+    state.ev.alts.map(function(a, i){
+      return '<button class="altb" data-alt="' + i + '"><span class="plus">+</span><span>' + a + '</span></button>';
+    }).join('') +
+    '<div class="seclab14">换个角度想，点一张灵感卡</div>' +
+    '<div class="cards">' + CONFIG.inspiration.map(function(c, i){
+      return '<button class="minicard" data-card="' + i + '">' + UI.icon(c.icon) + c.name + '</button>';
+    }).join('') + '</div>' +
+    '<textarea id="ideaText" placeholder="我还可以这样想……"></textarea>' +
+    '<div class="fbcat"><img src="' + UI.pose('think') + '" alt="">' +
+      '<div class="fbubble">想不出来也没关系，先点上面一句，再改几个字就成你的了。</div></div>' +
+    '<div class="bottomact"><button class="btn btn--primary" id="ideaBtn">变好了，看看心情</button></div>';
+  const ta = document.getElementById('ideaText');
+  ta.value = state.idea || '';
+  ta.oninput = function(){ state.idea = ta.value; };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.altb'), function(b){
+    b.onclick = function(){
+      const a = state.ev.alts[+b.dataset.alt];
+      ta.value = ta.value.trim() ? ta.value.trim() + '；' + a : a;
+      state.idea = ta.value;
+      SFX.play('tap');
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.minicard'), function(b){
+    b.onclick = function(){
+      const c = CONFIG.inspiration[+b.dataset.card];
+      ta.value = ta.value.trim() ? ta.value.trim() + ' ' + c.prompt : c.prompt;
+      state.idea = ta.value;
+      SFX.play('draw');
+      UI.toast(c.name + '：' + c.prompt);
+      UI.speak(c.prompt);
+    };
+  });
+  document.getElementById('ideaBtn').onclick = function(){
+    const v = ta.value.trim();
+    if (!v){ SFX.play('gentle'); UI.toast('随便写一句也可以，试试看', 'gentle'); return; }
+    state.idea = v;
+    track('answer', { kind:'reframe', event: state.ev.id, idea: v });
+    SFX.play('correct');
+    renderCompare();
+  };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 温度对比 ---------- */
+function renderCompare(){
+  head(true, '第 3 步 · 看温度', .75);
+  const rankOn = state.grade === 3 && !state.duoMode;
+  screen.innerHTML =
+    '<div class="askline" style="margin-top:6px">两种想法，两种心情温度</div>' +
+    '<div class="thermos">' +
+      '<div class="thermo"><div class="tube"><i id="fillA"></i></div><b id="valA">' + state.firstTemp + '</b><span>第一种想法</span></div>' +
+      '<div class="thermo"><div class="tube cool"><i id="fillB"></i></div><b id="valB">6</b><span>新的想法</span></div>' +
+    '</div>' +
+    '<div class="ideaquote">“' + esc(state.idea) + '”</div>' +
+    '<div class="cmpnote" id="cmpnote"></div>' +
+    '<div class="seclab14">拖动滑块：新想法下，你现在是多少度？</div>' +
+    '<input type="range" min="0" max="10" value="6" id="tempSlider">' +
+    (rankOn ?
+      '<div class="seclab14">高年级小挑战：哪一句最有可能？从高到低点一点</div>' +
+      '<div id="rankList">' + [state.idea].concat(state.ev.alts).map(function(t, i){
+        return '<button class="rankitem" data-r="' + i + '">' + t + '</button>';
+      }).join('') + '</div>' +
+      '<div class="rtip" id="rankTip">已排 0 / 3</div>' : '') +
+    '<div class="bottomact"><button class="btn btn--primary" id="cont">看看结果</button></div>';
+
+  const sl = document.getElementById('tempSlider');
+  function paint(){
+    const v = +sl.value;
+    state.newTemp = v;
+    document.getElementById('fillA').style.height = (state.firstTemp * 10) + '%';
+    document.getElementById('fillB').style.height = (v * 10) + '%';
+    document.getElementById('valB').textContent = v;
+    let t = '第一种想法 ' + state.firstTemp + ' 度，新想法 ' + v + ' 度。';
+    if (v < state.firstTemp) t += '新想法让你舒服一些。';
+    else if (v > state.firstTemp) t += '更不舒服也没关系，换个想法不一定马上有效。';
+    else t += '两种想法差不多，可以都留着。';
+    document.getElementById('cmpnote').textContent = t;
   }
-  screen.innerHTML='<div class="view-enter"><section class="card" style="text-align:center">'+
-    '<p class="title">你让想法转了个弯</p>'+
-    '<div class="plan"><b>原来的事：</b>'+state.event.text+'<br><b>第一种想法：</b>'+state.emo.label+'<br><b>新想法：</b>'+state.idea+'</div>'+
-    '<p class="text">想法没有标准答案。你多找到一种可能，就很棒。</p>'+
-    '<p class="pill">'+CONFIG.line+'</p>'+
-    '<button class="btn ghost" id="saveBtn">把这次想法存到本机</button>'+
-    '<p class="small" id="savedTip" aria-live="polite">只保存在这台设备，不会上传。</p>'+
-    '<button class="btn" id="againBtn">再玩一次</button>'+
-    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section></div>';
-  SFX.play('celebrate'); buzz(HAP.ok);
-  $('#saveBtn').addEventListener('click',function(){
-    let notes=[]; try{ notes=JSON.parse(localStorage.getItem('eq_d4_notes')||'[]'); }catch(e){}
-    notes.push({event:state.event.text,emotion:state.emo.name,idea:state.idea,date:new Date().toISOString().slice(0,10)});
-    try{ localStorage.setItem('eq_d4_notes',JSON.stringify(notes.slice(-50))); }catch(e){}
-    $('#savedTip').textContent='已存好，本机共有 '+notes.length+' 条想法。';
-    track('answer',{kind:'save-note'}); track('feedback',{kind:'saved'});
-    SFX.play('star');
-  });
-  $('#againBtn').addEventListener('click',function(){ SFX.play('click'); location.reload(); });
+  sl.oninput = paint;
+  sl.onchange = function(){ track('answer', { kind:'temperature', event: state.ev.id, value: +sl.value }); };
+  paint();
+
+  if (rankOn){
+    state.rank = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.rankitem'), function(b){
+      b.onclick = function(){
+        const i = +b.dataset.r;
+        if (state.rank.indexOf(i) >= 0) return;
+        state.rank.push(i);
+        b.classList.add('done');
+        b.textContent = state.rank.length + '. ' + [state.idea].concat(state.ev.alts)[i];
+        document.getElementById('rankTip').textContent = '已排 ' + state.rank.length + ' / 3';
+        SFX.play('tap');
+        if (state.rank.length === 3){
+          track('answer', { kind:'rank', event: state.ev.id, order: state.rank.length });
+          track('feedback', { kind:'rank-ok' });
+          UI.toast('每种想法都有可能，排序只是猜一猜');
+          SFX.play('correct');
+        }
+      };
+    });
+  }
+  document.getElementById('cont').onclick = function(){
+    SFX.play('click');
+    track('feedback', { kind:'compare', first: state.firstTemp, second: state.newTemp });
+    if (state.duoMode){
+      if (state.round === 0){ state.round = 1; renderDuoPrompt(); }
+      else duoResult();
+    } else {
+      finish();
+    }
+  };
+  const contBtn = document.getElementById('cont');
+  if (state.duoMode) contBtn.textContent = state.round === 0 ? '换对方出题' : '看看两个人的想法';
+  window.scrollTo(0, 0);
 }
 
-function showDuoPrompt(){
-  state.view='duo-prompt';
-  const who=state.duoRound===0?'家长':'孩子';
-  screen.innerHTML='<div class="view-enter"><section class="card"><p class="title">第 '+(state.duoRound+1)+'/2 轮 · '+who+'出题</p>'+
-    '<p class="small">系统只提示要素：谁？在哪里？发生了什么？当时怎么想？写一个小小的事件就好。</p>'+
-    '<textarea class="idea" id="duoEvent" rows="3" placeholder="例如：好朋友今天没跟我打招呼……"></textarea>'+
-    '<button class="btn" id="duoOk">出题完成，请对方写想法</button></section></div>';
-  $('#duoOk').addEventListener('click',function(){
-    const v=$('#duoEvent').value.trim();
-    if(!v){ SFX.play('gentle'); toast('写一句就好，哪怕很短','gentle'); return; }
-    state.duoData.push({ maker:who, event:v, idea:'' });
-    track('answer',{kind:'duo-event',round:state.duoRound,maker:who});
+/* ---------- 结果 ---------- */
+function finish(){
+  if (!state.ended){
+    state.ended = true;
+    track('end', { mode: state.mode, event: state.ev ? state.ev.id : '', grade: state.grade });
+    try { localStorage.setItem('eq_d4', JSON.stringify(window.__telemetry)); } catch(e){}
+  }
+  head(false);
+  const stars = state.newTemp < state.firstTemp ? 3 : state.newTemp === state.firstTemp ? 2 : 1;
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: stars,
+    title: '你让想法转了个弯',
+    sub: '原来的事：' + esc(state.ev.text) + '<br>第一感觉：' + state.emo.name + '（' + state.firstTemp + ' 度）→ 新想法：' + state.newTemp + ' 度',
+    gains: [{ icon:'bulb', text:'多一种可能' }, { icon:'clock', text:'想法可以变' }],
+    nextText: '再变一次',
+    retryText: '回大厅',
+    onNext: function(){ SFX.play('click'); state.idea = ''; renderEvent(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
+  SFX.play('celebrate');
+}
+
+/* ---------- 双人互出 ---------- */
+function renderDuoPrompt(){
+  head(true, '第 ' + (state.round + 1) + ' / 2 轮', state.round / 2);
+  const who = state.round === 0 ? '家长' : '孩子';
+  screen.innerHTML =
+    '<div class="askline" style="margin-top:6px">' + who + '出题</div>' +
+    '<div class="miniev">谁？在哪里？发生了什么？当时怎么想？一句话就够。</div>' +
+    '<textarea id="duoEvent" style="min-height:120px;margin-top:12px" placeholder="例如：好朋友今天没跟我打招呼……"></textarea>' +
+    '<div class="bottomact"><button class="btn btn--primary" id="duoOk">出题完成，换对方写</button></div>';
+  document.getElementById('duoOk').onclick = function(){
+    const v = document.getElementById('duoEvent').value.trim();
+    if (!v){ SFX.play('gentle'); UI.toast('写一句就好，哪怕很短', 'gentle'); return; }
+    state.duo.push({ maker: who, event: v, idea: '' });
+    track('answer', { kind:'duo-event', round: state.round });
     SFX.play('tap');
-    showDuoIdea(who);
-  });
+    renderDuoIdea(who);
+  };
 }
-function showDuoIdea(who){
-  state.view='duo-idea';
-  const other=who==='家长'?'孩子':'家长';
-  screen.innerHTML='<div class="view-enter"><section class="card"><p class="title">'+other+'来编一个新想法</p>'+
-    '<p class="text">'+state.duoData[state.duoRound].event+'</p>'+
-    '<p class="small">可以换时间、换地点、换角度，写一句你自己的想法。</p>'+
-    '<textarea class="idea" id="duoIdea" rows="3" placeholder="我还可以这样想……"></textarea>'+
-    '<button class="btn" id="duoIdeaOk">写好了，看看心情</button></section></div>';
-  $('#duoIdeaOk').addEventListener('click',function(){
-    const v=$('#duoIdea').value.trim();
-    if(!v){ SFX.play('gentle'); toast('随便写一句也可以','gentle'); return; }
-    state.duoData[state.duoRound].idea=v;
-    state.firstTemp=6; state.idea=v; state.event=null;
-    track('answer',{kind:'duo-idea',round:state.duoRound,other:other,idea:v});
-    track('feedback',{kind:'duo-idea-ok',message:'两个人一起想，办法更多'});
-    SFX.play('correct'); buzz(HAP.ok);
-    state.afterCompare=duoContinue;
-    showCompare(true);
-  });
+
+function renderDuoIdea(who){
+  head(true, '第 ' + (state.round + 1) + ' / 2 轮', state.round / 2 + .25);
+  const other = who === '家长' ? '孩子' : '家长';
+  screen.innerHTML =
+    '<div class="askline" style="margin-top:6px">' + other + '来编一个新想法</div>' +
+    '<div class="miniev" style="margin-top:4px">' + esc(state.duo[state.round].event) + '</div>' +
+    '<div class="seclab14">可以换时间、换地点、换角度</div>' +
+    '<textarea id="duoIdea" style="min-height:120px" placeholder="我还可以这样想……"></textarea>' +
+    '<div class="bottomact"><button class="btn btn--primary" id="duoIdeaOk">写好了，看心情</button></div>';
+  document.getElementById('duoIdeaOk').onclick = function(){
+    const v = document.getElementById('duoIdea').value.trim();
+    if (!v){ SFX.play('gentle'); UI.toast('随便写一句也可以', 'gentle'); return; }
+    state.duo[state.round].idea = v;
+    state.ev = { id: 'duo' + state.round, text: state.duo[state.round].event, alts: [] };
+    state.emo = { key:'ok', name:'第一感觉', face:'cat-calm', temp:6 };
+    state.firstTemp = 6;
+    state.idea = v;
+    state.duoMode = true;
+    track('answer', { kind:'duo-idea', round: state.round });
+    SFX.play('correct');
+    renderCompare();
+  };
+  window.scrollTo(0, 0);
 }
-function duoContinue(){
-  if(state.duoRound===0){ state.duoRound=1; showDuoPrompt(); }
-  else duoResult();
-}
+
 function duoResult(){
-  state.view='duo-result';
-  if(!state.ended){
-    state.ended=true;
-    track('end',{mode:'duo',rounds:2});
-    try{ localStorage.setItem('eq_d4',JSON.stringify(window.__telemetry)); }catch(e){}
-    console.log('[想法变变变] 埋点汇总',window.__telemetry);
+  if (!state.ended){
+    state.ended = true;
+    track('end', { mode:'duo', rounds: 2 });
+    try { localStorage.setItem('eq_d4', JSON.stringify(window.__telemetry)); } catch(e){}
   }
-  let html='<section class="card" style="text-align:center"><p class="title">两个人一起，想法变多了</p>';
-  state.duoData.forEach(function(d,i){
-    html+='<div class="plan"><b>第 '+(i+1)+' 轮（'+d.maker+'出题）：</b><br>'+d.event+'<br><b>新想法：</b>'+d.idea+'</div>';
+  head(false);
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: 3,
+    title: '两个人一起，想法变多了',
+    sub: state.duo.map(function(d, i){
+      return '第 ' + (i + 1) + ' 轮（' + d.maker + '出题）：' + esc(d.event) + '<br>新想法：' + esc(d.idea);
+    }).join('<br><br>'),
+    gains: [{ icon:'user', text:'2 个人' }, { icon:'bulb', text:'2 个新想法' }],
+    nextText: '再来一轮',
+    retryText: '回大厅',
+    onNext: function(){ SFX.play('click'); state.round = 0; state.duo = []; state.duoMode = false; renderSetup(); },
+    onRetry: function(){ location.href = '../index.html'; }
   });
-  html+='<p class="text">谁的解读更舒服？都可以聊一聊，没有谁对谁错。</p>'+
-    '<p class="pill">'+CONFIG.line+'</p>'+
-    '<button class="btn" id="againBtn">再玩一次</button>'+
-    '<a class="btn ghost" style="display:block;text-decoration:none;text-align:center" href="../index.html">返回大厅</a></section>';
-  screen.innerHTML='<div class="view-enter">'+html+'</div>';
-  SFX.play('celebrate'); buzz(HAP.ok);
-  $('#againBtn').addEventListener('click',function(){ SFX.play('click'); location.reload(); });
+  SFX.play('celebrate');
 }
-showIntro();
+
+document.getElementById('quit').innerHTML = UI.icon('close');
+renderSetup();
 </script>
 </body>
 </html>

@@ -2,255 +2,223 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情境猜心机</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
-
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.lv{display:inline-block;font-size:14px;color:var(--brand-deep);background:var(--surface);border:1px solid var(--brand-soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.story{background:linear-gradient(170deg,var(--surface-2),var(--brand-tint));border:2px dashed var(--brand-soft);border-radius:18px;padding:12px 10px}
-.line{display:block;width:100%;text-align:left;font-family:inherit;font-size:17px;line-height:1.7;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:10px;padding:8px 10px;min-height:48px;cursor:default}
-.line.tap{cursor:pointer}
-.line.tap:hover{background:#FFFDF8}
-.line.sel{background:#FFFDF8;border-color:var(--brand-soft);box-shadow:0 2px 6px rgba(200,150,90,.12)}
-.line.ev{background:var(--brand-tint);border-color:var(--brand);font-weight:700}
-.line .idx{color:var(--ink-3);font-size:14px;margin-right:6px}
-.emos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:520px){.emos{grid-template-columns:repeat(3,1fr)}}
-.emo{min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-size:17px;font-weight:700;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
-.emo:active{transform:scale(.97)}
-.emo.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
-.emo.no{opacity:.55}
-.stepHint{font-size:14px;color:var(--ink-3);text-align:center;margin:10px 0}
-
-.fb b{color:var(--brand-deep)}
-.mid{text-align:center}
-
+  /* 页面只写排布；卡片、按钮、选项、反馈条全部走母版 */
+  .story{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px 12px;margin:12px 0 4px}
+  .line{display:block;font-size:17px;line-height:1.7;color:var(--ink);border-radius:var(--r-sm);`n    padding:8px 10px;border:2px solid transparent;transition:background .15s,border-color .15s}
+  .line .idx{display:block;font-size:14px;font-weight:900;color:var(--ink-3);letter-spacing:.5px}
+  .line.tap{cursor:pointer}
+  .line.tap:active{background:var(--surface-2)}
+  .line.sel{background:var(--c-blue-t);border-color:var(--c-blue)}
+  .line.ev{background:var(--c-green-t);border-color:var(--c-green)}
+  .askline{display:flex;align-items:center;gap:8px;margin:16px 0 10px}
+  .askline h2{margin:0;font-size:var(--fs-body);font-weight:900;letter-spacing:-.2px}
+  .askline .lv{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--brand-tint);border-radius:var(--r-pill);padding:4px 10px}
+  .opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #opts>button{justify-content:center;font-size:var(--fs-body);font-weight:900;min-height:56px}
+  #opts .bad{border-color:var(--c-red);border-bottom-color:var(--c-red-d);animation:shake .3s ease-in-out}
+  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
+  #screen{display:flex;flex-direction:column;flex:1}
+  .tail{margin-top:auto;display:flex;justify-content:center;padding:12px 0 6px}
+  .tail img{width:136px;animation:bob 3.8s ease-in-out infinite}
 </style>
 </head>
-<body data-brand="a">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>情境猜心机</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="a" data-ui="v2" data-need="cat-pose-think,cat-pose-cheer">
+
+<div class="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'a5', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此 ===== */
+/* ===== 全部情境集中在此 ===== */
 const CONFIG = {
-  gameName: '情境猜心机',
-  gameId: 'a5',
   cards: [
     { level:1, lines:['轮到他发言时，教室突然安静下来。'],
       words:['紧张','生气','开心','无聊','骄傲','难过'], answers:['紧张'], evidence:[0],
-      tip:'安静本身不是情绪，但“突然被所有人看着”的那一刻，很多人会紧张。' },
+      tip:'安静本身不是情绪，但「突然被所有人看着」的那一刻，很多人会紧张。' },
     { level:1, lines:['妈妈把最后一块蛋糕，给了妹妹。'],
       words:['失落','开心','生气','感激','害怕','骄傲'], answers:['失落','生气'], evidence:[0],
       tip:'同一件事，可能是失落（我也想要），也可能是生气（为什么总是她）。两种都说得通。' },
     { level:1, lines:['同学摔倒了，全班都在笑，只有他低着头。'],
       words:['尴尬','骄傲','开心','害怕','生气','平静'], answers:['尴尬'], evidence:[0],
-      tip:'低头常常是“不想被看见”的动作；尴尬时，人会本能地想缩小自己。' },
+      tip:'低头常常是「不想被看见」的动作；尴尬时，人会本能地想缩小自己。' },
     { level:2, lines:['你举手想回答问题，老师点了别人的名字。','你慢慢把手放下，假装在翻书。'],
       words:['失落','尴尬','生气','开心','骄傲','平静'], answers:['失落','尴尬'], evidence:[0,1],
-      tip:'“慢慢放下手”和“假装翻书”都是线索：一个是不甘心，一个是想掩饰。' },
-    { level:2, lines:['朋友说“没关系”。','可他把你的橡皮放回桌上时，放得很重。'],
+      tip:'「慢慢放下手」和「假装翻书」都是线索：一个是不甘心，一个是想掩饰。' },
+    { level:2, lines:['朋友说「没关系」。','可他把你的橡皮放回桌上时，放得很重。'],
       words:['生气','难过','开心','感激','骄傲','害怕'], answers:['生气','难过'], evidence:[1],
       tip:'嘴上说没关系，动作却很重——语言和动作不一致时，动作往往更诚实。' },
-    { level:2, lines:['比赛输了，队友拍拍你的肩说“下次再来”。','你笑着点头，回房间才把球衣揉成一团。'],
+    { level:2, lines:['比赛输了，队友拍拍你的肩说「下次再来」。','你笑着点头，回房间才把球衣揉成一团。'],
       words:['不甘心','开心','平静','骄傲','害怕','感激'], answers:['不甘心','难过'], evidence:[1],
       tip:'在人前笑、在房间里揉衣服，这种反差常常说明：情绪被暂时收起来了。' },
-    { level:3, lines:['奶奶说“你们忙就不用回来了”。','挂电话前，她又问了一遍：','“真的不回来吗？”'],
+    { level:3, lines:['奶奶说「你们忙就不用回来了」。','挂电话前，她又问了一遍：','「真的不回来吗？」'],
       words:['舍不得','生气','开心','平静','骄傲','害怕'], answers:['舍不得','期待'], evidence:[1,2],
-      tip:'说“不用”又追问一遍，是典型的“嘴上推开、心里盼望”。听人说话，要听完整。' },
-    { level:3, lines:['老师在班会上说“这次大家都很努力”。','念到你的名字时，她停了一下，','又跳过去了。'],
+      tip:'说「不用」又追问一遍，是典型的「嘴上推开、心里盼望」。听人说话，要听完整。' },
+    { level:3, lines:['老师在班会上说「这次大家都很努力」。','念到你的名字时，她停了一下，','又跳过去了。'],
       words:['失落','不安','开心','骄傲','生气','平静'], answers:['失落','不安'], evidence:[1,2],
       tip:'停顿和跳过是两个动作，它们合起来才构成线索。单看一句话，很容易猜错。' },
-    { level:3, lines:['同桌借了你的笔，还回来时笔帽不见了。','他说“我也不知道去哪了”，','眼睛却没看你。'],
+    { level:3, lines:['同桌借了你的笔，还回来时笔帽不见了。','他说「我也不知道去哪了」，','眼睛却没看你。'],
       words:['怀疑','生气','开心','感激','平静','骄傲'], answers:['怀疑','生气'], evidence:[2],
       tip:'不敢对视不一定代表撒谎，但确实会让人心里打个问号。可以先把疑问说出来，而不是直接下结论。' },
-    { level:3, lines:['爸爸说“你自己决定”。','你选好之后，他又问了三遍','“真的想好了吗？”'],
+    { level:3, lines:['爸爸说「你自己决定」。','你选好之后，他又问了三遍','「真的想好了吗？」'],
       words:['困惑','不安','开心','骄傲','感激','平静'], answers:['困惑','不安'], evidence:[1,2],
-      tip:'说“你自己决定”又反复确认，可能他自己也没想好。孩子的不安，常常来自大人的摇摆。' },
+      tip:'说「你自己决定」又反复确认，可能他自己也没想好。孩子的不安，常常来自大人的摇摆。' },
     { level:3, lines:['你把秘密告诉了好朋友。','第二天，别人用奇怪的眼神看你。'],
       words:['失望','警惕','开心','骄傲','感激','平静'], answers:['失望','生气'], evidence:[1],
-      tip:'“奇怪的眼神”是情境线索，不是证据。可以先去问清楚，而不是自己在心里演完整个故事。' },
+      tip:'「奇怪的眼神」是情境线索，不是证据。可以先去问清楚，而不是自己在心里演完整个故事。' },
     { level:3, lines:['演讲结束，掌声很响。','你却一直想着刚才漏掉的那一句话。'],
       words:['懊恼','不甘心','开心','骄傲','平静','感激'], answers:['懊恼','不甘心'], evidence:[1],
       tip:'掌声是别人的反馈，脑子里的那一句是自己的反馈。两个声音同时存在，很正常。' }
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', idx:0, stage:'emotion', stars:0, picked:null, cur:null };
+const screen = document.getElementById('screen');
+const state = { idx: 0, stage: 'emotion', stars: 0, picked: '', cur: null, sel: -1 };
+document.getElementById('quit').innerHTML = UI.icon('close');
 
-/* ===== 规则页 ===== */
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>这里<b>没有表情图</b>，只有一段情境。请根据文字猜猜：当事人可能是什么心情？</p>'+
-    '<p>选完心情后，再点出<b>让你这样猜的那句话</b>。训练的是“看情境、找证据”，而不是只看脸。</p>'+
-    '<p class="hint">有的情境不止一种合理解读，选到其中一种就算对。</p>'+
-    '<div class="parent">家长引导语：孩子答完后，可以问“如果是你，你会怎么想？”允许孩子给出和参考答案不同的解释。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始猜心</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+function setBar(){
+  document.getElementById('bar').style.width = (state.idx / CONFIG.cards.length * 100) + '%';
+  document.getElementById('cnt').textContent = '第 ' + Math.min(state.idx + 1, CONFIG.cards.length) + ' / ' + CONFIG.cards.length;
 }
 
-function startGame(){
-  state.phase='game'; state.idx=0; state.stars=0;
-  track('start',{cards:CONFIG.cards.length});
-  renderCard();
-}
-
-/* ===== 单张卡 ===== */
+/* ===== 一张情境卡 ===== */
 function renderCard(){
-  const c=CONFIG.cards[state.idx];
-  state.stage='emotion'; state.picked=null; state.cur=c;
-  const pct=Math.round(state.idx/CONFIG.cards.length*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+(state.idx+1)+' / '+CONFIG.cards.length+' 个情境</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+state.stars+' 颗星</span></div>'+
-    '<div class="lv">难度：'+c.level+' 句</div>'+
-    '<div class="story" id="story"></div>'+
-    '<div id="stageSlot"></div>'+
-    '</div>';
+  const c = CONFIG.cards[state.idx];
+  state.cur = c; state.stage = 'emotion'; state.picked = ''; state.sel = -1;
+  setBar();
+  screen.innerHTML =
+    '<div class="story" id="story"></div>' +
+    '<div class="askline"><h2>他此刻更可能是哪种心情？</h2><span class="lv">' + c.level + ' 句</span></div>' +
+    '<div class="opts2" id="opts"></div>' +
+    '<div class="tail" id="tail"><img src="' + UI.pose('think') + '" alt=""></div>';
   renderStory(false);
-  renderEmotionStage();
-}
-
-function renderStory(tappable){
-  const c=state.cur;
-  document.getElementById('story').innerHTML=c.lines.map(function(l,i){
-    return '<div class="line'+(tappable?' tap':'')+'" data-i="'+i+'"><span class="idx">第'+(i+1)+'句</span>'+l+'</div>';
+  document.getElementById('opts').innerHTML = c.words.map(function(w, i){
+    return '<button class="opt" data-i="' + i + '">' + w + '</button>';
   }).join('');
-  if(tappable){
-    Array.prototype.forEach.call(document.querySelectorAll('.line.tap'),function(el){
-      el.onclick=function(){
-        if(state.stage!=='evidence') return;
-        document.querySelectorAll('.line.tap').forEach(function(x){ x.classList.remove('sel'); });
-        el.classList.add('sel');
-        SFX.play('tap');
-      };
-    });
-  }
+  Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function(el){
+    el.onclick = function(){ pickEmotion(+el.dataset.i); };
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderEmotionStage(){
-  const c=state.cur;
-  document.getElementById('stageSlot').innerHTML='<div class="view-enter">'+
-    '<div class="stepHint">他此刻更可能是哪种心情？</div>'+
-    '<div class="emos">'+c.words.map(function(w,i){ return '<button class="emo" data-i="'+i+'">'+w+'</button>'; }).join('')+'</div>'+
-    '<div id="fbSlot"></div></div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.emo'),function(el){
-    el.onclick=function(){ pickEmotion(parseInt(el.getAttribute('data-i'),10)); };
+function renderStory(tappable, keepSel){
+  const c = state.cur;
+  document.getElementById('story').innerHTML = c.lines.map(function(l, i){
+    const cls = 'line' + (tappable ? ' tap' : '') + (keepSel && state.sel === i ? ' sel' : '');
+    return '<div class="' + cls + '" data-i="' + i + '"><span class="idx">第 ' + (i + 1) + ' 句</span>' + l + '</div>';
+  }).join('');
+  if (!tappable) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.line.tap'), function(el){
+    el.onclick = function(){
+      state.sel = +el.dataset.i;
+      Array.prototype.forEach.call(document.querySelectorAll('.line.tap'), function(x){ x.classList.remove('sel'); });
+      el.classList.add('sel');
+      SFX.play('click');
+    };
   });
 }
 
-/* ===== 选情绪 ===== */
+/* ===== 第一步：选心情 ===== */
 function pickEmotion(i){
-  if(state.stage!=='emotion') return;
-  const c=state.cur, word=c.words[i];
-  const ok=c.answers.indexOf(word)>=0;
-  track('answer',{card:state.idx+1,step:'emotion',word:word,accepted:ok});
-  if(!ok){
-    const el=document.querySelector('.emo[data-i="'+i+'"]');
-    if(el) el.classList.add('no');
+  if (state.stage !== 'emotion') return;
+  const c = state.cur, word = c.words[i];
+  const ok = c.answers.indexOf(word) >= 0;
+  track('answer', { card: state.idx + 1, step: 'emotion', word: word, accepted: ok });
+  if (!ok) {
+    const el = document.querySelector('#opts .opt[data-i="' + i + '"]');
+    if (el) el.classList.add('bad');
     SFX.play('gentle');
-    toast('这个也有可能，不过再看看文字里的细节');
+    UI.toast('这个也有可能，再看看文字里的细节', 'gentle');
     return;
   }
-  state.picked=word; state.stage='evidence';
-  document.querySelectorAll('.emo').forEach(function(el){ el.disabled=true; });
-  const hit=document.querySelector('.emo[data-i="'+i+'"]'); if(hit) hit.classList.add('hit');
+  state.picked = word; state.stage = 'evidence';
+  SFX.play('correct');
+  Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function(el){
+    el.disabled = true;
+    if (+el.dataset.i === i) el.classList.add('on');
+  });
   renderStory(true);
-  document.getElementById('stageSlot').innerHTML='<div class="view-enter">'+
-    '<div class="stepHint">是哪个细节让你猜到的？点一下那句话。</div>'+
-    '<div style="display:flex;gap:10px">'+
-      '<button class="btn ghost" id="skipBtn" style="flex:1;margin-top:8px">先跳过</button>'+
-      '<button class="btn" id="confirmBtn" style="flex:2">确认线索</button>'+
-    '</div></div>';
-  document.getElementById('confirmBtn').onclick=function(){ checkEvidence(); };
-  document.getElementById('skipBtn').onclick=function(){ finishRound(false); };
+  const tail = document.getElementById('tail'); if (tail) tail.style.display = 'none';
+  document.getElementById('opts').insertAdjacentHTML('afterend',
+    '<div class="sticky" style="position:sticky"><button class="btn" id="confirmBtn">就是这句，确认线索</button>' +
+    '<button class="btn btn--ghost" id="skipBtn" style="margin-top:10px">先跳过，直接看答案</button></div>');
+  document.getElementById('confirmBtn').onclick = checkEvidence;
+  document.getElementById('skipBtn').onclick = function(){ finishRound(false); };
 }
 
+/* ===== 第二步：指认线索 ===== */
 function checkEvidence(){
-  const sel=document.querySelector('.line.sel');
-  if(!sel){ toast('先点一下让你产生判断的那句话'); return; }
-  const idx=parseInt(sel.getAttribute('data-i'),10);
-  sel.classList.remove('sel');
-  document.querySelectorAll('.line').forEach(function(el){ el.classList.remove('ev'); });
-  sel.classList.add('ev');
-  finishRound(state.cur.evidence.indexOf(idx)>=0);
+  if (state.sel < 0) { UI.toast('先点一下让你这样猜的那句话'); return; }
+  const c = state.cur;
+  const ok = c.evidence.indexOf(state.sel) >= 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.line'), function(el){
+    el.classList.remove('sel', 'ev');
+  });
+  document.querySelector('.line[data-i="' + state.sel + '"]').classList.add('ev');
+  finishRound(ok);
 }
 
+/* ===== 反馈 ===== */
 function finishRound(withEvidence){
-  state.stage='feedback';
-  const c=state.cur;
-  const stars=withEvidence?2:1;
-  state.stars+=stars;
-  track('feedback',{card:state.idx+1,word:state.picked,evidence:withEvidence,stars:stars});
-  SFX.play(withEvidence?'correct':'star'); buzz(HAP.ok);
-  document.getElementById('stageSlot').innerHTML='<div class="fb view-enter">'+
-    '<div style="font-size:20px;letter-spacing:2px;color:var(--brand)">'+(withEvidence?'★★':'★')+'</div>'+
-    '<b>参考答案：'+c.answers.join(' / ')+'</b>'+
-    '<div style="margin-top:6px">'+c.tip+'</div></div>'+
-    '<button class="btn" id="nextBtn">'+(state.idx===CONFIG.cards.length-1?'看看我的猜心记录':'下一个情境')+'</button>';
-  document.getElementById('nextBtn').onclick=function(){
-    SFX.play('click');
-    state.idx++;
-    if(state.idx>=CONFIG.cards.length) endGame(); else renderCard();
-  };
+  state.stage = 'feedback';
+  const c = state.cur;
+  const add = withEvidence ? 2 : 1;
+  state.stars += add;
+  track('feedback', { card: state.idx + 1, word: state.picked, evidence: withEvidence, stars: add });
+  const last = state.idx === CONFIG.cards.length - 1;
+  UI.feedback({
+    kind: withEvidence ? 'good' : 'soft',
+    title: (withEvidence ? '就是这句！' : '记下来：') + '参考答案 ' + c.answers.join(' / '),
+    sub: c.tip,
+    cta: last ? '看看我的猜心记录' : '下一个情境',
+    onAction: function(){
+      state.idx++;
+      if (state.idx >= CONFIG.cards.length) endGame(); else renderCard();
+    }
+  });
 }
 
 /* ===== 结算 ===== */
 function endGame(){
-  state.phase='end';
-  track('end',{cards:CONFIG.cards.length,stars:state.stars});
-  localStorage.setItem('eq_a5', JSON.stringify(window.__telemetry));
-  console.log('[情境猜心机] 埋点汇总',window.__telemetry);
+  const total = CONFIG.cards.length * 2;
+  const stars = state.stars >= total * .85 ? 3 : state.stars >= total * .55 ? 2 : 1;
+  track('end', { cards: CONFIG.cards.length, stars: state.stars });
+  try { localStorage.setItem('eq_a5', JSON.stringify(window.__telemetry)); } catch(e){}
+  document.getElementById('bar').style.width = '100%';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center';
+  screen.innerHTML = '';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: stars,
+    title: '猜心任务完成',
+    sub: '你读了 ' + CONFIG.cards.length + ' 段情境，攒了 ' + state.stars + ' 颗星。同一句话，可能有不止一种心情。',
+    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'book', text: CONFIG.cards.length + ' 个情境' }],
+    nextText: '再猜一次',
+    retryText: '回大厅',
+    onNext: function(){ state.idx = 0; state.stars = 0; track('start', { cards: CONFIG.cards.length }); renderCard(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
   SFX.play('celebrate');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">猜心任务完成</h2>'+
-    '<p class="hint">你读了 '+CONFIG.cards.length+' 段情境，得到 '+state.stars+' 颗星。</p>'+
-    '<div class="big-count">'+state.stars+'</div>'+
-    '<p class="hint">同样一句话，可能有不止一种心情。看情境、找证据，比只看表情更靠谱。</p>'+
-    '<button class="btn" id="againBtn">再猜一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
-    '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+track('start', { cards: CONFIG.cards.length });
+renderCard();
 </script>
 </body>
 </html>

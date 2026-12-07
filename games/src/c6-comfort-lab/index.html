@@ -2,239 +2,232 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>安慰话术实验室</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+  /* 只写排布；卡片/选项/气泡/输入框走母版 */
+  #screen{display:flex;flex-direction:column;flex:1;gap:0}
+  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
 
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.scene{background:linear-gradient(170deg,var(--ok-tint),var(--brand-tint));border-radius:18px;padding:16px 14px;border:2px dashed var(--brand-soft);margin-bottom:12px}
-.scene .who{font-size:14px;color:var(--brand-deep);font-weight:700;margin-bottom:6px}
-.scene .txt{font-size:17px;line-height:1.75}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{width:100%;text-align:left;min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:16px;color:var(--ink);padding:10px 14px;cursor:pointer}
-.opt:active{transform:scale(.97)}
-.opt.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
-.opt .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:8px;background:var(--paper-edge);color:var(--ink-2)}
-.opt.hit .tag{background:var(--brand);color:var(--ink-inv)}
-.chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.bubble{max-width:88%;border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.6}
-.bubble.them{background:var(--surface-2);color:var(--ink-2);align-self:flex-start;border-bottom-left-radius:4px}
-.bubble.me{background:var(--brand-tint);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
-.bubble.sys{background:var(--paper-2);color:var(--ink-3);align-self:center;font-size:14px;border-radius:999px;padding:4px 12px}
+  .scene{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);
+    border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);padding:14px;margin:12px 0 0}
+  .scene .av{width:56px;height:56px;flex:none;border-radius:var(--r-pill);overflow:hidden;background:var(--surface-2)}
+  .scene .av img{width:100%;height:100%;object-fit:cover}
+  .scene .who{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin-bottom:4px}
+  .scene .txt{font-size:16px;line-height:1.65;color:var(--ink)}
 
-.fb b{color:var(--brand-deep)}
-textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--paper-edge);padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--surface);resize:vertical;margin-top:8px}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.types div{background:var(--surface-2);border-radius:12px;padding:10px;font-size:14px;color:var(--ink-2);border:1px solid var(--paper-edge)}
-.types b{display:block;color:var(--brand-deep);margin-bottom:2px}
+  .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
+  #opts{display:flex;flex-direction:column;gap:10px}
+  #opts>button{justify-content:flex-start;text-align:left;min-height:58px;padding:10px 14px;font-size:16px;line-height:1.45}
+  .tp{flex:none;font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:3px 9px;margin-right:10px;
+    background:var(--surface-2);color:var(--ink-3);border:2px solid var(--line)}
+  #opts>button[data-t="共情"] .tp{background:var(--c-green-t);color:var(--c-green-d);border-color:var(--c-green)}
+  #opts>button[data-t="给建议"] .tp{background:var(--c-blue-t);color:var(--c-blue-d);border-color:var(--c-blue)}
+  #opts>button[data-t="转移"] .tp{background:var(--c-yellow-t);color:var(--c-yellow-d);border-color:var(--c-yellow)}
+  #opts>button[data-t="否定"] .tp{background:var(--c-red-t);color:var(--c-red-d);border-color:var(--c-red)}
+
+  .chat{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+  .chat .b{max-width:82%;font-size:15px;line-height:1.55;padding:10px 13px;border-radius:var(--r-md);font-weight:700}
+  .chat .them{align-self:flex-start;background:var(--surface);border:2px solid var(--line);
+    border-bottom-left-radius:var(--r-xs);color:var(--ink)}
+  .chat .me{align-self:flex-end;background:var(--brand);color:var(--ink-inv);border-bottom-right-radius:var(--r-xs)}
+
+  .tipcard{margin:12px 0 0;border-radius:var(--r-md);padding:12px 14px;font-size:14px;line-height:1.6;font-weight:800}
+  .tipcard.good{background:var(--c-green-t);color:var(--c-green-d)}
+  .tipcard.soft{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+  .tipcard b{display:block;margin-bottom:3px}
+
+  .saylab{margin:14px 0 0}
+  .saylab .lb{font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);margin-bottom:8px}
+  .sayrow{display:flex;gap:8px}
+  .sayrow textarea{flex:1;min-height:48px;max-height:96px;resize:none;padding:12px 14px;border-radius:var(--r-md);
+    font-size:15px;font-weight:700;line-height:1.45}
+  .sayrow button{flex:none;width:auto;padding:0 16px;min-height:48px;border-radius:var(--r-md);font-size:15px}
+  .foot{margin-top:auto;padding:14px 0 8px}
+  .tail{margin-top:auto;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px}
+  .tail img{width:150px;animation:bob 3.8s ease-in-out infinite}
+  .tail i{display:block;width:112px;height:14px;margin-top:-6px;border-radius:50%;
+    background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
 </style>
 </head>
-<body data-brand="c">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>安慰话术实验室</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="c" data-ui="v2" data-need="cat-sad,cat-happy,cat-calm,cat-pose-think">
+
+<div class="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'c6', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 /* ===== 全部参数集中在此（原创情境） ===== */
 const CONFIG = {
-  gameName: '安慰话术实验室',
-  gameId: 'c6',
   scenes: [
     { who:'好朋友 · 小满', text:'这次数学只考了 62 分。小满趴在桌上，卷子揉成了一团。',
       tip:'先承认他难受，比马上给办法更有用。',
       opts:[
-        { type:'共情', t:'这次没考好，你肯定挺难受的。', r:'小满抬起头：“……嗯，我复习了好久。”', good:true },
-        { type:'给建议', t:'下次多刷几套题就好了。', r:'小满把脸转过去：“我知道了。”（没再说话）' },
-        { type:'转移', t:'别想了，走，我们去打球。', r:'小满：“你自己去吧，我不想动。”' },
+        { type:'共情', t:'这次没考好，你肯定挺难受的。', r:'小满抬起头：「……嗯，我复习了好久。」', good:true },
+        { type:'给建议', t:'下次多刷几套题就好了。', r:'小满把脸转过去：「我知道了。」（没再说话）' },
+        { type:'转移', t:'别想了，走，我们去打球。', r:'小满：「你自己去吧，我不想动。」' },
         { type:'否定', t:'这么简单的题，你怎么会错？', r:'小满把卷子塞进抽屉，不再抬头。' }
       ] },
     { who:'同学 · 小北', text:'上课说话，被老师当着全班批评了。小北低着头，耳朵通红。',
-      tip:'被当众批评时，最需要的是“有人站在我这边”的感觉。',
+      tip:'被当众批评时，最需要的是「有人站在我这边」的感觉。',
       opts:[
-        { type:'共情', t:'当着那么多人被说，挺不好受的吧。', r:'小北小声说：“我其实有点想哭。”', good:true },
-        { type:'给建议', t:'你下次注意点不就行了。', r:'小北：“我知道。”（把头埋得更低）' },
-        { type:'转移', t:'走，我请你喝酸奶。', r:'小北摇了摇头：“我现在不想吃东西。”' },
-        { type:'否定', t:'老师也是为你好啊。', r:'小北突然说：“那你去被说说看。”' }
+        { type:'共情', t:'当着那么多人被说，挺不好受的吧。', r:'小北小声说：「我其实有点想哭。」', good:true },
+        { type:'给建议', t:'你下次注意点不就行了。', r:'小北：「我知道。」（把头埋得更低）' },
+        { type:'转移', t:'走，我请你喝酸奶。', r:'小北摇了摇头：「我现在不想吃东西。」' },
+        { type:'否定', t:'老师也是为你好啊。', r:'小北突然说：「那你去被说说看。」' }
       ] },
     { who:'邻居妹妹 · 朵朵', text:'养了三年的小狗走丢了。朵朵坐在楼道口，一直看着电梯。',
-      tip:'失去重要的东西时，先陪着，不急着“解决”。',
+      tip:'失去重要的东西时，先陪着，不急着「解决」。',
       opts:[
-        { type:'共情', t:'它陪了你这么久，现在一定很着急吧。', r:'朵朵的眼泪一下子掉下来：“它会回来的，对不对？”', good:true },
-        { type:'给建议', t:'再买一只一样的嘛。', r:'朵朵摇头：“不一样的。”' },
+        { type:'共情', t:'它陪了你这么久，现在一定很着急吧。', r:'朵朵的眼泪一下子掉下来：「它会回来的，对不对？」', good:true },
+        { type:'给建议', t:'再买一只一样的嘛。', r:'朵朵摇头：「不一样的。」' },
         { type:'转移', t:'别坐这儿了，去我家玩游戏吧。', r:'朵朵没动，还是看着电梯。' },
         { type:'否定', t:'一只狗而已，丢了就丢了。', r:'朵朵站起来，转身回家了，一句话也没说。' }
       ] },
     { who:'队友 · 小禾', text:'练了三个月的比赛，第一轮就被淘汰。小禾一个人坐在看台上。',
-      tip:'“不甘心”被看见，比“下次赢回来”更能让人缓过来。',
+      tip:'「不甘心」被看见，比「下次赢回来」更能让人缓过来。',
       opts:[
-        { type:'共情', t:'练了那么久，现在肯定特别不甘心。', r:'小禾点点头：“我昨天晚上还在练起跑。”', good:true },
-        { type:'给建议', t:'下次赢回来就行了。', r:'小禾苦笑了一下：“哪有那么容易。”' },
-        { type:'转移', t:'反正这比赛也不重要。', r:'小禾皱眉：“对我来说挺重要的。”' },
+        { type:'共情', t:'练了那么久，现在肯定特别不甘心。', r:'小禾点点头：「我昨天晚上还在练起跑。」', good:true },
+        { type:'给建议', t:'下次赢回来就行了。', r:'小禾苦笑了一下：「哪有那么容易。」' },
+        { type:'转移', t:'反正这比赛也不重要。', r:'小禾皱眉：「对我来说挺重要的。」' },
         { type:'否定', t:'输就输了，有什么好难过的。', r:'小禾站起来走了，把外套落在看台上。' }
       ] },
     { who:'新同学 · 阿远', text:'第一次离家住校。晚上熄灯后，阿远把被子拉过头顶，肩膀一抖一抖的。',
-      tip:'不必让他“别哭”，允许他哭，本身就是安慰。',
+      tip:'不必让他「别哭」，允许他哭，本身就是安慰。',
       opts:[
-        { type:'共情', t:'第一次离家，晚上确实很难熬。', r:'被子里安静了一会儿，阿远闷闷地说：“我想我妈了。”', good:true },
-        { type:'给建议', t:'住几天就习惯了。', r:'阿远：“可能吧。”（被子没有放下来）' },
+        { type:'共情', t:'第一次离家，晚上确实很难熬。', r:'被子里安静了一会儿，阿远闷闷地说：「我想我妈了。」', good:true },
+        { type:'给建议', t:'住几天就习惯了。', r:'阿远：「可能吧。」（被子没有放下来）' },
         { type:'转移', t:'别哭了，我给你看个好玩的视频。', r:'阿远把被子裹得更紧了。' },
         { type:'否定', t:'这有什么好哭的，又不是不回家。', r:'阿远不抖了，也不出声了。' }
       ] }
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', idx:0, stars:0, answered:false, tried:false, cur:null, chosenType:'' };
+const screen = document.getElementById('screen');
+const state = { idx: 0, stars: 0, answered: false, cur: null };
+document.getElementById('quit').innerHTML = UI.icon('close');
 
-/* ===== 规则页 ===== */
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>有人难过时，说什么话才有用？这里有四种常见回应：<b>共情、给建议、转移、否定</b>。</p>'+
-    '<p>先选一句你觉得最合适的，再看看对方的反应。然后可以自己写一句。</p>'+
-    '<div class="types">'+
-      '<div><b>共情</b>先说“我看见你难受了”</div>'+
-      '<div><b>给建议</b>马上告诉对方怎么做</div>'+
-      '<div><b>转移</b>把话题带到别处</div>'+
-      '<div><b>否定</b>说“这没什么/你不该这样”</div>'+
-    '</div>'+
-    '<div class="parent">家长引导语：不要替孩子判断“哪句最好”，可以一起讨论“如果你是他，听到这句会怎样”。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">进入实验室</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+function setBar(){
+  document.getElementById('bar').style.width = (state.idx / CONFIG.scenes.length * 100) + '%';
+  document.getElementById('cnt').textContent = '场景 ' + (state.idx + 1) + ' / ' + CONFIG.scenes.length;
 }
 
-function startGame(){
-  state.phase='game'; state.idx=0; state.stars=0;
-  track('start',{scenes:CONFIG.scenes.length});
-  renderScene();
-}
-
-/* ===== 场景 ===== */
 function renderScene(){
-  const sc=CONFIG.scenes[state.idx];
-  state.answered=false; state.tried=false; state.cur=sc; state.chosenType='';
-  const pct=Math.round(state.idx/CONFIG.scenes.length*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+(state.idx+1)+' / '+CONFIG.scenes.length+' 个场景</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+state.stars+' 颗星</span></div>'+
-    '<div class="scene"><div class="who">'+sc.who+'</div><div class="txt">'+sc.text+'</div></div>'+
-    '<div class="q" style="font-weight:700;color:var(--brand-deep);margin-bottom:8px">你会对他说哪一句？</div>'+
-    '<div class="opts" id="opts">'+sc.opts.map(function(o,i){
-      return '<button class="opt" data-i="'+i+'"><span><span class="tag">'+o.type+'</span>'+o.t+'</span></button>';
-    }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){ choose(+b.dataset.i); };
+  const sc = CONFIG.scenes[state.idx];
+  state.cur = sc; state.answered = false;
+  setBar();
+  screen.innerHTML =
+    '<div class="scene"><div class="av"><img src="' + UI.mascot('sad') + '" alt=""></div>' +
+      '<div><div class="who">' + sc.who + '</div><div class="txt">' + sc.text + '</div></div>' +
+    '</div>' +
+    '<h1 class="q">你会对他说哪一句？</h1>' +
+    '<div id="opts">' + sc.opts.map(function(o, i){
+      return '<button class="opt" data-i="' + i + '" data-t="' + o.type + '">' +
+        '<span class="tp">' + o.type + '</span><span>' + o.t + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="tail"><img src="' + UI.pose('think') + '" alt=""><i></i></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
+    b.onclick = function(){ choose(+b.dataset.i); };
   });
+  window.scrollTo(0, 0);
 }
 
 function choose(i){
-  if(state.answered) return;
-  const sc=state.cur, o=sc.opts[i];
-  state.answered=true; state.chosenType=o.type;
-  const good=o.type==='共情';
-  if(good) state.stars+=2;
-  track('answer',{scene:state.idx+1,kind:o.type,good:good});
-  track('feedback',{scene:state.idx+1,kind:o.type,good:good});
-  if(good){ SFX.play('correct'); buzz(HAP.ok); } else { SFX.play('gentle'); }
-  app.querySelectorAll('.opt').forEach(function(el){
-    if(+el.dataset.i===i) el.classList.add('hit');
+  if (state.answered) return;
+  state.answered = true;
+  const sc = state.cur, o = sc.opts[i], good = !!o.good;
+  if (good) state.stars += 2;
+  track('answer', { scene: state.idx + 1, kind: o.type, good: good });
+  track('feedback', { scene: state.idx + 1, kind: o.type, good: good });
+  SFX.play(good ? 'correct' : 'gentle');
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(el){
+    el.classList.add(+el.dataset.i === i ? (good ? 'ok' : 'no') : 'dim');
   });
-  document.getElementById('fbSlot').innerHTML='<div class="view-enter">'+
-    '<div class="chat"><div class="bubble them">'+sc.text.split('。')[0]+'。</div>'+
-      '<div class="bubble me">'+o.t+'</div>'+
-      '<div class="bubble sys">对方的反应</div>'+
-      '<div class="bubble them">'+o.r+'</div></div>'+
-    '<div class="fb">'+(good?'<b>这句话接住了他的感受。</b>':'<b>这句话也许出于好意，但没有先接住感受。</b>')+
-      '<div style="margin-top:4px">'+sc.tip+'</div></div>'+
-    '<div class="hint" style="margin-top:12px">如果你还想补一句，会说什么？（可以跳过）</div>'+
-    '<textarea id="myWords" maxlength="60" placeholder="例如：我在呢，你想说的话我听着。"></textarea>'+
-    '<button class="btn ghost" id="sayBtn">说这句</button>'+
-    '<button class="btn" id="nextBtn">'+(state.idx===CONFIG.scenes.length-1?'看看我的练习记录':'下一个场景')+'</button>'+
-    '</div>';
-  document.getElementById('sayBtn').onclick=function(){
-    const v=document.getElementById('myWords').value.trim();
-    if(!v){ toast('可以先写一句，或者直接跳过','gentle'); return; }
-    const res=/应该|别哭|别想|想开|没事的|加油|下次/.test(v)
-      ? '谢谢你的好意……但我现在还不太想听道理。'
-      : (/你|难受|陪|听|懂|在/.test(v)
-        ? '……谢谢你。好像没那么孤单了。'
-        : '有人愿意听我说，就已经好一点了。');
-    const chat=document.querySelector('.chat');
-    const me=document.createElement('div'); me.className='bubble me'; me.textContent=v;
-    const them=document.createElement('div'); them.className='bubble them'; them.textContent=res;
-    chat.appendChild(me); chat.appendChild(them);
-    chat.scrollIntoView({behavior:'smooth',block:'nearest'});
-    track('answer',{scene:state.idx+1,kind:'自定义',length:v.length});
-    document.getElementById('myWords').value='';
-    SFX.play('tap');
-  };
-  bindNext();
+  setTimeout(function(){ renderReveal(o, good); }, 460);
 }
 
-function bindNext(){
-  document.getElementById('nextBtn').onclick=function(){
+function renderReveal(o, good){
+  const sc = state.cur;
+  const last = state.idx === CONFIG.scenes.length - 1;
+  screen.innerHTML =
+    '<div class="scene"><div class="av"><img src="' + UI.mascot(good ? 'happy' : 'calm') + '" alt=""></div>' +
+      '<div><div class="who">' + sc.who + '</div><div class="txt">' + sc.text + '</div></div>' +
+    '</div>' +
+    '<div class="chat">' +
+      '<div class="b them">' + sc.text.split('。')[0] + '。</div>' +
+      '<div class="b me">' + o.t + '</div>' +
+      '<div class="b them">' + o.r + '</div>' +
+    '</div>' +
+    '<div class="tipcard ' + (good ? 'good' : 'soft') + '">' +
+      '<b>' + (good ? '这句话接住了他的感受。' : '这句话也许出于好意，但没有先接住感受。') + '</b>' + sc.tip +
+    '</div>' +
+    '<div class="saylab"><div class="lb">换成你，会补一句什么？</div>' +
+      '<div class="sayrow"><textarea id="myWords" maxlength="60" placeholder="例如：我在呢，你想说的话我听着。"></textarea>' +
+      '<button class="chip" id="sayBtn">说这句</button></div>' +
+      '<div class="chat" id="extra"></div>' +
+    '</div>' +
+    '<div class="foot"><button class="btn" id="nextBtn">' + (last ? '看看我的练习记录' : '下一个场景') + '</button></div>';
+
+  document.getElementById('sayBtn').onclick = function(){
+    const box = document.getElementById('myWords');
+    const v = box.value.trim();
+    if (!v) { UI.toast('可以先写一句，或者直接跳过', 'gentle'); return; }
+    const res = /应该|别哭|别想|想开|没事的|加油|下次/.test(v)
+      ? '谢谢你的好意……但我现在还不太想听道理。'
+      : (/你|难受|陪|听|懂|在/.test(v) ? '……谢谢你。好像没那么孤单了。' : '有人愿意听我说，就已经好一点了。');
+    const host = document.getElementById('extra');
+    host.insertAdjacentHTML('beforeend',
+      '<div class="b me">' + v + '</div><div class="b them">' + res + '</div>');
+    track('answer', { scene: state.idx + 1, kind: '自定义', length: v.length });
+    box.value = '';
+    SFX.play('tap');
+    host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  document.getElementById('nextBtn').onclick = function(){
     SFX.play('click');
     state.idx++;
-    if(state.idx>=CONFIG.scenes.length) endGame(); else renderScene();
+    if (state.idx >= CONFIG.scenes.length) endGame(); else renderScene();
   };
+  screen.scrollTop = 0;
 }
 
-/* ===== 结算 ===== */
 function endGame(){
-  state.phase='end';
-  track('end',{scenes:CONFIG.scenes.length,stars:state.stars});
-  localStorage.setItem('eq_c6', JSON.stringify(window.__telemetry));
-  console.log('[安慰话术实验室] 埋点汇总',window.__telemetry);
+  document.getElementById('bar').style.width = '100%';
+  const max = CONFIG.scenes.length * 2;
+  const stars = state.stars >= max * .85 ? 3 : state.stars >= max * .5 ? 2 : 1;
+  track('end', { scenes: CONFIG.scenes.length, stars: state.stars });
+  try { localStorage.setItem('eq_c6', JSON.stringify(window.__telemetry)); } catch(e){}
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: stars,
+    title: '练习完成',
+    sub: '你陪 ' + CONFIG.scenes.length + ' 个人走过了一段难受的时刻。安慰不是替对方解决问题，而是让他知道：你不是一个人。',
+    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'heart', text: '5 段陪伴' }],
+    nextText: '再练一次',
+    retryText: '回大厅',
+    onNext: function(){ state.idx = 0; state.stars = 0; renderScene(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
   SFX.play('celebrate');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">练习完成</h2>'+
-    '<p class="hint">你陪 '+CONFIG.scenes.length+' 个人走过了一段难受的时刻，得到 '+state.stars+' 颗星。</p>'+
-    '<div class="big">'+state.stars+'</div>'+
-    '<p class="hint">安慰不是替对方解决问题，而是让他知道：<b>你不是一个人。</b></p>'+
-    '<button class="btn" id="againBtn">再练一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
-    '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+track('start', { scenes: CONFIG.scenes.length });
+renderScene();
 </script>
 </body>
 </html>

@@ -2,257 +2,263 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>表情竞猜小侦探</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+  #screen{display:flex;flex-direction:column;flex:1;justify-content:center;padding-bottom:8px}
+  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
 
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.lv{display:inline-block;font-size:14px;color:var(--brand-deep);background:var(--surface);border:1px solid var(--brand-soft);border-radius:999px;padding:2px 10px;margin-bottom:6px}
-.faceWrap{width:210px;height:210px;margin:4px auto 8px;background:radial-gradient(circle at 50% 40%,var(--surface-2),var(--brand-tint));border-radius:50%;border:2px solid var(--paper-edge);overflow:hidden}
-.faceWrap svg{width:100%;height:100%;display:block}
-.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
-@media(min-width:520px){.opts{grid-template-columns:repeat(4,1fr)}}
-.opt{min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-size:17px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
-.opt.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
-.opt.no{opacity:.5}
-.cues{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
-.cue{min-height:52px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink-2);cursor:pointer}
-.cue.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
+  .case{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px;margin:0 0 4px}
+  .case .lv{position:absolute;top:-13px;left:14px;background:var(--brand);color:var(--ink-inv);
+    font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:4px 12px}
+  .facewrap{display:flex;justify-content:center;padding:8px 0 4px}
+  .facewrap svg{width:204px;height:204px}
+  .case .note{text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:4px}
 
-.fb b{color:var(--brand-deep)}
-.q{font-weight:700;color:var(--brand-deep);text-align:center;margin:8px 0 6px}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
-.note{font-size:14px;color:var(--ink-3);text-align:center;margin-top:4px}
+  .askline{margin:16px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
+  #opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #opts>button{min-height:64px;justify-content:center;font-size:17px;font-weight:900}
+
+  #cues{display:flex;gap:8px;flex-wrap:wrap}
+  #cues>button{flex:1;min-width:76px;min-height:52px;font-size:16px;font-weight:900;
+    border-radius:var(--r-md);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    color:var(--ink);font-family:inherit}
+  #cues>button.ok{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
+  #cues>button.dim{opacity:.45}
+
+  .helper{display:flex;align-items:flex-end;gap:10px;margin-top:18px;transition:opacity .2s}
+  .helper img{width:96px;flex:none;filter:drop-shadow(0 8px 10px rgba(74,59,51,.16))}
+  .helper .say{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45}
+  .bottomact{position:sticky;bottom:0;margin-top:auto;z-index:5;padding:12px 0 10px;
+    background:linear-gradient(180deg,rgba(243,251,255,0) 0%,var(--bg-a) 42%)}
+  .bottomact button{width:100%}
+  .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
 </style>
 </head>
-<body data-brand="c">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>表情竞猜小侦探</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-point,cat-pose-cheer">
+
+<div class="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'c2', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 /* ===== 全部参数集中在此（全部为程序化手绘，无真人照片） ===== */
 const CONFIG = {
-  gameName: '表情竞猜小侦探',
-  gameId: 'c2',
   faces: [
     { level:'基础', mood:'开心', options:['开心','生气','难过','害怕'], cue:'嘴巴', cueWhy:'嘴角明显上扬、脸颊鼓起，是最直观的开心信号。',
-      face:{ brow:'up', eye:'narrow', mouth:'bigsmile', blush:true }, tip:'开心时，脸部的“向上”最明显：眉毛、嘴角都会往上。' },
+      face:{ brow:'up', eye:'narrow', mouth:'bigsmile', blush:true }, tip:'开心时，脸部的「向上」最明显：眉毛、嘴角都会往上。' },
     { level:'基础', mood:'难过', options:['难过','开心','生气','惊讶'], cue:'眼睛', cueWhy:'眼角下垂、眼里有水光，比嘴巴更早泄露难过。',
-      face:{ brow:'inner-up', eye:'teary', mouth:'down', tears:true }, tip:'难过时，眉毛内侧会往上提，形成“八字眉”，这是很多人忽略的信号。' },
+      face:{ brow:'inner-up', eye:'teary', mouth:'down', tears:true }, tip:'难过时，眉毛内侧会往上提，形成「八字眉」，这是很多人忽略的信号。' },
     { level:'基础', mood:'生气', options:['生气','害怕','开心','疲惫'], cue:'眉毛', cueWhy:'眉毛向下压、眉间收紧，是生气最典型的信号。',
-      face:{ brow:'down', eye:'open', mouth:'tight' }, tip:'生气时，眉毛向内向下压，嘴唇会抿紧。身体也可能紧绷。' },
-    { level:'基础', mood:'害怕', options:['害怕','惊讶','生气','害羞'], cue:'眼睛', cueWhy:'眼睛睁得很大、瞳孔缩紧，是害怕时在“快速扫描危险”。',
+      face:{ brow:'down', eye:'open', mouth:'tight' }, tip:'生气时，眉毛向内向下压，嘴唇会抿紧，身体也可能紧绷。' },
+    { level:'基础', mood:'害怕', options:['害怕','惊讶','生气','害羞'], cue:'眼睛', cueWhy:'眼睛睁得很大、瞳孔缩紧，是害怕时在「快速扫描危险」。',
       face:{ brow:'up', eye:'wide', mouth:'open', sweat:true }, tip:'害怕和惊讶都会瞪大眼睛；害怕还会伴随出汗、身体后缩。' },
-    { level:'微妙', mood:'尴尬', options:['尴尬','开心','生气','平静'], cue:'嘴巴', cueWhy:'嘴角一边抬起、笑得不太自然，是典型的“社交性微笑”。',
-      face:{ brow:'worried', eye:'side', mouth:'smirk', blush:true }, tip:'尴尬时常出现“不对称的笑”和躲开的眼神，嘴在笑，眼没笑。' },
+    { level:'微妙', mood:'尴尬', options:['尴尬','开心','生气','平静'], cue:'嘴巴', cueWhy:'嘴角一边抬起、笑得不太自然，是典型的「社交性微笑」。',
+      face:{ brow:'worried', eye:'side', mouth:'smirk', blush:true }, tip:'尴尬时常出现「不对称的笑」和躲开的眼神，嘴在笑，眼没笑。' },
     { level:'微妙', mood:'委屈', options:['委屈','生气','疲惫','开心'], cue:'眉毛', cueWhy:'眉毛内侧上提、嘴角向下压，是想哭又忍住的组合。',
-      face:{ brow:'inner-up', eye:'teary', mouth:'small', tears:true }, tip:'委屈和难过很像，但委屈常带着“我明明没有错”的紧绷。' },
-    { level:'微妙', mood:'嫉妒', options:['嫉妒','开心','害怕','惊讶'], cue:'眼睛', cueWhy:'眼神斜向一边、嘴角平直，是“在意但不想表现”的信号。',
+      face:{ brow:'inner-up', eye:'teary', mouth:'small', tears:true }, tip:'委屈和难过很像，但委屈常带着「我明明没有错」的紧绷。' },
+    { level:'微妙', mood:'嫉妒', options:['嫉妒','开心','害怕','惊讶'], cue:'眼睛', cueWhy:'眼神斜向一边、嘴角平直，是「在意但不想表现」的信号。',
       face:{ brow:'down', eye:'side', mouth:'flat' }, tip:'嫉妒不一定凶，很多时候只是眼睛忍不住往那边瞟。' },
-    { level:'微妙', mood:'期待', options:['期待','惊讶','害怕','疲惫'], cue:'眼睛', cueWhy:'眼睛睁大且发亮、嘴角微微上提，是“等着好事发生”的样子。',
+    { level:'微妙', mood:'期待', options:['期待','惊讶','害怕','疲惫'], cue:'眼睛', cueWhy:'眼睛睁大且发亮、嘴角微微上提，是「等着好事发生」的样子。',
       face:{ brow:'up', eye:'wide', mouth:'smile' }, tip:'期待时眼睛会亮，身体会往前倾。和害怕的区别是：嘴角是向上的。' },
-    { level:'混合', mood:'疲惫', options:['疲惫','生气','开心','害怕'], cue:'眼睛', cueWhy:'眼皮下垂、眼下发青，是身体在说“我需要休息”。',
-      face:{ brow:'flat', eye:'half', mouth:'flat', bags:true }, tip:'疲惫时，脸会“往下掉”：眼皮、嘴角、肩膀都往下。' },
-    { level:'混合', mood:'惊讶', options:['惊讶','开心','生气','难过'], cue:'嘴巴', cueWhy:'嘴巴张成圆形、眉毛抬高，是“没想到”的第一反应。',
+    { level:'混合', mood:'疲惫', options:['疲惫','生气','开心','害怕'], cue:'眼睛', cueWhy:'眼皮下垂、眼下发青，是身体在说「我需要休息」。',
+      face:{ brow:'flat', eye:'half', mouth:'flat', bags:true }, tip:'疲惫时，脸会「往下掉」：眼皮、嘴角、肩膀都往下。' },
+    { level:'混合', mood:'惊讶', options:['惊讶','开心','生气','难过'], cue:'嘴巴', cueWhy:'嘴巴张成圆形、眉毛抬高，是「没想到」的第一反应。',
       face:{ brow:'up', eye:'wide', mouth:'open' }, tip:'惊讶只持续很短；如果很久还这样，可能是害怕或震惊。' },
     { level:'混合', mood:'害羞', options:['害羞','骄傲','生气','疲惫'], cue:'脸颊', cueWhy:'脸颊泛红、眼神躲开，是害羞最明显的外在线索。',
       face:{ brow:'up', eye:'down', mouth:'small', blush:true }, tip:'害羞时脸会红、眼神会躲，嘴角却常常忍不住往上。' },
-    { level:'混合', mood:'厌恶', options:['厌恶','开心','害怕','惊讶'], cue:'嘴巴', cueWhy:'上唇抬起、鼻子皱起，是“想把它推开”的表情。',
-      face:{ brow:'down', eye:'narrow', mouth:'smirk' }, tip:'厌恶是“拒绝”的表情，鼻子皱起比嘴巴更能说明问题。' }
+    { level:'混合', mood:'厌恶', options:['厌恶','开心','害怕','惊讶'], cue:'嘴巴', cueWhy:'上唇抬起、鼻子皱起，是「想把它推开」的表情。',
+      face:{ brow:'down', eye:'narrow', mouth:'smirk' }, tip:'厌恶是「拒绝」的表情，鼻子皱起比嘴巴更能说明问题。' }
   ],
   cues:['眉毛','眼睛','嘴巴','脸颊']
 };
 
 /* ===== 表情 SVG ===== */
-function faceSVG(f){
+function faceSVG(f, mark){
   const ink='#4A3B33', skin='#F6CEA8', hair='#4A3728', lip='#C2584E';
-  let s='<circle cx="120" cy="120" r="80" fill="'+skin+'" stroke="'+ink+'" stroke-width="3"/>';
-  s+='<path d="M42 108 q2 -52 78 -50 q76 -2 78 50 q-22 -28 -78 -26 q-56 -2 -78 26 z" fill="'+hair+'" stroke="'+ink+'" stroke-width="2"/>';
-  s+='<circle cx="40" cy="124" r="9" fill="#E8B58C"/><circle cx="200" cy="124" r="9" fill="#E8B58C"/>';
-  /* 眉毛 */
-  if(f.brow==='up') s+='<path d="M74 84 q16 -10 32 -4 M134 80 q16 -6 32 4" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
-  else if(f.brow==='down') s+='<path d="M74 78 L106 88 M146 88 L178 78" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>';
-  else if(f.brow==='inner-up') s+='<path d="M74 88 q16 -14 32 2 M134 90 q16 -16 32 -2" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round"/>';
-  else if(f.brow==='worried') s+='<path d="M74 86 q16 -6 32 0 M134 86 q16 -6 32 0" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
-  else s+='<path d="M74 86 h32 M134 86 h32" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
-  /* 眼睛 */
-  if(f.eye==='wide'){
-    s+='<circle cx="92" cy="112" r="16" fill="#FFF"/><circle cx="148" cy="112" r="16" fill="#FFF"/>';
-    s+='<circle cx="92" cy="112" r="7" fill="'+ink+'"/><circle cx="148" cy="112" r="7" fill="'+ink+'"/>';
-  } else if(f.eye==='narrow'){
-    s+='<path d="M78 112 q14 -12 28 0 M134 112 q14 -12 28 0" stroke="'+ink+'" stroke-width="5" fill="none"/>';
-  } else if(f.eye==='half'){
-    s+='<path d="M78 110 q14 12 28 0 M134 106 q14 10 28 0" stroke="'+ink+'" stroke-width="4" fill="none"/>';
-    s+='<circle cx="92" cy="116" r="4" fill="'+ink+'"/><circle cx="148" cy="114" r="4" fill="'+ink+'"/>';
-  } else if(f.eye==='side'){
-    s+='<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/>';
-    s+='<circle cx="88" cy="109" r="3" fill="#FFF"/><circle cx="144" cy="109" r="3" fill="#FFF"/>';
-  } else if(f.eye==='down'){
-    s+='<path d="M80 114 q12 8 26 4 M136 118 q12 -6 26 -4" stroke="'+ink+'" stroke-width="4.5" fill="none"/>';
-  } else if(f.eye==='teary'){
-    s+='<circle cx="92" cy="112" r="10" fill="'+ink+'"/><circle cx="148" cy="112" r="10" fill="'+ink+'"/>';
-    s+='<path d="M78 124 q14 6 28 0 M134 124 q14 6 28 0" stroke="#8FB6D9" stroke-width="4" fill="none"/>';
+  let s = '<circle cx="120" cy="120" r="80" fill="'+skin+'" stroke="'+ink+'" stroke-width="3"/>';
+  s += '<path d="M42 108 q2 -52 78 -50 q76 -2 78 50 q-22 -28 -78 -26 q-56 -2 -78 26 z" fill="'+hair+'" stroke="'+ink+'" stroke-width="2"/>';
+  s += '<circle cx="40" cy="124" r="9" fill="#E8B58C"/><circle cx="200" cy="124" r="9" fill="#E8B58C"/>';
+  if (f.brow==='up') s += '<path d="M74 84 q16 -10 32 -4 M134 80 q16 -6 32 4" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
+  else if (f.brow==='down') s += '<path d="M74 78 L106 88 M146 88 L178 78" stroke="'+ink+'" stroke-width="6" stroke-linecap="round"/>';
+  else if (f.brow==='inner-up') s += '<path d="M74 88 q16 -14 32 2 M134 90 q16 -16 32 -2" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round"/>';
+  else if (f.brow==='worried') s += '<path d="M74 86 q16 -6 32 0 M134 86 q16 -6 32 0" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
+  else s += '<path d="M74 86 h32 M134 86 h32" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
+  if (f.eye==='wide'){
+    s += '<circle cx="92" cy="112" r="16" fill="#FFF"/><circle cx="148" cy="112" r="16" fill="#FFF"/>';
+    s += '<circle cx="92" cy="112" r="7" fill="'+ink+'"/><circle cx="148" cy="112" r="7" fill="'+ink+'"/>';
+  } else if (f.eye==='narrow'){
+    s += '<path d="M78 112 q14 -12 28 0 M134 112 q14 -12 28 0" stroke="'+ink+'" stroke-width="5" fill="none"/>';
+  } else if (f.eye==='half'){
+    s += '<path d="M78 110 q14 12 28 0 M134 106 q14 10 28 0" stroke="'+ink+'" stroke-width="4" fill="none"/>';
+    s += '<circle cx="92" cy="116" r="4" fill="'+ink+'"/><circle cx="148" cy="114" r="4" fill="'+ink+'"/>';
+  } else if (f.eye==='side'){
+    s += '<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/>';
+    s += '<circle cx="88" cy="109" r="3" fill="#FFF"/><circle cx="144" cy="109" r="3" fill="#FFF"/>';
+  } else if (f.eye==='down'){
+    s += '<path d="M80 114 q12 8 26 4 M136 118 q12 -6 26 -4" stroke="'+ink+'" stroke-width="4.5" fill="none"/>';
+  } else if (f.eye==='teary'){
+    s += '<circle cx="92" cy="112" r="10" fill="'+ink+'"/><circle cx="148" cy="112" r="10" fill="'+ink+'"/>';
+    s += '<path d="M78 124 q14 6 28 0 M134 124 q14 6 28 0" stroke="#8FB6D9" stroke-width="4" fill="none"/>';
   } else {
-    s+='<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/>';
-    s+='<circle cx="90" cy="109" r="3" fill="#FFF"/><circle cx="146" cy="109" r="3" fill="#FFF"/>';
+    s += '<circle cx="92" cy="112" r="9" fill="'+ink+'"/><circle cx="148" cy="112" r="9" fill="'+ink+'"/>';
+    s += '<circle cx="90" cy="109" r="3" fill="#FFF"/><circle cx="146" cy="109" r="3" fill="#FFF"/>';
   }
-  if(f.tears){
-    s+='<path d="M86 126 q4 14 0 22" stroke="#8FB6D9" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if (f.tears) s += '<path d="M86 126 q4 14 0 22" stroke="#8FB6D9" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if (f.mouth==='bigsmile') s += '<path d="M92 148 q28 24 56 0 q-6 30 -28 30 q-22 0 -28 -30 z" fill="'+lip+'"/>';
+  else if (f.mouth==='smile') s += '<path d="M100 152 q20 16 40 0" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  else if (f.mouth==='flat') s += '<path d="M100 154 h40" stroke="'+lip+'" stroke-width="5" stroke-linecap="round"/>';
+  else if (f.mouth==='down') s += '<path d="M100 160 q20 -16 40 0" stroke="'+lip+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
+  else if (f.mouth==='small') s += '<ellipse cx="120" cy="156" rx="8" ry="10" fill="'+lip+'"/>';
+  else if (f.mouth==='open') s += '<ellipse cx="120" cy="158" rx="15" ry="19" fill="'+lip+'"/>';
+  else if (f.mouth==='tight') s += '<path d="M98 156 q22 -6 44 0" stroke="'+lip+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  else if (f.mouth==='smirk') s += '<path d="M98 156 q26 8 44 -6" stroke="'+lip+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if (f.blush) s += '<circle cx="72" cy="132" r="13" fill="#FF9AA2" opacity=".4"/><circle cx="168" cy="132" r="13" fill="#FF9AA2" opacity=".4"/>';
+  if (f.sweat) s += '<path d="M196 96 q7 12 0 16 q-7 -4 0 -16" fill="#8FB6D9"/>';
+  if (f.bags) s += '<path d="M80 126 q12 8 24 2 M136 128 q12 6 24 -2" stroke="#B08D6E" stroke-width="3" fill="none"/>';
+  if (mark) {
+    const box = { '眉毛':[120,86,66,22], '眼睛':[120,112,72,26], '嘴巴':[120,155,46,26], '脸颊':[120,132,80,26] }[mark];
+    if (box) s += '<ellipse cx="'+box[0]+'" cy="'+box[1]+'" rx="'+box[2]+'" ry="'+box[3]+'" fill="none" stroke="#3FA9F5" stroke-width="4" stroke-dasharray="10 8" opacity=".9"/>';
   }
-  /* 嘴巴 */
-  if(f.mouth==='bigsmile') s+='<path d="M92 148 q28 24 56 0 q-6 30 -28 30 q-22 0 -28 -30 z" fill="'+lip+'"/>';
-  else if(f.mouth==='smile') s+='<path d="M100 152 q20 16 40 0" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  else if(f.mouth==='flat') s+='<path d="M100 154 h40" stroke="'+lip+'" stroke-width="5" stroke-linecap="round"/>';
-  else if(f.mouth==='down') s+='<path d="M100 160 q20 -16 40 0" stroke="'+lip+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
-  else if(f.mouth==='small') s+='<ellipse cx="120" cy="156" rx="8" ry="10" fill="'+lip+'"/>';
-  else if(f.mouth==='open') s+='<ellipse cx="120" cy="158" rx="15" ry="19" fill="'+lip+'"/>';
-  else if(f.mouth==='tight') s+='<path d="M98 156 q22 -6 44 0" stroke="'+lip+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  else if(f.mouth==='smirk') s+='<path d="M98 156 q26 8 44 -6" stroke="'+lip+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  /* 附加 */
-  if(f.blush) s+='<circle cx="72" cy="132" r="13" fill="#FF9AA2" opacity=".4"/><circle cx="168" cy="132" r="13" fill="#FF9AA2" opacity=".4"/>';
-  if(f.sweat) s+='<path d="M196 96 q7 12 0 16 q-7 -4 0 -16" fill="#8FB6D9"/>';
-  if(f.bags) s+='<path d="M80 126 q12 8 24 2 M136 128 q12 6 24 -2" stroke="#B08D6E" stroke-width="3" fill="none"/>';
-  return '<svg viewBox="0 0 240 240" role="img" aria-label="卡通表情">'+s+'</svg>';
+  return '<svg viewBox="0 0 240 240" role="img" aria-label="卡通表情">' + s + '</svg>';
 }
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', idx:0, stars:0, answered:false, stage:'guess', cur:null };
+const screen = document.getElementById('screen');
+const state = { idx: 0, stars: 0, answered: false, stage: 'guess', cur: null, mark: '' };
+document.getElementById('quit').innerHTML = UI.icon('close');
 
-/* ===== 规则页 ===== */
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>看看这张手绘表情，猜猜他是什么心情。猜完还要说出：<b>你从哪里看出来的？</b></p>'+
-    '<p class="hint">表情只是线索之一。同一种表情，在不同情境下可能是不同的心情。</p>'+
-    '<p class="hint">这里没有真人照片，全部是画出来的表情，不涉及任何人的隐私。</p>'+
-    '<div class="parent">家长引导语：可以和孩子一起模仿这些表情，再讨论“你什么时候也会这样？”</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始当小侦探</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+function setBar(){
+  document.getElementById('bar').style.width = (state.idx / CONFIG.faces.length * 100) + '%';
+  document.getElementById('cnt').textContent = '第 ' + (state.idx + 1) + ' / ' + CONFIG.faces.length + ' 张';
 }
 
-function startGame(){
-  state.phase='game'; state.idx=0; state.stars=0;
-  track('start',{faces:CONFIG.faces.length});
-  renderFace();
-}
-
-/* ===== 单张脸 ===== */
 function renderFace(){
-  const f=CONFIG.faces[state.idx];
-  state.answered=false; state.stage='guess'; state.cur=f;
-  const pct=Math.round(state.idx/CONFIG.faces.length*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+(state.idx+1)+' / '+CONFIG.faces.length+' 张脸</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+state.stars+' 颗星</span></div>'+
-    '<div class="lv">'+f.level+'</div>'+
-    '<div class="faceWrap">'+faceSVG(f.face)+'</div>'+
-    '<div class="q">这个表情更像什么心情？</div>'+
-    '<div class="opts" id="opts">'+f.options.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o+'</button>'; }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '<div class="note">手绘表情，仅供练习观察，不对应任何真实的人。</div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){ guess(+b.dataset.i); };
+  const f = CONFIG.faces[state.idx];
+  state.answered = false; state.stage = 'guess'; state.cur = f; state.mark = '';
+  setBar();
+  screen.innerHTML =
+    '<div class="case"><span class="lv">' + f.level + '</span>' +
+      '<div class="facewrap" id="facewrap">' + faceSVG(f.face) + '</div>' +
+      '<div class="note">手绘表情，仅供练习观察</div>' +
+    '</div>' +
+    '<div class="askline">这个表情更像什么心情？</div>' +
+    '<div id="opts">' + f.options.map(function(o, i){
+      return '<button class="opt" data-i="' + i + '">' + o + '</button>';
+    }).join('') + '</div>' +
+    '<div class="helper"><img src="' + UI.pose('point') + '" alt="">' +
+      '<div class="say">先看眉毛、眼睛、嘴巴，哪一处最特别？</div></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
+    b.onclick = function(){ guess(+b.dataset.i); };
   });
+  window.scrollTo(0, 0);
 }
 
 function guess(i){
-  if(state.answered) return;
-  const f=state.cur, word=f.options[i];
-  if(word!==f.mood){
-    const el=document.querySelector('.opt[data-i="'+i+'"]'); if(el) el.classList.add('no');
+  if (state.answered) return;
+  const f = state.cur, word = f.options[i];
+  if (word !== f.mood){
+    const el = document.querySelector('#opts>button[data-i="' + i + '"]');
+    if (el){ el.classList.add('no'); el.disabled = true; }
     SFX.play('gentle');
-    toast('再看看眉毛、眼睛和嘴巴，哪一处最特别？');
-    track('feedback',{face:state.idx+1,guess:word,accepted:false});
+    UI.toast('再看一遍：眉毛、眼睛和嘴巴，哪一处最特别？', 'gentle');
+    track('feedback', { face: state.idx + 1, guess: word, accepted: false });
     return;
   }
-  state.answered=true; state.stage='cue';
-  track('answer',{face:state.idx+1,mood:word});
-  SFX.play('correct'); buzz(HAP.ok);
-  document.querySelectorAll('.opt').forEach(function(el){ if(el.dataset.i===''+i) el.classList.add('hit'); });
-  document.getElementById('fbSlot').innerHTML='<div class="view-enter">'+
-    '<div class="q">你是从哪里看出来的？</div>'+
-    '<div class="cues" id="cues">'+CONFIG.cues.map(function(c){ return '<button class="cue" data-c="'+c+'">'+c+'</button>'; }).join('')+'</div></div>';
-  app.querySelectorAll('.cue').forEach(function(b){
-    b.onclick=function(){ cue(b.dataset.c); };
+  state.answered = true; state.stage = 'cue';
+  var _t = document.getElementById('eq-toast'); if (_t) _t.classList.remove('show');
+  track('answer', { face: state.idx + 1, mood: word });
+  SFX.play('correct');
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(el){
+    el.disabled = true;
+    if (+el.dataset.i === i) el.classList.add('ok');
   });
+  screen.innerHTML =
+    '<div class="case"><span class="lv">' + f.level + ' · ' + f.mood + '</span>' +
+      '<div class="facewrap" id="facewrap">' + faceSVG(f.face) + '</div>' +
+      '<div class="note">你说对了：这是「' + f.mood + '」</div>' +
+    '</div>' +
+    '<div class="askline">你是从哪里看出来的？</div>' +
+    '<div id="cues">' + CONFIG.cues.map(function(c){
+      return '<button data-c="' + c + '">' + c + '</button>';
+    }).join('') + '</div>' +
+    '<div class="helper"><img src="' + UI.pose('think') + '" alt="">' +
+      '<div class="say">点一下你觉得最关键的部位，它会被圈出来。</div></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#cues>button'), function(b){
+    b.onclick = function(){ cue(b.dataset.c); };
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function cue(c){
-  const f=state.cur;
-  const ok=(c===f.cue);
-  state.stars+= ok?2:1;
-  track('answer',{face:state.idx+1,cue:c,ok:ok});
-  track('feedback',{face:state.idx+1,cue:c,ok:ok});
-  if(ok){ SFX.play('correct'); } else { SFX.play('star'); }
-  app.querySelectorAll('.cue').forEach(function(el){ if(el.dataset.c===f.cue) el.classList.add('hit'); });
-  document.getElementById('fbSlot').innerHTML='<div class="fb view-enter">'+
-    '<div style="font-size:20px;color:var(--brand);letter-spacing:2px">'+(ok?'★★':'★')+'</div>'+
-    '<b>这张脸是“'+f.mood+'”</b>'+
-    '<div style="margin-top:6px">'+f.tip+'</div>'+
-    '<div style="margin-top:4px;color:var(--ink-3);font-size:13px">关键线索在'+f.cue+'：'+f.cueWhy+'</div></div>'+
-    '<button class="btn" id="nextBtn">'+(state.idx===CONFIG.faces.length-1?'看看我的侦探记录':'下一张脸')+'</button>';
-  document.getElementById('nextBtn').onclick=function(){
-    SFX.play('click');
-    state.idx++;
-    if(state.idx>=CONFIG.faces.length) endGame(); else renderFace();
-  };
+  if (state.stage !== 'cue') return;
+  const f = state.cur;
+  const ok = c === f.cue;
+  state.stars += ok ? 2 : 1;
+  state.stage = 'done'; state.mark = f.cue;
+  track('answer', { face: state.idx + 1, cue: c, ok: ok });
+  track('feedback', { face: state.idx + 1, cue: c, ok: ok });
+  SFX.play(ok ? 'correct' : 'star');
+  const fw = document.getElementById('facewrap');
+  if (fw) fw.innerHTML = faceSVG(f.face, f.cue);
+  Array.prototype.forEach.call(document.querySelectorAll('#cues>button'), function(el){
+    el.disabled = true;
+    if (el.dataset.c === f.cue) el.classList.add('ok'); else el.classList.add('dim');
+  });
+  const last = state.idx === CONFIG.faces.length - 1;
+  setTimeout(function(){
+    const hp = document.querySelector('.helper');
+    if (hp) hp.style.opacity = '0';
+    UI.feedback({
+      kind: ok ? 'good' : 'soft',
+      title: ok ? '线索找对了' : '再看一眼' + f.cue,
+      sub: '关键线索在' + f.cue + '：' + f.cueWhy + '<br>' + f.tip,
+      cta: last ? '看看我的侦探记录' : '下一张脸',
+      onAction: function(){
+        state.idx++;
+        if (state.idx >= CONFIG.faces.length) endGame(); else renderFace();
+      }
+    });
+  }, 520);
 }
 
-/* ===== 结算 ===== */
 function endGame(){
-  state.phase='end';
-  track('end',{faces:CONFIG.faces.length,stars:state.stars});
-  localStorage.setItem('eq_c2', JSON.stringify(window.__telemetry));
-  console.log('[表情竞猜小侦探] 埋点汇总',window.__telemetry);
+  document.getElementById('bar').style.width = '100%';
+  const max = CONFIG.faces.length * 2;
+  const stars = state.stars >= max * .8 ? 3 : state.stars >= max * .5 ? 2 : 1;
+  track('end', { faces: CONFIG.faces.length, stars: state.stars });
+  try { localStorage.setItem('eq_c2', JSON.stringify(window.__telemetry)); } catch(e){}
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: stars,
+    title: '侦探记录完成',
+    sub: '你观察了 ' + CONFIG.faces.length + ' 张脸。记住：表情是线索，不是结论，最好再问一句「你还好吗？」',
+    gains: [{ icon:'star', text: state.stars + ' 颗星' }, { icon:'bulb', text:'12 张档案' }],
+    nextText: '再观察一次',
+    retryText: '回大厅',
+    onNext: function(){ state.idx = 0; state.stars = 0; renderFace(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
   SFX.play('celebrate');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">侦探记录完成</h2>'+
-    '<p class="hint">你观察了 '+CONFIG.faces.length+' 张脸，得到 '+state.stars+' 颗星。</p>'+
-    '<div class="big">'+state.stars+'</div>'+
-    '<p class="hint">记住：表情是线索，不是结论。想知道一个人怎么了，最好再问一句“你还好吗？”</p>'+
-    '<button class="btn" id="againBtn">再观察一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
-    '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+track('start', { faces: CONFIG.faces.length });
+renderFace();
 </script>
 </body>
 </html>

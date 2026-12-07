@@ -2,261 +2,303 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情绪天气预报</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:var(--brand-deep)}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(90,130,170,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);text-decoration:none;display:block;text-align:center;border:2px solid var(--brand-soft)}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
-.sel,.inp{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--brand-soft);padding:8px 10px;background:var(--surface);color:var(--ink)}
-label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
-.symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
-@media(max-width:380px){.symbols{grid-template-columns:repeat(3,1fr)}}
-.sym{min-height:80px;border-radius:16px;border:3px solid var(--paper-edge);background:var(--surface);cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--ink-2);padding:6px}
-.sym .emo{font-size:30px;line-height:1.2}
-.sym.sel{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
-.chosen{min-height:48px;background:var(--brand-tint);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--brand-deep);font-weight:700}
-canvas{width:100%;max-width:100%;display:block;border-radius:14px;margin-top:10px}
-label.field{display:block;font-size:15px;color:var(--ink-2);margin-top:10px}
-</style>
+  #screen{display:flex;flex-direction:column;flex:1}
+  .gear{width:44px;height:44px;flex:none;border-radius:var(--r-pill);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;display:flex;align-items:center;justify-content:center;
+    color:var(--ink-2);padding:0}
+  .gear svg{width:20px;height:20px}
 
+  .today{font-size:var(--fs-sm);font-weight:900;color:var(--ink-3);margin:12px 0 4px}
+  .askline{font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px;margin-bottom:12px}
+
+  #syms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sym{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border-radius:var(--r-md);
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    font-family:inherit;transition:transform var(--dur-1) linear,border-color var(--dur-2),background var(--dur-2)}
+  .sym img{width:64px;height:64px;object-fit:contain}
+  .sym .nm{font-size:15px;font-weight:900;color:var(--ink)}
+  .sym .md{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .sym.sel{background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);transform:translateY(-2px)}
+  .sym.sel .nm{color:var(--c-blue-d)}
+
+  .chosen{margin:12px 0 0;font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);text-align:center;
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);padding:8px 14px}
+
+  .field{margin-top:16px}
+  .field .lb{font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);margin-bottom:8px}
+  .words{display:flex;gap:8px}
+  .words input{flex:1;min-width:0}
+
+  .bottomact{position:sticky;bottom:0;margin-top:auto;z-index:5;padding:14px 0 10px;
+    background:linear-gradient(180deg,rgba(243,251,255,0) 0%,var(--bg-a) 42%)}
+  .bottomact button{width:100%}
+
+  .repwrap{margin-top:12px;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:10px}
+  .repwrap canvas{width:100%;height:auto;display:block;border-radius:var(--r-sm)}
+  .rowbtns{display:flex;gap:10px;margin-top:10px}
+  .rowbtns>button{flex:1}
+
+  .opticks{display:flex;flex-wrap:wrap;gap:8px}
+  .sect{background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px}
+  .sect .lb{font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);margin-bottom:8px}
+  .mixrow{display:flex;align-items:center;gap:10px}
+  .mixrow span{flex:1;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.4}
+  .aftwrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+</style>
 </head>
-<body data-brand="b">
-<div class="wrap">
-<header><a class="back" href="../index.html">← 返回大厅</a><h1>情绪天气预报</h1><div id="soundSlot" style="margin-left:auto;display:flex"></div></header>
-<div id="app"></div>
+<body data-brand="b" data-ui="v2" data-need="prop-sun,prop-cloud,prop-bolt,prop-rainbow,prop-rain,prop-snow,prop-fog,prop-wind,cat-pose-wave,cat-pose-cheer">
+
+<div class="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i style="width:100%"></i></div>
+    <button class="gear" id="gear" aria-label="设置"></button>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点（逐字落实） ===== */
+/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'b2', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 /* ===== 全部参数集中在此 ===== */
 const CONFIG = {
-  gameName:'情绪天气预报', gameId:'b2',
-  symbolOptions:[4,8,12], defaultSymbolCount:4,
-  modes:[{value:'symbol',label:'只选天气符号'},{value:'sentence',label:'选符号 + 一句话为什么'},{value:'words',label:'选符号 + 三个词'}],
+  symbolOptions:[4,8], defaultSymbolCount:4,
+  modes:[{ value:'symbol', label:'只选天气' }, { value:'sentence', label:'加一句话' }, { value:'words', label:'加三个词' }],
   defaultMode:'sentence',
   parentHint:'先听完，再问一个开放式问题，不急着纠正。',
   recordKey:'eq_b2_records',
   symbols:[
-    {key:'sun',name:'晴天',icon:'sun',color:'#FFD54F',mood:'开心'},
-    {key:'cloud',name:'多云',icon:'cloud',color:'#BFC9D6',mood:'一般'},
-    {key:'thunder',name:'雷雨',icon:'storm',color:'#8C9BB5',mood:'很生气'},
-    {key:'rainbow',name:'彩虹',icon:'rainbow',color:'#F6A6C2',mood:'有惊喜'},
-    {key:'fog',name:'大雾',icon:'fog',color:'#C9C2D6',mood:'迷糊'},
-    {key:'breeze',name:'微风',icon:'wind',color:'#A8E6A1',mood:'放松'},
-    {key:'snow',name:'小雪',icon:'snow',color:'#D7ECF7',mood:'安静'},
-    {key:'star',name:'星空',icon:'cloud',color:'#C4A7E7',mood:'平静'},
-    {key:'drizzle',name:'小雨',icon:'rain',color:'#A9CCE3',mood:'有点闷'},
-    {key:'wind',name:'大风',icon:'wind',color:'#AFC4DE',mood:'烦躁'},
-    {key:'sunnybow',name:'太阳雨',icon:'rainbow',color:'#F7C59F',mood:'又哭又笑'},
-    {key:'glow',name:'暖阳',icon:'sun',color:'#FFE0A3',mood:'温暖'}
-  ],
-  muteDefault:false
+    { key:'sun',     name:'晴天', icon:'prop-sun',     mood:'开心' },
+    { key:'cloud',   name:'多云', icon:'prop-cloud',   mood:'一般' },
+    { key:'thunder', name:'雷雨', icon:'prop-bolt',    mood:'很生气' },
+    { key:'rainbow', name:'彩虹', icon:'prop-rainbow', mood:'有惊喜' },
+    { key:'drizzle', name:'小雨', icon:'prop-rain',    mood:'有点闷' },
+    { key:'snow',    name:'小雪', icon:'prop-snow',    mood:'安静' },
+    { key:'fog',     name:'大雾', icon:'prop-fog',     mood:'迷糊' },
+    { key:'wind',    name:'大风', icon:'prop-wind',    mood:'烦躁' }
+  ]
 };
 
-const app=document.getElementById('app');
-let state={phase:'rule',opts:{symbolCount:CONFIG.defaultSymbolCount,mode:CONFIG.defaultMode,mixed:false},symbols:[],why:'',words:['','',''],saved:false,viewEntered:false};
+const screen = document.getElementById('screen');
+const state = { count: CONFIG.defaultSymbolCount, mode: CONFIG.defaultMode, mixed: false, picked: [], why: '', words: ['','',''], saved: false };
+document.getElementById('quit').innerHTML = UI.icon('close');
+document.getElementById('gear').innerHTML = UI.icon('gear');
 
-function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function shiftKey(days){ const d=new Date(); d.setDate(d.getDate()+days); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function last7Keys(){ const a=[]; for(let i=6;i>=0;i--) a.push(shiftKey(-i)); return a; }
-function loadRecords(){ try{ return JSON.parse(localStorage.getItem(CONFIG.recordKey)||'{}'); }catch(e){ return {}; } }
-function saveRecords(r){ localStorage.setItem(CONFIG.recordKey,JSON.stringify(r)); }
-function symbolOf(key){ return CONFIG.symbols.find(function(s){return s.key===key;})||CONFIG.symbols[0]; }
-
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="view-enter"><div class="card">'+
-    '<p>今天的心情像哪种天气？选一个天气符号，再说一句"为什么"，就是今天的 <b>情绪播报</b>。连续 7 天，会自动变成一张家庭情绪周报。</p>'+
-    '<p class="hint">没有哪一天必须是什么天气，空白的日子也没关系。</p>'+
-    '<div class="parent">家长引导语：'+CONFIG.parentHint+'</div>'+
-    '</div>'+
-    '<div class="card">'+
-      '<div class="hint">天气符号数量</div><select id="cnt" class="sel">'+CONFIG.symbolOptions.map(function(n){return '<option value="'+n+'"'+(n===state.opts.symbolCount?' selected':'')+'>'+n+' 种符号</option>';}).join('')+'</select>'+
-      '<label class="field" for="mode">表达方式</label><select id="mode" class="sel">'+CONFIG.modes.map(function(m){return '<option value="'+m.value+'"'+(m.value===state.opts.mode?' selected':'')+'>'+m.label+'</option>';}).join('')+'</select>'+
-      '<label class="chk"><input type="checkbox" id="mixed" '+(state.opts.mixed?'checked':'')+'> 高年级：可以选两种天气（混合心情）</label>'+
-      '<p class="hint">右上角的按钮可以随时开关朗读和音效。</p>'+
-      '<button class="btn" id="startBtn">开始播报</button>'+
-    '</div></div>';
-  document.getElementById('startBtn').onclick=function(){
-    SFX.play('click');
-    state.opts.symbolCount=parseInt(document.getElementById('cnt').value,10);
-    state.opts.mode=document.getElementById('mode').value;
-    state.opts.mixed=document.getElementById('mixed').checked;
-    startGame();
-  };
-}
-
-function startGame(){
-  state.phase='game'; state.symbols=[]; state.why=''; state.words=['','','']; state.saved=false; state.viewEntered=false;
-  track('start',{symbolCount:state.opts.symbolCount,mode:state.opts.mode,mixed:state.opts.mixed});
-  renderGame();
-}
+function todayKey(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function shiftKey(n){ const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function last7(){ const a = []; for (let i = 6; i >= 0; i--) a.push(shiftKey(-i)); return a; }
+function loadRecords(){ try { return JSON.parse(localStorage.getItem(CONFIG.recordKey) || '{}'); } catch(e){ return {}; } }
+function saveRecords(r){ try { localStorage.setItem(CONFIG.recordKey, JSON.stringify(r)); } catch(e){} }
+function symOf(k){ return CONFIG.symbols.filter(function(s){ return s.key === k; })[0] || CONFIG.symbols[0]; }
+function esc(s){ return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
 function renderGame(){
-  const list=CONFIG.symbols.slice(0,state.opts.symbolCount);
-  const wrapOpen=state.viewEntered?'':'<div class="view-enter">';
-  const wrapClose=state.viewEntered?'':'</div>';
-  state.viewEntered=true;
-  let html=wrapOpen+'<div class="card">'+
-    '<div class="hint">今天是 '+todayKey()+'，你的心情天气是？</div>'+
-    '<div class="symbols" id="symbols">'+list.map(function(s){
-      return '<button class="sym'+(state.symbols.indexOf(s.key)>=0?' sel':'')+'" data-k="'+s.key+'" style="border-color:'+(state.symbols.indexOf(s.key)>=0?'#5FA8D3':'#D7E8F4')+'">'+
-        '<span class="emo">'+ART.icon(s.icon)+'</span><span>'+s.name+'</span></button>';
-    }).join('')+'</div>'+
-    '<div class="chosen" id="chosen" aria-live="polite">'+(state.symbols.length? state.symbols.map(function(k){return symbolOf(k).name+'（'+symbolOf(k).mood+'）';}).join('、') : '还没有选天气，点一个吧～')+'</div>'+
-    (state.opts.mixed?'<div class="hint" style="margin-top:6px">可以再选一个不同的符号，表示混合心情。</div>':'');
-  if(state.opts.mode==='sentence') html+='<label class="field" for="why">为什么是这个天气？（一句话就好）</label><input id="why" class="inp" maxlength="80" placeholder="比如：因为我今天和朋友一起玩了" value="'+escapeAttr(state.why)+'">';
-  if(state.opts.mode==='words') html+='<label class="field">用三个词说说今天</label>'+
-    [0,1,2].map(function(i){return '<input class="inp w" data-i="'+i+'" maxlength="12" placeholder="第 '+(i+1)+' 个词" value="'+escapeAttr(state.words[i])+'" style="margin-top:8px">';}).join('');
-  html+='<button class="btn" id="finishBtn">完成今天的播报</button></div><div id="after"></div>'+wrapClose;
-  app.innerHTML=html;
-  Array.prototype.forEach.call(document.querySelectorAll('#symbols .sym'),function(el){
-    el.onclick=function(){ SFX.play('tap'); toggleSymbol(el.getAttribute('data-k')); };
-  });
-  const why=document.getElementById('why'); if(why) why.oninput=function(){ state.why=this.value; };
-  Array.prototype.forEach.call(document.querySelectorAll('.inp.w'),function(el){
-    el.oninput=function(){ state.words[parseInt(this.getAttribute('data-i'),10)]=this.value; };
-  });
-  document.getElementById('finishBtn').onclick=finish;
-}
-function escapeAttr(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  const list = CONFIG.symbols.slice(0, state.count);
+  const d = new Date();
+  screen.innerHTML =
+    '<div class="today">今天是 ' + (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日</div>' +
+    '<div class="askline">你的心情，像哪种天气？</div>' +
+    '<div id="syms">' + list.map(function(s){
+      return '<button class="sym' + (state.picked.indexOf(s.key) >= 0 ? ' sel' : '') + '" data-k="' + s.key + '">' +
+        '<img src="' + UI.asset(s.icon) + '" alt="">' +
+        '<span class="nm">' + s.name + '</span><span class="md">' + s.mood + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="chosen">' + (state.picked.length
+      ? '今天：' + state.picked.map(function(k){ return symOf(k).name + '（' + symOf(k).mood + '）'; }).join(' + ')
+      : '还没有选天气，点一个吧') + '</div>' +
+    (state.mode === 'sentence'
+      ? '<div class="field"><div class="lb">为什么是这个天气？一句话就好</div>' +
+        '<input class="inp" id="why" maxlength="80" placeholder="比如：今天和朋友一起玩了" value="' + esc(state.why) + '"></div>'
+      : '') +
+    (state.mode === 'words'
+      ? '<div class="field"><div class="lb">用三个词说说今天</div><div class="words">' +
+        [0,1,2].map(function(i){
+          return '<input class="inp w" data-i="' + i + '" maxlength="12" placeholder="第 ' + (i+1) + ' 个词" value="' + esc(state.words[i]) + '">';
+        }).join('') + '</div></div>'
+      : '') +
+    '<div class="bottomact"><button class="btn" id="done">完成今天的播报</button></div>';
 
-function toggleSymbol(k){
-  if(state.saved) return;
-  const i=state.symbols.indexOf(k);
-  const limit=state.opts.mixed?2:1;
-  if(i>=0) state.symbols.splice(i,1);
-  else{
-    if(state.symbols.length>=limit) state.symbols.shift();
-    state.symbols.push(k);
-  }
-  track('answer',{action:'choose-symbol',symbol:k,count:state.symbols.length});
+  Array.prototype.forEach.call(document.querySelectorAll('#syms .sym'), function(b){
+    b.onclick = function(){ toggle(b.dataset.k); };
+  });
+  const why = document.getElementById('why');
+  if (why) why.oninput = function(){ state.why = this.value; };
+  Array.prototype.forEach.call(document.querySelectorAll('.w'), function(el){
+    el.oninput = function(){ state.words[+el.dataset.i] = el.value; };
+  });
+  document.getElementById('done').onclick = finish;
+}
+
+function toggle(k){
+  if (state.saved) return;
+  SFX.play('tap');
+  const i = state.picked.indexOf(k);
+  const limit = state.mixed ? 2 : 1;
+  if (i >= 0) state.picked.splice(i, 1);
+  else { if (state.picked.length >= limit) state.picked.shift(); state.picked.push(k); }
+  track('answer', { action:'choose-symbol', symbol:k, count:state.picked.length });
   renderGame();
 }
 
 function finish(){
-  if(!state.symbols.length){ const c=document.getElementById('chosen'); if(c) c.textContent='先选一个天气符号吧～'; SFX.play('gentle'); return; }
-  state.saved=true;
-  const rec={date:todayKey(),symbols:state.symbols.slice(),why:state.why,words:state.words.slice(),mode:state.opts.mode,mixed:state.opts.mixed};
-  const all=loadRecords(); all[rec.date]=rec; saveRecords(all);
-  track('feedback',{result:'saved',symbols:rec.symbols,mode:rec.mode});
-  const spoken=rec.symbols.map(function(k){return symbolOf(k).name+'，'+symbolOf(k).mood;}).join('，')+(rec.why?'，因为'+rec.why:'');
-  speak(spoken);
-  SFX.play('correct'); buzz(HAP.ok);
+  if (!state.picked.length){
+    UI.toast('先选一个天气符号吧', 'gentle');
+    SFX.play('gentle');
+    return;
+  }
+  state.saved = true;
+  const rec = { date: todayKey(), symbols: state.picked.slice(), why: state.why, words: state.words.slice(), mode: state.mode, mixed: state.mixed };
+  const all = loadRecords(); all[rec.date] = rec; saveRecords(all);
+  track('feedback', { result:'saved', symbols: rec.symbols, mode: rec.mode });
+  const spoken = rec.symbols.map(function(k){ return symOf(k).name + '，' + symOf(k).mood; }).join('，') + (rec.why ? '，因为' + rec.why : '');
+  UI.speak(spoken);
+  SFX.play('correct');
   renderAfter();
 }
 
 function renderAfter(){
-  const after=document.getElementById('after'); if(!after) return;
-  after.innerHTML='<div class="view-enter"><div class="card">'+
-    '<div class="hint">今天的播报已记在本机。</div>'+
-    '<div class="parent">家长引导语：'+CONFIG.parentHint+'</div>'+
-    '<button class="btn ghost" id="readBtn">读一读我的播报</button>'+
-    '</div>'+
-    '<div class="card"><div class="hint">家庭情绪周报（最近 7 天，空白格代表那天没有记录，没关系）</div>'+
-    '<canvas id="reportCanvas" width="700" height="420"></canvas>'+
-    '<button class="btn" id="exportBtn">导出周报图片</button></div>'+
-    '<button class="btn" id="doneBtn">完成</button></div>';
-  document.getElementById('readBtn').onclick=function(){
+  const rec = loadRecords()[todayKey()] || { symbols: state.picked, why: state.why };
+  const line = rec.symbols.map(function(k){ return symOf(k).name + '（' + symOf(k).mood + '）'; }).join(' + ');
+  screen.innerHTML =
+    '<div class="aftwrap">' +
+    '<div class="hero" style="display:flex;flex-direction:column;align-items:center;padding:8px 0 2px">' +
+      '<img src="' + UI.pose('cheer') + '" alt="" style="width:132px">' +
+    '</div>' +
+    '<div class="chosen">今天的心情天气：' + line + (rec.why ? '<br><span style="font-weight:800">' + esc(rec.why) + '</span>' : '') + '</div>' +
+    '<div class="repwrap"><canvas id="rep" width="700" height="420"></canvas></div>' +
+    '<div class="rowbtns"><button class="chip" id="readBtn">读一读</button><button class="chip" id="expBtn">导出图片</button></div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn" id="fin">完成</button></div>';
+
+  document.getElementById('readBtn').onclick = function(){
     SFX.play('click');
-    const rec=loadRecords()[todayKey()]; if(!rec) return;
-    speak(rec.symbols.map(function(k){return symbolOf(k).name+'，'+symbolOf(k).mood;}).join('，')+(rec.why?'，因为'+rec.why:''));
+    UI.speak(rec.symbols.map(function(k){ return symOf(k).name + '，' + symOf(k).mood; }).join('，') + (rec.why ? '，因为' + rec.why : ''));
   };
-  document.getElementById('exportBtn').onclick=exportReport;
-  document.getElementById('doneBtn').onclick=function(){ SFX.play('click'); endGame(); };
+  document.getElementById('expBtn').onclick = exportReport;
+  document.getElementById('fin').onclick = function(){ SFX.play('click'); endGame(); };
   drawReport();
   SFX.play('celebrate');
 }
 
 function weekSummary(all){
-  const keys=last7Keys(), present=keys.filter(function(k){return all[k];});
-  if(!present.length) return '这一周还没有记录，没关系，慢慢来。';
-  const cnt={}; present.forEach(function(k){ const s=all[k].symbols[0]; cnt[s]=(cnt[s]||0)+1; });
-  let top=null,max=0; Object.keys(cnt).forEach(function(k){ if(cnt[k]>max){max=cnt[k];top=k;} });
-  return '这一周记录了 '+present.length+' 天，出现最多的是「'+symbolOf(top).name+'」。每一种天气都值得被看见。';
+  const keys = last7(), present = keys.filter(function(k){ return all[k]; });
+  if (!present.length) return '这一周还没有记录，没关系，慢慢来。';
+  const cnt = {}; present.forEach(function(k){ const s = all[k].symbols[0]; cnt[s] = (cnt[s] || 0) + 1; });
+  let top = null, max = 0;
+  Object.keys(cnt).forEach(function(k){ if (cnt[k] > max){ max = cnt[k]; top = k; } });
+  return '这一周记录了 ' + present.length + ' 天，出现最多的是「' + symOf(top).name + '」。每一种天气都值得被看见。';
 }
-function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
-  ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
 }
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){
-  let line='';
-  for(let i=0;i<text.length;i++){
-    const test=line+text[i];
-    if(ctx.measureText(test).width>maxWidth && line){ ctx.fillText(line,x,y); line=text[i]; y+=lineHeight; }
-    else line=test;
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = '';
+  for (let i = 0; i < text.length; i++){
+    const test = line + text[i];
+    if (ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, y); line = text[i]; y += lh; }
+    else line = test;
   }
-  if(line) ctx.fillText(line,x,y);
+  if (line) ctx.fillText(line, x, y);
 }
+
+const TINTS = ['rgba(255,213,79,1)','rgba(191,201,214,1)','rgba(140,155,181,1)','rgba(246,166,194,1)',
+               'rgba(169,204,227,1)','rgba(215,236,247,1)','rgba(201,194,214,1)','rgba(175,196,222,1)'];
+
 function drawReport(){
-  const cv=document.getElementById('reportCanvas'); if(!cv) return;
-  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, all=loadRecords(), keys=last7Keys();
-  ctx.fillStyle='#FFF9F2'; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#4A7FA5'; ctx.font='bold 30px sans-serif'; ctx.fillText('家庭情绪周报',24,46);
-  ctx.fillStyle='#7A93A8'; ctx.font='16px sans-serif'; ctx.fillText(keys[0]+' 至 '+keys[6],24,74);
-  const pad=24, cellW=(W-pad*2)/7;
-  keys.forEach(function(k,i){
-    const rec=all[k], x=pad+i*cellW, cw=cellW-8, sym=rec?symbolOf(rec.symbols[0]):null;
-    ctx.fillStyle=sym?sym.color:'#ECE6E0'; roundRect(ctx,x,100,cw,110,16); ctx.fill();
-    ctx.textAlign='center'; ctx.fillStyle='#3A4A5C'; ctx.font='24px sans-serif';
-    ctx.fillText(sym?sym.name.charAt(0):'·',x+cw/2,166);
-    ctx.font='14px sans-serif'; ctx.fillText(k.slice(5),x+cw/2,196);
-    ctx.textAlign='left';
+  const cv = document.getElementById('rep'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, all = loadRecords(), keys = last7();
+  ctx.fillStyle = 'rgba(255,251,246,1)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(58,74,92,1)'; ctx.font = 'bold 30px sans-serif'; ctx.fillText('家庭情绪周报', 24, 48);
+  ctx.fillStyle = 'rgba(122,147,168,1)'; ctx.font = '16px sans-serif'; ctx.fillText(keys[0] + ' 至 ' + keys[6], 24, 76);
+  const pad = 24, cellW = (W - pad * 2) / 7;
+  keys.forEach(function(k, i){
+    const rec = all[k], x = pad + i * cellW, cw = cellW - 8, sym = rec ? symOf(rec.symbols[0]) : null;
+    ctx.fillStyle = sym ? TINTS[CONFIG.symbols.indexOf(sym)] : 'rgba(236,230,224,1)';
+    roundRect(ctx, x, 100, cw, 110, 18); ctx.fill();
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(58,74,92,1)'; ctx.font = '22px sans-serif';
+    ctx.fillText(sym ? sym.name.charAt(0) : '·', x + cw / 2, 168);
+    ctx.font = '14px sans-serif'; ctx.fillText(k.slice(5), x + cw / 2, 196);
+    ctx.textAlign = 'left';
   });
-  ctx.fillStyle='#5A7188'; ctx.font='18px sans-serif'; wrapText(ctx,weekSummary(all),24,252,W-48,30);
-  ctx.fillStyle='#9AB0C0'; ctx.font='15px sans-serif'; wrapText(ctx,'家长提示：'+CONFIG.parentHint,24,336,W-48,26);
+  ctx.fillStyle = 'rgba(90,113,136,1)'; ctx.font = '18px sans-serif'; wrapText(ctx, weekSummary(all), 24, 256, W - 48, 30);
+  ctx.fillStyle = 'rgba(154,176,192,1)'; ctx.font = '15px sans-serif'; wrapText(ctx, '家长提示：' + CONFIG.parentHint, 24, 342, W - 48, 26);
 }
+
 function exportReport(){
-  if(!window.confirm('确定要把本周的情绪周报导出成图片吗？')) return;
-  track('answer',{action:'export-report'});
+  track('answer', { action:'export-report' });
   SFX.play('draw');
-  try{
-    const url=document.getElementById('reportCanvas').toDataURL('image/png');
-    const a=document.createElement('a'); a.href=url; a.download='家庭情绪周报-'+todayKey()+'.png';
+  try {
+    const url = document.getElementById('rep').toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url; a.download = '家庭情绪周报-' + todayKey() + '.png';
     document.body.appendChild(a); a.click(); a.remove();
-  }catch(e){ /* 导出失败时静默降级 */ }
+    UI.toast('已保存到相册或下载目录', 'good');
+  } catch(e){ UI.toast('这台设备暂时不支持导出，可以截图保存', 'gentle'); }
+}
+
+function openSettings(){
+  SFX.play('click');
+  UI.sheet(
+    '<h2>播报设置</h2>' +
+    '<div class="sect"><div class="lb">天气符号数量</div>' +
+      '<div class="opticks" id="cnts">' + CONFIG.symbolOptions.map(function(n){
+        return '<button class="chip' + (n === state.count ? ' on' : '') + '" data-n="' + n + '">' + n + ' 种</button>';
+      }).join('') + '</div></div>' +
+    '<div class="sect"><div class="lb">表达方式</div>' +
+      '<div class="opticks" id="mds">' + CONFIG.modes.map(function(m){
+        return '<button class="chip' + (m.value === state.mode ? ' on' : '') + '" data-m="' + m.value + '">' + m.label + '</button>';
+      }).join('') + '</div></div>' +
+    '<div class="sect"><div class="lb">混合心情</div>' +
+      '<div class="mixrow"><span>可以用两种天气表示复杂的心情</span>' +
+      '<button class="chip' + (state.mixed ? ' on' : '') + '" id="mixBtn">' + (state.mixed ? '已开启' : '未开启') + '</button></div></div>' +
+    '<div class="parent">家长引导语：' + CONFIG.parentHint + '</div>' +
+    '<button class="btn" id="okBtn" style="margin-top:14px">好，开始播报</button>'
+  );
+  Array.prototype.forEach.call(document.querySelectorAll('#cnts .chip'), function(b){
+    b.onclick = function(){ state.count = +b.dataset.n; track('answer', { action:'set-count', n:state.count }); openSettings(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#mds .chip'), function(b){
+    b.onclick = function(){ state.mode = b.dataset.m; track('answer', { action:'set-mode', mode:state.mode }); openSettings(); };
+  });
+  document.getElementById('mixBtn').onclick = function(){
+    state.mixed = !state.mixed; if (!state.mixed) state.picked = state.picked.slice(0, 1); openSettings();
+  };
+  document.getElementById('okBtn').onclick = function(){ UI.closeSheet(); renderGame(); };
 }
 
 function endGame(){
-  state.phase='end';
-  track('end',{result:'complete',symbols:state.symbols});
-  localStorage.setItem('eq_b2',JSON.stringify(window.__telemetry));
-  console.log('[情绪天气预报] 埋点汇总',window.__telemetry);
-  app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:var(--brand-deep)">今天的播报完成啦</h2>'+
-    '<p>你把自己的心情变成了一张天气卡。每一种天气都值得被看见。</p>'+
-    '<div class="parent" style="text-align:left">家长引导语：'+CONFIG.parentHint+'</div>'+
-    '<button class="btn" id="replayBtn">再玩一次</button>'+
-    '<a class="btn ghost" href="../index.html">返回大厅</a>'+
-    '</div></div>';
-  document.getElementById('replayBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  track('end', { result:'complete', symbols:state.picked });
+  try { localStorage.setItem('eq_b2', JSON.stringify(window.__telemetry)); } catch(e){}
+  screen.innerHTML = '';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: 3,
+    title: '今天的播报完成',
+    sub: '你把自己的心情变成了一张天气卡。每一种天气都值得被看见，空白的日子也没关系。',
+    gains: [{ icon:'sun', text:'已记账' }, { icon:'clock', text:'7 天周报' }],
+    nextText: '再播一次',
+    retryText: '回大厅',
+    onNext: function(){ state.picked = []; state.why = ''; state.words = ['','','']; state.saved = false; renderGame(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
+  SFX.play('celebrate');
 }
 
-/* ===== 静音开关（全局共享 eq_sound 偏好） ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+document.getElementById('gear').onclick = openSettings;
+track('start', { symbols: CONFIG.symbols.length });
+renderGame();
 </script>
 </body>
 </html>

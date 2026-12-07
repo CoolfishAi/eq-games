@@ -2,67 +2,60 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>心理理论故事接龙</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
-
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.storyTag{display:inline-block;font-size:14px;color:var(--brand-deep);background:var(--surface);border:1px solid var(--brand-soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.story{background:linear-gradient(170deg,var(--brand-tint),var(--brand-tint));border-radius:18px;padding:16px 14px;font-size:17px;line-height:1.75;color:var(--ink);border:2px dashed var(--brand-soft);margin-bottom:12px}
-.story p{margin:0 0 8px}
-.story p:last-child{margin-bottom:0}
-.q{font-size:16px;font-weight:700;color:var(--brand-deep);margin:10px 0 8px}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{width:100%;text-align:left;min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:16px;color:var(--ink);padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px}
-.opt:active{transform:scale(.99)}
-.opt.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
-.opt.no{opacity:.5}
-
-.fb b{color:var(--brand-deep)}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
+  /* 只写排布，卡片/选项/按钮/反馈条走母版 */
+  .story{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:16px 14px 14px;margin:12px 0 0}
+  .story .storytag{position:absolute;top:-13px;left:14px;background:var(--brand);color:var(--ink-inv);
+    font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:4px 12px}
+  .story p{margin:0 0 8px;font-size:17px;line-height:1.75;color:var(--ink)}
+  .story p:last-child{margin-bottom:0}
+  .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;line-height:1.35;letter-spacing:-.3px}
+  .mid{display:flex;flex-direction:column}
+  #opts{display:flex;flex-direction:column;gap:10px}
+  .hintline{display:flex;align-items:center;gap:8px;margin:16px 0 0;color:var(--ink-3);
+    font-size:var(--fs-sm);font-weight:800;line-height:1.4}
+  .hintline svg{width:16px;height:16px;flex:none;color:var(--c-yellow)}
+  #opts>button{justify-content:flex-start;text-align:left;font-size:var(--fs-body);font-weight:800;min-height:60px;line-height:1.45;padding:12px 16px}
+  #opts>button .no{opacity:.45}
+  .tail{margin-top:auto;display:flex;flex-direction:column;align-items:center;padding:10px 0 26px}
+  .tail img{width:142px;animation:bob 3.8s ease-in-out infinite}
+  #screen.fb-on .tail{opacity:0;transition:opacity .18s linear}
+  .tail i{display:block;width:110px;height:14px;margin-top:-6px;border-radius:50%;
+    background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
+  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
+    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
+  #screen{display:flex;flex-direction:column;flex:1}
 </style>
 </head>
-<body data-brand="c">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>心理理论故事接龙</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-cheer">
+
+<div class="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'c5', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此（原创情境） ===== */
+/* ===== 全部故事集中在此（原创情境） ===== */
 const CONFIG = {
-  gameName: '心理理论故事接龙',
-  gameId: 'c5',
   stories: [
-    { title:'盒子里的“惊喜”',
-      lines:['妈妈把一个旧帽子装进漂亮的新盒子，对小宇说：“给你的惊喜，你自己打开看看。”',
-             '小宇还没打开过盒子，好朋友问他：“你猜里面是什么？”'],
+    { title:'盒子里的「惊喜」',
+      lines:['妈妈把一个旧帽子装进漂亮的新盒子，对小宇说：「给你的惊喜，你自己打开看看。」',
+             '小宇还没打开过盒子，好朋友问他：「你猜里面是什么？」'],
       steps:[
-        { q:'小宇最可能怎么回答？', options:['“我猜是新玩具！”','“里面是旧帽子。”','“我早就知道是什么了。”'],
-          answers:[0], why:'小宇没打开过盒子，他只能根据“惊喜”和盒子去猜。他知道的，和你知道的不一样。' },
+        { q:'小宇最可能怎么回答？', options:['「我猜是新玩具！」','「里面是旧帽子。」','「我早就知道是什么了。」'],
+          answers:[0], why:'小宇没打开过盒子，他只能根据「惊喜」和盒子去猜。他知道的，和你知道的不一样。' },
         { q:'盒子打开，里面是一顶旧帽子。小宇这时更像什么心情？', options:['失望','骄傲','平静'],
           answers:[0], why:'期待落空的那一刻，最容易出现的是失望。注意：失望不等于妈妈不爱他。' }
       ]
@@ -72,7 +65,7 @@ const CONFIG = {
              '小北经过，把球捡起来，放到了大树后面。小乐回来，想继续踢球。'],
       steps:[
         { q:'小乐会先去哪里找球？', options:['长椅下面','大树后面','直接回家'],
-          answers:[0], why:'小乐不知道球被移动过，在他的记忆里，球还在长椅下面。这就是“他知道的”和“你知道的”不一样。' },
+          answers:[0], why:'小乐不知道球被移动过，在他的记忆里，球还在长椅下面。这就是「他知道的」和「你知道的」不一样。' },
         { q:'如果小乐在长椅下找不到球，他最可能怎么想？', options:['球是不是被人拿走了','球自己长脚跑了','我从来就没有球'],
           answers:[0], why:'人会根据自己的经验推测。小乐知道球原本在这儿，所以会怀疑有人动过。' }
       ]
@@ -81,139 +74,137 @@ const CONFIG = {
       lines:['小安在客厅摔倒了，膝盖擦破了皮，很疼。',
              '爸爸正在阳台上打电话，背对着他。'],
       steps:[
-        { q:'小安最可能先怎么做？', options:['小声说“没事”，自己爬起来','立刻大哭，喊爸爸','把茶几推倒'],
-          answers:[0], why:'有的孩子会先看大人的状态，再决定要不要表达。这不是“不疼”，而是“先忍住”。' },
-        { q:'爸爸挂了电话，蹲下来问“疼不疼”。小安最可能？', options:['一下子哭出来','继续装作没事','生爸爸的气，不理他'],
+        { q:'小安最可能先怎么做？', options:['小声说「没事」，自己爬起来','立刻大哭，喊爸爸','把茶几推倒'],
+          answers:[0], why:'有的孩子会先看大人的状态，再决定要不要表达。这不是「不疼」，而是「先忍住」。' },
+        { q:'爸爸挂了电话，蹲下来问「疼不疼」。小安最可能？', options:['一下子哭出来','继续装作没事','生爸爸的气，不理他'],
           answers:[0], why:'被看见、被允许之后，忍住的情绪往往会一下子出来。这不是反复无常，是安全了。' }
       ]
     },
     { title:'打碎的花瓶',
       lines:['小宇在客厅追跑，撞倒了花瓶，碎片撒了一地。',
-             '妈妈听到声音走过来，问：“是你打碎的吗？”'],
+             '妈妈听到声音走过来，问：「是你打碎的吗？」'],
       steps:[
-        { q:'小宇最可能怎么回答？', options:['“不是我。”','“是我，对不起。”','一句话也不说'],
-          answers:[0,2], why:'害怕被骂时，孩子可能否认，也可能僵住说不出话。两种都不是“坏孩子”，是害怕。' },
-        { q:'妈妈如果先说“有没有割到手”，小宇更可能？', options:['愿意说出真相','更加害怕','马上跑开'],
+        { q:'小宇最可能怎么回答？', options:['「不是我。」','「是我，对不起。」','一句话也不说'],
+          answers:[0,2], why:'害怕被骂时，孩子可能否认，也可能僵住说不出话。两种都不是「坏孩子」，是害怕。' },
+        { q:'妈妈如果先说「有没有割到手」，小宇更可能？', options:['愿意说出真相','更加害怕','马上跑开'],
           answers:[0], why:'先关心人、再处理事，孩子才敢说真话。顺序会改变结果。' }
       ]
     },
     { title:'朋友赢了我的比赛',
       lines:['小禾和好朋友都参加了跑步比赛。好朋友得了第一，小禾是最后一名。',
-             '好朋友拿着奖牌跑过来问：“你为我高兴吗？”'],
+             '好朋友拿着奖牌跑过来问：「你为我高兴吗？」'],
       steps:[
-        { q:'小禾嘴上说“恭喜”，心里最可能还有什么？', options:['有点羡慕，也有点为朋友高兴','只有生气，一点高兴都没有','什么都没想'],
-          answers:[0], why:'两种相反的感受可以同时存在。承认“我又羡慕又高兴”，比逼自己只剩一种感受更真实。' },
-        { q:'如果小禾把“我有点羡慕”说出来，朋友更可能？', options:['理解，并说下次一起练','立刻翻脸','再也不想理他'],
+        { q:'小禾嘴上说「恭喜」，心里最可能还有什么？', options:['有点羡慕，也有点为朋友高兴','只有生气，一点高兴都没有','什么都没想'],
+          answers:[0], why:'两种相反的感受可以同时存在。承认「我又羡慕又高兴」，比逼自己只剩一种感受更真实。' },
+        { q:'如果小禾把「我有点羡慕」说出来，朋友更可能？', options:['理解，并说下次一起练','立刻翻脸','再也不想理他'],
           answers:[0], why:'把感受说清楚，不等于攻击对方。真实的表达，常常让关系更近。' }
       ]
     }
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', sIdx:0, step:0, stars:0, tried:false, answered:false, cur:null };
+const screen = document.getElementById('screen');
+const state = { s: 0, step: 0, stars: 0, tried: false, answered: false, cur: null };
+document.getElementById('quit').innerHTML = UI.icon('close');
+const TOTAL = CONFIG.stories.reduce(function(a, s){ return a + s.steps.length; }, 0);
 
-/* ===== 规则页 ===== */
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>故事讲到一半会停下来。请你猜一猜：<b>故事里的人接下来会怎么想、怎么做？</b></p>'+
-    '<p class="hint">注意：你看到的信息，可能比故事里的人多。要站在<b>他的位置</b>去想。</p>'+
-    '<div class="parent">家长引导语：孩子答错时，别急着说“这都想不明白”。可以问“如果你是故事里的他，你知道什么？不知道什么？”</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始接龙</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+function setBar(){
+  const done = CONFIG.stories.slice(0, state.s).reduce(function(a, s){ return a + s.steps.length; }, 0) + state.step;
+  document.getElementById('bar').style.width = (done / TOTAL * 100) + '%';
+  document.getElementById('cnt').textContent = '故事 ' + (state.s + 1) + ' / ' + CONFIG.stories.length;
 }
 
-function startGame(){
-  state.phase='game'; state.sIdx=0; state.step=0; state.stars=0;
-  track('start',{stories:CONFIG.stories.length});
-  renderStep();
-}
-
-/* ===== 故事步 ===== */
 function renderStep(){
-  const st=CONFIG.stories[state.sIdx];
-  const step=st.steps[state.step];
-  state.answered=false; state.tried=false; state.cur=step;
-  const total=CONFIG.stories.length*2;
-  const done=state.sIdx*2+state.step;
-  const pct=Math.round(done/total*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>故事 '+(state.sIdx+1)+' / '+CONFIG.stories.length+' · 第 '+(state.step+1)+' 问</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+state.stars+' 颗星</span></div>'+
-    '<div class="storyTag">'+st.title+'</div>'+
-    '<div class="story">'+st.lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div>'+
-    '<div class="q">'+step.q+'</div>'+
-    '<div class="opts" id="opts">'+step.options.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o+'</button>'; }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){ choose(+b.dataset.i); };
+  const st = CONFIG.stories[state.s];
+  const step = st.steps[state.step];
+  state.cur = step; state.answered = false; state.tried = false;
+  screen.classList.remove('fb-on');
+  setBar();
+  screen.innerHTML =
+    '<div class="story"><span class="storytag">' + st.title + '</span>' +
+      st.lines.map(function(l){ return '<p>' + l + '</p>'; }).join('') +
+    '</div>' +
+    '<div class="mid">' +
+    '<h1 class="q">' + step.q + '</h1>' +
+    '<div id="opts">' + step.options.map(function(o, i){
+      return '<button class="opt" data-i="' + i + '">' + o + '</button>';
+    }).join('') + '</div>' +
+    '</div>' +
+    '<div class="hintline">' + UI.icon('bulb') + '<span>想想：他此刻知道什么？不知道什么？</span></div>' +
+    '<div class="tail"><img src="' + UI.pose('think') + '" alt=""><i></i></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
+    b.onclick = function(){ choose(+b.dataset.i); };
   });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function choose(i){
-  if(state.answered) return;
-  const step=state.cur;
-  if(step.answers.indexOf(i)<0){
-    const el=document.querySelector('.opt[data-i="'+i+'"]'); if(el) el.classList.add('no');
-    state.tried=true;
+  if (state.answered) return;
+  const step = state.cur;
+  if (step.answers.indexOf(i) < 0) {
+    const el = document.querySelector('#opts>button[data-i="' + i + '"]');
+    if (el) el.classList.add('no');
+    state.tried = true;
+    track('feedback', { s: state.s + 1, step: state.step + 1, accepted: false });
     SFX.play('gentle');
-    track('feedback',{s:state.sIdx+1,step:state.step+1,accepted:false});
-    toast('再想想：故事里的他，知道哪些、不知道哪些？');
+    UI.toast('再想想：故事里的他，知道哪些、不知道哪些？', 'gentle');
     return;
   }
-  state.answered=true;
-  const stars=state.tried?1:2;
-  state.stars+=stars;
-  track('answer',{s:state.sIdx+1,step:state.step+1,choice:i,stars:stars});
-  track('feedback',{s:state.sIdx+1,step:state.step+1,accepted:true,stars:stars});
-  SFX.play('correct'); buzz(HAP.ok);
-  app.querySelectorAll('.opt').forEach(function(el){
-    if(el.dataset.i!==undefined && step.answers.indexOf(+el.dataset.i)>=0) el.classList.add('hit');
+  state.answered = true;
+  const stars = state.tried ? 1 : 2;
+  state.stars += stars;
+  track('answer', { s: state.s + 1, step: state.step + 1, choice: i, stars: stars });
+  track('feedback', { s: state.s + 1, step: state.step + 1, accepted: true, stars: stars });
+  SFX.play('correct');
+  Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(el){
+    if (step.answers.indexOf(+el.dataset.i) >= 0) el.classList.add('ok');
   });
-  const last=(state.sIdx===CONFIG.stories.length-1 && state.step===CONFIG.stories[state.sIdx].steps.length-1);
-  document.getElementById('fbSlot').innerHTML='<div class="fb view-enter">'+
-    '<div style="font-size:20px;letter-spacing:2px;color:var(--brand)">'+(stars===2?'★★':'★')+'</div>'+
-    '<div>'+step.why+'</div></div>'+
-    '<button class="btn" id="nextBtn">'+(last?'看看我的接龙记录':(state.step<CONFIG.stories[state.sIdx].steps.length-1?'下一问':'下一个故事'))+'</button>';
-  document.getElementById('nextBtn').onclick=function(){
-    SFX.play('click');
-    if(state.step<CONFIG.stories[state.sIdx].steps.length-1){ state.step++; renderStep(); }
-    else if(state.sIdx<CONFIG.stories.length-1){ state.sIdx++; state.step=0; renderStep(); }
-    else endGame();
-  };
+  const lastStep = state.step === CONFIG.stories[state.s].steps.length - 1;
+  const lastStory = state.s === CONFIG.stories.length - 1;
+  const cta = lastStep ? (lastStory ? '看看我的接龙记录' : '下一个故事') : '下一问';
+  setTimeout(function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.toast'), function(t){ t.remove(); });
+    screen.classList.add('fb-on');
+    UI.feedback({
+      kind: stars === 2 ? 'good' : 'soft',
+      title: stars === 2 ? '猜对了！' : '想明白了就好',
+      sub: step.why,
+      cta: cta,
+      onAction: function(){
+        if (!lastStep) state.step++;
+        else if (!lastStory) { state.s++; state.step = 0; }
+        else return endGame();
+        renderStep();
+      }
+    });
+  }, 420);
 }
 
-/* ===== 结算 ===== */
 function endGame(){
-  state.phase='end';
-  track('end',{stories:CONFIG.stories.length,stars:state.stars});
-  localStorage.setItem('eq_c5', JSON.stringify(window.__telemetry));
-  console.log('[心理理论故事接龙] 埋点汇总',window.__telemetry);
+  const full = TOTAL * 2;
+  const stars = state.stars >= full * .85 ? 3 : state.stars >= full * .55 ? 2 : 1;
+  track('end', { stories: CONFIG.stories.length, stars: state.stars });
+  try { localStorage.setItem('eq_c5', JSON.stringify(window.__telemetry)); } catch(e){}
+  document.getElementById('bar').style.width = '100%';
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center';
+  screen.innerHTML = '';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    stars: stars,
+    title: '接龙完成',
+    sub: '你走完了 ' + CONFIG.stories.length + ' 个故事。每个人知道的、看到的、记得的都不一样。',
+    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'book', text: CONFIG.stories.length + ' 个故事' }],
+    nextText: '再玩一次',
+    retryText: '回大厅',
+    onNext: function(){ state.s = 0; state.step = 0; state.stars = 0; renderStep(); },
+    onRetry: function(){ location.href = '../index.html'; }
+  });
   SFX.play('celebrate');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">接龙完成</h2>'+
-    '<p class="hint">你走完了 '+CONFIG.stories.length+' 个故事，得到 '+state.stars+' 颗星。</p>'+
-    '<div class="big">'+state.stars+'</div>'+
-    '<p class="hint">每个人知道的、看到的、记得的都不一样。想理解一个人，先想想：他此刻知道什么？</p>'+
-    '<button class="btn" id="againBtn">再玩一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
-    '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+track('start', { stories: CONFIG.stories.length });
+renderStep();
 </script>
 </body>
 </html>
