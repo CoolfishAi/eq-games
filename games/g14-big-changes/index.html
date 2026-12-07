@@ -706,6 +706,8 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
   .feelgrid > button{min-height:56px}
   .memory{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .parentnote{background:var(--brand-tint);border-radius:var(--r-md);padding:var(--sp-3);
+    font-size:var(--fs-xs);font-weight:800;line-height:1.7;color:var(--ink-2)}
   .saybox{margin-top:auto;padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -758,6 +760,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
       <div class="card memory" id="memory"></div>
+      <div class="parentnote" id="parentNote"></div>
       <div class="wrap" id="resultHost"></div>
     </div>
   </section>
@@ -2042,7 +2045,7 @@ const CONFIG = {
       ]}
   ]
 };
-const state={ t:0, s:0, answers:[], feel:null, done:0 };
+const state={ t:0, s:0, answers:[], feel:null, done:0, skippedPet:false };
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function T(){ return CONFIG.topics[state.t]; }
@@ -2053,16 +2056,22 @@ $('leadAv').innerHTML=UI.avatar('happy');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); topics(); };
 
 function topics(){
-  $('topics').innerHTML=CONFIG.topics.map(function(t,i){
-    return '<button class="opt" data-i="'+i+'"><span class="ti">'+UI.icon(t.icon)+'</span>'+t.title+'</button>';
+  var list=CONFIG.topics.map(function(t,i){ return {t:t,i:i}; })
+    .filter(function(o){ return !(state.skippedPet && o.t.key==='pet'); });
+  $('topics').innerHTML=list.map(function(o){
+    return '<button class="opt" data-i="'+o.i+'"><span class="ti">'+UI.icon(o.t.icon)+'</span>'+o.t.title+'</button>';
   }).join('');
-  $('skipPet').style.display='';
+  $('skipPet').style.display=(state.skippedPet?'none':'');
   Array.prototype.forEach.call($('topics').querySelectorAll('button'),function(b){
     b.onclick=function(){ state.t=parseInt(b.getAttribute('data-i'),10); state.s=0; state.answers=[]; state.feel=null;
       SFX.play('flip'); show('s2'); renderStep(); };
   });
 }
-$('skipPet').onclick=function(){ SFX.play('tap'); UI.toast('没关系，这一题先留着','gentle'); };
+$('skipPet').onclick=function(){
+  SFX.play('tap'); state.skippedPet=true; topics();
+  UI.toast('这一题先收起来了，想玩随时可以回来','gentle');
+  track('feedback',{stage:'skipPet'});
+};
 function renderStep(){
   var s=T().steps[state.s];
   $('bar').style.width=Math.round(state.s/T().steps.length*100)+'%';
@@ -2099,6 +2108,8 @@ $('next').onclick=function(){
   if(state.s<T().steps.length){ renderStep(); }
   else{
     state.done++;
+    $('parentNote').innerHTML='<b>给家长：</b>孩子玩到宠物主题时，可以陪在旁边；他想聊就听，不想说也没关系。'+
+      '这类话题没有标准答案，陪伴本身就是支持。';
     $('memory').innerHTML='<div class="qtitle">'+T().title+' · 我的记忆卡</div>'+
       state.answers.filter(Boolean).map(function(a){ return '<div class="bubble">'+a+'</div>'; }).join('')+
       '<div class="hint">'+ (state.feel?'你现在的感觉：'+state.feel+'。':'') +
@@ -2108,7 +2119,7 @@ $('next').onclick=function(){
       stars:3, title:'走过了这一程',
       sub:'难过没关系。你已经在往前走了。',
       gains:[{icon:'heart',text:'留住的记忆'},{icon:'change',text:'慢慢适应'}],
-      nextText:'换一个变化再练', retryText:'回到大厅',
+      nextText:'换一个变化看看', retryText:'回到大厅',
       onNext:function(){ state.t=(state.t+1)%3; state.s=0; state.answers=[]; state.feel=null; show('s1'); topics(); },
       onRetry:function(){ location.href='../index.html'; }
     });

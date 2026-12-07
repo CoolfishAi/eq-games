@@ -13,8 +13,13 @@
   .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
   .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
   .herowrap{display:flex;justify-content:center;align-items:flex-end;margin:2px 0}
-  .herowrap img.cat{width:132px;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
-  .herowrap img.prop{width:82px;margin-left:-16px}
+  .herowrap img.cat{width:126px;flex:none;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
+  .herowrap img.prop{width:76px;flex:none;margin-left:-6px;margin-bottom:4px}
+  .excard{display:flex;gap:7px;align-items:center;background:var(--c-blue-t);border:2px solid var(--c-blue);
+    border-radius:var(--r-md);padding:10px 12px;margin-top:9px;font-size:14px;font-weight:800;
+    color:var(--c-blue-d);line-height:1.45}
+  .excard span{flex:none;background:var(--c-blue);color:var(--ink-inv);border-radius:var(--r-pill);
+    padding:2px 8px;font-size:14px;font-weight:900}
   .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
   .t3{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
     border-radius:var(--r-md);padding:10px 6px;text-align:center}
@@ -43,19 +48,33 @@
 
   .posebox{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
     border-radius:var(--r-lg);padding:10px;text-align:center;margin-bottom:10px}
-  .posebox img{width:150px;display:block;margin:2px auto 4px}
+  .posebox img{width:172px;display:block;margin:2px auto 4px}
   .posebox .act{font-size:20px;font-weight:900;color:var(--ink)}
   .posebox .act small{display:block;font-size:14px;font-weight:800;color:var(--ink-3);margin-bottom:2px}
   .posebox .body{font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-top:6px}
 
-  .holdwrap{width:152px;height:152px;margin:6px auto 10px;border-radius:50%;padding:9px;
+  .holdzone{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .holdwrap{width:182px;height:182px;margin:0 auto 12px;border-radius:50%;padding:9px;
     background:conic-gradient(var(--c-green) calc(var(--p,0) * 1%), var(--line) 0)}
   .holdbtn{width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--surface);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     box-shadow:inset 0 -4px 0 var(--line)}
-  .holdbtn b{font-size:38px;font-weight:900;color:var(--c-green-d);line-height:1}
+  .holdbtn b{font-size:46px;font-weight:900;color:var(--c-green-d);line-height:1}
   .holdbtn em{font-style:normal;font-size:14px;font-weight:900;color:var(--ink-3)}
   .holdhint{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;margin-bottom:4px}
+
+  /* ---- 选办法引导 ---- */
+  .osay{display:flex;gap:9px;align-items:center;background:var(--surface);border:2px solid var(--line);
+    border-radius:var(--r-md);padding:9px 12px;margin-bottom:10px}
+  .osay img{width:46px;height:46px;flex:none;border-radius:50%;background:var(--c-blue-t);object-fit:cover;object-position:50% 20%}
+  .osay div{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.45}
+  .osay b{color:var(--ink);font-weight:900}
+  .tipcard{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .resface{display:flex;justify-content:center;margin:0 0 10px}
+  .resface img{width:110px;height:110px;flex:none;border-radius:50%;object-fit:cover;
+    object-position:50% 26%;background:var(--surface-2)}
 
   /* ---- 选项 ---- */
   .ot{font-size:16px;font-weight:900;color:var(--ink);margin:0 0 4px}
@@ -78,10 +97,11 @@
   .rescard.warn .rt{color:var(--c-red-d)}
 
   /* ---- 结算 ---- */
-  .shellbox{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:6px 0 10px}
-  .shellbox img{width:118px}
-  .segs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:250px;margin:0 auto 12px}
-  .seg{height:16px;border-radius:var(--r-xs);background:var(--surface-2);border:2px solid var(--line-d)}
+  .shellbox{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:4px 0 10px}
+  .shellbox img.scat{width:104px;flex:none}
+  .shellbox img.sp{width:96px;flex:none;margin-bottom:10px}
+  .segs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:210px;margin:0 auto 14px}
+  .seg{aspect-ratio:1;border-radius:50%;background:var(--surface-2);border:2px solid var(--line-d)}
   .seg.on{background:var(--c-green);border-color:var(--c-green-d)}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
@@ -91,7 +111,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="d" data-ui="v2" data-need="cat-pose-stand,cat-calm,cat-pose-think,cat-pose-point,cat-pose-cheer,cat-pose-wave,cat-proud,cat-happy,prop-shell">
+<body data-brand="d" data-ui="v2" data-need="cat-pose-stand,cat-calm,cat-shy,cat-pose-think,cat-pose-point,cat-pose-cheer,cat-pose-wave,cat-proud,cat-happy,prop-shell">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -189,14 +209,16 @@ function renderIntro(){
       '<div class="introbody">' +
         '<h2>乌龟缩壳大挑战</h2>' +
         '<div class="lead">遇到生气的事，先别急着动手。小乌龟有个办法。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-calm') + '" alt="">' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
           '<img class="prop" src="' + UI.asset('prop-shell') + '" alt=""></div>' +
         '<div class="three">' +
           '<div class="t3"><b>1</b><em>停</em><span>小手放腿上</span></div>' +
           '<div class="t3"><b>2</b><em>缩壳</em><span>抱住自己深呼吸</span></div>' +
           '<div class="t3"><b>3</b><em>想</em><span>我可以想办法</span></div>' +
         '</div>' +
+        '<div class="excard"><span>举个例子</span>积木被撞翻 → 停 3 秒 → 缩壳深呼吸 → 想一个办法</div>' +
         '<div class="pnote"><b>每一步按住圆形按钮 3 秒</b>，跟着做，做完才能解锁后面的办法。松开就暂停，不算错。</div>' +
+        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-d)">' + esc(CONFIG.parentTip) + '</div>' +
         '<div class="coreline">' + CONFIG.coreLine + '</div>' +
       '</div>' +
       '<div class="bottomact"><button class="btn btn--primary" id="start">开始挑战</button></div>' +
@@ -231,9 +253,11 @@ function renderStep(){
       '<div class="act"><small>第 ' + (state.step + 1) + ' / ' + sc.steps.length + ' 步</small>' + esc(step.label) + '</div>' +
       '<div class="body">' + esc(step.body) + '</div>' +
     '</div>' +
-    '<div class="holdwrap" id="holdWrap"><button class="holdbtn" id="holdBtn" aria-label="按住跟做">' +
-      '<b id="count">3</b><em>按住</em></button></div>' +
-    '<div class="holdhint">松开就暂停，慢慢来，不算错</div>' +
+    '<div class="holdzone">' +
+      '<div class="holdwrap" id="holdWrap"><button class="holdbtn" id="holdBtn" aria-label="按住跟做">' +
+        '<b id="count">3</b><em>按住</em></button></div>' +
+      '<div class="holdhint">松开就暂停，慢慢来，不算错</div>' +
+    '</div>' +
     '<div class="bottomact"><button class="side" id="skipBtn">这一关先跳过</button></div>';
 
   const btn = $('holdBtn'), wrap = $('holdWrap');
@@ -297,12 +321,17 @@ function showOptions(){
   head(true, '第 ' + (state.scenario + 1) + ' / ' + CONFIG.scenarios.length + ' 关',
     (state.scenario + 0.92) / CONFIG.scenarios.length);
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="ot">现在可以选办法啦</div>' +
-    '<div class="osub">你刚才已经做完「停 · 缩壳 · 想」。选一个你觉得舒服的办法，没有标准答案。</div>' +
+    '<div class="osub">你刚才已经做完「停 · 缩壳 · 想」，火气应该小一点了。</div>' +
+    '<div class="osay"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+      '<div><b>选一个你觉得舒服的办法。</b>有的让事情变好，有的让自己心里松一点，都值得试。</div></div>' +
     '<div class="opts4">' + sc.options.map(function(o, i){
       return '<button class="obtn' + (o.kind === 'risky' ? ' risky' : '') + '" data-i="' + i + '">' +
         esc(o.text) + (o.flag ? '<small>' + esc(o.flag) + '</small>' : '') + '</button>';
     }).join('') + '</div>' +
+    '<div class="tipcard">灰色那一张也可以点，我们一起看看会发生什么。</div>' +
+    '</div>' +
     '<div class="bottomact" style="visibility:hidden"><span> </span></div>';
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
     b.onclick = function(){
@@ -319,12 +348,15 @@ function showScene(o){
   const risky = o.kind === 'risky';
   head(true, '第 ' + (state.scenario + 1) + ' / ' + CONFIG.scenarios.length + ' 关', 1);
   screen.innerHTML =
+    '<div class="midwrap">' +
+    '<div class="resface"><img src="' + UI.asset(risky ? 'cat-shy' : 'cat-happy') + '" alt=""></div>' +
     '<div class="rescard' + (risky ? ' warn' : '') + '">' +
       '<div class="rt">' + (risky ? '我们看一看会发生什么' : '这个小办法的结果') + '</div>' +
       '<div class="rx">' + esc(o.outcome) + '</div>' +
     '</div>' +
     (risky ? '<div class="rescard alt"><div class="rt">换个办法试试</div><div class="rx">' + esc(o.alt) + '</div></div>' : '') +
     '<div class="rescard"><div class="rt">为什么</div><div class="rx">' + esc(o.explain) + ' ' + CONFIG.coreLine + '</div></div>' +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary main" id="nextBtn">' +
       (state.scenario + 1 < CONFIG.scenarios.length ? '下一关' : '看看我的乌龟壳') + '</button></div>';
   if (risky) notify('没有对错的办法，我们一起看看会发生什么', 'gentle');
@@ -344,7 +376,7 @@ function finish(){
   if (state.ended) return;
   state.ended = true;
   track('end', { completed: true, scenarios: CONFIG.scenarios.length });
-  const lit = Math.min(CONFIG.shellSegments, Math.max(savedLevel(), Math.ceil(CONFIG.scenarios.length / 3 * 2)));
+  const lit = Math.min(CONFIG.shellSegments, Math.max(savedLevel(), CONFIG.scenarios.length * 2));
   try {
     const prev = JSON.parse(localStorage.getItem('eq_d1') || '{}');
     localStorage.setItem('eq_d1', JSON.stringify(Object.assign({}, window.__telemetry, {
@@ -362,10 +394,12 @@ function finish(){
       '<div style="flex:1;display:flex;flex-direction:column;justify-content:center">' +
         '<h2 style="font-size:26px;font-weight:900;text-align:center;margin:0 0 4px">缩壳挑战完成</h2>' +
         '<div style="text-align:center;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2)">乌龟壳亮起了 ' + lit + ' 片</div>' +
-        '<div class="shellbox"><img src="' + UI.asset('prop-shell') + '" alt=""></div>' +
+        '<div class="shellbox"><img class="scat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
+          '<img class="sp" src="' + UI.asset('prop-shell') + '" alt=""></div>' +
         '<div class="segs">' + segs + '</div>' +
         '<div class="pnote" style="text-align:center">每一次停下来想办法，都是很棒的一步。下次真的要生气时，先试一次「停 — 缩壳 — 想」。</div>' +
         '<div class="coreline">' + CONFIG.coreLine + '</div>' +
+        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-d);text-align:left">' + esc(CONFIG.parentTip) + '</div>' +
       '</div>' +
       '<div class="bottomact">' +
         '<button class="btn btn--primary main" id="againBtn">再玩一次</button>' +

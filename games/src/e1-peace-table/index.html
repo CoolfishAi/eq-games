@@ -13,8 +13,8 @@
   .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
   .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
   .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:0;margin:4px 0 2px}
-  .herowrap img.cat{width:112px}
-  .herowrap img.prop{width:104px;margin-left:-10px;margin-bottom:6px}
+  .herowrap img.cat{width:114px;flex:none}
+  .herowrap img.prop{width:100px;flex:none;margin-left:-6px;margin-bottom:6px}
   .flow{display:flex;align-items:center;justify-content:center;gap:3px;margin:8px 0 2px;flex-wrap:wrap}
   .fw{font-size:14px;font-weight:900;color:var(--c-green-d);background:var(--c-green-t);
     border-radius:var(--r-pill);padding:5px 9px}
@@ -32,7 +32,7 @@
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
 
   /* ---- 五步条 ---- */
-  .steps5{display:flex;align-items:flex-start;margin:0 0 10px}
+  .steps5{display:flex;align-items:flex-start;margin:0 0 12px}
   .s5{flex:1;text-align:center;position:relative;min-width:0}
   .s5 .n{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
     font-size:15px;font-weight:900;color:var(--ink-3);background:var(--surface-2);
@@ -44,22 +44,34 @@
   .s5.done em{color:var(--c-green-d)}
   .s5.now .n{background:var(--c-blue);border-color:var(--c-blue-d);color:var(--ink-inv);transform:scale(1.12)}
   .s5.now em{color:var(--c-blue-d);font-weight:900}
-  .s5 .ln{position:absolute;top:17px;left:calc(50% + 17px);width:calc(100% - 34px);height:4px;
-    background:var(--line-d);border-radius:var(--r-pill)}
+  .s5 .ln{display:block;position:absolute;top:17px;left:calc(50% + 17px);width:calc(100% - 34px);height:4px;
+    background:var(--line-d);border-radius:var(--r-pill);z-index:0}
+  .s5 .n{position:relative;z-index:1}
   .s5.done .ln{background:var(--c-green)}
   .s5 .ln.last{display:none}
 
   /* ---- 步骤主体 ---- */
-  .sitbar{display:flex;gap:8px;align-items:center;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+  .sitbar{display:flex;gap:9px;align-items:center;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
     border-radius:var(--r-md);padding:9px 12px;margin-bottom:10px}
-  .sitbar .sc{width:44px;flex:none}
-  .sitbar .sx{font-size:14px;font-weight:900;color:var(--ink);line-height:1.4}
+  .sitbar .sc{width:46px;height:46px;flex:none;border-radius:50%;background:var(--surface);object-fit:cover;object-position:50% 20%}
+  .sitbar .sx{font-size:15px;font-weight:900;color:var(--ink);line-height:1.4}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .steptip{display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);border-radius:var(--r-md);
+    padding:10px 12px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .steptip img{width:26px;flex:none;margin-top:1px}
   .sh{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.3px;margin:0 0 3px}
   .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-bottom:10px}
   .obtn{width:100%;text-align:left;padding:14px;border-radius:var(--r-md);font-family:inherit;
     font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
   .obtn.pick{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
+  .moods{display:grid;grid-template-columns:1fr;gap:8px}
+  .mood{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r-md);font-family:inherit;
+    font-size:17px;font-weight:900;color:var(--ink);background:var(--surface);text-align:left;
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .mood img{width:52px;height:52px;flex:none;border-radius:50%;background:var(--surface-2);
+    object-fit:cover;object-position:50% 20%}
+  .mood.pick{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
   .obtn.shake{animation:shake .4s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .winput{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);
@@ -88,7 +100,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="e" data-ui="v2" data-need="cat-calm,cat-pose-wave,cat-pose-think,cat-happy,cat-proud,cat-pose-cheer,prop-table,prop-heart,prop-note,prop-ear,prop-bulb,prop-card">
+<body data-brand="e" data-ui="v2" data-need="cat-calm,cat-angry,cat-wronged,cat-fear,cat-pose-stand,cat-pose-wave,cat-pose-think,cat-happy,cat-proud,cat-pose-cheer,prop-table,prop-heart,prop-note,prop-ear,prop-bulb,prop-card">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -153,11 +165,16 @@ const CONFIG = {
       planHint:'可以写：我再看……就……' }
   ],
   steps: [
-    { key:'cool',  name:'冷静',     desc:'先吸一口气，选一个此刻的情绪词' },
-    { key:'feel',  name:'说感受',   desc:'选一句把自己的感受说清楚的话' },
-    { key:'listen',name:'听对方',   desc:'猜猜对方可能是什么心情' },
-    { key:'plan',  name:'想办法',   desc:'选一个双方都同意的办法' },
-    { key:'makeup',name:'和好',     desc:'选一个具体的和好动作' }
+    { key:'cool',  name:'冷静',     desc:'先吸一口气，选一个此刻的情绪词',
+      tip:'情绪没有好坏，先给它一个名字，就已经在冷静了。' },
+    { key:'feel',  name:'说感受',   desc:'选一句把自己的感受说清楚的话',
+      tip:'用「我……」开头，比用「你……」开头更容易被听见。' },
+    { key:'listen',name:'听对方',   desc:'猜猜对方可能是什么心情',
+      tip:'猜一猜就好，不一定要猜对。猜错也能问：「是这样吗？」' },
+    { key:'plan',  name:'想办法',   desc:'选一个双方都同意的办法',
+      tip:'两个人都能接受，才叫好办法；只有一方赢，通常撑不久。' },
+    { key:'makeup',name:'和好',     desc:'选一个具体的和好动作',
+      tip:'一个具体的小动作，比一句「我错了」更容易做到。' }
   ],
   peaceActions: [
     { label:'和对方握握手', good:true },
@@ -196,7 +213,7 @@ function showRules(){
       '<div class="introbody">' +
         '<h2>和平桌五步棋</h2>' +
         '<div class="lead">坐到和平桌边，把心里的话一步一步说清楚。走错可以退回上一步，不扣分。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-calm') + '" alt="">' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
           '<img class="prop" src="' + UI.asset('prop-table') + '" alt=""></div>' +
         '<div class="flow">' +
           '<span class="fw">冷静</span><span class="fa">›</span>' +
@@ -256,6 +273,7 @@ function boardHTML(){
 const POSE_BY_STEP = {
   cool:'cat-calm', feel:'cat-pose-wave', listen:'cat-pose-think', plan:'cat-pose-think', makeup:'cat-pose-cheer'
 };
+const MOOD_FACE = { '有点生气':'cat-angry', '有点委屈':'cat-wronged', '有点着急':'cat-fear', '还能平静':'cat-calm' };
 
 function renderGame(){
   const sit = currentSituation();
@@ -265,7 +283,10 @@ function renderGame(){
   let body = '', onPick = null, extra = '';
   if (state.step === 0){
     body = '<div class="sh">① ' + step.name + '</div><div class="sd">' + step.desc + '</div>' +
-      sit.mood.map(function(m){ return '<button class="obtn" data-v="' + esc(m) + '">' + esc(m) + '</button>'; }).join('');
+      '<div class="moods">' + sit.mood.map(function(m){
+        return '<button class="mood" data-v="' + esc(m) + '">' +
+          '<img src="' + UI.asset(MOOD_FACE[m] || 'cat-calm') + '" alt="">' + esc(m) + '</button>';
+      }).join('') + '</div>';
     onPick = function(v){ return { v: v, good: true }; };
   } else if (state.step === 1){
     body = '<div class="sh">② ' + step.name + '</div><div class="sd">' + step.desc + '</div>' +
@@ -293,17 +314,20 @@ function renderGame(){
   if (state.step > 0) extra = '<button class="backstep" id="undo">回到上一步</button>';
 
   screen.innerHTML =
+    '<div class="midwrap">' +
     boardHTML() +
     '<div class="sitbar"><img class="sc" src="' + UI.asset(POSE_BY_STEP[step.key]) + '" alt="">' +
       '<div class="sx">' + esc(sit.title) + '</div></div>' +
     '<div id="body">' + body + '</div>' +
+    (step.tip ? '<div class="steptip"><img src="' + UI.asset('prop-bulb') + '" alt="">' + esc(step.tip) + '</div>' : '') +
+    '</div>' +
     '<div class="bottomact">' +
       (state.step === 3 && state.grade === 'advanced'
         ? '<button class="btn btn--primary main" id="planBtn">提交办法</button>' : '') +
       extra +
     '</div>';
 
-  Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll('.obtn, .mood'), function(btn){
     btn.onclick = function(){
       const res = onPick(btn.dataset.i !== undefined ? btn.dataset.i : btn.dataset.v);
       if (res.good) btn.classList.add('pick');
@@ -362,7 +386,7 @@ function finish(){
   const labels = ['我的情绪', '我的感受', '对方的感受', '共同办法', '和好行动'];
   screen.innerHTML =
     '<div style="text-align:center;margin:2px 0 8px">' +
-      '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:104px">' +
+      '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t)">' +
     '</div>' +
     '<div style="text-align:center;font-size:22px;font-weight:900;color:var(--ink);margin-bottom:10px">五步棋走完啦</div>' +
     '<div class="treaty">' +
@@ -372,6 +396,7 @@ function finish(){
       }).join('') +
     '</div>' +
     '<div class="pnote" style="margin-bottom:4px">你认真地听见了自己，也听见了对方。冲突里没有输赢，会说话就是赢。</div>' +
+    '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-d);margin-bottom:4px">家长引导语：冲突没有输赢，我们一起练习把心里的想法好好说出来。</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="again">再走一遍五步棋</button>' +
       '<button class="side" id="home">返回大厅</button>' +

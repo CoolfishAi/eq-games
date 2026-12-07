@@ -13,8 +13,13 @@
   .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
   .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
   .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 2px}
-  .herowrap img.cat{width:118px}
-  .herowrap img.prop{width:86px;margin-left:-8px}
+  .herowrap img.cat{width:116px;flex:none}
+  .herowrap img.prop{width:80px;flex:none;margin-left:-4px;margin-bottom:6px}
+  .excard{display:flex;gap:7px;align-items:center;background:var(--c-blue-t);border:2px solid var(--c-blue);
+    border-radius:var(--r-md);padding:10px 12px;margin-top:9px;font-size:14px;font-weight:800;
+    color:var(--c-blue-d);line-height:1.45}
+  .excard span{flex:none;background:var(--c-blue);color:var(--ink-inv);border-radius:var(--r-pill);
+    padding:2px 8px;font-size:14px;font-weight:900}
   .flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 7px}
   .picks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
   .picks.two{grid-template-columns:1fr 1fr}
@@ -28,16 +33,18 @@
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
   .pnote b{color:var(--ink);font-weight:900}
 
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
   /* ---- 火焰 ---- */
-  .firebox{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2px;
-    margin:6px 0 10px;height:132px}
-  .flame{width:82px;transform-origin:bottom center;animation:flick .8s ease-in-out infinite alternate;
+  .firebox{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;
+    margin:2px 0 6px;height:118px}
+  .flame{width:76px;flex:none;transform-origin:bottom center;animation:flick .8s ease-in-out infinite alternate;
     transition:opacity .8s,transform .8s}
   .flame.soft{animation-duration:1.6s}
-  .flame.out{opacity:0;transform:scale(.3) translateY(16px)}
+  .flame.out{opacity:0;transform:scale(.3) translateY(16px);animation:none}
   @keyframes flick{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.06) rotate(3deg)}}
-  .ext{width:78px;margin-left:-48px;transform:rotate(-16deg);transition:transform .5s}
-  .ext.spray{transform:rotate(-34deg) translateY(-4px)}
+  .ext{width:74px;flex:none;margin-left:-14px;transform:rotate(-14deg);transition:transform .5s}
+  .ext.spray{transform:rotate(-32deg) translateY(-3px)}
   .drops{position:absolute;inset:0;overflow:hidden;pointer-events:none}
   .drop{position:absolute;top:-14px;width:10px;height:15px;border-radius:50%;
     background:var(--c-blue);animation:fall 1s linear forwards}
@@ -55,23 +62,39 @@
 
   /* ---- 卡堆 ---- */
   .deck{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .cbtn{min-height:70px;border-radius:var(--r-md);padding:10px;font-family:inherit;font-size:15px;
+  .deck.cols1{grid-template-columns:1fr;gap:7px}
+  .deck.cols1 .cbtn{min-height:80px;padding-right:64px;display:flex;flex-direction:column;justify-content:center}
+  .cic{display:none;position:absolute;right:11px;top:50%;transform:translateY(-50%);width:38px;height:38px;
+    border-radius:50%;background:var(--surface-2);place-items:center;color:var(--ink-2)}
+  .cic svg{width:20px;height:20px}
+  .deck.cols1 .cic{display:grid}
+  .cbtn{position:relative;min-height:84px;border-radius:var(--r-md);padding:11px 12px;font-family:inherit;font-size:16px;
     font-weight:900;text-align:left;line-height:1.3;background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);color:var(--ink)}
   .cbtn.self{border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
-  .cbtn.adult{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);color:var(--c-blue-d)}
-  .cbtn.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);color:var(--brand-deep)}
+  .cbtn.adult{border-color:var(--c-orange);border-bottom-color:var(--c-orange-d);color:var(--c-orange-d)}
+  .cbtn.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);box-shadow:var(--sh-2)}
+  .cbtn.on::after{content:'✓';position:absolute;top:5px;right:7px;width:18px;height:18px;line-height:18px;
+    text-align:center;border-radius:50%;background:var(--brand);color:var(--ink-inv);font-size:14px;font-weight:900}
   .cbtn small{display:block;font-size:14px;font-weight:700;color:var(--ink-3);margin-top:3px}
   .cbtn.on small{color:var(--brand-deep);opacity:.9}
   .legend{display:flex;gap:10px;font-size:14px;font-weight:800;color:var(--ink-3);margin-top:8px}
   .legend span{display:flex;align-items:center;gap:5px}
   .legend i{width:10px;height:10px;border-radius:50%;display:block}
   .legend .g{background:var(--c-green)}
-  .legend .b{background:var(--c-blue)}
+  .legend .b{background:var(--c-orange)}
 
   /* ---- 为什么 ---- */
-  .whyq{font-size:19px;font-weight:900;color:var(--ink);text-align:center;margin:6px 0 4px;line-height:1.4}
-  .whys{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;margin-bottom:12px}
+  .whycard{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);
+    border-left:7px solid var(--c-green);border-radius:var(--r-md);padding:12px 13px;margin:4px 0 14px}
+  .whycard img{width:62px;height:62px;flex:none;border-radius:50%;background:var(--c-green-t);object-fit:contain;padding:4px}
+  .whycard .wn{font-size:19px;font-weight:900;color:var(--ink);line-height:1.3}
+  .whycard .wt{font-size:14px;font-weight:800;color:var(--ink-3);margin-top:2px}
+  .tipcard{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:12px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .chiprow span{background:var(--surface);border:2px solid var(--c-green);color:var(--c-green-d);
+    border-radius:var(--r-pill);padding:6px 12px;font-size:14px;font-weight:900}
   .rbtn{width:100%;text-align:left;padding:15px 14px;border-radius:var(--r-md);font-family:inherit;
     font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
@@ -94,7 +117,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,prop-flame,prop-extinguisher,prop-house">
+<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,cat-pose-stand,cat-pose-think,prop-card,prop-flame,prop-extinguisher,prop-house">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -176,6 +199,10 @@ function head(show, txt, pct){
 }
 function manual(){ try { return JSON.parse(localStorage.getItem('eq_d3_manual') || '[]'); } catch(e){ return []; } }
 function cardById(id){ return CONFIG.cards.filter(function(c){ return c.id === id; })[0]; }
+const CARD_PIC = {
+  leave:'map', count:'clock', sport:'play', say:'sound', breathe:'refresh',
+  draw:'book', wait:'clock', teacher:'user', parent:'heart', helper:'sparkle'
+};
 function pool(){
   return CONFIG.cards.filter(function(c){ return state.grade === 'high' || c.low; })
     .slice(0, state.grade === 'high' ? CONFIG.highCount : CONFIG.lowCount);
@@ -195,7 +222,7 @@ function renderIntro(){
       '<div class="introbody">' +
         '<h2>情绪灭火器</h2>' +
         '<div class="lead">看到生气的情景，挑两张灭火卡，再想一想它们为什么有用。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-angry') + '" alt="">' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
           '<img class="prop" src="' + UI.asset('prop-extinguisher') + '" alt=""></div>' +
         '<div class="flab">先选一组情景</div>' +
         '<div class="picks" id="picks">' +
@@ -208,6 +235,7 @@ function renderIntro(){
           '<button class="pb on" data-grade="low">低年级<small>5 张灭火卡</small></button>' +
           '<button class="pb" data-grade="high">高年级<small>10 张灭火卡</small></button>' +
         '</div>' +
+        '<div class="excard"><span>玩法</span>选情景 → 挑 2 张灭火卡 → 说说为什么有用 → 看火灭掉</div>' +
         '<div class="pnote"><b>灭火手册里已有 ' + manual().length + ' 张方案卡。</b>' + CONFIG.line + '</div>' +
       '</div>' +
       '<div class="bottomact"><button class="btn btn--primary" id="start">开始灭火</button></div>' +
@@ -250,15 +278,19 @@ function showDeck(){
   const sc = currentSituation();
   head(true, '第 ' + (state.scenario + 1) + ' 个情景', (state.scenario % 3) / 3);
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="sit"><div class="sl">' + (state.place === 'school' ? '学校里' : (state.place === 'family' ? '在家里' : '在外面')) + '</div>' +
       '<div class="sx">' + esc(sc.text) + '</div></div>' +
     fireBlock() +
     '<div class="picktip"><span>挑 <b>2 张</b>灭火卡</span><b id="pickTip">已选 0 / 2</b></div>' +
-    '<div class="deck" id="deck">' + pool().map(function(c){
+    '<div class="deck' + (pool().length <= 5 ? ' cols1' : '') + '" id="deck">' + pool().map(function(c){
       return '<button class="cbtn ' + c.type + '" data-id="' + c.id + '">' + esc(c.name) +
-        '<small>' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + '</small></button>';
+        '<small>' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + '</small>' +
+        '<span class="cic">' + UI.icon(CARD_PIC[c.id] || 'star') + '</span></button>';
     }).join('') + '</div>' +
     '<div class="legend"><span><i class="g"></i>自己就能用</span><span><i class="b"></i>需要大人帮忙</span></div>' +
+    '<div class="tipcard">挑一张「自己就能用」的，再挑一张你最想试的，都可以。</div>' +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary main" id="confirmBtn" disabled style="opacity:.45">就选这两张</button></div>';
 
   Array.prototype.forEach.call(document.querySelectorAll('.cbtn'), function(b){
@@ -302,11 +334,21 @@ function showReason(){
   const c = cardById(state.selected[state.reasonIndex]);
   head(true, '想一想为什么', 0.6);
   screen.innerHTML =
-    '<div class="whyq">为什么「' + esc(c.name) + '」有用？</div>' +
-    '<div class="whys">选一句你同意的，没有标准答案</div>' +
+    '<div class="midwrap">' +
+    '<div style="display:flex;justify-content:center;margin-bottom:2px">' +
+      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:124px">' +
+    '</div>' +
+    '<div class="whycard"><img src="' + UI.asset('prop-' + (c.id === 'parent' ? 'house' : 'card')) + '" alt="">' +
+      '<div><div class="wn">' + esc(c.name) + '</div>' +
+      '<div class="wt">' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + ' · 这张卡为什么有用？</div></div></div>' +
+    '<div class="rbtn" style="border:0;background:none;padding:0 0 6px;font-size:14px;font-weight:800;color:var(--ink-3);margin:0">' +
+      '选一句你同意的，没有标准答案</div>' +
     '<div id="rs">' + c.reasons.map(function(r, i){
       return '<button class="rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' +
+    '<div class="tipcard">同一张卡，每个人觉得有用的地方可能不一样，选你心里认同的那句。</div>' +
+    '<div class="tipcard" style="background:var(--c-yellow-t);color:var(--c-yellow-d)">' + esc(CONFIG.line) + '</div>' +
+    '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('.rbtn'), function(b){
     b.onclick = function(){
       const r = c.reasons[Number(b.dataset.i)];
@@ -351,6 +393,9 @@ function showExtinguish(){
       fireBlock() +
       '<div style="font-size:22px;font-weight:900;color:var(--ink);margin-top:6px" id="fireText">你找到了 ' + state.selected.length + ' 个办法</div>' +
       '<div style="font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-top:6px">呼——怒火被浇灭啦</div>' +
+      '<div class="chiprow">' + state.selected.map(function(id){
+        return '<span>' + esc(cardById(id).name) + '</span>';
+      }).join('') + '</div>' +
     '</div>';
   setTimeout(function(){
     const fire = $('flame'), ext = $('ext'), drops = $('drops');
@@ -381,7 +426,7 @@ function showPlan(){
     cards: state.choices.slice(), order: state.order.slice(), date: new Date().toISOString().slice(0, 10) };
   head(true, '我的方案卡', 1);
   screen.innerHTML =
-    '<div style="text-align:center;margin:2px 0 8px"><img src="' + UI.asset('cat-calm') + '" alt="" style="width:106px"></div>' +
+    '<div style="text-align:center;margin:2px 0 8px"><img src="' + UI.asset('cat-happy') + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t)"></div>' +
     '<div class="plan">' +
       '<div class="ph">情景：' + esc(sc.text) + '</div>' +
       plan.cards.map(function(c, i){
