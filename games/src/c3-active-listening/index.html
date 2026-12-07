@@ -10,10 +10,9 @@ html,body{margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface-2);min-height:100vh;touch-action:manipulation}
 .app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:14px;background:var(--surface);color:#5a7a8a;text-decoration:none;font-size:15px;box-shadow:0 2px 8px rgba(60,100,120,.08)}
 .back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
 .back-ico .art-icon{width:18px;height:18px}
-h1{font-size:21px;margin:0;flex:1;color:#3f6474}
+h1{font-size:21px;margin:0;flex:1;color:var(--brand-deep)}
 .sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(60,100,120,.08)}
 .card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(60,100,120,.08)}
 /* 舞台切换：改用 opacity/visibility 过渡，display:none 只留给非舞台元素 */
@@ -24,46 +23,42 @@ h1{font-size:21px;margin:0;flex:1;color:#3f6474}
 .big-emoji{font-size:46px;text-align:center}
 .big-art{display:flex;justify-content:center;margin:2px 0 8px}
 .big-art .art-scene{width:100%;max-width:230px;height:auto}
-h2{font-size:20px;margin:8px 0;color:#3f6474}
+h2{font-size:20px;margin:8px 0;color:var(--brand-deep)}
 p{margin:8px 0}
-.parent-tip{background:#fff8e6;border-left:4px solid #ffc86b;border-radius:10px;padding:10px 12px;font-size:15px;color:#8a6a3a}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:none;border-radius:16px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
-.btn-primary{background:var(--brand);color:var(--surface);box-shadow:0 4px 0 #3f97b4}
-.btn-ghost{background:#eaf4f8;color:#4a7a8c}
-.btn:active{transform:translateY(2px);box-shadow:none}
+.parent-tip{background:var(--surface-2);border-left:4px solid var(--warm);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .btn-row .btn{flex:1;min-width:140px}
 .level-picker{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.level-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;padding:8px 14px;border:2px solid #d6e9f0;border-radius:16px;background:#f6fcff;text-align:left;font-family:inherit;color:#3f6474}
+.level-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);text-align:left;font-family:inherit;color:var(--brand-deep)}
 .level-btn strong{font-size:16px}
-.level-btn span{font-size:14px;color:#7795a0}
-.level-btn.active{border-color:var(--brand);background:#e6f6fb}
+.level-btn span{font-size:14px;color:var(--ink-3)}
+.level-btn.active{border-color:var(--brand);background:var(--brand-tint)}
 .passage-list{display:flex;flex-direction:column;gap:10px}
-.passage-btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:2px solid #d6e9f0;border-radius:16px;background:#f6fcff;text-align:left;font-size:15px;font-family:inherit;color:#3f6474}
-.passage-btn .num{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#d9eef5;font-weight:700}
-.ear-head{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#3f6474}
+.passage-btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);text-align:left;font-size:15px;font-family:inherit;color:var(--brand-deep)}
+.passage-btn .num{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--brand-soft);font-weight:700;color:var(--brand-deep)}
+.ear-head{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--brand-deep)}
 .ear-head .ear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
 .ear-head .ear .art-icon{width:30px;height:30px}
-.demo{background:#fff8e6;border-radius:14px;padding:12px;margin:10px 0;font-size:15px;color:#8a6a3a}
-.step-label{font-weight:600;color:#5b9ab0;font-size:15px}
-textarea.answer-box{width:100%;min-height:96px;margin-top:10px;padding:12px;border:2px solid #d6e9f0;border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);resize:vertical}
+.demo{background:var(--surface-2);border-radius:14px;padding:12px;margin:10px 0;font-size:15px;color:var(--ink-3)}
+.step-label{font-weight:600;color:var(--brand);font-size:15px}
+textarea.answer-box{width:100%;min-height:96px;margin-top:10px;padding:12px;border:2px solid var(--brand-soft);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);resize:vertical}
 textarea.answer-box:focus{outline:none;border-color:var(--brand)}
 .emotion-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.emotion-chip{min-height:48px;padding:8px 14px;border:2px solid #d6e9f0;border-radius:14px;background:#f6fcff;font-size:15px;font-family:inherit;color:#4a7a8c}
-.emotion-chip.active{background:var(--brand);color:var(--surface);border-color:var(--brand)}
-.mini-btn{min-height:48px;padding:8px 14px;border:2px solid #d6e9f0;border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:#4a7a8c}
-.praise-line{background:#eaf8f1;border-radius:12px;padding:12px;font-size:16px;color:#3f7a5f;font-weight:600}
-.your-line{background:#f5f9fb;border-radius:12px;padding:10px;margin:6px 0;font-size:16px}
-.muted{color:#9aa8ac}
-.center{text-align:center}
-.msg{background:#eaf8f1;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px;color:#3f7a5f}
-.tip-small{font-size:14px;color:#7795a0}
+.emotion-chip{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--brand-tint);font-size:15px;font-family:inherit;color:var(--brand-deep)}
+.emotion-chip.active{background:var(--brand);color:var(--ink-inv);border-color:var(--brand)}
+.mini-btn{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:var(--brand-deep)}
+.praise-line{background:var(--ok-tint);border-radius:12px;padding:12px;font-size:16px;color:var(--ok-deep);font-weight:600}
+.your-line{background:var(--surface-2);border-radius:12px;padding:10px;margin:6px 0;font-size:16px}
+.muted{color:var(--ink-3)}
+
+.msg{background:var(--ok-tint);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px;color:var(--ok-deep)}
+.tip-small{font-size:14px;color:var(--ink-3)}
 </style>
 </head>
 <body data-brand="c">
 <div class="app">
   <div class="topbar">
-    <a class="back-link" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
+    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
     <h1>三只耳朵倾听局</h1>
   </div>
 
@@ -76,7 +71,7 @@ textarea.answer-box:focus{outline:none;border-color:var(--brand)}
       <p>每一步先看示范，再照着说自己的话。复述不必一字不差，大意对就很棒。</p>
       <p class="parent-tip">家长引导语：让孩子先说完，大人少打断，听完再问一句“你听到 TA 说什么了”。</p>
       <div class="level-picker" id="levelPicker"></div>
-      <button class="btn btn-primary" id="startBtn" style="width:100%">开始</button>
+      <button class="btn btn--primary" id="startBtn" style="width:100%">开始</button>
     </div>
   </section>
 
@@ -88,21 +83,21 @@ textarea.answer-box:focus{outline:none;border-color:var(--brand)}
       <p class="tip-small">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</p>
       <div class="passage-list" id="passageList"></div>
     </div>
-    <button class="btn btn-primary" id="finishBtn" style="width:100%">完成今天的练习</button>
+    <button class="btn btn--primary" id="finishBtn" style="width:100%">完成今天的练习</button>
   </section>
 
   <!-- ② 游戏主流程 -->
   <section id="stageGame" class="stage hidden">
     <div class="card" id="passageBox"></div>
     <div class="card" id="stepBox"></div>
-    <button class="btn btn-primary" id="stepSubmitBtn" style="width:100%">送去给 TA</button>
-    <button class="btn btn-primary hidden" id="continueBtn" style="width:100%">我知道了，继续听</button>
+    <button class="btn btn--primary" id="stepSubmitBtn" style="width:100%">送去给 TA</button>
+    <button class="btn btn--primary hidden" id="continueBtn" style="width:100%">我知道了，继续听</button>
   </section>
 
   <!-- 反馈页 -->
   <section id="stageFeedback" class="stage hidden">
     <div id="feedbackContent" aria-live="polite"></div>
-    <button class="btn btn-primary" id="fbNextBtn" style="width:100%">下一步</button>
+    <button class="btn btn--primary" id="fbNextBtn" style="width:100%">下一步</button>
   </section>
 
   <!-- ③ 鼓励性结算页 -->
@@ -114,8 +109,8 @@ textarea.answer-box:focus{outline:none;border-color:var(--brand)}
       <div id="familyTaskBox"></div>
       <p class="parent-tip">不用逐字对照，只要你接住了 TA，倾听就已经发生了。</p>
       <div class="btn-row">
-        <button class="btn btn-primary" id="againBtn">再玩一次</button>
-        <a class="btn btn-ghost" href="../index.html">返回大厅</a>
+        <button class="btn btn--primary" id="againBtn">再玩一次</button>
+        <a class="btn btn--ghost" href="../index.html">返回大厅</a>
       </div>
     </div>
   </section>

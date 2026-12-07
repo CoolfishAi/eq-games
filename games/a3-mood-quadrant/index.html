@@ -9,30 +9,30 @@
 body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
 .wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:#5A6A88;text-decoration:none;background:#DFEAFB;padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:#4A6FA5}
+.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+h1{font-size:21px;margin:0;color:var(--brand-deep)}
 .card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(90,120,170,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--surface);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:#DFEAFB;color:#4A6FA5;text-decoration:none;display:block;text-align:center}
-.sel{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid #B8D0F5;padding:0 10px;background:var(--surface);color:var(--ink)}
+.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);text-decoration:none;display:block;text-align:center;border:2px solid var(--brand-soft)}
+.sel{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--brand-soft);padding:0 10px;background:var(--surface);color:var(--ink)}
 label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
-.hint{font-size:15px;color:#6B7A96}
-.parent{background:#E8F1FF;border-left:5px solid #9DBEF0;padding:12px 14px;border-radius:12px;font-size:15px;color:#4A5D80}
+.hint{font-size:15px;color:var(--ink-2)}
+.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
 canvas{width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:10px auto;border-radius:16px;cursor:crosshair;touch-action:manipulation}
-.accept{text-align:center;font-size:16px;color:#4A6FA5;font-weight:700;min-height:30px}
+.accept{text-align:center;font-size:16px;color:var(--brand-deep);font-weight:700;min-height:30px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.chip{min-height:48px;padding:0 16px;border-radius:999px;border:2px solid #C9D9F2;background:var(--surface);font-size:16px;cursor:pointer;touch-action:manipulation}
-.chip.sel{background:var(--brand);color:var(--surface);border-color:var(--brand)}
+.chip{min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);font-size:16px;cursor:pointer;touch-action:manipulation}
+.chip.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand)}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.day{aspect-ratio:1/1;min-height:40px;border-radius:10px;background:#EEF2F8;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8A97AD}
-.day.rec{color:var(--surface);font-weight:700}
-.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:13px;color:#8A97AD;margin-top:6px}
+.day{aspect-ratio:1/1;min-height:40px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink-3)}
+.day.rec{color:var(--ink-inv);font-weight:700}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:14px;color:var(--ink-3);margin-top:6px}
 .compare{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
 .cbox{text-align:center;min-width:110px}
-.dot{width:44px;height:44px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:var(--surface);font-weight:700}
-.review{font-size:15px;color:#5A6A88}
+.dot{width:44px;height:44px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:var(--ink-inv);font-weight:700}
+.review{font-size:15px;color:var(--ink-2)}
 .bar{height:14px;border-radius:999px;margin:4px 0 10px}
 </style>
 <style id="eq-tokens">
@@ -64,6 +64,10 @@ canvas{width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:10px aut
   --warm:#E2A93B;
   --warn:#C8703F;
   --miss:#8E86A8;
+  --ok:#3E9C8C;
+  --ok-deep:#256F62;
+  --ok-tint:#E9F6F3;
+  --warm-tint:#FDF6E4;
   /* —— 圆角（含手绘不匀感）—— */
   --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --r-pill:999px;
   --r-hand:22px 18px 22px 18px;
@@ -77,6 +81,8 @@ canvas{width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:10px aut
   --fs-display:24px; --fs-h1:21px; --fs-h2:19px; --fs-body:17px;
   --fs-sm:15px; --fs-xs:14px; --fs-micro:12px;
   --lh-tight:1.35; --lh-body:1.68; --lh-loose:1.8;
+  /* 装饰性大数字（计时/温度计/灯）例外使用，正文不得低于 --fs-xs */
+  --fs-num-lg:32px; --fs-num-xl:44px;
   /* —— 间距 / 触区 —— */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --sp-8:32px; --sp-10:40px; --sp-12:48px;
@@ -91,12 +97,18 @@ canvas{width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:10px aut
 }
 
 /* —— 分组品牌色映射 —— */
-body[data-brand="a"]{--brand:#E4736F;--brand-deep:#C8504C;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
-body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#B87E15;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
+body[data-brand="a"]{--brand:#E4736F;--brand-deep:#A6433F;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
+body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#8A5F10;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
 body[data-brand="c"]{--brand:#3E9C8C;--brand-deep:#256F62;--brand-soft:#A8DCD2;--brand-tint:#E9F6F3}
 body[data-brand="d"]{--brand:#6E8CD6;--brand-deep:#4A63A8;--brand-soft:#B9C7EF;--brand-tint:#EEF2FC}
 body[data-brand="e"]{--brand:#C77B9C;--brand-deep:#9C5476;--brand-soft:#E9BED0;--brand-tint:#FBEDF2}
 body[data-brand="f"]{--brand:#9C5476;--brand-deep:#7A3D5A;--brand-soft:#DCB3C6;--brand-tint:#F8EBF1}
+
+/* 大厅六组色点/卡片强调色（与分组品牌色同源） */
+:root{
+  --group-a:#E4736F; --group-b:#E2A93B; --group-c:#3E9C8C;
+  --group-d:#6E8CD6; --group-e:#C77B9C; --group-f:#9C5476;
+}
 
 /* —— reset —— */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -175,6 +187,9 @@ header h1,.topbar h1,.top h1{
   border:2px solid var(--paper-edge);box-shadow:none;
 }
 .btn--plain:active{transform:translateY(2px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-row{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
+.btn-row .btn{flex:1;min-width:140px}
 
 /* —— chip / 选项 —— */
 .chip{
@@ -195,6 +210,9 @@ header h1,.topbar h1,.top h1{
 }
 .opt:hover{border-color:var(--brand-soft)}
 
+/* —— 标题文字：统一走品牌深色（避免页面自定义标题色） —— */
+h1,.topbar h1,.top h1{color:var(--brand-deep)}
+
 /* —— 输入 —— */
 .inp,.sel,input[type=text],input[type=number],textarea{
   width:100%;min-height:var(--tap-min);font-size:var(--fs-body);font-family:inherit;
@@ -214,6 +232,14 @@ header h1,.topbar h1,.top h1{
 /* —— 提示文本 —— */
 .hint{font-size:var(--fs-sm);color:var(--ink-2)}
 .muted{color:var(--ink-3);font-size:var(--fs-xs)}
+
+/* —— 反馈条 / 顶部行 / 选项组（跨页复用） —— */
+.fb{border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:var(--lh-body);margin-top:var(--sp-3);background:var(--brand-tint);color:var(--ink-2);border-left:4px solid var(--brand)}
+.fb b{color:var(--brand-deep)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2);margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:var(--sp-3)}
+.big-count{font-size:var(--fs-num-lg);font-weight:800;color:var(--brand-deep);text-align:center}
+.center{text-align:center}
 
 /* —— 进度指示 3 形态 —— */
 .steps{display:flex;gap:8px;justify-content:center;margin:var(--sp-3) 0}
@@ -277,6 +303,34 @@ header h1,.topbar h1,.top h1{
   outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ============================================================
+   统一组件母版增量（基础按钮/chip/opt/输入/卡片见上）
+   ============================================================ */
+
+/* —— 顶部条：返回 · 标题 · 静音槽 —— */
+.topbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4);flex-wrap:wrap}
+.topbar h1{flex:1;min-width:0}
+.topbar .sound-slot{margin-left:auto;display:flex;align-items:center}
+
+/* 选项选中态补齐 */
+.opt.on,.opt.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand-deep)}
+
+/* —— 卡片变体 —— */
+.card--tap{cursor:pointer}
+.card--art{display:flex;flex-direction:row;align-items:flex-start;gap:var(--sp-3)}
+
+/* —— 标签 / 角标 —— */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 10px;
+  border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);
+}
+.tag--brand{background:var(--brand-tint);color:var(--brand-deep)}
+
+/* —— 大厅分组导航 —— */
+.group-nav{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-1) 0;scrollbar-width:none}
+.group-nav::-webkit-scrollbar{display:none}
+.group-nav .chip{flex:none}
 
 /* —— 插画 —— */
 .art{display:block;max-width:100%;height:auto}
@@ -1408,7 +1462,7 @@ function calendarHTML(){
 
 function compareHTML(){
   const all=loadRecords(), cur=all[todayKey()], prev=all[shiftKey(-7)];
-  function box(rec,label){ if(!rec) return '<div class="cbox"><div class="dot" style="background:#E5EAF2;color:#8A97AD">?</div><div class="hint">'+label+'：暂无记录</div></div>';
+  function box(rec,label){ if(!rec) return '<div class="cbox"><div class="dot" style="background:var(--surface-2);color:var(--ink-3)">?</div><div class="hint">'+label+'：暂无记录</div></div>';
     return '<div class="cbox"><div class="dot" style="background:'+CONFIG.quadrants[rec.q].color+'">'+rec.word.slice(0,1)+'</div><div class="hint">'+label+'：'+rec.word+'</div></div>'; }
   return '<div class="compare">'+box(prev,'上周同一天')+box(cur,'今天')+'</div>';
 }
@@ -1434,7 +1488,7 @@ function endGame(){
   console.log('[心情象限仪] 埋点汇总',window.__telemetry);
   SFX.play('celebrate');
   app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:#4A6FA5">今天的打卡完成啦</h2>'+
+    '<h2 style="color:var(--brand-deep)">今天的打卡完成啦</h2>'+
     '<p>谢谢你认真感受自己的心情。愿意分享心情，是一种很棒的亲密。</p>'+
     '<p class="hint">'+CONFIG.shareHint+'</p>'+
     '<button class="btn" id="replayBtn">再玩一次</button>'+

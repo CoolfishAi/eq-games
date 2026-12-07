@@ -10,37 +10,37 @@ html,body{margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.55;touch-action:manipulation}
 .app{max-width:640px;margin:0 auto;padding:10px 14px 56px;min-height:100vh}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:#5a6b8c;text-decoration:none;font-weight:700;box-shadow:0 2px 8px #00000012}
-.title{font-size:20px;font-weight:800;color:#4a4a68}
-.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px #0000000d;margin-bottom:14px}
-h2{font-size:19px;margin:0 0 10px;color:#4a4a68}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:var(--ink-2);text-decoration:none;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.title{font-size:20px;font-weight:800;color:var(--brand-deep)}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px;color:var(--brand-deep)}
 p{margin:6px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:none;border-radius:26px;background:linear-gradient(135deg,var(--brand),var(--brand));color:var(--surface);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #ff6f9144;margin:5px 4px 0 0}
-.btn.ghost{background:#f0f3ff;color:#5a6b8c;box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:none;border-radius:26px;background:var(--brand);color:var(--ink-inv);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px var(--brand-tint);margin:5px 4px 0 0}
+.btn.ghost{background:var(--surface-2);color:var(--ink-2);box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:48px;padding:8px 16px;border-radius:24px;background:#f5f6ff;border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:#555}
-.chip.on{border-color:var(--brand);background:#eef1ff;color:#4a48c8;font-weight:800}
-input,textarea{font-size:16px;font-family:inherit;padding:12px;border:2px solid #e3e6f5;border-radius:14px;width:100%;background:#fafbff;min-height:48px}
+.chip{min-height:48px;padding:8px 16px;border-radius:24px;background:var(--surface-2);border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:var(--ink)}
+.chip.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:800}
+input,textarea{font-size:16px;font-family:inherit;padding:12px;border:2px solid var(--paper-edge);border-radius:14px;width:100%;background:var(--surface);min-height:48px}
 textarea{min-height:88px;resize:vertical}
 .hint{font-size:14px;color:var(--ink-2)}
-.center{text-align:center}
+
 .board{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;padding:6px 2px 10px}
 .node{flex:1;text-align:center;position:relative;min-width:0}
-.node .dot{width:42px;height:48px;margin:0 auto;border-radius:50%;background:#eef0f8;color:#a0a6bd;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;border:3px solid var(--surface);box-shadow:0 2px 6px #00000010;transition:.3s}
-.node.done .dot{background:#ffe1c4;color:#e07a3c}
-.node.current .dot{background:linear-gradient(135deg,var(--brand),var(--brand));color:var(--surface);transform:scale(1.16)}
-.node .lab{font-size:12px;color:#888;margin-top:4px;line-height:1.2}
-.node.current .lab{color:#e0603c;font-weight:800}
-.line{position:absolute;top:21px;left:50%;width:100%;height:4px;background:#eef0f8;z-index:-1}
-.node.done .line{background:#ffcf9e}
-.opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;margin:8px 0;border-radius:16px;background:#f7f8ff;border:2px solid #e8ebfa;font-size:16px;color:#444;cursor:pointer;font-family:inherit}
-.opt:active{background:#eef1ff}
-.opt.pick{border-color:var(--brand);background:#eef1ff}
+.node .dot{width:42px;height:48px;margin:0 auto;border-radius:50%;background:var(--surface-2);color:var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;border:3px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.06);transition:.3s}
+.node.done .dot{background:var(--warm-tint);color:var(--warn)}
+.node.current .dot{background:var(--brand);color:var(--ink-inv);transform:scale(1.16)}
+.node .lab{font-size:14px;color:var(--ink-3);margin-top:4px;line-height:1.2}
+.node.current .lab{color:var(--warn);font-weight:800}
+.line{position:absolute;top:21px;left:50%;width:100%;height:4px;background:var(--surface-2);z-index:-1}
+.node.done .line{background:var(--warm)}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;margin:8px 0;border-radius:16px;background:var(--surface-2);border:2px solid var(--paper-edge);font-size:16px;color:var(--ink);cursor:pointer;font-family:inherit}
+.opt:active{background:var(--brand-tint)}
+.opt.pick{border-color:var(--brand);background:var(--brand-tint)}
 .piece{font-size:26px;text-align:center;transition:transform .35s ease;height:34px}
-.treaty{background:linear-gradient(160deg,var(--surface),#fff3e4);border:2px dashed #ffc48c;border-radius:18px;padding:16px;text-align:left}
-.treaty .t{font-size:17px;font-weight:800;color:#e07a3c;margin-bottom:8px}
-.treaty .li{font-size:15px;margin:6px 0;color:#5a5a6a}
-.small{font-size:14px;color:#999}
+.treaty{background:linear-gradient(160deg,var(--surface),var(--warm-tint));border:2px dashed var(--warm);border-radius:18px;padding:16px;text-align:left}
+.treaty .t{font-size:17px;font-weight:800;color:var(--warn);margin-bottom:8px}
+.treaty .li{font-size:15px;margin:6px 0;color:var(--ink-2)}
+.small{font-size:14px;color:var(--ink-3)}
 /* ===== 插画尺寸（母版 .art-* 默认 1em，这里按场景放大） ===== */
 .back-ico{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:5px;vertical-align:-3px}
 .back-ico .art-icon{width:16px;height:16px}
@@ -82,6 +82,10 @@ h2 .art-icon{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
   --warm:#E2A93B;
   --warn:#C8703F;
   --miss:#8E86A8;
+  --ok:#3E9C8C;
+  --ok-deep:#256F62;
+  --ok-tint:#E9F6F3;
+  --warm-tint:#FDF6E4;
   /* —— 圆角（含手绘不匀感）—— */
   --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --r-pill:999px;
   --r-hand:22px 18px 22px 18px;
@@ -95,6 +99,8 @@ h2 .art-icon{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
   --fs-display:24px; --fs-h1:21px; --fs-h2:19px; --fs-body:17px;
   --fs-sm:15px; --fs-xs:14px; --fs-micro:12px;
   --lh-tight:1.35; --lh-body:1.68; --lh-loose:1.8;
+  /* 装饰性大数字（计时/温度计/灯）例外使用，正文不得低于 --fs-xs */
+  --fs-num-lg:32px; --fs-num-xl:44px;
   /* —— 间距 / 触区 —— */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --sp-8:32px; --sp-10:40px; --sp-12:48px;
@@ -109,12 +115,18 @@ h2 .art-icon{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 }
 
 /* —— 分组品牌色映射 —— */
-body[data-brand="a"]{--brand:#E4736F;--brand-deep:#C8504C;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
-body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#B87E15;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
+body[data-brand="a"]{--brand:#E4736F;--brand-deep:#A6433F;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
+body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#8A5F10;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
 body[data-brand="c"]{--brand:#3E9C8C;--brand-deep:#256F62;--brand-soft:#A8DCD2;--brand-tint:#E9F6F3}
 body[data-brand="d"]{--brand:#6E8CD6;--brand-deep:#4A63A8;--brand-soft:#B9C7EF;--brand-tint:#EEF2FC}
 body[data-brand="e"]{--brand:#C77B9C;--brand-deep:#9C5476;--brand-soft:#E9BED0;--brand-tint:#FBEDF2}
 body[data-brand="f"]{--brand:#9C5476;--brand-deep:#7A3D5A;--brand-soft:#DCB3C6;--brand-tint:#F8EBF1}
+
+/* 大厅六组色点/卡片强调色（与分组品牌色同源） */
+:root{
+  --group-a:#E4736F; --group-b:#E2A93B; --group-c:#3E9C8C;
+  --group-d:#6E8CD6; --group-e:#C77B9C; --group-f:#9C5476;
+}
 
 /* —— reset —— */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -193,6 +205,9 @@ header h1,.topbar h1,.top h1{
   border:2px solid var(--paper-edge);box-shadow:none;
 }
 .btn--plain:active{transform:translateY(2px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-row{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
+.btn-row .btn{flex:1;min-width:140px}
 
 /* —— chip / 选项 —— */
 .chip{
@@ -213,6 +228,9 @@ header h1,.topbar h1,.top h1{
 }
 .opt:hover{border-color:var(--brand-soft)}
 
+/* —— 标题文字：统一走品牌深色（避免页面自定义标题色） —— */
+h1,.topbar h1,.top h1{color:var(--brand-deep)}
+
 /* —— 输入 —— */
 .inp,.sel,input[type=text],input[type=number],textarea{
   width:100%;min-height:var(--tap-min);font-size:var(--fs-body);font-family:inherit;
@@ -232,6 +250,14 @@ header h1,.topbar h1,.top h1{
 /* —— 提示文本 —— */
 .hint{font-size:var(--fs-sm);color:var(--ink-2)}
 .muted{color:var(--ink-3);font-size:var(--fs-xs)}
+
+/* —— 反馈条 / 顶部行 / 选项组（跨页复用） —— */
+.fb{border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:var(--lh-body);margin-top:var(--sp-3);background:var(--brand-tint);color:var(--ink-2);border-left:4px solid var(--brand)}
+.fb b{color:var(--brand-deep)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2);margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:var(--sp-3)}
+.big-count{font-size:var(--fs-num-lg);font-weight:800;color:var(--brand-deep);text-align:center}
+.center{text-align:center}
 
 /* —— 进度指示 3 形态 —— */
 .steps{display:flex;gap:8px;justify-content:center;margin:var(--sp-3) 0}
@@ -295,6 +321,34 @@ header h1,.topbar h1,.top h1{
   outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ============================================================
+   统一组件母版增量（基础按钮/chip/opt/输入/卡片见上）
+   ============================================================ */
+
+/* —— 顶部条：返回 · 标题 · 静音槽 —— */
+.topbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4);flex-wrap:wrap}
+.topbar h1{flex:1;min-width:0}
+.topbar .sound-slot{margin-left:auto;display:flex;align-items:center}
+
+/* 选项选中态补齐 */
+.opt.on,.opt.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand-deep)}
+
+/* —— 卡片变体 —— */
+.card--tap{cursor:pointer}
+.card--art{display:flex;flex-direction:row;align-items:flex-start;gap:var(--sp-3)}
+
+/* —— 标签 / 角标 —— */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 10px;
+  border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);
+}
+.tag--brand{background:var(--brand-tint);color:var(--brand-deep)}
+
+/* —— 大厅分组导航 —— */
+.group-nav{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-1) 0;scrollbar-width:none}
+.group-nav::-webkit-scrollbar{display:none}
+.group-nav .chip{flex:none}
 
 /* —— 插画 —— */
 .art{display:block;max-width:100%;height:auto}
@@ -1324,11 +1378,11 @@ const CONFIG = {
     }
   ],
   steps:[
-    {name:'冷静',icon:'🧘',art:'cool_down',desc:'先吸一口气，选一个此刻的情绪词'},
-    {name:'说我的感受',icon:'💬',art:'talk',desc:'选一句把自己的感受说清楚的话'},
-    {name:'听对方',icon:'👂',art:'ear',desc:'猜猜对方可能有什么感受'},
-    {name:'一起想办法',icon:'🤝',art:'think',desc:'写出一个双方都同意的办法'},
-    {name:'和好行动',icon:'💛',art:'heart',desc:'选一个具体的和好动作'}
+    {name:'冷静',art:'cool_down',desc:'先吸一口气，选一个此刻的情绪词'},
+    {name:'说我的感受',art:'talk',desc:'选一句把自己的感受说清楚的话'},
+    {name:'听对方',art:'ear',desc:'猜猜对方可能有什么感受'},
+    {name:'一起想办法',art:'think',desc:'写出一个双方都同意的办法'},
+    {name:'和好行动',art:'heart',desc:'选一个具体的和好动作'}
   ],
   peaceActions:[
     {t:'\uD83E\uDD1D 和对方握握手',art:'handshake',label:'和对方握握手',good:true},
@@ -1517,7 +1571,7 @@ function showResult(){
       '<p>你认真地听见了自己，也听见了对方，这就是很棒的一步。</p>'+
       '<div class="treaty" style="margin-top:12px">'+
         '<div class="t">'+ART.icon('peace_note')+'和平条约（'+sit.title+'）</div>'+items+
-        '<div class="li" style="margin-top:10px;color:#e07a3c">—— 由你亲手拟定，记得好好保存 ——</div>'+
+        '<div class="li" style="margin-top:10px;color:var(--warn)">—— 由你亲手拟定，记得好好保存 ——</div>'+
       '</div>'+
       '<div class="row" style="justify-content:center;margin-top:16px">'+
         '<button class="btn" id="again">'+ART.icon('refresh')+'再玩一次</button>'+

@@ -9,25 +9,25 @@
 body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
 .wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{font-size:15px;color:#5A7188;text-decoration:none;background:#DCEBF7;padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:#4A7FA5}
+.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+h1{font-size:21px;margin:0;color:var(--brand-deep)}
 .card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(90,130,170,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--surface);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:#DCEBF7;color:#3E718F;text-decoration:none;display:block;text-align:center}
-.hint{font-size:15px;color:#6B8296}
-.parent{background:#E6F2FB;border-left:5px solid #9CC9E8;padding:12px 14px;border-radius:12px;font-size:15px;color:#4A6A82}
-.sel,.inp{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid #BBD9EE;padding:8px 10px;background:var(--surface);color:var(--ink)}
+.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);text-decoration:none;display:block;text-align:center;border:2px solid var(--brand-soft)}
+.hint{font-size:15px;color:var(--ink-2)}
+.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
+.sel,.inp{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--brand-soft);padding:8px 10px;background:var(--surface);color:var(--ink)}
 label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
 .symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media(max-width:380px){.symbols{grid-template-columns:repeat(3,1fr)}}
-.sym{min-height:80px;border-radius:16px;border:3px solid #D7E8F4;background:var(--surface);cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:#5A7188;padding:6px}
+.sym{min-height:80px;border-radius:16px;border:3px solid var(--paper-edge);background:var(--surface);cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--ink-2);padding:6px}
 .sym .emo{font-size:30px;line-height:1.2}
-.sym.sel{border-color:var(--brand);background:#EAF6FF;color:#2D6E96;font-weight:700}
-.chosen{min-height:48px;background:#EAF6FF;border-radius:12px;padding:10px 12px;font-size:16px;color:#3E718F;font-weight:700}
+.sym.sel{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
+.chosen{min-height:48px;background:var(--brand-tint);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--brand-deep);font-weight:700}
 canvas{width:100%;max-width:100%;display:block;border-radius:14px;margin-top:10px}
-label.field{display:block;font-size:15px;color:#5A7188;margin-top:10px}
+label.field{display:block;font-size:15px;color:var(--ink-2);margin-top:10px}
 </style>
 <style id="eq-tokens">
 /* ============================================================
@@ -58,6 +58,10 @@ label.field{display:block;font-size:15px;color:#5A7188;margin-top:10px}
   --warm:#E2A93B;
   --warn:#C8703F;
   --miss:#8E86A8;
+  --ok:#3E9C8C;
+  --ok-deep:#256F62;
+  --ok-tint:#E9F6F3;
+  --warm-tint:#FDF6E4;
   /* —— 圆角（含手绘不匀感）—— */
   --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --r-pill:999px;
   --r-hand:22px 18px 22px 18px;
@@ -71,6 +75,8 @@ label.field{display:block;font-size:15px;color:#5A7188;margin-top:10px}
   --fs-display:24px; --fs-h1:21px; --fs-h2:19px; --fs-body:17px;
   --fs-sm:15px; --fs-xs:14px; --fs-micro:12px;
   --lh-tight:1.35; --lh-body:1.68; --lh-loose:1.8;
+  /* 装饰性大数字（计时/温度计/灯）例外使用，正文不得低于 --fs-xs */
+  --fs-num-lg:32px; --fs-num-xl:44px;
   /* —— 间距 / 触区 —— */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --sp-8:32px; --sp-10:40px; --sp-12:48px;
@@ -85,12 +91,18 @@ label.field{display:block;font-size:15px;color:#5A7188;margin-top:10px}
 }
 
 /* —— 分组品牌色映射 —— */
-body[data-brand="a"]{--brand:#E4736F;--brand-deep:#C8504C;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
-body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#B87E15;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
+body[data-brand="a"]{--brand:#E4736F;--brand-deep:#A6433F;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
+body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#8A5F10;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
 body[data-brand="c"]{--brand:#3E9C8C;--brand-deep:#256F62;--brand-soft:#A8DCD2;--brand-tint:#E9F6F3}
 body[data-brand="d"]{--brand:#6E8CD6;--brand-deep:#4A63A8;--brand-soft:#B9C7EF;--brand-tint:#EEF2FC}
 body[data-brand="e"]{--brand:#C77B9C;--brand-deep:#9C5476;--brand-soft:#E9BED0;--brand-tint:#FBEDF2}
 body[data-brand="f"]{--brand:#9C5476;--brand-deep:#7A3D5A;--brand-soft:#DCB3C6;--brand-tint:#F8EBF1}
+
+/* 大厅六组色点/卡片强调色（与分组品牌色同源） */
+:root{
+  --group-a:#E4736F; --group-b:#E2A93B; --group-c:#3E9C8C;
+  --group-d:#6E8CD6; --group-e:#C77B9C; --group-f:#9C5476;
+}
 
 /* —— reset —— */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -169,6 +181,9 @@ header h1,.topbar h1,.top h1{
   border:2px solid var(--paper-edge);box-shadow:none;
 }
 .btn--plain:active{transform:translateY(2px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-row{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
+.btn-row .btn{flex:1;min-width:140px}
 
 /* —— chip / 选项 —— */
 .chip{
@@ -189,6 +204,9 @@ header h1,.topbar h1,.top h1{
 }
 .opt:hover{border-color:var(--brand-soft)}
 
+/* —— 标题文字：统一走品牌深色（避免页面自定义标题色） —— */
+h1,.topbar h1,.top h1{color:var(--brand-deep)}
+
 /* —— 输入 —— */
 .inp,.sel,input[type=text],input[type=number],textarea{
   width:100%;min-height:var(--tap-min);font-size:var(--fs-body);font-family:inherit;
@@ -208,6 +226,14 @@ header h1,.topbar h1,.top h1{
 /* —— 提示文本 —— */
 .hint{font-size:var(--fs-sm);color:var(--ink-2)}
 .muted{color:var(--ink-3);font-size:var(--fs-xs)}
+
+/* —— 反馈条 / 顶部行 / 选项组（跨页复用） —— */
+.fb{border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:var(--lh-body);margin-top:var(--sp-3);background:var(--brand-tint);color:var(--ink-2);border-left:4px solid var(--brand)}
+.fb b{color:var(--brand-deep)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2);margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:var(--sp-3)}
+.big-count{font-size:var(--fs-num-lg);font-weight:800;color:var(--brand-deep);text-align:center}
+.center{text-align:center}
 
 /* —— 进度指示 3 形态 —— */
 .steps{display:flex;gap:8px;justify-content:center;margin:var(--sp-3) 0}
@@ -271,6 +297,34 @@ header h1,.topbar h1,.top h1{
   outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ============================================================
+   统一组件母版增量（基础按钮/chip/opt/输入/卡片见上）
+   ============================================================ */
+
+/* —— 顶部条：返回 · 标题 · 静音槽 —— */
+.topbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4);flex-wrap:wrap}
+.topbar h1{flex:1;min-width:0}
+.topbar .sound-slot{margin-left:auto;display:flex;align-items:center}
+
+/* 选项选中态补齐 */
+.opt.on,.opt.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand-deep)}
+
+/* —— 卡片变体 —— */
+.card--tap{cursor:pointer}
+.card--art{display:flex;flex-direction:row;align-items:flex-start;gap:var(--sp-3)}
+
+/* —— 标签 / 角标 —— */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 10px;
+  border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);
+}
+.tag--brand{background:var(--brand-tint);color:var(--brand-deep)}
+
+/* —— 大厅分组导航 —— */
+.group-nav{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-1) 0;scrollbar-width:none}
+.group-nav::-webkit-scrollbar{display:none}
+.group-nav .chip{flex:none}
 
 /* —— 插画 —— */
 .art{display:block;max-width:100%;height:auto}
@@ -1244,18 +1298,18 @@ const CONFIG = {
   parentHint:'先听完，再问一个开放式问题，不急着纠正。',
   recordKey:'eq_b2_records',
   symbols:[
-    {key:'sun',name:'晴天',emoji:'☀️',color:'#FFD54F',mood:'开心'},
-    {key:'cloud',name:'多云',emoji:'⛅',color:'#BFC9D6',mood:'一般'},
-    {key:'thunder',name:'雷雨',emoji:'⛈️',color:'#8C9BB5',mood:'很生气'},
-    {key:'rainbow',name:'彩虹',emoji:'🌈',color:'#F6A6C2',mood:'有惊喜'},
-    {key:'fog',name:'大雾',emoji:'🌫️',color:'#C9C2D6',mood:'迷糊'},
-    {key:'breeze',name:'微风',emoji:'🍃',color:'#A8E6A1',mood:'放松'},
-    {key:'snow',name:'小雪',emoji:'❄️',color:'#D7ECF7',mood:'安静'},
-    {key:'star',name:'星空',emoji:'🌙',color:'#C4A7E7',mood:'平静'},
-    {key:'drizzle',name:'小雨',emoji:'🌦️',color:'#A9CCE3',mood:'有点闷'},
-    {key:'wind',name:'大风',emoji:'🌬️',color:'#AFC4DE',mood:'烦躁'},
-    {key:'sunnybow',name:'太阳雨',emoji:'🌈',color:'#F7C59F',mood:'又哭又笑'},
-    {key:'glow',name:'暖阳',emoji:'🌤️',color:'#FFE0A3',mood:'温暖'}
+    {key:'sun',name:'晴天',icon:'sun',color:'#FFD54F',mood:'开心'},
+    {key:'cloud',name:'多云',icon:'cloud',color:'#BFC9D6',mood:'一般'},
+    {key:'thunder',name:'雷雨',icon:'storm',color:'#8C9BB5',mood:'很生气'},
+    {key:'rainbow',name:'彩虹',icon:'rainbow',color:'#F6A6C2',mood:'有惊喜'},
+    {key:'fog',name:'大雾',icon:'fog',color:'#C9C2D6',mood:'迷糊'},
+    {key:'breeze',name:'微风',icon:'wind',color:'#A8E6A1',mood:'放松'},
+    {key:'snow',name:'小雪',icon:'snow',color:'#D7ECF7',mood:'安静'},
+    {key:'star',name:'星空',icon:'cloud',color:'#C4A7E7',mood:'平静'},
+    {key:'drizzle',name:'小雨',icon:'rain',color:'#A9CCE3',mood:'有点闷'},
+    {key:'wind',name:'大风',icon:'wind',color:'#AFC4DE',mood:'烦躁'},
+    {key:'sunnybow',name:'太阳雨',icon:'rainbow',color:'#F7C59F',mood:'又哭又笑'},
+    {key:'glow',name:'暖阳',icon:'sun',color:'#FFE0A3',mood:'温暖'}
   ],
   muteDefault:false
 };
@@ -1281,7 +1335,7 @@ function showRule(){
       '<div class="hint">天气符号数量</div><select id="cnt" class="sel">'+CONFIG.symbolOptions.map(function(n){return '<option value="'+n+'"'+(n===state.opts.symbolCount?' selected':'')+'>'+n+' 种符号</option>';}).join('')+'</select>'+
       '<label class="field" for="mode">表达方式</label><select id="mode" class="sel">'+CONFIG.modes.map(function(m){return '<option value="'+m.value+'"'+(m.value===state.opts.mode?' selected':'')+'>'+m.label+'</option>';}).join('')+'</select>'+
       '<label class="chk"><input type="checkbox" id="mixed" '+(state.opts.mixed?'checked':'')+'> 高年级：可以选两种天气（混合心情）</label>'+
-      '<p class="hint">右上角的 🔊 可以随时开关朗读和音效。</p>'+
+      '<p class="hint">右上角的按钮可以随时开关朗读和音效。</p>'+
       '<button class="btn" id="startBtn">开始播报</button>'+
     '</div></div>';
   document.getElementById('startBtn').onclick=function(){
@@ -1308,9 +1362,9 @@ function renderGame(){
     '<div class="hint">今天是 '+todayKey()+'，你的心情天气是？</div>'+
     '<div class="symbols" id="symbols">'+list.map(function(s){
       return '<button class="sym'+(state.symbols.indexOf(s.key)>=0?' sel':'')+'" data-k="'+s.key+'" style="border-color:'+(state.symbols.indexOf(s.key)>=0?'#5FA8D3':'#D7E8F4')+'">'+
-        '<span class="emo">'+s.emoji+'</span><span>'+s.name+'</span></button>';
+        '<span class="emo">'+ART.icon(s.icon)+'</span><span>'+s.name+'</span></button>';
     }).join('')+'</div>'+
-    '<div class="chosen" id="chosen" aria-live="polite">'+(state.symbols.length? state.symbols.map(function(k){return symbolOf(k).emoji+' '+symbolOf(k).name+'（'+symbolOf(k).mood+'）';}).join('、') : '还没有选天气，点一个吧～')+'</div>'+
+    '<div class="chosen" id="chosen" aria-live="polite">'+(state.symbols.length? state.symbols.map(function(k){return symbolOf(k).name+'（'+symbolOf(k).mood+'）';}).join('、') : '还没有选天气，点一个吧～')+'</div>'+
     (state.opts.mixed?'<div class="hint" style="margin-top:6px">可以再选一个不同的符号，表示混合心情。</div>':'');
   if(state.opts.mode==='sentence') html+='<label class="field" for="why">为什么是这个天气？（一句话就好）</label><input id="why" class="inp" maxlength="80" placeholder="比如：因为我今天和朋友一起玩了" value="'+escapeAttr(state.why)+'">';
   if(state.opts.mode==='words') html+='<label class="field">用三个词说说今天</label>'+
@@ -1406,8 +1460,8 @@ function drawReport(){
   keys.forEach(function(k,i){
     const rec=all[k], x=pad+i*cellW, cw=cellW-8, sym=rec?symbolOf(rec.symbols[0]):null;
     ctx.fillStyle=sym?sym.color:'#ECE6E0'; roundRect(ctx,x,100,cw,110,16); ctx.fill();
-    ctx.textAlign='center'; ctx.fillStyle='#3A4A5C'; ctx.font='34px sans-serif';
-    ctx.fillText(sym?sym.emoji:'·',x+cw/2,168);
+    ctx.textAlign='center'; ctx.fillStyle='#3A4A5C'; ctx.font='24px sans-serif';
+    ctx.fillText(sym?sym.name.charAt(0):'·',x+cw/2,166);
     ctx.font='14px sans-serif'; ctx.fillText(k.slice(5),x+cw/2,196);
     ctx.textAlign='left';
   });
@@ -1431,7 +1485,7 @@ function endGame(){
   localStorage.setItem('eq_b2',JSON.stringify(window.__telemetry));
   console.log('[情绪天气预报] 埋点汇总',window.__telemetry);
   app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:#4A7FA5">今天的播报完成啦</h2>'+
+    '<h2 style="color:var(--brand-deep)">今天的播报完成啦</h2>'+
     '<p>你把自己的心情变成了一张天气卡。每一种天气都值得被看见。</p>'+
     '<div class="parent" style="text-align:left">家长引导语：'+CONFIG.parentHint+'</div>'+
     '<button class="btn" id="replayBtn">再玩一次</button>'+

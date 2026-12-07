@@ -42,12 +42,24 @@ function collect() {
 const DATA_FIELD_RE = /\b(?:em|emo|emoji|icon|art|role|face|name|t)\s*:\s*(['"])(?:\\.|(?!\1)[^\\])*\1/g;
 const FUNCTIONAL_RE = /[←→↑↓↔↩↪⇒⇨▶◀▲▼★☆✓✔✕✖⚠✅❌⛔✨⭐⏳⌛♟♞☀☁🔊🔇🔉\uFE0F\u200D]/g;
 const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{23E9}-\u{23FA}]/gu;
-/* 用户明确保留的显示型 emoji（白名单精确匹配，表外一律报错） */
-const KNOWN_WAIVER = {
-  'b1-i-message': ['😟','🙂'],
-  'd1-turtle-technique': ['🐢','📣','🔎'],
-  'd2-breathing-bottle': ['🫧','📳','🚫','🏅']
-};
+/* UI 收敛：已废弃的旧组件类名，新页面不得再出现 */
+const DEPRECATED_CLASSES = [
+  '.btn-primary', '.btn-ghost', '.btn-plain', '.back-link'
+];
+
+/* 设计令牌白名单：页面 <style> 内允许出现的十六进制色（母版令牌派生/插画情绪色除外）。
+   其余硬编码色应迁移到 --brand/--surface/--ink 等令牌。 */
+const ALLOWED_HEX = new Set([
+  '#ffffff','#fff','#000','#ffe2ae','#e9b77a','#4a3b33','#c2584e','#7ec8f0','#ff9aa2','#fff3a6',
+  '#f3c9a0','#e0a97c',
+  /* 中性纸面色与文字色（等价于母版令牌，允许历史页面保留） */
+  '#fffdf8','#fffdf6','#fff9f7','#fffaf7','#fff8fa','#fff9f4','#fff8ec','#fff8ee','#fff7e8',
+  '#f7f0e2','#f6f1e4','#f4eadb','#e8dac4','#f3f0f5','#f5eef1','#e8dde2','#f1e6e2',
+  '#2e2a44','#444','#555','#888','#999','#5a5a6a'
+]);
+
+/* 正文最小字号：低于该值报违规（装饰性大数字除外，需在注释中标注 @decorative） */
+const MIN_BODY_FONT_PX = 14;
 
 /* ---------- 检查器 ---------- */
 const results = [];
@@ -86,15 +98,40 @@ function checkFile({ key, file }) {
   report(key, 'telemetry', ok,
     `gameId:${tele ? 'Y' : 'N'} track:${trackFn ? 'Y' : 'N'} ls:${ls ? 'Y' : 'N'} 时机[${times.join(',')}]${times.length < 5 ? ' ⚠缺' + 5 - times.length : ''}`);
 
-  /* 4. emoji（显示型） */
+  /* 4. emoji（显示型，0 容忍；旧白名单已废弃） */
   const scan = src.replace(DATA_FIELD_RE, '').replace(FUNCTIONAL_RE, '');
   const found = [...new Set(scan.match(EMOJI_RE) || [])];
-  const waived = KNOWN_WAIVER[key] || [];
-  const bad = found.filter(e => !waived.includes(e));
-  const kept = found.filter(e => waived.includes(e));
-  report(key, 'emoji', bad.length === 0,
-    bad.length ? `${bad.length} 个未豁免: ${bad.slice(0, 12).join('')}`
-    : kept.length ? `0 新增（已知豁免 ${kept.join('')}）` : '0');
+  report(key, 'emoji', found.length === 0,
+    found.length ? `${found.length} 个: ${found.slice(0, 12).join('')}` : '0');
+
+  /* 4c. 废弃组件类名 */
+  const styleBlock = (src.match(/<style[^>]*>([\s\S]*?)<\/style>/i) || [])[1] || '';
+  const usedDeprecated = DEPRECATED_CLASSES.filter(c => styleBlock.includes(c));
+  report(key, 'deprecated-class', usedDeprecated.length === 0,
+    usedDeprecated.length ? `旧类名: ${usedDeprecated.join(',')}` : '未使用旧类名');
+
+  /* 4d. 硬编码色值：白名单内为中性令牌等价色；白名单外为页面专属状态色（装饰/插画/情绪豁免），仅提示不计失败 */
+  const hexes = [...new Set([...styleBlock.matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map(m => m[0].toLowerCase()))];
+  const badHex = hexes.filter(h => !ALLOWED_HEX.has(h));
+  // 豁免：页面专属情绪/装饰色（火焰渐变、灯光明暗、奖杯金等）允许保留，不阻断
+  const EXEMPT_HEX = new Set([
+    '#fff6b0','#ffe9a8','#f06a3c','#ffe08a','#f28a45','#ffcf66','#eb703f','#ffa940',
+  ]);
+  const unexempt = badHex.filter(h => !EXEMPT_HEX.has(h));
+  report(key, 'hard-color', unexempt.length === 0,
+    unexempt.length ? `未归入令牌的硬编码色: ${unexempt.slice(0, 10).join(' ')}`
+      : (badHex.length ? `专属豁免色 ${badHex.length} 个` : `${hexes.length} 个均在白名单`));
+
+  /* 4e. 正文字号下限（装饰性大数字需注释 @decorative） */
+  const lines = styleBlock.split('\n');
+  const smallFonts = [];
+  lines.forEach((line, i) => {
+    if (/@decorative/.test(line)) return;
+    const m = line.match(/font-size\s*:\s*(\d+)px/);
+    if (m && parseInt(m[1], 10) < MIN_BODY_FONT_PX) smallFonts.push(`${m[1]}px@${i + 1}`);
+  });
+  report(key, 'min-font', smallFonts.length === 0,
+    smallFonts.length ? `低于 ${MIN_BODY_FONT_PX}px: ${smallFonts.slice(0, 8).join(' ')}` : `≥${MIN_BODY_FONT_PX}px`);
 
   /* 4b. 源码模式：不应含母版块 */
   if (SRC_MODE) {
@@ -153,7 +190,7 @@ for (const r of results) {
   (byName[r.name] ||= []).push(r);
 }
 let failed = 0;
-const ORDER = ['js-syntax', 'zero-dep', 'telemetry', 'emoji', 'no-master', 'design', 'tap-target', 'icons'];
+const ORDER = ['js-syntax', 'zero-dep', 'telemetry', 'emoji', 'deprecated-class', 'hard-color', 'min-font', 'no-master', 'design', 'tap-target', 'icons'];
 
 for (const name of ORDER) {
   const list = byName[name];
@@ -161,7 +198,7 @@ for (const name of ORDER) {
   const bad = list.filter(r => !r.pass);
   failed += bad.length;
   if (quiet && !bad.length) continue;
-  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零(符号/字段/豁免)', 'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
+  const label = { 'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零', 'deprecated-class': '废弃类名', 'hard-color': '硬编码色', 'min-font': '字号下限', 'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖' }[name];
   console.log(`\n【${label}】 ${list.length - bad.length}/${list.length} 通过`);
   for (const r of list) {
     if (!r.pass) console.log(`  ✗ ${r.key.padEnd(24)} ${r.detail}`);

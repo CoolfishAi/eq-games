@@ -5,75 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>心情小乐园 · 儿童情商小游戏</title>
 <style>
-  :root{
-    --bg:#f7f4ff; --ink:#2e2a44; --sub:#6f6a8c; --line:#e8e2f7;
-    --cA:#ff8fa3; --cB:#ffd166; --cC:#7bdff2; --cD:#a0e7a0; --cE:#b39ddb; --cF:#ffab76;
-    --card:var(--surface); --shadow:0 6px 20px rgba(80,60,140,.10);
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:linear-gradient(160deg,#f3f0ff 0%,#fef6f0 100%);
-    color:var(--ink); font-size:15px; line-height:1.6; touch-action:manipulation;
-    min-height:100vh; padding-bottom:40px;
-  }
-  header{padding:28px 18px 14px;text-align:center;position:relative}
-  #soundSlot{position:absolute;right:14px;top:14px;display:block}
-  .hero{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+  /* 大厅只保留布局与页面级样式，色/字/圆角/阴影全部走母版令牌 */
+  .lobby{max-width:1080px;margin:0 auto;padding:0 var(--gutter) 60px}
+  header.lobby-head{padding:var(--sp-6) var(--gutter) var(--sp-4);text-align:center;position:relative}
+  #soundSlot{position:absolute;right:14px;top:14px;display:flex}
+  .hero{display:flex;align-items:center;justify-content:center;gap:var(--sp-4);text-align:left;flex-wrap:wrap}
   .hero-art{display:block;flex:none}
   .hero-art .art-scene{width:132px;max-width:132px;height:auto}
-  .logo{font-size:30px;font-weight:800;letter-spacing:1px;
-    background:linear-gradient(90deg,#ff8fa3,#a78bfa,#7bdff2);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .subtitle{color:var(--sub);font-size:14px;margin-top:6px}
-  .privacy{display:inline-block;margin-top:12px;font-size:12px;color:#8a86a3;
-    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px 14px}
-  .lock-ico{display:inline-flex;align-items:center;vertical-align:-.14em;margin-right:5px}
+  .hero-text{min-width:200px}
+  .logo{font-size:var(--fs-display);font-weight:800;letter-spacing:1px;color:var(--ink)}
+  .subtitle{color:var(--ink-2);font-size:var(--fs-sm);margin-top:6px}
+  .privacy{display:inline-flex;align-items:center;gap:6px;margin-top:var(--sp-3);font-size:var(--fs-xs);
+    color:var(--ink-2);background:var(--surface);border:1px solid var(--paper-edge);
+    border-radius:var(--r-pill);padding:6px 14px}
+  .lock-ico{display:inline-flex;align-items:center;vertical-align:-.14em}
   .lock-ico .art-icon{width:14px;height:14px}
-  main{max-width:1080px;margin:0 auto;padding:8px 16px}
-  .group{margin-top:22px}
-  .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
+
+  .group-nav{margin:var(--sp-4) 0 var(--sp-2)}
+  .group{margin-top:var(--sp-6);scroll-margin-top:var(--sp-4)}
+  .group-head{display:flex;align-items:center;gap:var(--sp-3);margin:0 4px var(--sp-3);flex-wrap:wrap}
   .group-dot{width:14px;height:14px;border-radius:50%;flex:none}
-  .group-title{font-size:17px;font-weight:700}
-  .group-desc{font-size:12px;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
-  .card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);
-    border:1px solid #f0ecfa;display:flex;flex-direction:row;align-items:flex-start;gap:12px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,#ccc)}
-  .card .art-slot{margin:0;background:transparent}
-  .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .group-title{font-size:var(--fs-h2);font-weight:800;color:var(--ink)}
+  .group-desc{font-size:var(--fs-xs);color:var(--ink-3)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:var(--sp-4)}
+
+  .card{position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-4)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand))}
+  .card .art-slot{margin:0;background:var(--brand-tint)}
+  .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2)}
   .card-top{display:flex;align-items:center;gap:8px}
-  .badge{font-size:12px;font-weight:800;color:var(--surface);background:var(--accent,#999);
-    border-radius:8px;padding:2px 8px;flex:none}
-  .name{font-size:16px;font-weight:700}
-  .p0{font-size:10px;color:#e07a3f;background:#fff2e8;border:1px solid #ffd9bd;
-    border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
-  .p1{font-size:10px;color:#3f7d5c;background:#eef8f1;border:1px solid #cfe8d8;
-    border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
-  .p2{font-size:10px;color:#7a5f96;background:#f5effa;border:1px solid #e2d5f0;
-    border-radius:6px;padding:1px 6px;flex:none;margin-left:auto}
-  .desc{font-size:13px;color:var(--sub);min-height:38px}
+  .badge{font-size:var(--fs-xs);font-weight:800;color:var(--ink-inv);background:var(--accent,var(--brand));
+    border-radius:var(--r-xs);padding:2px 8px;flex:none}
+  .name{font-size:var(--fs-body);font-weight:700;color:var(--ink)}
+  .desc{font-size:var(--fs-sm);color:var(--ink-2);min-height:38px}
   .card-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
-  .age{font-size:12px;color:#8a86a3;background:#f6f4fc;border-radius:6px;padding:3px 8px}
-  .play{margin-left:auto;font-size:13px;font-weight:700;color:var(--surface);background:var(--accent,#999);
-    border:none;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;
+  .age{font-size:var(--fs-xs);color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-xs);padding:3px 8px}
+  .play{margin-left:auto;font-size:var(--fs-sm);font-weight:700;color:var(--ink-inv);background:var(--accent,var(--brand));
+    border:none;border-radius:var(--r-md);padding:9px 16px;min-height:var(--tap-min);cursor:pointer;text-decoration:none;
     display:inline-flex;align-items:center;justify-content:center}
   .play:active{transform:scale(.97)}
-  .coming{font-size:12px;color:#aaa;margin-left:auto}
-  footer{text-align:center;color:#a09bb8;font-size:12px;margin-top:34px;padding:0 16px}
+  footer{text-align:center;color:var(--ink-3);font-size:var(--fs-xs);margin-top:var(--sp-8);padding:0 var(--gutter)}
+
   @media(max-width:430px){
     .hero{flex-direction:column;gap:6px;text-align:center}
     .hero-art .art-scene{width:180px;max-width:180px}
     .grid{grid-template-columns:1fr}
-    .group-head{flex-wrap:wrap;row-gap:4px}
-    .group-title{white-space:nowrap}
     .group-desc{flex-basis:100%;margin-left:24px;line-height:1.5}
   }
 </style>
 </head>
 <body>
-<header>
+<header class="lobby-head">
   <span id="soundSlot"></span>
   <div class="hero">
     <span class="hero-art" id="heroArt" aria-hidden="true"></span>
@@ -84,7 +66,10 @@
   </div>
   <div class="privacy"><span class="lock-ico" id="lockIco" aria-hidden="true"></span>所有记录只保存在这台设备上，不上传、不联网</div>
 </header>
-<main id="main"></main>
+<div class="lobby">
+  <nav class="group-nav" id="groupNav" aria-label="游戏分组"></nav>
+  <main id="main"></main>
+</div>
 <footer>陪孩子一起玩，效果更好哦 · 家长引导语藏在每个游戏的开始页</footer>
 
 <script>
@@ -96,71 +81,83 @@ function track(type, data){
 track('start');
 
 const GAMES = [
-  { g:'A', c:'#ff8fa3', title:'情绪识别与命名', desc:'认识各种情绪，学会说出“我现在是什么感觉”', items:[
-    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', pr:'P0', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
-    { id:'a2', no:'A2', name:'情绪星球词汇收集', age:'7-10岁', pr:'P1', desc:'收集情绪词，把说不清的感受说清楚', dir:'a2-emotion-words' },
-    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', pr:'P0', desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', dir:'a3-mood-quadrant' },
-    { id:'a4', no:'A4', name:'身体信号侦探', age:'6-9岁', pr:'P1', desc:'从心跳、拳头、肩膀找到情绪的身体线索', dir:'a4-body-signals' },
-    { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', pr:'P1', desc:'没有表情图，只凭文字情境和证据猜心情', dir:'a5-situation-guess' },
-    { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', pr:'P2', desc:'照着示范做表情，用镜子看见自己的脸', dir:'a6-emotion-mirror' }
+  { g:'A', brand:'a', title:'情绪识别与命名', desc:'认识各种情绪，学会说出“我现在是什么感觉”', items:[
+    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
+    { id:'a2', no:'A2', name:'情绪星球词汇收集', age:'7-10岁', desc:'收集情绪词，把说不清的感受说清楚', dir:'a2-emotion-words' },
+    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', dir:'a3-mood-quadrant' },
+    { id:'a4', no:'A4', name:'身体信号侦探', age:'6-9岁', desc:'从心跳、拳头、肩膀找到情绪的身体线索', dir:'a4-body-signals' },
+    { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', desc:'没有表情图，只凭文字情境和证据猜心情', dir:'a5-situation-guess' },
+    { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', desc:'照着示范做表情，用镜子看见自己的脸', dir:'a6-emotion-mirror' }
   ]},
-  { g:'B', c:'#ffd166', title:'情绪表达与沟通', desc:'把心里的感受说出来、说清楚', items:[
-    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', pr:'P0', desc:'把“你总是…”改写成“我感到…我希望…”', dir:'b1-i-message' },
-    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', pr:'P0', desc:'用天气符号播报心情，攒出一周家庭情绪周报', dir:'b2-emotion-weather' },
-    { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', pr:'P1', desc:'分角色读剧本，再互换角色体会对方', dir:'b3-story-theater' },
-    { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', pr:'P1', desc:'把一件小事画成起因到结果的五格漫画', dir:'b4-five-panel-comic' },
-    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', pr:'P1', desc:'同一句“我回来了”，听出不同的语气', dir:'b5-voice-theater' }
+  { g:'B', brand:'b', title:'情绪表达与沟通', desc:'把心里的感受说出来、说清楚', items:[
+    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', desc:'把“你总是…”改写成“我感到…我希望…”', dir:'b1-i-message' },
+    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', desc:'用天气符号播报心情，攒出一周家庭情绪周报', dir:'b2-emotion-weather' },
+    { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', desc:'分角色读剧本，再互换角色体会对方', dir:'b3-story-theater' },
+    { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', desc:'把一件小事画成起因到结果的五格漫画', dir:'b4-five-panel-comic' },
+    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', desc:'同一句“我回来了”，听出不同的语气', dir:'b5-voice-theater' }
   ]},
-  { g:'C', c:'#7bdff2', title:'同理心与换位思考', desc:'试着站到别人角度，理解不同的感受', items:[
-    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', pr:'P0', desc:'同一个冲突，写出双方的内心独白', dir:'c1-perspective' },
-    { id:'c2', no:'C2', name:'表情竞猜小侦探', age:'6-9岁', pr:'P2', desc:'看手绘表情猜心情，并说出关键线索', dir:'c2-face-detective' },
-    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', pr:'P0', desc:'先复述、再说感受、最后才轮到自己回应', dir:'c3-active-listening' },
-    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', pr:'P0', desc:'每天抽一个善意小任务，点亮你的善意地图', dir:'c4-kindness-box' },
-    { id:'c5', no:'C5', name:'心理理论故事接龙', age:'7-11岁', pr:'P1', desc:'猜故事里的人知道什么、接下来会怎么做', dir:'c5-tom-story' },
-    { id:'c6', no:'C6', name:'安慰话术实验室', age:'6-10岁', pr:'P1', desc:'练习先接住感受，而不是急着给建议', dir:'c6-comfort-lab' }
+  { g:'C', brand:'c', title:'同理心与换位思考', desc:'试着站到别人角度，理解不同的感受', items:[
+    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', desc:'同一个冲突，写出双方的内心独白', dir:'c1-perspective' },
+    { id:'c2', no:'C2', name:'表情竞猜小侦探', age:'6-9岁', desc:'看手绘表情猜心情，并说出关键线索', dir:'c2-face-detective' },
+    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', desc:'先复述、再说感受、最后才轮到自己回应', dir:'c3-active-listening' },
+    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', desc:'每天抽一个善意小任务，点亮你的善意地图', dir:'c4-kindness-box' },
+    { id:'c5', no:'C5', name:'心理理论故事接龙', age:'7-11岁', desc:'猜故事里的人知道什么、接下来会怎么做', dir:'c5-tom-story' },
+    { id:'c6', no:'C6', name:'安慰话术实验室', age:'6-10岁', desc:'练习先接住感受，而不是急着给建议', dir:'c6-comfort-lab' }
   ]},
-  { g:'D', c:'#a0e7a0', title:'情绪调节与冷静', desc:'生气、着急的时候，有办法让自己慢下来', items:[
-    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', pr:'P0', desc:'先停、再缩壳、然后想办法，再做选择', dir:'d1-turtle-technique' },
-    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', pr:'P0', desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', dir:'d2-breathing-bottle' },
-    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', pr:'P0', desc:'给生气情景配上合适的“灭火”办法', dir:'d3-emotion-extinguisher' },
-    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', pr:'P0', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' },
-    { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', pr:'P1', desc:'给情绪标 1-10 级，按温度选降温做法', dir:'d5-emotion-thermometer' }
+  { g:'D', brand:'d', title:'情绪调节与冷静', desc:'生气、着急的时候，有办法让自己慢下来', items:[
+    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', desc:'先停、再缩壳、然后想办法，再做选择', dir:'d1-turtle-technique' },
+    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', dir:'d2-breathing-bottle' },
+    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', desc:'给生气情景配上合适的“灭火”办法', dir:'d3-emotion-extinguisher' },
+    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' },
+    { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', desc:'给情绪标 1-10 级，按温度选降温做法', dir:'d5-emotion-thermometer' }
   ]},
-  { g:'E', c:'#b39ddb', title:'冲突解决与合作', desc:'吵架之后怎么办，一步步找到和好的路', items:[
-    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', pr:'P0', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' },
-    { id:'e2', no:'E2', name:'双赢实验室', age:'8-12岁', pr:'P1', desc:'找到双方真正需要，想出第三种办法', dir:'e2-win-win-lab' },
-    { id:'e3', no:'E3', name:'道歉四步闯关', age:'7-12岁', pr:'P1', desc:'事实·感受·责任·弥补，拼出一张道歉卡', dir:'e3-apology-steps' },
-    { id:'e4', no:'E4', name:'合作搭塔挑战', age:'6-12岁', pr:'P2', desc:'轮流放积木，把重心一直留在中间', dir:'e4-tower-challenge' }
+  { g:'E', brand:'e', title:'冲突解决与合作', desc:'吵架之后怎么办，一步步找到和好的路', items:[
+    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' },
+    { id:'e2', no:'E2', name:'双赢实验室', age:'8-12岁', desc:'找到双方真正需要，想出第三种办法', dir:'e2-win-win-lab' },
+    { id:'e3', no:'E3', name:'道歉四步闯关', age:'7-12岁', desc:'事实·感受·责任·弥补，拼出一张道歉卡', dir:'e3-apology-steps' },
+    { id:'e4', no:'E4', name:'合作搭塔挑战', age:'6-12岁', desc:'轮流放积木，把重心一直留在中间', dir:'e4-tower-challenge' }
   ]},
-  { g:'F', c:'#ffab76', title:'家庭应用与综合场景', desc:'把好的表达带回家，和家人一起练习', items:[
-    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', pr:'P0', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
-    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', pr:'P0', desc:'当一次主持人，带全家开15分钟家庭会议', dir:'f2-family-meeting' },
-    { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', pr:'P1', desc:'九张访谈卡，收藏长辈的童年与现在', dir:'f3-grandparent-memory' },
-    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', pr:'P0', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
+  { g:'F', brand:'f', title:'家庭应用与综合场景', desc:'把好的表达带回家，和家人一起练习', items:[
+    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
+    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', desc:'当一次主持人，带全家开15分钟家庭会议', dir:'f2-family-meeting' },
+    { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', desc:'九张访谈卡，收藏长辈的童年与现在', dir:'f3-grandparent-memory' },
+    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
   ]}
 ];
 
 const main = document.getElementById('main');
+const nav = document.getElementById('groupNav');
+
 GAMES.forEach(grp=>{
+  /* 分组导航 chip */
+  const chip = document.createElement('a');
+  chip.className = 'chip';
+  chip.href = '#group-' + grp.g;
+  chip.dataset.target = 'group-' + grp.g;
+  chip.textContent = grp.g + ' · ' + grp.title;
+  nav.appendChild(chip);
+
   const sec = document.createElement('section');
   sec.className = 'group';
+  sec.id = 'group-' + grp.g;
   const head = document.createElement('div');
   head.className = 'group-head';
-  head.innerHTML = '<span class="group-dot" style="background:'+grp.c+'"></span>'+
+  head.innerHTML = '<span class="group-dot" style="background:var(--group-' + grp.brand + ')"></span>'+
     '<span class="group-title">'+grp.title+'</span>'+
-    '<span class="group-desc">· '+grp.desc+'</span>';
+    '<span class="group-desc">'+grp.desc+'</span>';
   sec.appendChild(head);
   const grid = document.createElement('div');
   grid.className = 'grid';
   grp.items.forEach(it=>{
     const card = document.createElement('div');
     card.className = 'card';
-    card.style.setProperty('--accent', grp.c);
+    card.dataset.brand = grp.brand;
+    card.style.setProperty('--accent', 'var(--group-' + grp.brand + ')');
     card.innerHTML =
       '<div class="art-slot card-slot">'+ART.thumb(it.id, {label: it.name})+'</div>'+
       '<div class="card-body">'+
       '<div class="card-top"><span class="badge">'+it.no+'</span>'+
-      '<span class="name">'+it.name+'</span><span class="'+(it.pr==='P1'?'p1':it.pr==='P2'?'p2':'p0')+'">'+it.pr+'</span></div>'+
+      '<span class="name">'+it.name+'</span></div>'+
       '<div class="desc">'+it.desc+'</div>'+
       '<div class="card-foot"><span class="age">'+it.age+'</span>'+
       '<a class="play" href="./'+it.dir+'/index.html" data-id="'+it.id+'">开始玩</a></div>'+
@@ -170,6 +167,19 @@ GAMES.forEach(grp=>{
   sec.appendChild(grid);
   main.appendChild(sec);
 });
+
+/* 导航高亮：滚动到对应分组时激活 chip */
+const chips = [...nav.querySelectorAll('.chip')];
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if (en.isIntersecting) {
+        chips.forEach(c=>c.classList.toggle('on', c.dataset.target === en.target.id));
+      }
+    });
+  }, { rootMargin:'-30% 0px -60% 0px' });
+  document.querySelectorAll('.group').forEach(s=>io.observe(s));
+}
 
 document.querySelectorAll('.play').forEach(a=>{
   a.addEventListener('click',()=>track('open_game',{ gameId:a.dataset.id }));

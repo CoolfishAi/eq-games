@@ -9,35 +9,35 @@
 body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
 .wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back{font-size:15px;color:#8A6F6F;text-decoration:none;background:#FFE0D8;padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:#D96A5A}
+.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+h1{font-size:21px;margin:0;color:var(--brand-deep)}
 .card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(190,120,100,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--surface);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
+.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:#FFE0D8;color:#A85448;text-decoration:none;display:block;text-align:center}
-.hint{font-size:15px;color:#8A6F6F}
-.parent{background:var(--surface-2);border-left:5px solid #FFAE9E;padding:12px 14px;border-radius:12px;font-size:15px;color:#8A5A4A}
-.original{background:#FFE9E4;border-radius:14px;padding:12px 14px;font-size:18px;font-weight:700;color:#B9523F}
+.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);text-decoration:none;display:block;text-align:center;border:2px solid var(--brand-soft)}
+.hint{font-size:15px;color:var(--ink-2)}
+.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
+.original{background:var(--brand-tint);border-radius:14px;padding:12px 14px;font-size:18px;font-weight:700;color:var(--brand-deep)}
 .slots{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.slot{min-height:66px;border:2px dashed #F0B8AC;border-radius:14px;padding:8px 12px;background:#FFF9F7;cursor:pointer;touch-action:manipulation}
+.slot{min-height:66px;border:2px dashed var(--brand-soft);border-radius:14px;padding:8px 12px;background:var(--surface);cursor:pointer;touch-action:manipulation}
 .slot.filled{border-style:solid;border-color:var(--brand);background:var(--surface)}
-.slot-label{font-size:13px;color:#C07A6A}
-.slot-val{font-size:16px;font-weight:700;color:#7A4A42;min-height:26px;display:flex;align-items:center}
+.slot-label{font-size:14px;color:var(--ink-2)}
+.slot-val{font-size:16px;font-weight:700;color:var(--ink-2);min-height:26px;display:flex;align-items:center}
 .pool{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.block{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid #F0B8AC;background:var(--surface);color:#7A4A42;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
-.block.sel{background:var(--brand);color:var(--surface);border-color:var(--brand)}
-.stars{font-size:30px;color:#FFB020;text-align:center;letter-spacing:4px}
+.block{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--brand-soft);background:var(--surface);color:var(--ink-2);font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.block.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand)}
+.stars{font-size:30px;color:var(--warm);text-align:center;letter-spacing:4px}
 .cmp-row{display:flex;gap:10px;align-items:center;margin:10px 0}
 .cmp-face{font-size:32px;width:44px;text-align:center}
 .cmp-body{flex:1}
-.cmp-name{font-size:14px;color:#8A6F6F}
-.cmp-bar{height:14px;background:#F1E6E2;border-radius:999px;overflow:hidden;margin:4px 0}
+.cmp-name{font-size:14px;color:var(--ink-2)}
+.cmp-bar{height:14px;background:var(--paper-edge);border-radius:999px;overflow:hidden;margin:4px 0}
 .cmp-bar>div{height:100%;border-radius:999px}
-.cmp-note{font-size:14px;color:#7A5A52}
+.cmp-note{font-size:14px;color:var(--ink-2)}
 label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
-.scene{font-size:14px;color:#C07A6A;font-weight:700}
-.said{background:#FFF6F2;border-radius:14px;padding:10px 12px;font-size:17px;color:#8A4A3E;font-weight:700;margin-top:8px}
+.scene{font-size:14px;color:var(--ink-2);font-weight:700}
+.said{background:var(--surface-2);border-radius:14px;padding:10px 12px;font-size:17px;color:var(--ink-2);font-weight:700;margin-top:8px}
 </style>
 
 </head>
@@ -118,7 +118,7 @@ function showRule(){
     '<p class="hint">改写没有唯一正确答案，说清楚几个部分，就得几颗星。</p>'+
     '<div class="parent">家长引导语：'+CONFIG.levels[0].parent+'</div>'+
     '</div>'+
-    '<div class="card"><p class="hint">右上角的 🔊 可以随时开关朗读和音效。</p>'+
+    '<div class="card"><p class="hint">右上角的按钮可以随时开关朗读和音效。</p>'+
     '<button class="btn" id="startBtn">开始广播</button></div></div>';
   document.getElementById('startBtn').onclick=function(){ SFX.play('click'); state.levelIndex=0; startGame(); };
 }
@@ -234,10 +234,10 @@ function broadcast(){
 
 function listenerChart(stars,max){
   const good=Math.round(stars/max*100), pct=20+Math.round(good*0.8);
-  return '<div class="cmp-row"><div class="cmp-face">😟</div><div class="cmp-body">'+
+  return '<div class="cmp-row"><div class="cmp-face">'+ART.icon('question')+'</div><div class="cmp-body">'+
       '<div class="cmp-name">原来的说法</div><div class="cmp-bar"><div style="width:82%;background:#FFB3A7"></div></div>'+
       '<div class="cmp-note">听的人可能觉得：被指责、有点想躲开</div></div></div>'+
-    '<div class="cmp-row"><div class="cmp-face">🙂</div><div class="cmp-body">'+
+    '<div class="cmp-row"><div class="cmp-face">'+ART.icon('heart')+'</div><div class="cmp-body">'+
       '<div class="cmp-name">你的新说法</div><div class="cmp-bar"><div style="width:'+pct+'%;background:#A8E6A1"></div></div>'+
       '<div class="cmp-note">听的人可能觉得：被听见、愿意一起想办法</div></div></div>'+
     '<div class="hint">两句话会带来不一样的感觉。原来的说法只是还没说清楚，不是你不好。</div>';
@@ -250,7 +250,7 @@ function endGame(){
   console.log('[我信息广播站] 埋点汇总',window.__telemetry);
   SFX.play('celebrate');
   app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:#D96A5A">广播完成！</h2>'+
+    '<h2 style="color:var(--brand-deep)">广播完成！</h2>'+
     '<p>你练习了把心里的感受、事实和请求说清楚。每一种认真表达都值得被听见。</p>'+
     '<div class="parent" style="text-align:left">'+CONFIG.levels[CONFIG.levels.length-1].parent+'</div>'+
     '<button class="btn" id="replayBtn">再玩一次</button>'+

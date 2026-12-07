@@ -10,10 +10,9 @@ html,body{margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface-2);min-height:100vh;touch-action:manipulation}
 .app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:14px;background:var(--surface);color:#8a6a7a;text-decoration:none;font-size:15px;box-shadow:0 2px 8px rgba(120,80,90,.08)}
 .back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
 .back-ico .art-icon{width:18px;height:18px}
-h1{font-size:21px;margin:0;flex:1;color:#7a5064}
+h1{font-size:21px;margin:0;flex:1;color:var(--brand-deep)}
 .sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(120,80,90,.08)}
 .card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(120,80,90,.08)}
 /* 舞台切换：改用 opacity/visibility 过渡，display:none 只留给非舞台元素 */
@@ -25,17 +24,13 @@ h1{font-size:21px;margin:0;flex:1;color:#7a5064}
 .big-art{display:flex;justify-content:center;margin:2px 0 8px}
 .big-art .art-scene{width:100%;max-width:230px;height:auto}
 .big-art .art-icon{width:64px;height:64px}
-h2{font-size:20px;margin:8px 0;color:#7a5064}
+h2{font-size:20px;margin:8px 0;color:var(--brand-deep)}
 p{margin:8px 0}
-.parent-tip{background:#fff8e6;border-left:4px solid #ffc86b;border-radius:10px;padding:10px 12px;font-size:15px;color:#8a6a3a}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:none;border-radius:16px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
-.btn-primary{background:var(--brand);color:var(--surface);box-shadow:0 4px 0 #d46684}
-.btn-ghost{background:#f7eaf0;color:#8a6074}
-.btn:active{transform:translateY(2px);box-shadow:none}
+.parent-tip{background:var(--surface-2);border-left:4px solid var(--warm);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .btn-row .btn{flex:1;min-width:140px}
-.hint{background:#fff4e2;border-radius:12px;padding:10px 12px;font-size:15px;color:#a06a3a}
-.msg{background:#f3f0f5;border-radius:12px;padding:10px 12px;font-size:15px;color:#7a6a8a;margin-bottom:12px}
+.hint{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
+.msg{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink-2);margin-bottom:12px}
 .box-art{font-size:64px;text-align:center;line-height:1.2}
 .box-art .art-scene{width:100%;max-width:200px;margin:0 auto}
 .box-art .art-icon{display:block;width:56px;height:56px;margin:0 auto}
@@ -43,24 +38,24 @@ p{margin:8px 0}
 .title-ico .art-icon{width:22px;height:22px}
 .ico-inline{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;vertical-align:-.24em;margin-right:5px}
 .ico-inline .art-icon{width:19px;height:19px}
-.task-card{border-radius:20px;padding:20px;background:linear-gradient(160deg,#fff0f4,#fff8ea);border:2px solid #ffd9e2;text-align:center}
-.cat-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--brand);color:var(--surface);font-size:14px;margin-bottom:8px}
-.task-text{font-size:21px;font-weight:700;line-height:1.5;color:#7a5064;margin:12px 0}
-.elder-badge{font-size:14px;color:#b07a4a}
+.task-card{border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--brand-tint),var(--brand-tint));border:2px solid var(--brand-soft);text-align:center}
+.cat-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--brand);color:var(--ink-inv);font-size:14px;margin-bottom:8px}
+.task-text{font-size:21px;font-weight:700;line-height:1.5;color:var(--brand-deep);margin:12px 0}
+.elder-badge{font-size:14px;color:var(--ink-3)}
 .reaction-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.reaction{min-height:56px;min-width:100px;padding:8px 12px;border:2px solid #f3d3dd;border-radius:16px;background:#fff8fa;font-size:15px;font-family:inherit;color:#8a6074;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.reaction.active{border-color:var(--brand);background:#ffe6ee}
+.reaction{min-height:56px;min-width:100px;padding:8px 12px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);font-size:15px;font-family:inherit;color:var(--brand-deep);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reaction.active{border-color:var(--brand);background:var(--brand-soft)}
 .reaction .emo{font-size:26px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px}
 .reaction .emo .art-face{width:38px;height:38px}
 .map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.day{text-align:center;padding:8px 2px;border-radius:12px;background:#f5eef1;font-size:13px;color:#aa95a0}
-.day .dot{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 4px;border-radius:50%;background:#e8dde2;color:#b5a3ad;font-weight:700}
-.day.lit{background:#ffe7ee;color:#b05676}
-.day.lit .dot{background:var(--brand);color:var(--surface)}
-.report-line{background:#fff4e2;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
-.center{text-align:center}
-.tip-small{font-size:14px;color:#a08a95}
-.mini-btn{min-height:48px;padding:8px 14px;border:2px solid #f3d3dd;border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:#8a6074}
+.day{text-align:center;padding:8px 2px;border-radius:12px;background:var(--surface-2);font-size:14px;color:var(--ink-3)}
+.day .dot{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 4px;border-radius:50%;background:var(--paper-edge);color:var(--ink-3);font-weight:700}
+.day.lit{background:var(--brand-tint);color:var(--brand-deep)}
+.day.lit .dot{background:var(--brand);color:var(--ink-inv)}
+.report-line{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+
+.tip-small{font-size:14px;color:var(--ink-3)}
+.mini-btn{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:var(--brand-deep)}
 </style>
 <style id="eq-tokens">
 /* ============================================================
@@ -91,6 +86,10 @@ p{margin:8px 0}
   --warm:#E2A93B;
   --warn:#C8703F;
   --miss:#8E86A8;
+  --ok:#3E9C8C;
+  --ok-deep:#256F62;
+  --ok-tint:#E9F6F3;
+  --warm-tint:#FDF6E4;
   /* —— 圆角（含手绘不匀感）—— */
   --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --r-pill:999px;
   --r-hand:22px 18px 22px 18px;
@@ -104,6 +103,8 @@ p{margin:8px 0}
   --fs-display:24px; --fs-h1:21px; --fs-h2:19px; --fs-body:17px;
   --fs-sm:15px; --fs-xs:14px; --fs-micro:12px;
   --lh-tight:1.35; --lh-body:1.68; --lh-loose:1.8;
+  /* 装饰性大数字（计时/温度计/灯）例外使用，正文不得低于 --fs-xs */
+  --fs-num-lg:32px; --fs-num-xl:44px;
   /* —— 间距 / 触区 —— */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --sp-8:32px; --sp-10:40px; --sp-12:48px;
@@ -118,12 +119,18 @@ p{margin:8px 0}
 }
 
 /* —— 分组品牌色映射 —— */
-body[data-brand="a"]{--brand:#E4736F;--brand-deep:#C8504C;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
-body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#B87E15;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
+body[data-brand="a"]{--brand:#E4736F;--brand-deep:#A6433F;--brand-soft:#F7C9C5;--brand-tint:#FDF0EE}
+body[data-brand="b"]{--brand:#E2A93B;--brand-deep:#8A5F10;--brand-soft:#F7DFA6;--brand-tint:#FDF6E4}
 body[data-brand="c"]{--brand:#3E9C8C;--brand-deep:#256F62;--brand-soft:#A8DCD2;--brand-tint:#E9F6F3}
 body[data-brand="d"]{--brand:#6E8CD6;--brand-deep:#4A63A8;--brand-soft:#B9C7EF;--brand-tint:#EEF2FC}
 body[data-brand="e"]{--brand:#C77B9C;--brand-deep:#9C5476;--brand-soft:#E9BED0;--brand-tint:#FBEDF2}
 body[data-brand="f"]{--brand:#9C5476;--brand-deep:#7A3D5A;--brand-soft:#DCB3C6;--brand-tint:#F8EBF1}
+
+/* 大厅六组色点/卡片强调色（与分组品牌色同源） */
+:root{
+  --group-a:#E4736F; --group-b:#E2A93B; --group-c:#3E9C8C;
+  --group-d:#6E8CD6; --group-e:#C77B9C; --group-f:#9C5476;
+}
 
 /* —— reset —— */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -202,6 +209,9 @@ header h1,.topbar h1,.top h1{
   border:2px solid var(--paper-edge);box-shadow:none;
 }
 .btn--plain:active{transform:translateY(2px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-row{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
+.btn-row .btn{flex:1;min-width:140px}
 
 /* —— chip / 选项 —— */
 .chip{
@@ -222,6 +232,9 @@ header h1,.topbar h1,.top h1{
 }
 .opt:hover{border-color:var(--brand-soft)}
 
+/* —— 标题文字：统一走品牌深色（避免页面自定义标题色） —— */
+h1,.topbar h1,.top h1{color:var(--brand-deep)}
+
 /* —— 输入 —— */
 .inp,.sel,input[type=text],input[type=number],textarea{
   width:100%;min-height:var(--tap-min);font-size:var(--fs-body);font-family:inherit;
@@ -241,6 +254,14 @@ header h1,.topbar h1,.top h1{
 /* —— 提示文本 —— */
 .hint{font-size:var(--fs-sm);color:var(--ink-2)}
 .muted{color:var(--ink-3);font-size:var(--fs-xs)}
+
+/* —— 反馈条 / 顶部行 / 选项组（跨页复用） —— */
+.fb{border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-sm);line-height:var(--lh-body);margin-top:var(--sp-3);background:var(--brand-tint);color:var(--ink-2);border-left:4px solid var(--brand)}
+.fb b{color:var(--brand-deep)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--ink-2);margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:var(--sp-3)}
+.big-count{font-size:var(--fs-num-lg);font-weight:800;color:var(--brand-deep);text-align:center}
+.center{text-align:center}
 
 /* —— 进度指示 3 形态 —— */
 .steps{display:flex;gap:8px;justify-content:center;margin:var(--sp-3) 0}
@@ -305,6 +326,34 @@ header h1,.topbar h1,.top h1{
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
 
+/* ============================================================
+   统一组件母版增量（基础按钮/chip/opt/输入/卡片见上）
+   ============================================================ */
+
+/* —— 顶部条：返回 · 标题 · 静音槽 —— */
+.topbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4);flex-wrap:wrap}
+.topbar h1{flex:1;min-width:0}
+.topbar .sound-slot{margin-left:auto;display:flex;align-items:center}
+
+/* 选项选中态补齐 */
+.opt.on,.opt.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand-deep)}
+
+/* —— 卡片变体 —— */
+.card--tap{cursor:pointer}
+.card--art{display:flex;flex-direction:row;align-items:flex-start;gap:var(--sp-3)}
+
+/* —— 标签 / 角标 —— */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 10px;
+  border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2);
+}
+.tag--brand{background:var(--brand-tint);color:var(--brand-deep)}
+
+/* —— 大厅分组导航 —— */
+.group-nav{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-1) 0;scrollbar-width:none}
+.group-nav::-webkit-scrollbar{display:none}
+.group-nav .chip{flex:none}
+
 /* —— 插画 —— */
 .art{display:block;max-width:100%;height:auto}
 .art-icon{width:1em;height:1em;vertical-align:-.12em}
@@ -339,7 +388,7 @@ header h1,.topbar h1,.top h1{
 <body data-brand="c">
 <div class="app">
   <div class="topbar">
-    <a class="back-link" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
+    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
     <h1>善意任务盲盒</h1>
   </div>
 
@@ -351,7 +400,7 @@ header h1,.topbar h1,.top h1{
       <p>每天抽一次善意盲盒，开出一张小小的任务卡。完成后回来打卡，点亮一周的善意地图。</p>
       <p>任务都很容易，不用花钱、不用为难任何人。中断了也没关系，哪天想做就哪天点亮。</p>
       <p class="parent-tip">家长引导语：重点是孩子愿意做、做了开心，不必追求“做得漂亮”。</p>
-      <button class="btn btn-primary" id="startBtn" style="width:100%">开始</button>
+      <button class="btn btn--primary" id="startBtn" style="width:100%">开始</button>
     </div>
   </section>
 
@@ -362,13 +411,13 @@ header h1,.topbar h1,.top h1{
       <div class="box-art" id="boxArt"></div>
       <h2 class="center">今天的善意盲盒</h2>
       <p class="center tip-small">每天一次，抽到什么就做什么，做不到也没关系。</p>
-      <button class="btn btn-primary" id="drawBtn" style="width:100%">抽一个盲盒</button>
+      <button class="btn btn--primary" id="drawBtn" style="width:100%">抽一个盲盒</button>
     </div>
     <div class="card">
       <h2><span class="title-ico" id="mapIco"></span>本周善意地图</h2>
       <div id="mapGame"></div>
       <div class="btn-row">
-        <button class="btn btn-ghost" id="reportBtn"><span id="reportIco" class="title-ico"></span>本周善意小报</button>
+        <button class="btn btn--ghost" id="reportBtn"><span id="reportIco" class="title-ico"></span>本周善意小报</button>
       </div>
     </div>
   </section>
@@ -388,12 +437,12 @@ header h1,.topbar h1,.top h1{
       <h2>对方的反应（可选）</h2>
       <p class="tip-small">回想一下，对方当时是什么样子？选一个就好。</p>
       <div class="reaction-list" id="reactionList"></div>
-      <button class="btn btn-primary" id="confirmBtn" style="width:100%">收下这份善意</button>
+      <button class="btn btn--primary" id="confirmBtn" style="width:100%">收下这份善意</button>
       <p class="center"><button class="mini-btn" id="skipReactionBtn" style="margin-top:10px">不选了，直接收下</button></p>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary" id="checkinBtn">完成打卡</button>
-      <button class="btn btn-ghost" id="putBackBtn">先放一放</button>
+      <button class="btn btn--primary" id="checkinBtn">完成打卡</button>
+      <button class="btn btn--ghost" id="putBackBtn">先放一放</button>
     </div>
   </section>
 
@@ -404,7 +453,7 @@ header h1,.topbar h1,.top h1{
       <h2 class="center">本周善意小报</h2>
       <div id="reportContent" aria-live="polite"></div>
       <p class="parent-tip">不排名、不比较，每一份小小的善意都值得被看见。</p>
-      <button class="btn btn-primary" id="closeReportBtn" style="width:100%">收好小报</button>
+      <button class="btn btn--primary" id="closeReportBtn" style="width:100%">收好小报</button>
     </div>
   </section>
 
@@ -417,8 +466,8 @@ header h1,.topbar h1,.top h1{
       <div id="mapEnd"></div>
       <p class="parent-tip">没有物质奖励，因为善意本身就是值得庆祝的事。明天想做，再来抽一次。</p>
       <div class="btn-row">
-        <button class="btn btn-primary" id="againBtn">再玩一次</button>
-        <a class="btn btn-ghost" href="../index.html">返回大厅</a>
+        <button class="btn btn--primary" id="againBtn">再玩一次</button>
+        <a class="btn btn--ghost" href="../index.html">返回大厅</a>
       </div>
     </div>
   </section>
