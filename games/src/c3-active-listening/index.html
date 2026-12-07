@@ -250,11 +250,12 @@ function showPick(msg){
   screenEl.innerHTML =
     '<div class="midwrap" style="justify-content:flex-start">' +
       (state.msg ? '<div class="task" style="margin:0 0 10px">' + esc(state.msg) + '</div>' : '') +
-      '<div class="qsub">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</div>' +
+      '<div class="qsub" style="margin-top:2px;text-align:left">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</div>' +
       '<div class="plist">' + CONFIG.passages.map(function(p, i){
         return '<button class="psg" data-i="' + i + '"><span class="pn">' + (i + 1) + '</span>' +
           '<span class="pt">' + esc(p.title) + '</span><span class="pgo">选这段</span></button>';
       }).join('') + '</div>' +
+      '<div class="pn2">八段都可以练。练完一段，回来还能换一段继续。</div>' +
     '</div>' +
     '<div class="bottomact"><button class="btn btn--ghost main" id="finishBtn">完成今天的练习</button></div>';
 
@@ -320,11 +321,13 @@ function renderStep(){
   }
 
   screenEl.innerHTML =
-    '<div class="midwrap" style="justify-content:flex-start">' +
+    '<div class="midwrap" style="justify-content:flex-start;padding-top:11px">' +
       '<div class="stp3">' + steps + '</div>' +
       '<div class="quote"><span class="ql">TA 刚说的话</span>' +
         '<div class="qt">「' + esc(p.text) + '」</div></div>' +
       body +
+      (state.step > 0
+        ? '<div class="wtip">写不全也没关系。听出大意，就已经很好了。</div>' : '') +
     '</div>' +
     '<div class="bottomact">' +
       (state.step === 0
