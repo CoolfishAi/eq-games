@@ -28,12 +28,12 @@
 
 ## 二、T00 第 0 批：母版与大厅前置（一次性，先于任何游戏）
 
-- [ ] `tools/src/tokens-candy.css`：新增 `--brand-g` 三色阶（`--brand/--brand-deep/--brand-soft/--brand-tint`，深松绿白字 ≥4.5:1）+ `--group-g`
-- [ ] `tools/src/components.css`：新增 `.g-g{background:var(--group-g)}`
-- [ ] `tools/check.mjs`：brand 合法集加 `g`，分组色白名单加 `--group-g`
-- [ ] `tools/src/art-core.js`：`THUMBS` 注册 `g1…g20`（20 枚缩略图，缺省回退 `empty`）
-- [ ] `games/src/index.html`：`GAMES` 数组新增 G 组对象（20 条 `{id,no,name,age,desc,dir}`）+ 分组头像插画
-- [ ] 验证：`node tools/sync.mjs` → `node tools/check.mjs --src` → `node tools/check.mjs` → `node tools/sync.mjs --verify`
+- [x] `tools/src/tokens-candy.css`：新增 `--brand-g` 三色阶（`--brand/--brand-deep/--brand-soft/--brand-tint`，深松绿白字 ≥4.5:1）+ `--group-g`
+- [x] `tools/src/components.css`：新增 `.g-g{background:var(--group-g)}`
+- [x] `tools/check.mjs`：brand 合法集加 `g`，分组色白名单加 `--group-g`
+- [x] `tools/src/art-core.js`：`THUMBS` 注册 `g1…g20`（20 枚缩略图，缺省回退 `empty`）
+- [x] `games/src/index.html`：`GAMES` 数组新增 G 组对象（20 条 `{id,no,name,age,desc,dir}`）+ 分组头像插画
+- [x] 验证：`node tools/sync.mjs` → `node tools/check.mjs --src` → `node tools/check.mjs` → `node tools/sync.mjs --verify`
 
 ---
 
@@ -41,56 +41,56 @@
 
 ### P0：T01–T08（第一批）
 
-- [ ] **T01 · G1 交朋友闯关站** ｜ `games/src/g1-friend-quest/index.html` ｜ 6–9 岁
+- [x] **T01 · G1 交朋友闯关站** ｜ `games/src/g1-friend-quest/index.html` ｜ 6–9 岁
   - 两关：入群四步排序 + 被拒应对（区分"行为拒绝≠我不好"）；排错 `SFX.play('gentle')` 不判错；情绪词不计分；埋点 `eq_g1`
-- [ ] **T02 · G2 失败也没关系** ｜ `games/src/g2-try-again/index.html` ｜ 6–10 岁
+- [x] **T02 · G2 失败也没关系** ｜ `games/src/g2-try-again/index.html` ｜ 6–10 岁
   - 9 情境三档；固定型想法卡不标红；考砸档"跟爸妈开口"三段拼句；埋点 `eq_g2`
-- [ ] **T03 · G3 我只跟自己比** ｜ `games/src/g3-me-yesterday/index.html` ｜ 7–11 岁
+- [x] **T03 · G3 我只跟自己比** ｜ `games/src/g3-me-yesterday/index.html` ｜ 7–11 岁
   - 被比较情境认知重构 + 闪光册 4 问；比较式想法不标红、正确项 `UI.shuffle`；存 `localStorage['eq_g3']`；埋点 `eq_g3`
-- [ ] **T04 · G4 焦虑安抚小站** ｜ `games/src/g4-brave-steps/index.html` ｜ 5–9 岁
+- [x] **T04 · G4 焦虑安抚小站** ｜ `games/src/g4-brave-steps/index.html` ｜ 5–9 岁
   - 怕黑/分离双主题勇气阶梯 + 1–5 焦虑量尺；呼吸圆 4s/6s 与 SFX 严格对齐；量尺不出现"高焦虑=坏"；埋点 `eq_g4`
-- [ ] **T05 · G5 幼小衔接第一课** ｜ `games/src/g5-school-ready/index.html` ｜ 5–7 岁
+- [x] **T05 · G5 幼小衔接第一课** ｜ `games/src/g5-school-ready/index.html` ｜ 5–7 岁
   - 5 关；**无铃声、无倒计时、无失败态**；每关勋章；埋点 `eq_g5`
-- [ ] **T06 · G6 手足嫉妒变形记** ｜ `games/src/g6-sibling-feelings/index.html` ｜ 5–10 岁
+- [x] **T06 · G6 手足嫉妒变形记** ｜ `games/src/g6-sibling-feelings/index.html` ｜ 5–10 岁
   - 手足/好友双模式；嫉妒四步排序；**禁"要让着弟弟妹妹"话术**；埋点 `eq_g6`
-- [ ] **T07 · G17 输得起训练营** ｜ `games/src/g17-good-sport/index.html` ｜ 6–10 岁
+- [x] **T07 · G17 输得起训练营** ｜ `games/src/g17-good-sport/index.html` ｜ 6–10 岁
   - 三关递进（和自己比→运气局→技巧局 ≤60s）；输局三段：停十秒呼吸 → 借句式卡 → 再战/结束等权重；Grit Meter 只升不降；**禁"你输了"字样、无哭泣脸/变灰/红色**；埋点 `eq_g17`
   - 阻塞项：家长视角走查通过（确认无惩罚暗示）
-- [ ] **T08 · G18 承诺小管家** ｜ `games/src/g18-promise-keeper/index.html` ｜ 6–10 岁
+- [x] **T08 · G18 承诺小管家** ｜ `games/src/g18-promise-keeper/index.html` ｜ 6–10 岁
   - 拉钩台（拆 ≤3 小步）→ 提醒站 → 补救三选；"大人也守约"彩蛋；信用存折只存计划不记失败；用"还没做到"替代指责词；埋点 `eq_g18`
 
 ### P1：T10–T17（第二批）
 
-- [ ] **T10 · G7 真朋友探测器** ｜ `games/src/g7-friend-detector/index.html` ｜ 8–12 岁
+- [x] **T10 · G7 真朋友探测器** ｜ `games/src/g7-friend-detector/index.html` ｜ 8–12 岁
   - 10 张行为卡 + 求助三句话；判错不给叉；零"受害者有责"话术；埋点 `eq_g7`
   - 阻塞项：⚠️ 心理专业审校（未过只构建不上架）
-- [ ] **T11 · G8 等待与自控大师** ｜ `games/src/g8-wait-master/index.html` ｜ 5–9 岁
+- [x] **T11 · G8 等待与自控大师** ｜ `games/src/g8-wait-master/index.html` ｜ 5–9 岁
   - 8 情境策略卡 + 屏幕停机三步 + 30 秒真实等待；低效策略不标红；埋点 `eq_g8`
-- [ ] **T12 · G9 后果预演机** ｜ `games/src/g9-choice-forecast/index.html` ｜ 8–12 岁
+- [x] **T12 · G9 后果预演机** ｜ `games/src/g9-choice-forecast/index.html` ｜ 8–12 岁
   - 选择→预判→复盘；所有分支可探索、可改选；后果禁恐吓；埋点 `eq_g9`
-- [ ] **T13 · G10 承认错误的勇气** ｜ `games/src/g10-say-truth/index.html` ｜ 6–10 岁
+- [x] **T13 · G10 承认错误的勇气** ｜ `games/src/g10-say-truth/index.html` ｜ 6–10 岁
   - 承认四步 + 拼句 + 求助vs告状辨析；家长文案全温和；埋点 `eq_g10`
-- [ ] **T14 · G11 隔代的爱** ｜ `games/src/g11-grandparent-love/index.html` ｜ 7–12 岁
+- [x] **T14 · G11 隔代的爱** ｜ `games/src/g11-grandparent-love/index.html` ｜ 7–12 岁
   - 三段表达句；禁批评祖辈；结算放 F3 长辈访谈入口；埋点 `eq_g11`
-- [ ] **T15 · G12 值日生与班干部** ｜ `games/src/g12-class-duty/index.html` ｜ 7–11 岁
+- [x] **T15 · G12 值日生与班干部** ｜ `games/src/g12-class-duty/index.html` ｜ 7–11 岁
   - 竞选失败（可跳过）/值日拆解/划水沟通；禁告状导向；埋点 `eq_g12`
-- [ ] **T16 · G19 坚持小火苗** ｜ `games/src/g19-grit-flame/index.html` ｜ 6–10 岁
+- [x] **T16 · G19 坚持小火苗** ｜ `games/src/g19-grit-flame/index.html` ｜ 6–10 岁
   - 3 任务×5 步；第 3 步"想放弃时刻"三选；能量条只升不降、休息/求助加分、中断不惩罚；存 `localStorage['eq_g19']`；埋点 `eq_g19`
-- [ ] **T17 · G20 停一下好好说** ｜ `games/src/g20-stop-and-say/index.html` ｜ 5–9 岁
+- [x] **T17 · G20 停一下好好说** ｜ `games/src/g20-stop-and-say/index.html` ｜ 5–9 岁
   - 哭闹/说话双路线；哭闹结局中性无批评（"哭可以，哭完我们再试试"）；说话句式对齐 B1；切换发勇气星；埋点 `eq_g20`
   - 降级预案：时间紧时三步收口先以 D3 场景卡扩充上线
 
 ### P2：T19–T22（第三批）
 
-- [ ] **T19 · G13 春节走亲戚大冒险** ｜ `games/src/g13-newyear-visits/index.html` ｜ 6–11 岁
+- [x] **T19 · G13 春节走亲戚大冒险** ｜ `games/src/g13-newyear-visits/index.html` ｜ 6–11 岁
   - 5 情境；逗弄应对**不教忍让**；考分追问给模糊台阶句；埋点 `eq_g13`
-- [ ] **T20 · G14 变化适应营** ｜ `games/src/g14-big-changes/index.html` ｜ 6–11 岁
+- [x] **T20 · G14 变化适应营** ｜ `games/src/g14-big-changes/index.html` ｜ 6–11 岁
   - 搬家转校/宠物离开/换老师三主题；**不催促"要开心"**；入口提供跳过宠物主题；埋点 `eq_g14`
   - 阻塞项：⚠️ 心理专业审校（未过只构建不上架）
-- [ ] **T21 · G15 身体的小主人** ｜ `games/src/g15-body-owner/index.html` ｜ 5–9 岁
+- [x] **T21 · G15 身体的小主人** ｜ `games/src/g15-body-owner/index.html` ｜ 5–9 岁
   - 3 守则（含熟人情境破除"熟人例外"）+ 信任名单 + 家长确认屏；无恐吓描述；埋点 `eq_g15`
   - 阻塞项：⚠️ 心理专业审校（未过只构建不上架）
-- [ ] **T22 · G16 身体活力释放** ｜ `games/src/g16-energy-dance/index.html` ｜ 5–10 岁
+- [x] **T22 · G16 身体活力释放** ｜ `games/src/g16-energy-dance/index.html` ｜ 5–10 岁
   - 6 组动作 + 必收"月亮静躺"；`prefers-reduced-motion` 降级；无闪屏 ≤3 次/秒；埋点 `eq_g16`
 
 ---
@@ -110,10 +110,10 @@
 
 ## 五、批次回归任务
 
-- [ ] **T09 · P0 批次回归**：G1–G6、G17、G18 八款三项校验全绿 + 320/390 冒烟 + 大厅卡片/导航正常 + G17 家长视角走查
-- [ ] **T18 · P1 批次回归**：G7–G12、G19、G20 八款全绿 + G7 审校闸门确认
-- [ ] **T23 · P2 批次回归**：G13–G16 四款全绿 + G14/G15 审校闸门确认
-- [ ] **T24 · 全量回归**：30+20=50 页；`check` 50/50、`sync --verify` 0 不一致、进度表更新；跨款一致性 6 条人工过一遍（含 G17 专项）
+- [x] **T09 · P0 批次回归**：G1–G6、G17、G18 八款三项校验全绿 + 320/390 冒烟 + 大厅卡片/导航正常 + G17 家长视角走查
+- [x] **T18 · P1 批次回归**：G7–G12、G19、G20 八款全绿 + G7 审校闸门确认
+- [x] **T23 · P2 批次回归**：G13–G16 四款全绿 + G14/G15 审校闸门确认
+- [x] **T24 · 全量回归**：30+20=50 页；`check` 50/50、`sync --verify` 0 不一致、进度表更新；跨款一致性 6 条人工过一遍（含 G17 专项）
 
 ---
 
@@ -145,12 +145,12 @@
 
 | 批次 | 任务范围 | 计划开始 | 实际完成 | 校验结果 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| 第 0 批 | T00 | — | — | — | 前置，必须先完成 |
-| P0 | T01–T09 | — | — | — | 八款 + 回归 |
-| P1 | T10–T18 | — | — | — | 八款 + 回归 |
-| P2 | T19–T23 | — | — | — | 四款 + 回归 |
-| 全量 | T24 | — | — | — | 50 页 |
-| 并行 | T25 | — | — | — | 6 处增强 |
+| 第 0 批 | T00 | — | 2026-12-07 | 全绿 | 前置完成 |
+| P0 | T01–T09 | — | 2026-12-07 | 全绿 | 八款 + 回归 |
+| P1 | T10–T18 | — | 2026-12-07 | 全绿 | 八款 + 回归 |
+| P2 | T19–T23 | — | 2026-12-07 | 全绿 | 四款 + 回归 |
+| 全量 | T24 | — | 2026-12-07 | 51 页 0 失败 | 51 页构建、47 款上架（3 款审校锁定） |
+| 并行 | T25 | — | 2026-12-07 | 全绿 | 6 处增强 |
 
 ---
 
