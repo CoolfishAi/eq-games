@@ -5,358 +5,418 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>三只耳朵倾听局</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface-2);min-height:100vh;touch-action:manipulation}
-.app{max-width:640px;margin:0 auto;padding:12px 16px 64px}
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.back-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:4px}
-.back-ico .art-icon{width:18px;height:18px}
-h1{font-size:21px;margin:0;flex:1;color:var(--brand-deep)}
-.sound-btn{min-height:48px;min-width:48px;border:none;border-radius:14px;background:var(--surface);font-size:20px;box-shadow:0 2px 8px rgba(60,100,120,.08)}
-.card{background:var(--surface);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(60,100,120,.08)}
-/* 舞台切换：改用 opacity/visibility 过渡，display:none 只留给非舞台元素 */
-.hidden:not(.stage){display:none!important}
-.stage{transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out)}
-.stage.hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);height:0;overflow:hidden}
-.stage:not(.hidden){transition:opacity var(--dur-2) var(--ease-soft),transform var(--dur-2) var(--ease-out),visibility 0s}
-.big-emoji{font-size:46px;text-align:center}
-.big-art{display:flex;justify-content:center;margin:2px 0 8px}
-.big-art .art-scene{width:100%;max-width:230px;height:auto}
-h2{font-size:20px;margin:8px 0;color:var(--brand-deep)}
-p{margin:8px 0}
-.parent-tip{background:var(--surface-2);border-left:4px solid var(--warm);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink-3)}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btn-row .btn{flex:1;min-width:140px}
-.level-picker{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.level-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);text-align:left;font-family:inherit;color:var(--brand-deep)}
-.level-btn strong{font-size:16px}
-.level-btn span{font-size:14px;color:var(--ink-3)}
-.level-btn.active{border-color:var(--brand);background:var(--brand-tint)}
-.passage-list{display:flex;flex-direction:column;gap:10px}
-.passage-btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:2px solid var(--brand-soft);border-radius:16px;background:var(--brand-tint);text-align:left;font-size:15px;font-family:inherit;color:var(--brand-deep)}
-.passage-btn .num{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--brand-soft);font-weight:700;color:var(--brand-deep)}
-.ear-head{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--brand-deep)}
-.ear-head .ear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
-.ear-head .ear .art-icon{width:30px;height:30px}
-.demo{background:var(--surface-2);border-radius:14px;padding:12px;margin:10px 0;font-size:15px;color:var(--ink-3)}
-.step-label{font-weight:600;color:var(--brand);font-size:15px}
-textarea.answer-box{width:100%;min-height:96px;margin-top:10px;padding:12px;border:2px solid var(--brand-soft);border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);resize:vertical}
-textarea.answer-box:focus{outline:none;border-color:var(--brand)}
-.emotion-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.emotion-chip{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--brand-tint);font-size:15px;font-family:inherit;color:var(--brand-deep)}
-.emotion-chip.active{background:var(--brand);color:var(--ink-inv);border-color:var(--brand)}
-.mini-btn{min-height:48px;padding:8px 14px;border:2px solid var(--brand-soft);border-radius:14px;background:var(--surface);font-size:15px;font-family:inherit;color:var(--brand-deep)}
-.praise-line{background:var(--ok-tint);border-radius:12px;padding:12px;font-size:16px;color:var(--ok-deep);font-weight:600}
-.your-line{background:var(--surface-2);border-radius:12px;padding:10px;margin:6px 0;font-size:16px}
-.muted{color:var(--ink-3)}
+  .app{min-height:100vh;display:flex;flex-direction:column}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
+  .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
+  .intro{display:flex;flex-direction:column;flex:1;min-height:0}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 
-.msg{background:var(--ok-tint);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:15px;color:var(--ok-deep)}
-.tip-small{font-size:14px;color:var(--ink-3)}
+  /* ---- 封面 ---- */
+  .tt{font-size:25px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 7px}
+  .lead{font-size:15px;font-weight:800;color:var(--ink-3);text-align:center;line-height:1.6;margin:0 0 14px}
+  .ears{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    padding:6px 13px;box-shadow:var(--sh-1)}
+  .er{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line-d)}
+  .er:last-child{border-bottom:0}
+  .er .en{width:26px;height:26px;flex:none;border-radius:50%;background:var(--brand-tint);
+    color:var(--brand-deep);font-size:14px;font-weight:900;line-height:26px;text-align:center}
+  .er b{font-size:15px;font-weight:900;color:var(--ink);flex:none}
+  .er span{font-size:14px;font-weight:800;color:var(--ink-3);margin-left:auto;text-align:right}
+  .lvrow{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .lv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    padding:11px 13px;box-shadow:var(--sh-1)}
+  .lv.on{border-color:var(--brand);background:var(--brand-tint)}
+  .lv b{font-size:15px;font-weight:900;color:var(--ink);flex:none}
+  .lv span{font-size:14px;font-weight:800;color:var(--ink-3);margin-left:auto;
+    text-align:right;max-width:62%;line-height:1.4}
+  .lv.on b,.lv.on span{color:var(--brand-deep)}
+  .cue{display:flex;gap:10px;align-items:center;background:var(--surface);
+    border:2px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;margin-top:10px}
+  .cue img{width:56px;aspect-ratio:1;flex:none}
+  .cue .cx{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.55}
+  .pn2{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
+    font-size:14px;font-weight:800;color:var(--ink-3);line-height:1.55}
+  .pn2 b{color:var(--ink);font-weight:900}
+
+  /* ---- 选段 ---- */
+  .plist{display:flex;flex-direction:column;gap:8px}
+  .psg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    padding:12px 13px;box-shadow:var(--sh-1)}
+  .psg .pn{width:28px;height:28px;flex:none;border-radius:50%;background:var(--brand-tint);
+    color:var(--brand-deep);font-size:14px;font-weight:900;line-height:28px;text-align:center}
+  .psg .pt{font-size:15px;font-weight:900;color:var(--ink);flex:1;min-width:0}
+  .psg .pgo{font-size:14px;font-weight:900;color:var(--brand-deep);flex:none}
+
+  /* ---- 游戏 ---- */
+  .stp3{display:flex;gap:6px;margin-bottom:11px}
+  .stp{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-sm);
+    padding:8px 4px;text-align:center;font-size:14px;font-weight:900;color:var(--ink-3)}
+  .stp.done{background:var(--c-green-t);border-color:var(--c-green);color:var(--c-green-d)}
+  .stp.now{background:var(--brand-tint);border-color:var(--brand);color:var(--brand-deep);
+    border-bottom-width:4px}
+  .quote{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);
+    padding:13px 15px;margin-bottom:11px}
+  .quote .ql{display:inline-block;font-size:14px;font-weight:900;color:var(--c-blue-d);
+    background:var(--surface);border-radius:var(--r-pill);padding:2px 9px;margin-bottom:7px}
+  .quote .qt{font-size:16px;font-weight:800;color:var(--ink);line-height:1.6}
+  .earlab{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+  .earlab .ei{width:24px;aspect-ratio:1;flex:none}
+  .earlab b{font-size:16px;font-weight:900;color:var(--brand-deep)}
+  .qsub{font-size:15px;font-weight:800;color:var(--ink-2);line-height:1.55;margin-bottom:8px}
+  .demo{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-bottom:9px;
+    font-size:14px;font-weight:800;color:var(--ink-3);line-height:1.55}
+  .demo b{color:var(--ink-2);font-weight:900}
+  .wbox{width:100%;min-height:104px;border-radius:var(--r-md);border:2px solid var(--line);
+    padding:11px 12px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    background:var(--surface);resize:none;line-height:1.55;display:block}
+  .wbox::placeholder{color:var(--ink-3);font-weight:700}
+  .echips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+  .echip{font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);
+    padding:9px 13px}
+  .echip.on{background:var(--brand-tint);border-color:var(--brand);color:var(--brand-deep)}
+
+  .fbcard{background:var(--surface);border:2px solid var(--c-green);border-radius:var(--r-lg);
+    padding:12px 14px}
+  .fbcard .ft{font-size:16px;font-weight:900;color:var(--c-green-d);margin-bottom:8px}
+  .frow{padding:8px 0;border-bottom:1px dashed var(--line-d)}
+  .frow:last-child{border-bottom:0;padding-bottom:0}
+  .frow em{display:block;font-style:normal;font-size:14px;font-weight:900;
+    color:var(--ink-3);margin-bottom:3px}
+  .frow span{font-size:15px;font-weight:800;color:var(--ink);line-height:1.55}
+
+  /* ---- 结算 ---- */
+  .endcat{width:132px;flex:none;align-self:center}
+  .bignum{font-size:42px;font-weight:900;color:var(--brand-deep);text-align:center;line-height:1.1}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
+    font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.55}
+  .pnote b{color:var(--ink);font-weight:900}
+  .task{background:var(--brand-tint);border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:11px 13px;margin-top:10px;font-size:14px;font-weight:800;
+    color:var(--brand-deep);line-height:1.6}
 </style>
 </head>
-<body data-brand="c">
+<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-cheer,cat-happy,prop-ear,prop-heart,prop-bulb,prop-note">
 <div class="app">
-  <div class="topbar">
-    <a class="back" href="../index.html"><span class="back-ico" id="backIco"></span>返回大厅</a>
-    <h1>三只耳朵倾听局</h1>
+  <div class="play-head" id="phead">
+    <a class="close" href="../index.html" aria-label="返回大厅">×</a>
+    <div class="pbar" id="barwrap"></div>
+    <span class="tag14" id="ptext"></span>
   </div>
-
-  <!-- ① 规则说明页 -->
-  <section id="stageIntro" class="stage">
-    <div class="card">
-      <div class="big-art" id="introArt"></div>
-      <h2 class="center">三只耳朵倾听局</h2>
-      <p>第一只耳朵听“他说了哪两件事”，第二只耳朵猜“他可能有什么感受”，第三只耳朵才轮到自己回应。</p>
-      <p>每一步先看示范，再照着说自己的话。复述不必一字不差，大意对就很棒。</p>
-      <p class="parent-tip">家长引导语：让孩子先说完，大人少打断，听完再问一句“你听到 TA 说什么了”。</p>
-      <div class="level-picker" id="levelPicker"></div>
-      <button class="btn btn--primary" id="startBtn" style="width:100%">开始</button>
-    </div>
-  </section>
-
-  <!-- 选段页 -->
-  <section id="stagePick" class="stage hidden">
-    <div id="toastBox" aria-live="polite"></div>
-    <div class="card">
-      <h2>选一段来听</h2>
-      <p class="tip-small">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</p>
-      <div class="passage-list" id="passageList"></div>
-    </div>
-    <button class="btn btn--primary" id="finishBtn" style="width:100%">完成今天的练习</button>
-  </section>
-
-  <!-- ② 游戏主流程 -->
-  <section id="stageGame" class="stage hidden">
-    <div class="card" id="passageBox"></div>
-    <div class="card" id="stepBox"></div>
-    <button class="btn btn--primary" id="stepSubmitBtn" style="width:100%">送去给 TA</button>
-    <button class="btn btn--primary hidden" id="continueBtn" style="width:100%">我知道了，继续听</button>
-  </section>
-
-  <!-- 反馈页 -->
-  <section id="stageFeedback" class="stage hidden">
-    <div id="feedbackContent" aria-live="polite"></div>
-    <button class="btn btn--primary" id="fbNextBtn" style="width:100%">下一步</button>
-  </section>
-
-  <!-- ③ 鼓励性结算页 -->
-  <section id="stageEnd" class="stage hidden">
-    <div class="card">
-      <div class="big-art" id="endArt"></div>
-      <h2 class="center">今天你认真听了 TA 说话</h2>
-      <p id="endMsg" aria-live="polite"></p>
-      <div id="familyTaskBox"></div>
-      <p class="parent-tip">不用逐字对照，只要你接住了 TA，倾听就已经发生了。</p>
-      <div class="btn-row">
-        <button class="btn btn--primary" id="againBtn">再玩一次</button>
-        <a class="btn btn--ghost" href="../index.html">返回大厅</a>
-      </div>
-    </div>
-  </section>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点（固定写法） ===== */
+/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'c3', version: 1, events: [] };
 function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+window.addEventListener('pagehide', function(){ track('exit', { stage: state.stage }); });
 
-/* ===== 全部可配置内容集中在此 ===== */
 const CONFIG = {
-  levels:[
-    { id:1, name:'入门 · 两只耳朵', steps:2, desc:'先复述，再说感受' },
-    { id:2, name:'进阶 · 三只耳朵', steps:3, desc:'加上“现在轮到我”' },
-    { id:3, name:'挑战 · 有人插话', steps:3, desc:'有干扰，也解锁家庭实战' }
+  levels: [
+    { id:1, name:'入门 · 两只耳朵', desc:'先复述，再说感受' },
+    { id:2, name:'进阶 · 三只耳朵', desc:'加上「现在轮到我」' },
+    { id:3, name:'挑战 · 有人插话', desc:'有干扰，也解锁家庭实战' }
   ],
-  emotionWords:['开心','难过','委屈','生气','紧张','不好意思','孤单','感动','害怕','惊喜','疲惫','被理解'],
-  interruption:'（旁边同学插话：“哎！你看我新买的球！”）',
-  interruptionDemo:'我听见插话了，但我想先把 TA 的话听完。',
-  familyTask:'家庭实战任务卡：今晚对家人练一次——听 TA 说一件今天的事，先复述，再说感受，最后回应。做完在心里给自己鼓个掌。',
-  passages:[
-    {
-      id:'p1', title:'体育课摔了一跤',
+  emotions: ['开心','难过','委屈','生气','紧张','不好意思','孤单','感动','害怕','惊喜','疲惫','被理解'],
+  interruption: '（旁边同学插话：「哎！你看我新买的球！」）',
+  interruptionDemo: '我听见插话了，但我想先把 TA 的话听完。',
+  familyTask: '今晚对家人练一次：听 TA 说一件今天的事，先复述，再说感受，最后回应。做完在心里给自己鼓个掌。',
+  passages: [
+    { id:'p1', title:'体育课摔了一跤',
       text:'今天体育课跑步，我摔了一跤，膝盖有点疼。更难受的是，大家都在笑，我觉得特别丢脸。',
       demoRetell:'你说你摔了一跤、膝盖疼，还因为大家笑觉得丢脸。',
       feelings:['委屈','难过','不好意思'],
-      demoFeeling:'你当时可能又疼又觉得难为情。',
-      demoResponse:'听起来真不好受，要不要先去医务室？我陪你。'
-    },
-    {
-      id:'p2', title:'家人的叮嘱',
+      demoFeeling:'你当时可能又疼又觉得很难为情。',
+      demoResponse:'听起来真不好受，要不要先去医务室？我陪你。' },
+    { id:'p2', title:'家人的叮嘱',
       text:'明天要下雨，记得带伞。还有，放学早点回家，别在路上贪玩。',
       demoRetell:'你提醒我明天带伞，还让我放学早点回家、别在路上玩太久。',
       feelings:['关心','担心'],
       demoFeeling:'你可能是担心我淋雨、怕我太晚回家。',
-      demoResponse:'知道啦，我会带伞、早点回去，您放心。'
-    },
-    {
-      id:'p3', title:'同学分享喜讯',
+      demoResponse:'知道啦，我会带伞、早点回去，您放心。' },
+    { id:'p3', title:'同学分享喜讯',
       text:'我昨天唱歌比赛得了一等奖！我练了好多个晚上，终于没白练。',
       demoRetell:'你唱歌比赛拿了一等奖，而且之前练了好多晚上。',
       feelings:['开心','自豪','感动'],
       demoFeeling:'你一定特别开心，还有点骄傲吧。',
-      demoResponse:'哇，太棒啦！你练了那么久，值得这个奖！'
-    },
-    {
-      id:'p4', title:'朋友来道歉',
+      demoResponse:'哇，太棒啦！你练了那么久，值得这个奖！' },
+    { id:'p4', title:'朋友来道歉',
       text:'对不起，我把你的橡皮弄丢了。我不是故意的，明天我买一块新的还给你。',
       demoRetell:'你说把我的橡皮弄丢了，还说不是故意的、明天买新的还我。',
-      feelings:['不好意思','抱歉','紧张'],
+      feelings:['不好意思','紧张','感动'],
       demoFeeling:'你心里可能挺过意不去，也有点紧张。',
-      demoResponse:'谢谢你说清楚，没关系，我们明天一起买吧。'
-    },
-    {
-      id:'p5', title:'找不到笔了',
+      demoResponse:'谢谢你说清楚，没关系，我们明天一起买吧。' },
+    { id:'p5', title:'找不到笔了',
       text:'我找不到我的笔了，有点着急。刚刚我看你拿起来过，是不是不小心放错地方了？',
       demoRetell:'你说笔找不到了很着急，还看到我拿过这支笔。',
-      feelings:['着急','疑惑'],
+      feelings:['着急','委屈','紧张'],
       demoFeeling:'你找不到笔，心里又急又有点纳闷。',
-      demoResponse:'我明白了，我帮你一起找找，可能在课本里。'
-    },
-    {
-      id:'p6', title:'老师的提醒',
+      demoResponse:'我明白了，我帮你一起找找，可能在课本里。' },
+    { id:'p6', title:'老师的提醒',
       text:'这次作业有几道题错了，不过你上课很认真，把错题改一改就更好了。',
       demoRetell:'你说我作业有几道错题，也说我上课认真，改一改会更好。',
-      feelings:['鼓励','期待'],
+      feelings:['感动','被理解','开心'],
       demoFeeling:'老师是希望我做得更好，语气里带着鼓励。',
-      demoResponse:'谢谢老师，我今晚就把错题改好。'
-    },
-    {
-      id:'p7', title:'遥控器之争',
+      demoResponse:'谢谢老师，我今晚就把错题改好。' },
+    { id:'p7', title:'遥控器之争',
       text:'哥哥总是抢遥控器，我明明先说要看动画片的！',
       demoRetell:'你说哥哥抢了遥控器，而且你先说了想看动画片。',
-      feelings:['生气','委屈'],
+      feelings:['生气','委屈','孤单'],
       demoFeeling:'你觉得自己被抢先了，有点委屈和生气。',
-      demoResponse:'听起来你很想看，我们跟哥哥商量轮流看好不好？'
-    },
-    {
-      id:'p8', title:'邻居奶奶的叮嘱',
+      demoResponse:'听起来你很想看，我们跟哥哥商量轮流看好不好？' },
+    { id:'p8', title:'邻居奶奶的叮嘱',
       text:'小朋友，放学啦？路上车多，走路要看好，慢一点没关系。',
       demoRetell:'奶奶跟我打招呼，还提醒我路上车多、走慢点看路。',
-      feelings:['关心','温暖'],
+      feelings:['感动','被理解','开心'],
       demoFeeling:'奶奶是担心我的安全，心里暖暖的。',
-      demoResponse:'谢谢奶奶，我会小心的，您也注意身体！'
-    }
+      demoResponse:'谢谢奶奶，我会小心的，您也注意身体！' }
   ]
 };
 
-/* ===== 状态与工具 ===== */
-var currentLevel=1, chosen=null, step=1, userText='', selectedEmotions=[], stage='stageIntro';
-function $(s){ return document.querySelector(s); }
-function setStage(id){
-  ['stageIntro','stagePick','stageGame','stageFeedback','stageEnd'].forEach(function(x){ $('#'+x).classList.toggle('hidden', x!==id); });
-  stage=id;
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-/* speak / toast / SFX / buzz 均由全局 eq-sfx 基座提供，此处不再重复定义 */
-function lastStep(){ return currentLevel===1?2:3; }
+const $ = function(id){ return document.getElementById(id); };
+const screenEl = $('screen'), phead = $('phead');
+let state = { stage:'intro', level:1, chosen:null, step:1, text:'', emotions:[], msg:'' };
 
-/* ===== 规则页 ===== */
-function renderLevels(){
-  $('#levelPicker').innerHTML=CONFIG.levels.map(function(l){
-    return '<button class="level-btn view-enter'+(l.id===currentLevel?' active':'')+'" data-level="'+l.id+'"><strong>'+l.name+'</strong><span>'+l.desc+'</span></button>';
-  }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.level-btn'),function(b){
-    b.addEventListener('click',function(){ currentLevel=+this.getAttribute('data-level'); SFX.play('tap'); renderLevels(); });
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
   });
 }
+function lastStep(){ return state.level === 1 ? 2 : 3; }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    $('ptext').textContent = txt || '';
+    $('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    $('barwrap').style.opacity = pct ? '1' : '0';
+  }
+}
 
-/* ===== 选段页 ===== */
-function renderPick(msg){
-  $('#toastBox').innerHTML=msg?'<div class="view-enter msg">'+msg+'</div>':'';
-  $('#passageList').innerHTML=CONFIG.passages.map(function(p,i){
-    return '<button class="passage-btn view-enter" data-index="'+i+'"><span class="num">'+(i+1)+'</span><span>'+p.title+'</span></button>';
-  }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.passage-btn'),function(b){
-    b.addEventListener('click',function(){
+/* ===== ① 规则 / 难度 ===== */
+function showIntro(){
+  state.stage = 'intro';
+  head(true, '', 0);
+  screenEl.innerHTML =
+    '<div class="intro"><div class="introbody">' +
+      '<h1 class="tt">三只耳朵倾听局</h1>' +
+      '<div class="lead">一步一步来，<br>先听完，再回应。</div>' +
+      '<div class="ears">' +
+        '<div class="er"><span class="en">1</span><b>听内容</b><span>他说了哪两件事</span></div>' +
+        '<div class="er"><span class="en">2</span><b>猜感受</b><span>他心里可能是什么滋味</span></div>' +
+        '<div class="er"><span class="en">3</span><b>再回应</b><span>现在才轮到我说话</span></div>' +
+      '</div>' +
+      '<div class="lvrow" id="lvrow">' + CONFIG.levels.map(function(l){
+        return '<button class="lv' + (l.id === state.level ? ' on' : '') + '" data-l="' + l.id + '">' +
+          '<b>' + l.name + '</b><span>' + l.desc + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="cue">' +
+        '<img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+        '<div class="cx">复述不用一字不差，<br>听出大意就已经很好。</div>' +
+      '</div>' +
+      '<div class="pn2"><b>家长引导语</b>：让孩子先说完，大人少打断，听完再问一句「你听到 TA 说什么了」。</div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary main" id="startBtn">开始</button></div>' +
+    '</div>';
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lv'), function(b){
+    b.onclick = function(){
+      state.level = Number(b.dataset.l);
+      Array.prototype.forEach.call(document.querySelectorAll('.lv'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
       SFX.play('tap');
-      chosen=CONFIG.passages[+this.getAttribute('data-index')];
-      track('answer',{action:'pick', passage:chosen.id});
-      step=(currentLevel===3)?0:1;
-      setStage('stageGame'); renderStep();
-    });
+    };
   });
+  $('startBtn').onclick = function(){
+    SFX.play('click');
+    track('start', { level: state.level });
+    showPick('');
+  };
 }
 
-/* ===== 三步引导卡 ===== */
+/* ===== ② 选段 ===== */
+function showPick(msg){
+  state.stage = 'pick';
+  state.msg = msg || '';
+  head(true, '选一段来听', 0);
+  screenEl.innerHTML =
+    '<div class="midwrap" style="justify-content:flex-start">' +
+      (state.msg ? '<div class="task" style="margin:0 0 10px">' + esc(state.msg) + '</div>' : '') +
+      '<div class="qsub">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</div>' +
+      '<div class="plist">' + CONFIG.passages.map(function(p, i){
+        return '<button class="psg" data-i="' + i + '"><span class="pn">' + (i + 1) + '</span>' +
+          '<span class="pt">' + esc(p.title) + '</span><span class="pgo">选这段</span></button>';
+      }).join('') + '</div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--ghost main" id="finishBtn">完成今天的练习</button></div>';
+
+  Array.prototype.forEach.call(document.querySelectorAll('.psg'), function(b){
+    b.onclick = function(){
+      SFX.play('tap');
+      state.chosen = CONFIG.passages[Number(b.dataset.i)];
+      track('answer', { action:'pick', passage: state.chosen.id });
+      state.step = state.level === 3 ? 0 : 1;
+      renderStep();
+    };
+  });
+  $('finishBtn').onclick = function(){ SFX.play('celebrate'); showEnd(); };
+}
+
+/* ===== ③ 三步引导 ===== */
 function renderStep(){
-  var p=chosen;
-  $('#passageBox').innerHTML='<div class="view-enter"><div class="step-label">TA 刚说的话</div><p class="scene-text" style="font-size:17px">“'+escapeHtml(p.text)+'”</p></div>';
-  $('#stepSubmitBtn').classList.toggle('hidden', step===0);
-  $('#continueBtn').classList.toggle('hidden', step!==0);
+  state.stage = 'game';
+  const p = state.chosen;
+  state.text = ''; state.emotions = [];
+  const total = lastStep();
+  const pct = state.step === 0 ? 0 : state.step / total;
+  head(true, '第 ' + Math.max(1, state.step) + ' / ' + total + ' 只耳朵', pct);
 
-  if(step===0){
-    $('#stepBox').innerHTML='<div class="view-enter"><div class="ear-head"><span class="ear">'+ART.icon('megaphone',{fill:'#C8703F'})+'</span>有人插话了</div>'+
-      '<p>'+CONFIG.interruption+'</p><div class="demo">示范：'+CONFIG.interruptionDemo+'</div>'+
-      '<p class="tip-small">被打断也没关系，先把耳朵还回给刚才说话的人。</p></div>';
-    return;
+  let steps = '';
+  for (let i = 1; i <= total; i++){
+    const cls = i < state.step ? 'done' : (i === state.step ? 'now' : '');
+    steps += '<div class="stp ' + cls + '">' + i + '</div>';
   }
 
-  var html='';
-  if(step===1){
-    html='<div class="ear-head"><span class="ear">'+ART.icon('talk',{fill:'#3E9C8C'})+'</span>第一只耳朵 · 复述</div>'+
-      '<div class="step-label">他说了哪两件事？用你自己的话写下来。</div>'+
-      '<div class="demo">示范：'+escapeHtml(p.demoRetell)+'</div>'+
-      '<textarea class="answer-box" id="answerInput" placeholder="我听到你说……"></textarea>'+
-      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">'+ART.symbol('volume_on',{color:'#3E9C8C'})+' 听听我写的</button>';
-  }else if(step===2){
-    html='<div class="ear-head"><span class="ear">'+ART.icon('thanks',{fill:'#E4736F'})+'</span>第二只耳朵 · 感受</div>'+
-      '<div class="step-label">TA 可能有什么感受？可以选几个词，也可以补一句话。</div>'+
-      '<div class="demo">示范：'+escapeHtml(p.demoFeeling)+'</div>'+
-      '<div class="emotion-list" id="emotionList">'+CONFIG.emotionWords.map(function(w){ return '<button class="emotion-chip view-enter" data-word="'+w+'">'+w+'</button>'; }).join('')+'</div>'+
-      '<textarea class="answer-box" id="answerInput" placeholder="还可以补一句：我觉得你可能……"></textarea>';
+  let body = '';
+  if (state.step === 0){
+    body =
+      '<div class="earlab"><img class="ei" src="' + UI.asset('prop-ear') + '" alt="">' +
+        '<b>有人插话了</b></div>' +
+      '<div class="qsub">' + esc(CONFIG.interruption) + '</div>' +
+      '<div class="demo"><b>示范：</b>' + esc(CONFIG.interruptionDemo) + '</div>' +
+      '<div class="pn2" style="margin-top:8px">被打断也没关系，先把耳朵还回给刚才说话的人。</div>';
+  }else if (state.step === 1){
+    body =
+      '<div class="earlab"><img class="ei" src="' + UI.asset('prop-ear') + '" alt="">' +
+        '<b>第一只耳朵 · 复述</b></div>' +
+      '<div class="qsub">TA 说了哪两件事？用你自己的话写下来。</div>' +
+      '<div class="demo"><b>示范：</b>' + esc(p.demoRetell) + '</div>' +
+      '<textarea class="wbox" id="txt" placeholder="我听到你说……"></textarea>';
+  }else if (state.step === 2){
+    body =
+      '<div class="earlab"><img class="ei" src="' + UI.asset('prop-heart') + '" alt="">' +
+        '<b>第二只耳朵 · 感受</b></div>' +
+      '<div class="qsub">TA 可能有什么感受？可以选几个词，也可以补一句。</div>' +
+      '<div class="demo"><b>示范：</b>' + esc(p.demoFeeling) + '</div>' +
+      '<div class="echips" id="echips">' + CONFIG.emotions.map(function(w){
+        return '<button class="echip" data-w="' + esc(w) + '">' + esc(w) + '</button>';
+      }).join('') + '</div>' +
+      '<textarea class="wbox" id="txt" placeholder="我觉得你可能……"></textarea>';
   }else{
-    html='<div class="ear-head"><span class="ear">'+ART.icon('idea',{fill:'#6E8CD6'})+'</span>第三只耳朵 · 轮到我回应</div>'+
-      '<div class="step-label">现在才轮到你。你想怎么说？</div>'+
-      '<div class="demo">示范：'+escapeHtml(p.demoResponse)+'</div>'+
-      '<textarea class="answer-box" id="answerInput" placeholder="我想对你说……"></textarea>'+
-      '<button class="mini-btn view-enter" id="readBtn" style="margin-top:8px">'+ART.symbol('volume_on',{color:'#3E9C8C'})+' 听听我写的</button>';
+    body =
+      '<div class="earlab"><img class="ei" src="' + UI.asset('prop-bulb') + '" alt="">' +
+        '<b>第三只耳朵 · 轮到我</b></div>' +
+      '<div class="qsub">现在才轮到你。你想怎么说？</div>' +
+      '<div class="demo"><b>示范：</b>' + esc(p.demoResponse) + '</div>' +
+      '<textarea class="wbox" id="txt" placeholder="我想对你说……"></textarea>';
   }
-  $('#stepBox').innerHTML='<div class="view-enter">'+html+'</div>';
-  userText=''; selectedEmotions=[];
-  var ta=$('#answerInput');
-  if(ta) ta.addEventListener('input',function(){ userText=this.value; });
-  var rb=$('#readBtn');
-  if(rb) rb.addEventListener('click',function(){
-    SFX.play('tap');
-    var t=((userText||'')||($('#answerInput')?$('#answerInput').value:'')).trim();
-    if(!t){ toast('先写几句，再来听一遍','gentle'); return; }
-    speak(t);
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.emotion-chip'),function(c){
-    c.addEventListener('click',function(){
+
+  screenEl.innerHTML =
+    '<div class="midwrap" style="justify-content:flex-start">' +
+      '<div class="stp3">' + steps + '</div>' +
+      '<div class="quote"><span class="ql">TA 刚说的话</span>' +
+        '<div class="qt">「' + esc(p.text) + '」</div></div>' +
+      body +
+    '</div>' +
+    '<div class="bottomact">' +
+      (state.step === 0
+        ? '<button class="btn btn--primary main" id="contBtn">知道了，继续听</button>'
+        : '<button class="btn btn--primary main" id="subBtn">送去给 TA</button>') +
+    '</div>';
+
+  const ta = $('txt');
+  if (ta) ta.addEventListener('input', function(){ state.text = ta.value; });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.echip'), function(c){
+    c.onclick = function(){
+      const w = c.dataset.w;
+      const i = state.emotions.indexOf(w);
+      if (i >= 0){ state.emotions.splice(i, 1); c.classList.remove('on'); }
+      else{ state.emotions.push(w); c.classList.add('on'); }
       SFX.play('tap');
-      var w=this.getAttribute('data-word');
-      var i=selectedEmotions.indexOf(w);
-      if(i>=0){ selectedEmotions.splice(i,1); this.classList.remove('active'); }
-      else{ selectedEmotions.push(w); this.classList.add('active'); }
-    });
+    };
   });
+
+  if ($('contBtn')) $('contBtn').onclick = function(){
+    SFX.play('click');
+    track('answer', { passage: p.id, step:0, action:'ackInterruption' });
+    state.step = 1; renderStep();
+  };
+  if ($('subBtn')) $('subBtn').onclick = function(){ submitStep(); };
 }
 
-/* ===== 每步反馈：强调接住 TA，不逐字对照 ===== */
+/* ===== ④ 反馈 ===== */
 function submitStep(){
-  var v=(userText||'').trim();
-  track('answer',{passage:chosen.id, step:step, textLen:v.length, emotions:selectedEmotions.slice()});
-  var demo = step===1?chosen.demoRetell:(step===2?chosen.demoFeeling:chosen.demoResponse);
-  var mine = step===2 ? (selectedEmotions.join('、')+(v?'；'+v:'')) : v;
-  /* 答得贴近就放答对音；还空着放温和提示音（没有错误音）；三只耳朵都走完放庆祝音 */
-  if(step===lastStep()) SFX.play('celebrate');
-  else if(mine) SFX.play('correct');
+  const p = state.chosen;
+  const v = (state.text || '').trim();
+  const demo = state.step === 1 ? p.demoRetell : (state.step === 2 ? p.demoFeeling : p.demoResponse);
+  const mine = state.step === 2
+    ? (state.emotions.join('、') + (v ? '；' + v : ''))
+    : v;
+  track('answer', { passage: p.id, step: state.step, textLen: v.length, emotions: state.emotions.slice() });
+  track('feedback', { passage: p.id, step: state.step, kind:'praise' });
+
+  if (state.step === lastStep()) SFX.play('celebrate');
+  else if (mine) SFX.play('correct');
   else SFX.play('gentle');
-  var praise = step===1?'你接住了 TA 说的两件事，大意对就很棒！':
-              (step===2?'你找到了 TA 可能的感受，这就很贴近了。':'现在轮到你，你回应得好温柔。');
-  var html='<div class="card"><div class="ear-head"><span class="ear">'+ART.icon('thanks',{fill:'#E2A93B'})+'</span>'+praise+'</div>'+
-    '<div class="step-label">示范是这样说的</div><div class="demo">'+escapeHtml(demo)+'</div>'+
-    '<div class="step-label">你写的 / 你选的</div><div class="your-line">'+(mine?escapeHtml(mine):'<span class="muted">这次先看看示范，也很好</span>')+'</div>'+
-    '<p class="tip-small">复述不用一字不差，听懂意思就很棒。</p></div>';
-  $('#feedbackContent').innerHTML='<div class="view-enter">'+html+'</div>';
-  track('feedback',{passage:chosen.id, step:step, kind:'praise'});
-  $('#fbNextBtn').textContent=(step<lastStep())?'下一步':'回到选段';
-  setStage('stageFeedback');
+
+  const praise = state.step === 1 ? '你接住了 TA 说的两件事'
+    : (state.step === 2 ? '你找到了 TA 可能的感受' : '你回应得很温柔');
+  const isLast = state.step >= lastStep();
+
+  screenEl.innerHTML =
+    '<div class="midwrap">' +
+      '<img class="endcat" src="' + UI.asset('cat-happy') + '" alt="" style="width:96px">' +
+      '<div class="fbcard" style="margin-top:10px">' +
+        '<div class="ft">' + praise + '</div>' +
+        '<div class="frow"><em>示范是这样说的</em><span>' + esc(demo) + '</span></div>' +
+        '<div class="frow"><em>你写的 / 你选的</em><span>' +
+          (mine ? esc(mine) : '这次先看看示范，也很好') + '</span></div>' +
+      '</div>' +
+      '<div class="pnote">复述不用一字不差，听懂意思就很棒。</div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary main" id="fbBtn">' +
+      (isLast ? '回到选段' : '下一只耳朵') + '</button></div>';
+
+  $('fbBtn').onclick = function(){
+    SFX.play('click');
+    if (isLast){ showPick('很好，你又接住了一段话！想再听一段就点开吧。'); }
+    else { state.step++; renderStep(); }
+  };
 }
 
-/* ===== 结算 ===== */
-function finish(){
-  track('end',{level:currentLevel});
-  try{ localStorage.setItem('eq_c3',JSON.stringify(window.__telemetry)); }catch(e){}
-  console.log('[三只耳朵倾听局] 埋点汇总',window.__telemetry);
-  $('#endMsg').textContent='你练完了三只耳朵：先听内容，再猜感受，最后才回应。慢慢来，一次比一次顺。';
-  $('#familyTaskBox').innerHTML=(currentLevel===3)?'<div class="view-enter demo">'+CONFIG.familyTask+'</div>':'';
-  setStage('stageEnd');
+/* ===== ⑤ 结算 ===== */
+function showEnd(){
+  state.stage = 'end';
+  track('end', { level: state.level });
+  try{ localStorage.setItem('eq_c3', JSON.stringify(window.__telemetry)); }catch(e){}
+  head(true, '今天的练习', 1);
+  screenEl.innerHTML =
+    '<div class="midwrap">' +
+      '<img class="endcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
+      '<div class="bignum" style="font-size:26px;margin-top:8px">今天你认真听了 TA 说话</div>' +
+      '<div class="pnote">你练完了三只耳朵：先听内容，再猜感受，最后才回应。<br>' +
+        '<b>慢慢来，一次比一次顺。</b></div>' +
+      (state.level === 3 ? '<div class="task">' + esc(CONFIG.familyTask) + '</div>' : '') +
+      '<div class="pn2" style="margin-top:10px">不用逐字对照，只要你接住了 TA，倾听就已经发生了。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="againBtn">再玩一次</button>' +
+      '<a class="side" href="../index.html">返回大厅</a>' +
+    '</div>';
+
+  $('againBtn').onclick = function(){ SFX.play('click'); showIntro(); };
 }
 
-/* ===== 事件绑定 ===== */
-$('#startBtn').addEventListener('click',function(){
-  SFX.play('click');
-  track('start',{level:currentLevel});
-  renderPick(''); setStage('stagePick');
-});
-$('#continueBtn').addEventListener('click',function(){
-  SFX.play('click');
-  track('answer',{passage:chosen.id, step:0, action:'ackInterruption'});
-  step=1; renderStep();
-});
-$('#stepSubmitBtn').addEventListener('click',submitStep);
-$('#fbNextBtn').addEventListener('click',function(){
-  SFX.play('click');
-  if(step<lastStep()){ step++; setStage('stageGame'); renderStep(); }
-  else { renderPick('很好，你又接住了一段话！想再听一段就点开吧。'); setStage('stagePick'); }
-});
-$('#finishBtn').addEventListener('click',function(){ SFX.play('celebrate'); finish(); });
-$('#againBtn').addEventListener('click',function(){ SFX.play('click'); setStage('stageIntro'); renderLevels(); });
-window.addEventListener('pagehide',function(){ track('exit',{stage:stage}); });
-
-/* ===== 静音开关（统一基座，开关状态全站共享） ===== */
-$('.topbar').insertAdjacentHTML('beforeend', soundToggleHTML());
-bindSoundToggle();
-
-/* ===== 插画注入（三只耳朵 / 结算星星 / 返回箭头） ===== */
-document.getElementById('introArt').innerHTML = ART.scene('ears', {label:'三只耳朵在听'});
-document.getElementById('endArt').innerHTML = ART.scene('star', {label:'你认真倾听了'});
-document.getElementById('backIco').innerHTML = ART.symbol('back', {color:'currentColor'});
-
-renderLevels();
+showIntro();
 </script>
 </body>
 </html>

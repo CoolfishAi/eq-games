@@ -2,307 +2,476 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情绪温度计</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
-.seclab14{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:10px 0 2px}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.scene{background:linear-gradient(170deg,var(--surface-2),var(--brand-tint));border-radius:18px;padding:14px;border:2px dashed var(--brand-soft);margin-bottom:12px;font-size:17px;line-height:1.7}
-.thermo{display:flex;gap:16px;align-items:center;justify-content:center;margin:10px 0 6px}
-.tube{position:relative;width:46px;height:220px;border-radius:23px;background:var(--paper-edge);border:2px solid var(--paper-edge);overflow:hidden}
-.tube .fill{position:absolute;left:0;right:0;bottom:0;
-  background:linear-gradient(0deg,var(--c-blue) 0%,var(--c-green) 35%,var(--c-yellow) 70%,var(--c-red) 100%);transition:height .2s}
-.scale{display:flex;flex-direction:column;justify-content:space-between;height:220px;font-size:14px;color:var(--ink-3)}
-.scale span{display:flex;align-items:center;height:20px}
-.num{font-size:44px;font-weight:800;color:var(--brand-deep);min-width:80px;text-align:center;line-height:1}
-.bandTxt{text-align:center;color:var(--ink-2);font-size:14px;margin-bottom:8px;min-height:20px}
-input[type=range]{width:100%;height:48px;-webkit-appearance:none;background:transparent;touch-action:none}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;
-  background:linear-gradient(90deg,var(--c-blue) 0%,var(--c-green) 35%,var(--c-yellow) 70%,var(--c-red) 100%)}
-.zonebar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
-.zonebar span{text-align:center;font-size:var(--fs-xs);font-weight:900;padding:5px 0;border-radius:9px}
-.zonebar .zblue{background:var(--c-blue-t);color:var(--c-blue-d)}
-.zonebar .zgreen{background:var(--c-green-t);color:var(--c-green-d)}
-.zonebar .zyellow{background:var(--c-yellow-t);color:var(--c-yellow-d)}
-.zonebar .zred{background:var(--c-red-t);color:var(--c-red-d)}
-.zonelegend{margin-top:10px;font-size:var(--fs-xs);line-height:1.6;color:var(--ink-2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#FFF;border:3px solid var(--brand);margin-top:-12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:520px){.opts{grid-template-columns:repeat(3,1fr)}}
-.opt{min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:16px;color:var(--ink-2);cursor:pointer;padding:6px}
-.opt:active{transform:scale(.97)}
-.opt.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
+  /* ---- 开场 ---- */
+  .intro{display:flex;flex-direction:column;flex:1}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
+  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:8px 0 4px}
+  .herowrap img.cat{width:116px;flex:none}
+  .herowrap img.prop{width:80px;flex:none;margin-bottom:8px}
+  .zrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .zrow div{border-radius:var(--r-md);padding:9px 4px;text-align:center}
+  .zrow b{display:block;font-size:14px;font-weight:900;line-height:1.3}
+  .zrow em{display:block;font-style:normal;font-size:14px;font-weight:800;opacity:.85;margin-top:1px}
+  .zb{background:var(--c-blue-t);color:var(--c-blue-d)}
+  .zg{background:var(--c-green-t);color:var(--c-green-d)}
+  .zy{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+  .zr{background:var(--c-red-t);color:var(--c-red-d)}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .pnote b{color:var(--ink);font-weight:900}
 
-.fb b{color:var(--brand-deep)}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
-.toolList{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.toolList div{background:var(--surface-2);border:1px solid var(--paper-edge);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink-2);min-height:48px}
+  /* ---- 三步条 ---- */
+  .stp3{display:flex;gap:6px;margin:0 0 11px}
+  .stp{flex:1;text-align:center;background:var(--surface-2);border-radius:var(--r-sm);padding:7px 2px;
+    font-size:14px;font-weight:800;color:var(--ink-3);position:relative}
+  .stp b{display:block;font-size:15px;font-weight:900;margin-bottom:1px}
+  .stp.now{background:var(--brand-tint);color:var(--brand-deep);
+    border-bottom:4px solid var(--brand);padding-bottom:3px}
+  .stp.done{background:var(--c-green-t);color:var(--c-green-d)}
+
+  /* ---- 情境 ---- */
+  .scard{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
+    padding:12px 14px;margin-bottom:11px}
+  .scard .st{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:4px}
+  .scard .st img{width:34px;height:34px;flex:none;border-radius:50%;background:var(--surface);
+    object-fit:cover;object-position:50% 20%}
+  .scard .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
+
+  .qbig{font-size:17px;font-weight:900;color:var(--ink);margin:0 0 8px;line-height:1.4}
+  .tip14{font-size:14px;font-weight:800;color:var(--ink-3);line-height:1.45;text-align:center;margin-top:6px}
+  .tip14 span{color:var(--ink-2)}
+
+  /* ---- 温度计 ---- */
+  .therbox{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 6px}
+  .tube{position:relative;width:68px;height:252px;border-radius:var(--r-pill);
+    background:var(--surface);border:3px solid var(--line-d);overflow:hidden;flex:none}
+  .tube .fill{position:absolute;left:0;right:0;bottom:0;transition:height .18s;
+    background-image:linear-gradient(0deg,
+      var(--c-blue) 0%,var(--c-blue) 20%,
+      var(--c-green) 20%,var(--c-green) 60%,
+      var(--c-yellow) 60%,var(--c-yellow) 80%,
+      var(--c-red) 80%,var(--c-red) 100%);
+    background-size:100% 246px;background-position:left bottom;background-repeat:no-repeat}
+  .tube .tick{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.55);z-index:2}
+  .scale{position:relative;width:30px;height:252px;flex:none}
+  .scale span{position:absolute;left:0;font-size:15px;font-weight:900;color:var(--ink-3);line-height:1}
+  .scale span:nth-child(1){top:2px}
+  .scale span:nth-child(2){top:calc(20% - 8px)}
+  .scale span:nth-child(3){top:calc(40% - 8px)}
+  .scale span:nth-child(4){top:calc(60% - 8px)}
+  .scale span:nth-child(5){top:calc(80% - 8px)}
+  .readout{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:104px;flex:none}
+  .readout b{font-size:58px;font-weight:900;line-height:1;color:var(--brand-deep)}
+  .readout em{font-style:normal;font-size:14px;font-weight:900;margin-top:4px;padding:3px 10px;
+    border-radius:var(--r-pill)}
+  .bandtip{text-align:center;font-size:14px;font-weight:800;color:var(--ink-2);margin:6px 0 8px;
+    line-height:1.45;min-height:20px}
+
+  input[type=range]{width:100%;height:44px;-webkit-appearance:none;background:transparent;touch-action:none;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:var(--r-pill);
+    background:linear-gradient(90deg,var(--c-blue) 0%,var(--c-green) 34%,var(--c-yellow) 68%,var(--c-red) 100%)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;
+    border-radius:var(--r-pill);background:var(--surface);border:3px solid var(--brand);
+    margin-top:-11px;box-shadow:var(--sh-2)}
+  .zchip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 12px}
+  .zchip span{text-align:center;font-size:14px;font-weight:900;padding:6px 0;border-radius:var(--r-sm);
+    opacity:.45;transition:.2s}
+  .zchip span.on{opacity:1;transform:scale(1.04)}
+
+  /* ---- 信号 / 做法 ---- */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .sig{display:flex;align-items:center;gap:6px;padding:13px 10px;border-radius:var(--r-md);
+    font-family:inherit;font-size:15px;font-weight:800;color:var(--ink);text-align:left;
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .sig.on{background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);
+    color:var(--c-blue-d)}
+  .sig:disabled{opacity:.62}
+  .sig.on:disabled{opacity:1}
+
+  .toolcard{position:relative;width:100%;text-align:left;padding:13px 14px 13px 46px;border-radius:var(--r-md);
+    font-family:inherit;font-size:15px;font-weight:800;line-height:1.45;color:var(--ink);background:var(--surface);
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
+  .toolcard .ti{position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;
+    background:var(--surface-2);display:grid;place-items:center}
+  .toolcard .ti svg{width:15px;height:15px;color:var(--ink-3)}
+  .toolcard.good{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
+  .toolcard.good .ti{background:var(--c-green);color:var(--ink-inv)}
+  .toolcard.good .ti svg{color:var(--ink-inv)}
+  .toolcard.bad{border-color:var(--c-red);border-bottom-color:var(--c-red-d);background:var(--c-red-t);color:var(--c-red-d)}
+  .toolcard.bad .ti{background:var(--c-red)}
+  .toolcard.bad .ti svg{color:var(--ink-inv)}
+  .toolcard:disabled{opacity:.55}
+  .toolcard.good:disabled,.toolcard.bad:disabled{opacity:1}
+
+  .fbcard{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);
+    padding:12px 14px;margin-top:2px}
+  .fbcard .fh{font-size:14px;font-weight:900;color:var(--c-blue-d);margin-bottom:4px}
+  .fbcard .fx{font-size:14px;font-weight:800;color:var(--c-blue-d);line-height:1.5}
+  .fbcard .fband{display:inline-block;margin-top:6px;font-size:14px;font-weight:900;
+    background:var(--surface);border-radius:var(--r-pill);padding:3px 10px;color:var(--ink-2)}
+
+  /* ---- 结算 ---- */
+  .avgbox{text-align:center;margin:6px 0 4px}
+  .avgbox b{font-size:56px;font-weight:900;color:var(--brand-deep);line-height:1}
+  .avgbox small{font-size:17px;font-weight:900;color:var(--ink-3);margin-left:3px}
+  .track{display:flex;gap:5px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+  .track span{font-size:14px;font-weight:900;padding:5px 10px;border-radius:var(--r-pill)}
+  .done1{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);
+    border-radius:var(--r-md);padding:10px 12px;margin-bottom:7px}
+  .done1 b{width:20px;height:20px;flex:none;border-radius:50%;background:var(--c-green);color:var(--ink-inv);
+    font-size:14px;font-weight:900;line-height:20px;text-align:center}
+  .done1 span{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.45}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 </style>
 </head>
-<body data-brand="d">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>情绪温度计</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="d" data-ui="v2" data-need="cat-pose-stand,cat-calm,cat-happy,cat-fear,cat-angry,cat-proud,prop-thermometer,prop-bulb">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar" id="barwrap"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'd5', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此（原创情境） ===== */
 const CONFIG = {
-  gameName: '情绪温度计',
-  gameId: 'd5',
-  /* Zones 四色：只描述能量状态，不贴好坏标签；与 A3 象限仪共用同一套语言 */
-  zones:[
-    { key:'blue',   name:'蓝区', range:'1–3',   cls:'zblue',   desc:'能量低：难过、疲惫、想安静' },
-    { key:'green',  name:'绿区', range:'4–6',   cls:'zgreen',  desc:'刚刚好：平静、能听课、能好好说' },
-    { key:'yellow', name:'黄区', range:'7–8',   cls:'zyellow', desc:'能量偏高：紧张、烦躁、兴奋' },
-    { key:'red',    name:'红区', range:'9–10',  cls:'zred',    desc:'很强：很生气或很慌，先保安全' }
+  zones: [
+    { key:'blue',   name:'蓝区', range:'1–3',  cls:'zb', desc:'能量低：难过、疲惫、想安静' },
+    { key:'green',  name:'绿区', range:'4–6',  cls:'zg', desc:'刚刚好：平静、能听课、能好好说' },
+    { key:'yellow', name:'黄区', range:'7–8',  cls:'zy', desc:'能量偏高：紧张、烦躁、兴奋' },
+    { key:'red',    name:'红区', range:'9–10', cls:'zr', desc:'很强：很生气或很慌，先保安全' }
   ],
   scenes: [
-    { title:'被同学打断了好几次', desc:'小组讨论时，你刚开口，话就被同一个人接过去，连续三次。',
+    { title:'被同学打断了好几次',
+      desc:'小组讨论时，你刚开口，话就被同一个人接过去，连续三次。',
       signals:['心跳变快','说话变大声','拳头握紧','想翻白眼','脸发烫','想立刻反驳'],
       tools:[
         { t:'深呼吸，数到 5 再开口', band:'4-8', tip:'先让身体慢下来，话才说得清。' },
         { t:'先离开一下，喝口水', band:'7-10', tip:'温度很高时，离开现场是最快的降温。' },
         { t:'直接拍桌子让他闭嘴', band:'', bad:true, tip:'这样做可能让冲突升级，也会吓到自己。' },
-        { t:'举手说“我还没说完”', band:'1-6', tip:'温度还能控制时，清楚表达边界是好办法。' }
+        { t:'举手说「我还没说完」', band:'1-6', tip:'温度还能控制时，清楚表达边界是好办法。' }
       ] },
-    { title:'作业堆到很晚还没写完', desc:'已经十点了，数学还有两页，明天还要早起。',
+    { title:'作业堆到很晚还没写完',
+      desc:'已经十点了，数学还有两页，明天还要早起。',
       signals:['脑子一片空白','眼睛发酸','肩膀发紧','想哭','坐不住','呼吸变浅'],
       tools:[
         { t:'先挑最简单的一题做', band:'4-8', tip:'让手先动起来，比盯着整堆作业有用。' },
-        { t:'给妈妈/爸爸看一眼进度，请她帮忙分块', band:'6-10', tip:'温度很高时，求助不是认输。' },
+        { t:'给爸妈看一眼进度，请人帮忙分块', band:'6-10', tip:'温度很高时，求助不是认输。' },
         { t:'把本子撕了', band:'', bad:true, tip:'撕掉的是作业，也是明天要面对的自己。' },
         { t:'定 10 分钟计时，只做一小段', band:'1-7', tip:'把大任务切成小段，焦虑会降下来。' }
       ] },
-    { title:'被误会拿了别人的东西', desc:'同学说他的笔不见了，正好你桌上有一支一样的。他当着几个人问你：“是不是你拿的？”',
+    { title:'被误会拿了别人的东西',
+      desc:'同学说他的笔不见了，正好你桌上有一支一样的。他当着几个人问你：「是不是你拿的？」',
       signals:['脸一下发烫','心跳很快','想立刻解释','声音发抖','手心出汗','想躲开'],
       tools:[
-        { t:'先深呼吸，再说“我没有，可以一起找”', band:'6-10', tip:'越急越容易说不清，先把语速放慢。' },
+        { t:'先深呼吸，再说「我没有，可以一起找」', band:'6-10', tip:'越急越容易说不清，先把语速放慢。' },
         { t:'大声吼回去', band:'', bad:true, tip:'吼回去会让对方更确信自己的猜测。' },
-        { t:'请他一起查书包和抽屉', band:'3-8', tip:'用行动澄清，比反复说“不是我”有力。' },
+        { t:'请他一起查书包和抽屉', band:'3-8', tip:'用行动澄清，比反复说「不是我」有力。' },
         { t:'先不说话，等自己平静一点', band:'7-10', tip:'说不出来时，先稳住自己也是选择。' }
       ] },
-    { title:'比赛前十分钟', desc:'马上要上场了，手心全是汗，腿有点抖。',
+    { title:'比赛前十分钟',
+      desc:'马上要上场了，手心全是汗，腿有点抖。',
       signals:['腿发抖','手心出汗','想上厕所','心跳很快','喉咙发紧','一直看时间'],
       tools:[
         { t:'做三次慢呼吸，脚踩实地面', band:'5-10', tip:'身体稳定下来，注意力才回得来。' },
-        { t:'反复想“千万别出错”', band:'', bad:true, tip:'越提醒自己别出错，越容易只看见出错。' },
+        { t:'反复想「千万别出错」', band:'', bad:true, tip:'越提醒自己别出错，越容易只看见出错。' },
         { t:'把注意力放到第一个动作上', band:'1-7', tip:'只想下一步，比想整场容易。' },
-        { t:'跟队友说一句“我有点紧张”', band:'4-9', tip:'说出来，紧张会小一半。' }
+        { t:'跟队友说一句「我有点紧张」', band:'4-9', tip:'说出来，紧张会小一半。' }
       ] },
-    { title:'和弟弟争电视', desc:'你想看球赛，弟弟非要看动画片，遥控器在他手里。',
+    { title:'和弟弟争电视',
+      desc:'你想看球赛，弟弟非要看动画片，遥控器在他手里。',
       signals:['声音变大','脸发烫','拳头握紧','想抢遥控器','呼吸变粗','不想理人'],
       tools:[
-        { t:'先说“我们轮流，一人二十分钟”', band:'3-8', tip:'给出具体规则，比争谁对更有用。' },
+        { t:'先说「我们轮流，一人二十分钟」', band:'3-8', tip:'给出具体规则，比争谁对更有用。' },
         { t:'直接抢过来', band:'', bad:true, tip:'抢会变成打架，最后两个人都看不成。' },
         { t:'先走开五分钟再回来谈', band:'8-10', tip:'温度太高时，先离开，等能说话了再谈。' },
-        { t:'问弟弟“你最想看哪一集，看完换我”', band:'1-7', tip:'知道对方要什么，才谈得下去。' }
+        { t:'问弟弟「你最想看哪一集，看完换我」', band:'1-7', tip:'知道对方要什么，才谈得下去。' }
       ] }
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', idx:0, stage:'temp', temp:5, signal:null, tool:null, temps:[], tools:[] };
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+  }
+}
 
 function zoneOf(v){
-  if(v<=3) return CONFIG.zones[0];
-  if(v<=6) return CONFIG.zones[1];
-  if(v<=8) return CONFIG.zones[2];
+  if (v <= 3) return CONFIG.zones[0];
+  if (v <= 6) return CONFIG.zones[1];
+  if (v <= 8) return CONFIG.zones[2];
   return CONFIG.zones[3];
 }
-function bandOf(v){
-  const z = zoneOf(v);
-  const detail = v<=3 ? '还能好好说话，提醒自己一下就行。'
-    : v<=6 ? '身体开始有反应，可以主动降温。'
-    : v<=8 ? '容易说错话，先慢下来再处理。'
-    : '先离开现场、先保安全，事后再谈。';
-  return z.name + ' · ' + detail;
+function zoneDetail(v){
+  if (v <= 3) return '还能好好说话，提醒自己一下就行。';
+  if (v <= 6) return '身体开始有反应，可以主动降温。';
+  if (v <= 8) return '容易说错话，先慢下来再处理。';
+  return '先离开现场、先保安全，事后再谈。';
 }
-function zoneBar(){
-  return '<div class="zonebar">' + CONFIG.zones.map(function(z){
-    return '<span class="'+z.cls+'">'+z.name+' '+z.range+'</span>';
+function inBand(v, band){
+  if (!band) return false;
+  const p = band.split('-').map(Number);
+  return v >= p[0] && v <= p[1];
+}
+function zoneChips(cur){
+  return '<div class="zchip">' + CONFIG.zones.map(function(z){
+    const on = cur && cur.key === z.key ? ' on' : '';
+    return '<span class="' + z.cls + on + '">' + z.name + '</span>';
   }).join('') + '</div>';
 }
 
-/* ===== 规则页 ===== */
+/* ---------- ① 开场 ---------- */
 function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>情绪不是“有”或“没有”，而是有<b>温度</b>的。给此刻的自己标一个 1–10 级。</p>'+
-    '<p>标完温度，再找一个身体信号，最后挑一个适合这个温度的做法。</p>'+
-    '<p class="hint">温度没有标准答案，你标几级就是几级。觉察本身，就是降温的第一步。</p>'+
-    '<div class="seclab14">情绪有四种颜色（Zones 四色语言）</div>'+
-    zoneBar()+
-    '<div class="zonelegend">'+CONFIG.zones.map(function(z){ return z.name+'：'+z.desc; }).join('　')+'</div>'+
-    '<p class="hint">四种颜色只描述身体的能量状态，没有好坏。无论哪一区，都可以找到合适的办法。</p>'+
-    '<div class="parent">家长引导语：可以和孩子一起给刚才的一次情绪"量体温"，不评价高低，只描述；也可以说"你现在像在蓝区还是黄区"。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始量体温</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  head(false);
+  state = { idx:0, step:0, temp:5, signal:null, tool:null, temps:[], tools:[], ended:false };
+  screen.innerHTML =
+    '<div class="intro">' +
+      '<div class="introbody">' +
+        '<h2>情绪温度计</h2>' +
+        '<div class="lead">情绪不是「有」或「没有」，它有温度。给此刻的自己标一个 1–10 度。</div>' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+          '<img class="prop" src="' + UI.asset('prop-thermometer') + '" alt=""></div>' +
+        '<div class="zrow">' + CONFIG.zones.map(function(z){
+          return '<div class="' + z.cls + '"><b>' + z.name + '</b><em>' + z.range + '</em>' +
+            '<em style="font-size:14px;opacity:.8">' + z.desc.split('：')[0] + '</em></div>';
+        }).join('') + '</div>' +
+        '<div class="pnote"><b>标温度 → 找身体信号 → 挑一个做法。</b>温度没有标准答案，你标几度就是几度。觉察本身，就是降温的第一步。</div>' +
+      '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">开始量体温</button></div>' +
+    '</div>';
+  document.getElementById('start').onclick = function(){ SFX.play('click'); startGame(); };
 }
 
 function startGame(){
-  state.phase='game'; state.idx=0; state.temps=[]; state.tools=[];
-  track('start',{scenes:CONFIG.scenes.length});
+  state.idx = 0; state.temps = []; state.tools = []; state.ended = false;
+  track('start', { scenes: CONFIG.scenes.length });
   renderTemp();
 }
 
-/* ===== 第一步：温度 ===== */
+function stepsHTML(){
+  const names = ['量温度', '找信号', '挑做法'];
+  return '<div class="stp3">' + names.map(function(n, i){
+    const cls = i === state.step ? 'now' : (i < state.step ? 'done' : '');
+    return '<div class="stp ' + cls + '"><b>' + (i + 1) + '</b>' + n + '</div>';
+  }).join('') + '</div>';
+}
+
+function sceneCard(sc){
+  const face = ['cat-fear', 'cat-angry', 'cat-calm'][state.idx % 3];
+  return '<div class="scard"><div class="st"><img src="' + UI.asset(face) + '" alt="">' +
+    esc(sc.title) + '</div><div class="sd">' + esc(sc.desc) + '</div></div>';
+}
+function heads(){
+  const n = CONFIG.scenes.length * 3;
+  head(true, '情境 ' + (state.idx + 1) + '/' + CONFIG.scenes.length,
+    (state.idx * 3 + state.step) / n);
+}
+
+/* ---------- ② 第一步：温度 ---------- */
 function renderTemp(){
-  const sc=CONFIG.scenes[state.idx];
-  state.stage='temp'; state.temp=5; state.signal=null; state.tool=null;
-  const pct=Math.round(state.idx/CONFIG.scenes.length*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+(state.idx+1)+' / '+CONFIG.scenes.length+' 个情境</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>'+(state.temps.length?('已量 '+state.temps.length+' 次'):'')+'</span></div>'+
-    '<div class="scene">'+sc.desc+'</div>'+
-    '<div class="q" style="font-weight:700;color:var(--brand-deep);text-align:center;margin-bottom:6px">此刻，你的情绪有几度？</div>'+
-    '<div class="thermo">'+
-      '<div class="tube"><div class="fill" id="fill" style="height:50%"></div></div>'+
-      '<div class="scale"><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>1</span></div>'+
-      '<div class="num" id="num">5</div>'+
-    '</div>'+
-    '<div class="bandTxt" id="bandTxt">'+bandOf(5)+'</div>'+
-    '<input type="range" id="range" min="1" max="10" step="1" value="5" aria-label="情绪温度">'+
-    zoneBar()+
-    '<button class="btn" id="okBtn">就是这个温度</button>'+
-    '</div>';
-  const range=document.getElementById('range');
-  range.oninput=function(){
-    const v=+range.value;
-    state.temp=v;
-    document.getElementById('fill').style.height=(v*10)+'%';
-    document.getElementById('num').textContent=v;
-    document.getElementById('bandTxt').textContent=bandOf(v);
+  const sc = CONFIG.scenes[state.idx];
+  state.step = 0; state.temp = 5; state.signal = null; state.tool = null;
+  heads();
+  const z = zoneOf(5);
+  screen.innerHTML =
+    '<div class="midwrap">' +
+    stepsHTML() +
+    sceneCard(sc) +
+    '<div class="qbig">此刻，你的情绪有几度？</div>' +
+    '<div class="therbox">' +
+      '<div class="tube"><div class="fill" id="fill" style="height:50%"></div>' +
+        '<i class="tick" style="bottom:20%"></i><i class="tick" style="bottom:40%"></i>' +
+        '<i class="tick" style="bottom:60%"></i><i class="tick" style="bottom:80%"></i>' +
+      '</div>' +
+      '<div class="scale"><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span></div>' +
+      '<div class="readout"><b id="num">5</b><em class="' + z.cls + '" id="zname">' + z.name + '</em></div>' +
+    '</div>' +
+    '<div class="bandtip" id="bandTxt">' + z.name + ' · ' + zoneDetail(5) + '</div>' +
+    '<input type="range" id="range" min="1" max="10" step="1" value="5" aria-label="情绪温度">' +
+    zoneChips(z) +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary main" id="okBtn">就是这个温度</button></div>';
+
+  const range = $('range');
+  range.oninput = function(){
+    const v = Number(range.value);
+    state.temp = v;
+    const zz = zoneOf(v);
+    $('fill').style.height = (v * 10) + '%';
+    $('num').textContent = v;
+    const zn = $('zname');
+    zn.textContent = zz.name;
+    zn.className = zz.cls;
+    $('bandTxt').textContent = zz.name + ' · ' + zoneDetail(v);
+    const chips = document.querySelectorAll('.zchip span');
+    CONFIG.zones.forEach(function(c, i){ chips[i].classList.toggle('on', c.key === zz.key); });
     SFX.play('tap');
   };
-  document.getElementById('okBtn').onclick=function(){
+  $('okBtn').onclick = function(){
     SFX.play('click');
     state.temps.push(state.temp);
-    track('answer',{scene:state.idx+1,step:'temp',value:state.temp});
+    track('answer', { scene: state.idx + 1, step:'temp', value: state.temp });
     renderSignal();
   };
 }
 
-/* ===== 第二步：身体信号 ===== */
+/* ---------- ③ 第二步：身体信号 ---------- */
 function renderSignal(){
-  const sc=CONFIG.scenes[state.idx];
-  state.stage='signal';
-  app.innerHTML='<div class="card">'+
-    '<div class="scene">'+sc.desc+'</div>'+
-    '<div class="q" style="font-weight:700;color:var(--brand-deep);text-align:center;margin-bottom:8px">这个温度下，你最先感觉到身体的哪个信号？</div>'+
-    '<div class="opts" id="opts">'+sc.signals.map(function(s,i){ return '<button class="opt" data-i="'+i+'">'+s+'</button>'; }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){
-      if(state.stage!=='signal') return;
-      state.signal=sc.signals[+b.dataset.i];
-      state.stage='signalDone';
-      track('answer',{scene:state.idx+1,step:'signal',value:state.signal});
-      app.querySelectorAll('.opt').forEach(function(x){ x.disabled=true; });
-      b.classList.add('hit');
-      SFX.play('tap'); buzz(HAP.tap);
-      document.getElementById('fbSlot').innerHTML='<div class="fb view-enter"><b>你注意到的是“'+state.signal+'”。</b>'+
-        '<div style="margin-top:4px">身体信号越早被看见，越容易在温度升高前做点什么。</div></div>'+
-        '<button class="btn" id="nextBtn">下一步：选一个做法</button>';
-      document.getElementById('nextBtn').onclick=function(){ SFX.play('click'); renderTool(); };
+  const sc = CONFIG.scenes[state.idx];
+  state.step = 1;
+  heads();
+  screen.innerHTML =
+    '<div class="midwrap">' +
+    stepsHTML() +
+    sceneCard(sc) +
+    '<div class="qbig">' + state.temp + ' 度的时候，你最先感觉到身体的哪个信号？</div>' +
+    '<div class="grid2" id="opts">' + sc.signals.map(function(s, i){
+      return '<button class="sig" data-i="' + i + '"><span>' + esc(s) + '</span></button>';
+    }).join('') + '</div>' +
+    '<div id="fbSlot"></div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary main" id="nextBtn" style="visibility:hidden">下一步：选一个做法</button></div>';
+
+  const btns = document.querySelectorAll('.sig');
+  Array.prototype.forEach.call(btns, function(b){
+    b.onclick = function(){
+      state.signal = sc.signals[Number(b.dataset.i)];
+      track('answer', { scene: state.idx + 1, step:'signal', value: state.signal });
+      Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
+      b.classList.add('on');
+      SFX.play('tap');
+      $('fbSlot').innerHTML =
+        '<div class="fbcard"><div class="fh">你注意到的是「' + esc(state.signal) + '」</div>' +
+        '<div class="fx">身体信号越早被看见，越容易在温度升高前做点什么。</div></div>';
+      const nb = $('nextBtn');
+      nb.style.visibility = 'visible';
+      nb.onclick = function(){ SFX.play('click'); renderTool(); };
     };
   });
 }
 
-/* ===== 第三步：降温做法 ===== */
+/* ---------- ④ 第三步：挑做法 ---------- */
 function renderTool(){
-  const sc=CONFIG.scenes[state.idx];
-  state.stage='tool';
-  app.innerHTML='<div class="card">'+
-    '<div class="scene">'+sc.desc+'</div>'+
-    '<div class="q" style="font-weight:700;color:var(--brand-deep);text-align:center;margin-bottom:8px">在 '+state.temp+' 度这个温度，你会选哪种做法？</div>'+
-    '<div class="opts" id="opts" style="grid-template-columns:1fr">'+sc.tools.map(function(t,i){
-      return '<button class="opt" data-i="'+i+'">'+t.t+'</button>';
-    }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){ chooseTool(+b.dataset.i); };
+  const sc = CONFIG.scenes[state.idx];
+  state.step = 2;
+  heads();
+  screen.innerHTML =
+    '<div class="midwrap">' +
+    stepsHTML() +
+    sceneCard(sc) +
+    '<div class="qbig">在 ' + state.temp + ' 度（' + zoneOf(state.temp).name + '），你会选哪种做法？</div>' +
+    '<div id="opts">' + sc.tools.map(function(t, i){
+      return '<button class="toolcard" data-i="' + i + '"><span class="ti">' +
+        UI.icon('bulb') + '</span>' + esc(t.t) + '</button>';
+    }).join('') + '</div>' +
+    '<div id="fbSlot"></div>' +
+    '<div class="tip14" style="text-align:center;margin-top:4px">选一个你<span style="color:var(--ink-2)">最可能真做的</span>，不用选看起来最好的。</div>' +
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary main" id="nextBtn" style="visibility:hidden">' +
+      (state.idx === CONFIG.scenes.length - 1 ? '看看我的温度记录' : '下一个情境') + '</button></div>';
+
+  const btns = document.querySelectorAll('.toolcard');
+  Array.prototype.forEach.call(btns, function(b){
+    b.onclick = function(){ chooseTool(Number(b.dataset.i), btns); };
   });
 }
 
-function chooseTool(i){
-  if(state.stage!=='tool') return;
-  const sc=CONFIG.scenes[state.idx], t=sc.tools[i];
-  state.stage='toolDone'; state.tool=t.t;
+function chooseTool(i, btns){
+  if (state.step === 3) return;
+  state.step = 3;
+  const sc = CONFIG.scenes[state.idx];
+  const t = sc.tools[i];
+  state.tool = t.t;
   state.tools.push(t.t);
-  track('answer',{scene:state.idx+1,step:'tool',value:t.t,bad:!!t.bad});
-  track('feedback',{scene:state.idx+1,step:'tool',value:t.t,bad:!!t.bad});
-  if(t.bad){ SFX.play('gentle'); } else { SFX.play('correct'); buzz(HAP.ok); }
-  app.querySelectorAll('.opt').forEach(function(x){ x.disabled=true; if(+x.dataset.i===i) x.classList.add('hit'); });
-  document.getElementById('fbSlot').innerHTML='<div class="fb view-enter">'+
-    '<b>'+(t.bad?'这个做法可能会让事情更糟。':'这个做法在这个温度下可行。')+'</b>'+
-    '<div style="margin-top:4px">'+t.tip+'</div></div>'+
-    '<button class="btn" id="nextBtn">'+(state.idx===CONFIG.scenes.length-1?'看看我的温度记录':'下一个情境')+'</button>';
-  document.getElementById('nextBtn').onclick=function(){
+  track('answer', { scene: state.idx + 1, step:'tool', value: t.t, bad: !!t.bad });
+  track('feedback', { scene: state.idx + 1, step:'tool', value: t.t, bad: !!t.bad });
+  SFX.play(t.bad ? 'gentle' : 'correct');
+  Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
+  btns[i].classList.add(t.bad ? 'bad' : 'good');
+
+  const bandTxt = t.bad
+    ? '这个做法会让事情更糟'
+    : (t.band ? '适合 ' + t.band.replace('-', '–') + ' 度 · 你现在 ' + state.temp + ' 度' : '这个做法可行');
+  $('fbSlot').innerHTML =
+    '<div class="fbcard"><div class="fh">' + (t.bad ? '换个办法试试' : '这个办法成立') + '</div>' +
+    '<div class="fx">' + esc(t.tip) + '</div>' +
+    (t.band ? '<div class="fband">' + esc(bandTxt) + '</div>' : '') + '</div>';
+
+  const nb = $('nextBtn');
+  nb.style.visibility = 'visible';
+  nb.onclick = function(){
     SFX.play('click');
     state.idx++;
-    if(state.idx>=CONFIG.scenes.length) endGame(); else renderTemp();
+    if (state.idx >= CONFIG.scenes.length) endGame(); else renderTemp();
   };
 }
 
-/* ===== 结算 ===== */
+/* ---------- ⑤ 结算 ---------- */
 function endGame(){
-  state.phase='end';
-  track('end',{scenes:CONFIG.scenes.length,temps:state.temps});
-  localStorage.setItem('eq_d5', JSON.stringify(window.__telemetry));
-  console.log('[情绪温度计] 埋点汇总',window.__telemetry);
+  if (state.ended) return;
+  state.ended = true;
+  track('end', { scenes: CONFIG.scenes.length, temps: state.temps });
+  try { localStorage.setItem('eq_d5', JSON.stringify(window.__telemetry)); } catch(e){}
+  head(true, '我的温度记录', 1);
   SFX.play('celebrate');
-  const avg=state.temps.reduce(function(a,b){ return a+b; },0)/Math.max(state.temps.length,1);
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">体温记录完成</h2>'+
-    '<p class="hint">你给 '+CONFIG.scenes.length+' 个情境量了温度，平均在 '+avg.toFixed(1)+' 度左右。</p>'+
-    '<div class="big">'+avg.toFixed(1)+'</div>'+
-    zoneBar()+
-    '<p class="hint">今天的温度轨迹：'+state.temps.map(function(v){ return zoneOf(v).name+' '+v+'度'; }).join(' → ')+'</p>'+
-    '<div class="toolList">'+state.tools.map(function(t,i){ return '<div>'+(i+1)+'. '+t+'</div>'; }).join('')+'</div>'+
-    '<p class="hint" style="margin-top:12px">下次觉得“要炸了”的时候，先问自己：现在几度？到了 8 度以上，先离开，再处理。</p>'+
-    '<button class="btn" id="againBtn">再量一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+  const avg = state.temps.reduce(function(a, b){ return a + b; }, 0) / Math.max(state.temps.length, 1);
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div style="text-align:center;margin-bottom:2px">' +
+        '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:92px;height:92px;flex:none;' +
+        'border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-blue-t)">' +
+      '</div>' +
+      '<div style="text-align:center;font-size:14px;font-weight:800;color:var(--ink-2);margin-top:6px">' +
+        CONFIG.scenes.length + ' 个情境的平均温度</div>' +
+      '<div class="avgbox"><b>' + avg.toFixed(1) + '</b><small>度</small></div>' +
+      '<div class="track">' + state.temps.map(function(v){
+        const z = zoneOf(v);
+        return '<span class="' + z.cls + '">' + v + ' 度</span>';
+      }).join('') + '</div>' +
+      '<div style="font-size:14px;font-weight:900;color:var(--ink-3);margin:12px 0 7px">我选过的做法</div>' +
+      state.tools.map(function(t, i){
+        return '<div class="done1"><b>' + (i + 1) + '</b><span>' + esc(t) + '</span></div>';
+      }).join('') +
+      '<div class="pnote">下次觉得「要炸了」的时候，先问自己：现在几度？到了 8 度以上，先离开，再处理。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="againBtn">再量一次</button>' +
+      '<button class="side" id="home">返回大厅</button>' +
     '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  $('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
+  $('home').onclick = function(){ location.href = '../index.html'; };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
+document.getElementById('quit').innerHTML = UI.icon('close');
 showRule();
 </script>
 </body>

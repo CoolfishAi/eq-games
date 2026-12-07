@@ -2,236 +2,341 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>合作搭塔挑战</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.board{position:relative;height:300px;background:linear-gradient(180deg,var(--surface),var(--paper-2));border:2px solid var(--paper-edge);border-radius:18px;overflow:hidden;margin:8px 0 12px}
-.cols{position:absolute;inset:0;display:flex}
-.col{flex:1;border-right:1px dashed rgba(201,187,166,.4)}
-.col:last-child{border-right:none}
-.zone{position:absolute;left:20%;width:60%;top:0;bottom:0;background:rgba(123,190,158,.12);border-left:2px dashed rgba(62,156,140,.35);border-right:2px dashed rgba(62,156,140,.35);pointer-events:none}
-.platform{position:absolute;left:20%;width:60%;bottom:0;height:18px;background:var(--paper-edge);border-radius:6px 6px 0 0}
-.block{position:absolute;height:16px;border-radius:4px;border:2px solid rgba(90,70,50,.25);transition:bottom .2s,left .2s,transform .3s;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink)}
-.block.mine{background:var(--warm-tint)}
-.block.partner{background:var(--ok-tint)}
-.block.fall{transform:rotate(9deg) translateY(60px);opacity:.7}
-.com{position:absolute;top:8px;bottom:28px;width:0;border-left:3px dashed var(--brand-deep);transition:left .2s}
-.comTag{position:absolute;top:2px;transform:translateX(-50%);font-size:14px;color:var(--brand-deep);background:var(--surface-2);padding:1px 6px;border-radius:999px}
-.instr{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
-.ins{min-height:52px;border-radius:12px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:15px;color:var(--ink-2);cursor:pointer;padding:8px 12px;text-align:left}
-.ins.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
-.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-.pick{min-height:56px;border-radius:12px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:14px;color:var(--ink-2);cursor:pointer}
-.pick:disabled{opacity:.45}
+  /* ---- 开场 ---- */
+  .intro{display:flex;flex-direction:column;flex:1}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
+  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 2px}
+  .herowrap img.cat{width:118px;flex:none}
+  .herowrap img.prop{width:92px;flex:none;margin-left:-2px;margin-bottom:10px}
+  .three{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .t3{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);
+    border-radius:var(--r-md);padding:10px 12px}
+  .t3 b{width:24px;height:24px;flex:none;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
+    font-size:14px;font-weight:900;line-height:24px;text-align:center}
+  .t3 span{font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .pnote b{color:var(--ink);font-weight:900}
+  .goal{display:flex;gap:8px;align-items:center;background:var(--c-green-t);border:2px solid var(--c-green);
+    border-radius:var(--r-md);padding:10px 12px;margin-top:10px;font-size:14px;font-weight:900;color:var(--c-green-d)}
+  .goal img{width:32px;flex:none}
 
-.fb b{color:var(--brand-deep)}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
+  /* ---- 塔区 ---- */
+  .board{position:relative;height:344px;border-radius:var(--r-lg);overflow:hidden;
+    background:linear-gradient(180deg,var(--bg-a) 0%,var(--bg-b) 100%);
+    border:2px solid var(--line);border-bottom:6px solid var(--line-d);margin-bottom:9px}
+  .zone{position:absolute;left:20%;width:60%;top:0;bottom:0;background:rgba(88,197,138,.14);
+    border-left:2px dashed rgba(58,170,110,.55);border-right:2px dashed rgba(58,170,110,.55);pointer-events:none}
+  .lanes{position:absolute;inset:0;display:flex}
+  .lanes i{flex:1;border-right:1px dashed rgba(150,170,190,.35)}
+  .lanes i:last-child{border-right:none}
+  .nums{position:absolute;top:4px;left:0;right:0;display:flex;justify-content:space-around;z-index:5;pointer-events:none}
+  .nums b{width:22px;height:22px;line-height:22px;text-align:center;font-size:14px;font-weight:900;color:var(--ink-3);background:rgba(255,255,255,.82);border-radius:var(--r-pill)}
+  .platform{position:absolute;left:8%;width:84%;bottom:0;height:16px;background:var(--line-d);
+    border-radius:var(--r-sm) var(--r-sm) 0 0}
+  .block{position:absolute;z-index:3;height:18px;border-radius:var(--r-xs);transition:bottom .22s,left .22s;
+    border:2px solid rgba(255,255,255,.45)}
+  .block.mine{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0)),var(--c-orange)}
+  .block.partner{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0)),var(--c-green)}
+  .block.fall{transform:rotate(14deg) translateY(70px);opacity:.45;transition:.65s}
+  .com{position:absolute;top:64px;z-index:1;bottom:18px;width:0;border-left:2px dashed var(--c-red);transition:left .25s}
+  .comtag{position:absolute;top:44px;z-index:4;transform:translateX(-50%);font-size:14px;font-weight:900;
+    color:var(--c-red-d);background:var(--surface);border:2px solid var(--c-red);border-radius:var(--r-pill);
+    padding:1px 8px;white-space:nowrap;line-height:1.2}
+
+  /* 图例 */
+  .legend{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .lg{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800;color:var(--ink-2)}
+  .lg i{width:14px;height:14px;border-radius:var(--r-xs);display:block;flex:none}
+  .lg.m i{background:var(--c-orange)}
+  .lg.p i{background:var(--c-green)}
+  .lg.c i{background:var(--surface);border:2px dashed var(--c-red);height:0;border-radius:0;width:14px}
+
+  /* ---- 指令 ---- */
+  .lab{font-size:14px;font-weight:900;color:var(--ink-3);margin:0 0 6px}
+  .ins3{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+  .ins{width:100%;text-align:left;padding:11px 13px;border-radius:var(--r-md);font-family:inherit;
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .ins .it{display:block;font-size:15px;font-weight:900;color:var(--ink);line-height:1.35}
+  .ins .ip{display:block;font-size:14px;font-weight:700;color:var(--ink-3);margin-top:2px;line-height:1.4}
+  .ins.on{background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
+  .ins.on .it{color:var(--c-blue-d)}
+  .ins.on .ip{color:var(--c-blue-d);opacity:.9}
+
+  .cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .colbtn{padding:15px 0;border-radius:var(--r-md);font-family:inherit;font-size:17px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .colbtn:disabled{opacity:.4}
+  .colbtn:not(:disabled):active{transform:translateY(2px)}
+  .whisper{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--surface-2);
+    border-radius:var(--r-md);padding:9px 11px;font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.45}
+  .whisper img{width:30px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%}
+
+  /* ---- 结算 ---- */
+  .resbox{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:2px 0 8px}
+  .resbox img.cat{width:104px;flex:none}
+  .resbox img.prop{width:88px;flex:none;margin-bottom:10px}
+  .bignum{font-size:56px;font-weight:900;color:var(--c-blue-d);text-align:center;line-height:1;margin:10px 0 2px}
+  .bignum small{font-size:17px;color:var(--ink-3);font-weight:900;margin-left:4px}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 </style>
 </head>
-<body data-brand="e">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>合作搭塔挑战</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="e" data-ui="v2" data-need="cat-pose-stand,cat-pose-cheer,cat-happy,cat-sad,cat-calm,prop-blocks,prop-trophy">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar" id="barwrap"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'e4', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此 ===== */
 const CONFIG = {
-  gameName: '合作搭塔挑战',
-  gameId: 'e4',
   targetH: 8,
-  blockH: 16,
-  instructions:[
-    { key:'middle', t:'“我们一起往中间放。”', tip:'两个人都盯着中间，重心就不容易偏。' },
-    { key:'follow', t:'“下一块跟着我放。”', tip:'说清楚位置，搭档才知道该放哪。' },
-    { key:'free', t:'“你看着放吧。”', tip:'不说清楚，容易各放各的。' }
+  blockH: 20,
+  instructions: [
+    { key:'middle', t:'「我们一起往中间放。」', tip:'两个人都盯着中间，重心就不容易偏。' },
+    { key:'follow', t:'「下一块跟着我放。」', tip:'说清楚位置，搭档才知道该放哪。' },
+    { key:'free',   t:'「你看着放吧。」',     tip:'不说清楚，容易各放各的。' }
+  ],
+  whisper: [
+    '先说要怎么放，再决定放哪一列。',
+    '橙色的块是你，绿色的是小砾。',
+    '红色虚线是重心，它要一直在绿区里。',
+    '塔越高，越要每一块都往中间靠。'
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', level:0, blocks:[], instr:null, stars:0, best:0, busy:false, curTurn:'me' };
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
 
-/* ===== 规则页 ===== */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+  }
+}
+
+/* ---------- ① 开场 ---------- */
 function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>你和搭档小砾轮流往塔上放一块积木。谁放偏了，塔就会往那边歪。</p>'+
-    '<p>每一层，先<b>说一句怎么放</b>，再放。塔的中心（红色虚线）要一直落在绿色区域里。</p>'+
-    '<p class="hint">目标：搭到 '+CONFIG.targetH+' 层。倒了也没关系，可以再搭。</p>'+
-    '<div class="parent">家长引导语：可以真的用积木玩一次，让孩子体验“说清楚”和“各放各的”有什么不同。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始搭塔</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  head(false);
+  state = { level:0, blocks:[], instr:null, stars:0, best:0, busy:false, ended:false };
+  screen.innerHTML =
+    '<div class="intro">' +
+      '<div class="introbody">' +
+        '<h2>合作搭塔挑战</h2>' +
+        '<div class="lead">你和搭档小砾轮流放一块积木。谁放偏了，塔就往那边歪。</div>' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+          '<img class="prop" src="' + UI.asset('prop-blocks') + '" alt=""></div>' +
+        '<div class="three">' +
+          '<div class="t3"><b>1</b><span>先说一句：这一块怎么放</span></div>' +
+          '<div class="t3"><b>2</b><span>你放一块，搭档跟着放一块</span></div>' +
+          '<div class="t3"><b>3</b><span>红色的重心，要一直落在绿区里</span></div>' +
+        '</div>' +
+        '<div class="goal"><img src="' + UI.asset('prop-trophy') + '" alt="">目标：搭到 ' + CONFIG.targetH + ' 层，重心不出绿区</div>' +
+        '<div class="pnote"><b>倒了也没关系。</b>倒了不是谁的错，下一次先商量好再放。</div>' +
+      '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">开始搭塔</button></div>' +
+    '</div>';
+  document.getElementById('start').onclick = function(){
+    SFX.play('click');
+    startGame();
+  };
 }
 
 function startGame(){
-  state.phase='game'; state.level=0; state.blocks=[]; state.instr=null; state.stars=0; state.busy=false;
-  track('start',{target:CONFIG.targetH});
+  state.level = 0; state.blocks = []; state.instr = null; state.stars = 0; state.busy = false; state.ended = false;
+  track('start', { target: CONFIG.targetH });
   renderBoard();
 }
 
-/* ===== 棋盘 ===== */
+/* ---------- ② 塔区 ---------- */
 function renderBoard(){
-  const instrs=CONFIG.instructions;
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+Math.min(Math.floor(state.level/2)+1,CONFIG.targetH)+' / '+CONFIG.targetH+' 层</span>'+
-      '<div class="bar"><i style="width:'+Math.min(100,Math.round(state.level/(CONFIG.targetH*2)*100))+'%"></i></div><span>已搭 '+Math.floor(state.level/2)+' 层</span></div>'+
-    '<div class="board" id="board">'+
-      '<div class="zone"></div>'+
-      '<div class="platform"></div><div class="cols">'+Array.from({length:5}).map(function(){ return '<div class="col"></div>'; }).join('')+'</div>'+
-    '</div>'+
-    '<div class="hint" style="margin:2px 0 6px">先选一句要说的话：</div>'+
-    '<div class="instr" id="instr">'+instrs.map(function(x){
-      return '<button class="ins" data-k="'+x.key+'">'+x.t+'<span style="display:block;font-size:12px;color:var(--ink-3)">'+x.tip+'</span></button>';
-    }).join('')+'</div>'+
-    '<div class="hint" style="margin:10px 0 0">你要把下一块放在哪一列？</div>'+
-    '<div class="picks" id="picks">'+Array.from({length:5}).map(function(x,i){
-      return '<button class="pick" data-c="'+i+'" disabled>'+(i+1)+'</button>';
-    }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.ins').forEach(function(b){
-    b.onclick=function(){
-      if(state.busy) return;
-      state.instr=b.dataset.k;
-      app.querySelectorAll('.ins').forEach(function(x){ x.classList.remove('on'); });
+  const layers = Math.floor(state.level / 2);
+  head(true, '第 ' + Math.min(layers + 1, CONFIG.targetH) + ' / ' + CONFIG.targetH + ' 层',
+    state.level / (CONFIG.targetH * 2));
+
+  screen.innerHTML =
+    '<div class="board" id="board">' +
+      '<div class="zone"></div>' +
+      '<div class="lanes"><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="nums"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div>' +
+      '<div class="platform"></div>' +
+    '</div>' +
+    '<div class="legend">' +
+      '<div class="lg m"><i></i>你放</div>' +
+      '<div class="lg p"><i></i>小砾放</div>' +
+      '<div class="lg c"><i></i>重心位置</div>' +
+      '<div class="lg" style="margin-left:auto;color:var(--ink-3)">已搭 <b style="color:var(--c-blue-d);font-size:16px">' + layers + '</b> 层</div>' +
+    '</div>' +
+    '<div class="lab">先选一句要说的话</div>' +
+    '<div class="ins3" id="instr">' + CONFIG.instructions.map(function(x){
+      return '<button class="ins" data-k="' + x.key + '">' +
+        '<span class="it">' + esc(x.t) + '</span>' +
+        '<span class="ip">' + esc(x.tip) + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="lab">这一块放在第几列？</div>' +
+    '<div class="cols5" id="picks">' + [1,2,3,4,5].map(function(n, i){
+      return '<button class="colbtn" data-c="' + i + '" disabled>' + n + '</button>';
+    }).join('') + '</div>' +
+    '<div class="whisper"><img src="' + UI.asset(layers < 2 ? 'cat-happy' : 'cat-calm') + '" alt="">' +
+      CONFIG.whisper[Math.min(layers, CONFIG.whisper.length - 1)] + '</div>' +
+    '<div style="height:6px"></div>';
+
+  Array.prototype.forEach.call(document.querySelectorAll('.ins'), function(b){
+    b.onclick = function(){
+      if (state.busy) return;
+      state.instr = b.dataset.k;
+      Array.prototype.forEach.call(document.querySelectorAll('.ins'), function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      app.querySelectorAll('.pick').forEach(function(x){ x.disabled=false; });
+      Array.prototype.forEach.call(document.querySelectorAll('.colbtn'), function(x){ x.disabled = false; });
       SFX.play('tap');
     };
   });
-  app.querySelectorAll('.pick').forEach(function(b){
-    b.onclick=function(){ place(+b.dataset.c); };
+  Array.prototype.forEach.call(document.querySelectorAll('.colbtn'), function(b){
+    b.onclick = function(){ place(Number(b.dataset.c)); };
   });
   drawBlocks();
 }
 
 function drawBlocks(){
-  const board=document.getElementById('board');
-  board.querySelectorAll('.block,.com,.comTag').forEach(function(x){ x.remove(); });
-  state.blocks.forEach(function(b,i){
-    const el=document.createElement('div');
-    el.className='block '+(b.who==='me'?'mine':'partner');
-    el.style.left='calc('+(b.col+0.5)*20+'% - 9%)';
-    el.style.width='18%';
-    el.style.bottom=(18+i*CONFIG.blockH)+'px';
-    el.textContent=b.who==='me'?'你':'砾';
+  const board = $('board');
+  if (!board) return;
+  Array.prototype.forEach.call(board.querySelectorAll('.block,.com,.comtag'), function(x){ x.remove(); });
+  state.blocks.forEach(function(b, i){
+    const el = document.createElement('div');
+    el.className = 'block ' + (b.who === 'me' ? 'mine' : 'partner');
+    el.style.left = 'calc(' + (b.col + 0.5) * 20 + '% - 9.5%)';
+    el.style.width = '19%';
+    el.style.bottom = (16 + i * CONFIG.blockH) + 'px';
     board.appendChild(el);
   });
-  if(state.blocks.length){
-    const mean=state.blocks.reduce(function(a,b){ return a+b.col; },0)/state.blocks.length;
-    const com=document.createElement('div'); com.className='com';
-    com.style.left=((mean+0.5)*20)+'%'; board.appendChild(com);
-    const tg=document.createElement('div'); tg.className='comTag';
-    tg.textContent='重心'; tg.style.left=((mean+0.5)*20)+'%'; board.appendChild(tg);
+  if (state.blocks.length){
+    const mean = state.blocks.reduce(function(a, b){ return a + b.col; }, 0) / state.blocks.length;
+    const left = (mean + 0.5) * 20;
+    const com = document.createElement('div');
+    com.className = 'com';
+    com.style.left = left + '%';
+    board.appendChild(com);
+    const tg = document.createElement('div');
+    tg.className = 'comtag';
+    tg.textContent = '重心';
+    tg.style.left = left + '%';
+    board.appendChild(tg);
   }
 }
 
-/* ===== 放一块 ===== */
+/* ---------- ③ 放一块 ---------- */
 function place(col){
-  if(state.busy) return;
-  if(!state.instr){ toast('先选一句要说的话','gentle'); return; }
-  state.busy=true;
-  state.blocks.push({col:col,who:'me'});
+  if (state.busy) return;
+  if (!state.instr){ SFX.play('gentle'); notify('先选一句要说的话', 'gentle'); return; }
+  state.busy = true;
+  state.blocks.push({ col: col, who:'me' });
   state.level++;
-  track('answer',{level:state.level,col:col,who:'me',instr:state.instr});
-  SFX.play('tap'); buzz(HAP.tap);
+  track('answer', { level: state.level, col: col, who:'me', instr: state.instr });
+  SFX.play('tap');
   drawBlocks();
-  app.querySelectorAll('.pick').forEach(function(x){ x.disabled=true; });
-  setTimeout(function(){ partnerPlace(col); }, 450);
+  Array.prototype.forEach.call(document.querySelectorAll('.colbtn'), function(x){ x.disabled = true; });
+  setTimeout(function(){ partnerPlace(col); }, 470);
 }
 
 function partnerPlace(myCol){
-  const k=state.instr;
+  const k = state.instr;
   let col;
-  if(k==='middle') col=2;
-  else if(k==='follow') col=myCol;
-  else col=[2,1,3,0,4][Math.floor(Math.random()*5)];
-  state.blocks.push({col:col,who:'partner'});
+  if (k === 'middle') col = 2;
+  else if (k === 'follow') col = myCol;
+  else col = [2, 1, 3, 0, 4][Math.floor(Math.random() * 5)];
+  state.blocks.push({ col: col, who:'partner' });
   state.level++;
-  track('answer',{level:state.level,col:col,who:'partner',instr:k});
+  track('answer', { level: state.level, col: col, who:'partner', instr: k });
   SFX.play('tap');
   drawBlocks();
-  setTimeout(evaluate, 350);
+  setTimeout(evaluate, 400);
 }
 
 function evaluate(){
-  const mean=state.blocks.reduce(function(a,b){ return a+b.col; },0)/state.blocks.length;
-  const stable = mean>=1.05 && mean<=2.95;
-  if(!stable){
-    state.busy=false;
-    track('feedback',{result:'fall',height:state.level/2,mean:mean});
+  const mean = state.blocks.reduce(function(a, b){ return a + b.col; }, 0) / state.blocks.length;
+  const stable = mean >= 1.05 && mean <= 2.95;
+  if (!stable){
+    state.busy = false;
+    track('feedback', { result:'fall', height: state.level / 2, mean: mean });
     SFX.play('gentle');
-    document.querySelectorAll('.block').forEach(function(b){ b.classList.add('fall'); });
-    setTimeout(function(){ showResult('fall'); }, 700);
+    Array.prototype.forEach.call(document.querySelectorAll('.block'), function(b){ b.classList.add('fall'); });
+    setTimeout(function(){ showResult('fall'); }, 850);
     return;
   }
-  state.busy=false;
-  if(state.level>=CONFIG.targetH*2){
-    track('feedback',{result:'win',height:CONFIG.targetH});
+  state.busy = false;
+  if (state.level >= CONFIG.targetH * 2){
+    track('feedback', { result:'win', height: CONFIG.targetH });
     showResult('win');
   } else {
-    state.instr=null;
+    state.instr = null;
     renderBoard();
   }
 }
 
-/* ===== 结果 ===== */
+/* ---------- ④ 结算 ---------- */
 function showResult(kind){
-  state.phase='result';
-  const height=Math.floor(state.level/2);
-  if(height>state.best) state.best=height;
-  if(kind==='win') state.stars+=6;
-  localStorage.setItem('eq_e4', JSON.stringify(window.__telemetry));
-  console.log('[合作搭塔挑战] 埋点汇总',window.__telemetry);
-  track('end',{best:state.best,result:kind});
-  SFX.play(kind==='win'?'celebrate':'star');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">'+(kind==='win'?'塔搭成了':'塔歪了，倒了')+'</h2>'+
-    '<p class="hint">'+(kind==='win'?'两个人都往中间放，'+CONFIG.targetH+' 层稳稳立住。':'这次搭到第 '+height+' 层。重心偏出了绿色区域。')+'</p>'+
-    '<div class="big">'+state.best+'</div>'+
-    '<p class="hint">最高纪录 '+state.best+' 层。</p>'+
-    '<p class="hint">'+(kind==='win'?'合作不是各搭各的，是每一块都想着“我们”的中心。':'倒了不是谁的错。下一次，先商量好再放。')+'</p>'+
-    '<button class="btn" id="againBtn">再搭一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+  if (state.ended) return;
+  state.ended = true;
+  const height = Math.floor(state.level / 2);
+  if (height > state.best) state.best = height;
+  if (kind === 'win') state.stars += 6;
+  track('end', { best: state.best, result: kind });
+  try { localStorage.setItem('eq_e4', JSON.stringify(window.__telemetry)); } catch(e){}
+  head(true, kind === 'win' ? '塔搭成了' : '塔歪了', 1);
+  SFX.play(kind === 'win' ? 'celebrate' : 'star');
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div class="resbox"><img class="cat" src="' + UI.asset(kind === 'win' ? 'cat-pose-cheer' : 'cat-sad') + '" alt="">' +
+        '<img class="prop" src="' + UI.asset('prop-blocks') + '" alt=""></div>' +
+      '<div style="text-align:center;font-size:25px;font-weight:900;color:var(--ink)">' +
+        (kind === 'win' ? '塔搭成了' : '塔歪了，倒了') + '</div>' +
+      '<div style="text-align:center;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);margin-top:6px;line-height:1.5">' +
+        (kind === 'win' ? '两个人都往中间放，' + CONFIG.targetH + ' 层稳稳立住。' : '这次搭到第 ' + height + ' 层，重心偏出了绿区。') +
+      '</div>' +
+      '<div class="bignum">' + state.best + '<small>层最高纪录</small></div>' +
+      '<div class="pnote">' + (kind === 'win'
+        ? '合作不是各搭各的，是每一块都想着「我们」的中心。'
+        : '倒了不是谁的错。下一次，先商量好再放。') + '</div>' +
+      '<div class="whisper" style="margin-top:8px"><img src="' + UI.asset('cat-calm') + '" alt="">' +
+        (kind === 'win' ? '换一句「下一块跟着我放」，看看结果会不会不一样。' : '试试点「我们一起往中间放」，重心会稳很多。') +
+      '</div>' +
+      '<div class="pnote" style="margin-top:8px"><b>给家长：</b>可以真的用积木陪孩子玩一次，体验「说清楚」和「各放各的」有什么不一样。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="againBtn">再搭一次</button>' +
+      '<button class="side" id="home">返回大厅</button>' +
     '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  document.getElementById('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
+  document.getElementById('home').onclick = function(){ location.href = '../index.html'; };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
+document.getElementById('quit').innerHTML = UI.icon('close');
 showRule();
 </script>
 </body>

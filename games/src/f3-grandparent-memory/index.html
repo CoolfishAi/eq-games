@@ -2,65 +2,123 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>长辈记忆收藏馆</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.btn.plain{background:var(--surface-2);color:var(--ink-2);border:2px solid var(--paper-edge);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
-.chap{display:inline-block;font-size:14px;color:var(--ink-inv);background:var(--brand);border-radius:999px;padding:2px 10px;margin-bottom:10px}
-.question{background:linear-gradient(170deg,var(--surface-2),var(--brand-tint));border-radius:18px;padding:18px 14px;border:2px dashed var(--brand-soft);font-size:20px;line-height:1.6;font-weight:700;color:var(--ink);margin-bottom:8px}
-.follow{font-size:14px;color:var(--ink-3);margin-bottom:10px}
-textarea{width:100%;min-height:100px;border-radius:12px;border:2px solid var(--paper-edge);padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--surface);resize:vertical}
-.row2{display:flex;gap:10px;margin-top:8px}
-.row2 .btn{margin-top:0}
-.album{display:grid;grid-template-columns:1fr;gap:10px}
-.mem{background:var(--surface-2);border:2px solid var(--paper-edge);border-radius:14px;padding:12px 14px}
-.mem .q{font-size:14px;color:var(--brand-deep);font-weight:700;margin-bottom:4px}
-.mem .a{font-size:15px;color:var(--ink)}
-.mem.empty .a{color:var(--ink-3)}
-select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--paper-edge);padding:8px 10px;font-family:inherit;font-size:15px;background:var(--surface);color:var(--ink);margin-top:6px}
-.gift{background:linear-gradient(160deg,var(--surface-2),var(--brand-tint));border:2px solid var(--brand-soft);border-radius:20px;padding:20px 16px;text-align:center;margin-top:10px}
-.gift .to{font-size:14px;color:var(--ink-3);letter-spacing:2px}
-.gift .memTxt{font-size:17px;color:var(--ink);line-height:1.8;margin:10px 0}
-.gift .msg{font-size:18px;font-weight:700;color:var(--brand-deep);line-height:1.6;margin-top:10px}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
+  /* ---- 开场 ---- */
+  .intro{display:flex;flex-direction:column;flex:1}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .intro h2{font-size:27px;font-weight:900;letter-spacing:-.5px;margin:6px 0 8px;text-align:center}
+  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .herowrap{position:relative;height:196px;display:flex;justify-content:center;align-items:flex-end;
+    margin:12px 0 6px}
+  .herowrap::before{content:'';position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
+    width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,var(--brand-tint) 0%,rgba(255,255,255,0) 70%)}
+  .herowrap img.cat{width:182px;flex:none;position:relative;z-index:2}
+  .herowrap img.prop{width:74px;flex:none;position:absolute;right:40px;bottom:6px;z-index:1}
+  .chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+  .chips3 div{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    padding:10px 4px;text-align:center}
+  .chips3 b{display:block;font-size:16px;font-weight:900;color:var(--brand-deep)}
+  .chips3 em{display:block;font-style:normal;font-size:14px;font-weight:800;color:var(--ink-3);margin-top:1px}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .pnote b{color:var(--ink);font-weight:900}
+  .priv{display:flex;gap:8px;align-items:center;background:var(--c-green-t);border:2px solid var(--c-green);
+    border-radius:var(--r-md);padding:9px 12px;margin-top:10px;font-size:14px;font-weight:900;color:var(--c-green-d)}
+
+  /* ---- 章节进度 ---- */
+  .cbar{display:flex;gap:6px;margin:0 0 11px}
+  .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-sm);
+    padding:7px 2px;text-align:center;font-size:14px;font-weight:900;color:var(--ink-3)}
+  .cb em{display:block;font-style:normal;font-size:14px;font-weight:800;opacity:.8;margin-top:1px}
+  .cb.now{background:var(--brand-tint);color:var(--brand-deep);border-bottom:4px solid var(--brand)}
+  .cb.done{background:var(--c-green-t);color:var(--c-green-d)}
+
+  /* ---- 问题卡 ---- */
+  .lead{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--line);
+    border-radius:var(--r-lg);padding:10px 12px;margin-bottom:10px}
+  .lead img{width:54px;height:54px;flex:none;border-radius:50%;object-fit:cover;
+    object-position:50% 20%;background:var(--brand-tint)}
+  .lead .lt{font-size:15px;font-weight:900;color:var(--ink);line-height:1.4}
+  .lead .ls{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.5;margin-top:3px}
+
+  .qcard{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    border-radius:var(--r-lg);padding:18px 15px 15px;margin-bottom:9px}
+  .qcard .qt{position:absolute;left:12px;top:2px;font-size:40px;font-weight:900;color:var(--c-yellow-d);opacity:.5;line-height:1}
+  .qcard .qtext{position:relative;font-size:20px;font-weight:900;color:var(--ink);line-height:1.5;padding-left:22px}
+  .qfollow{font-size:14px;font-weight:800;color:var(--c-yellow-d);line-height:1.5;margin-top:6px;padding-left:22px}
+
+  .ansbox{width:100%;min-height:180px;border-radius:var(--r-md);border:2px solid var(--line);
+    padding:11px 13px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    background:var(--surface);resize:none;line-height:1.55;display:block}
+  .ansbox::placeholder{color:var(--ink-3);font-weight:700}
+  .tip14{font-size:14px;font-weight:800;color:var(--ink-3);margin:7px 0 10px;line-height:1.4}
+  .eg{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;font-size:14px;
+    font-weight:800;color:var(--ink-3);line-height:1.5;margin-bottom:12px}
+  .eg b{color:var(--ink-2);font-weight:900}
+  .actrow{display:flex;gap:8px}
+  .actrow button{padding:14px 10px;border-radius:var(--r-md);font-family:inherit;font-size:15px;
+    font-weight:900;border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .actrow .skip{flex:1;background:var(--surface);color:var(--ink-2)}
+  .actrow .save{flex:2;background:var(--c-green);color:var(--ink-inv);
+    border-color:var(--c-green-d);border-bottom-color:var(--c-green-d)}
+
+  /* ---- 收藏馆 ---- */
+  .album3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 6px}
+  .cell{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    padding:9px 9px;text-align:left;font-family:inherit;min-height:110px;
+    display:flex;flex-direction:column;justify-content:center}
+  .cell .cn{font-size:14px;font-weight:900;color:var(--brand-deep);margin-bottom:5px}
+  .cell .ca{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cell.empty{border-style:dashed;background:var(--surface-2);justify-content:center;align-items:center}
+  .cell.empty .ca{color:var(--ink-3);-webkit-line-clamp:2;text-align:center}
+  .cell.on{border-color:var(--brand);background:var(--brand-tint)}
+  .cell.on .cn{color:var(--brand-deep)}
+  .cell.on::after{content:'✓';position:absolute;right:6px;top:5px;width:18px;height:18px;
+    border-radius:50%;background:var(--brand);color:var(--ink-inv);font-size:14px;font-weight:900;
+    line-height:18px;text-align:center}
+  .picked{font-size:14px;font-weight:900;color:var(--ink-3);margin:8px 0 2px;text-align:center}
+
+  /* ---- 感谢卡 ---- */
+  .giftcard{position:relative;background:var(--c-yellow-t);border:3px dashed var(--c-yellow);
+    border-radius:var(--r-xl);padding:30px 20px 32px;text-align:center;margin-bottom:12px}
+  .giftcard img.gf{width:60px;flex:none;margin-bottom:4px}
+  .gto{font-size:15px;font-weight:900;color:var(--c-yellow-d);letter-spacing:1px}
+  .giftcard .gmem{font-size:16px;font-weight:800;color:var(--ink);line-height:1.7;margin:10px 0;
+    position:relative;padding:0 6px}
+  .giftcard .gline{height:2px;background:var(--c-yellow);opacity:.5;margin:12px auto;width:56%}
+  .giftcard .gmsg{font-size:18px;font-weight:900;color:var(--brand-deep);line-height:1.6}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 </style>
 </head>
-<body data-brand="f">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>长辈记忆收藏馆</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="f" data-ui="v2" data-need="cat-touched,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-wave,prop-house,prop-gift,prop-note,prop-frame">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar" id="barwrap"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'f3', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此（原创访谈提纲） ===== */
 const CONFIG = {
-  gameName: '长辈记忆收藏馆',
-  gameId: 'f3',
   chapters: [
     { name:'童年', role:'爷爷 / 奶奶', qs:[
       { q:'您小时候住的房子，是什么样子的？', follow:'可以追问：屋顶是什么颜色？冬天冷不冷？' },
@@ -80,140 +138,241 @@ const CONFIG = {
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', idx:0, memories:[], cur:null };
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
 
-/* ===== 规则页 ===== */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+  }
+}
+const TOTAL = 9;
+function filledCount(){ return state.memories.filter(function(m){ return m.a; }).length; }
+
+/* ---------- ① 开场 ---------- */
 function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>这是一次和长辈的<b>访谈任务</b>。九张问题卡，分三个小章节：童年、成家、现在。</p>'+
-    '<p>问完一个问题，把听到的记一句关键词就好。不方便当场问，也可以先跳过，之后再补。</p>'+
-    '<p class="hint">记录只保存在这台设备上，不会上传。</p>'+
-    '<div class="parent">家长引导语：不要替长辈“润色”，原话往往最有力量。孩子记不下来时，可以帮他用手机录音（需征得长辈同意）。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">开始访谈</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  head(false);
+  state = { idx:0, memories:[], cur:null, pick:null, ended:false };
+  screen.innerHTML =
+    '<div class="intro">' +
+      '<div class="introbody">' +
+        '<h2>长辈记忆收藏馆</h2>' +
+        '<div class="lead">九张问题卡，分三章。问一个，记一句，最后做成一张卡片送给长辈。</div>' +
+        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+          '<img class="prop" src="' + UI.asset('prop-house') + '" alt=""></div>' +
+        '<div class="chips3">' + CONFIG.chapters.map(function(c){
+          return '<div><b>' + c.name + '</b><em>3 张卡</em></div>';
+        }).join('') + '</div>' +
+        '<div class="priv">🔒 记录只保存在这台设备上，不会上传</div>' +
+        '<div class="pnote"><b>不用写完整。</b>一句关键词、一个具体的细节，就足够让你想起当时的语气。</div>' +
+      '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">开始访谈</button></div>' +
+    '</div>';
+  $('start').onclick = function(){ SFX.play('click'); startGame(); };
 }
 
 function startGame(){
-  state.phase='game'; state.idx=0; state.memories=[];
-  track('start',{total:9});
-  renderQuestion();
+  state.idx = 0; state.memories = []; state.pick = null; state.ended = false;
+  track('start', { total: TOTAL });
+  renderQ();
 }
 
-/* ===== 问题卡 ===== */
-function renderQuestion(){
-  const total=9;
-  const chapter=state.idx<3?0:(state.idx<6?1:2);
-  const qi=state.idx%3;
-  const ch=CONFIG.chapters[chapter], item=ch.qs[qi];
-  state.cur={chapter:chapter,qi:qi,item:item};
-  const pct=Math.round(state.idx/total*100);
-  app.innerHTML='<div class="card">'+
-    '<div class="topline"><span>第 '+(state.idx+1)+' / '+total+' 张卡</span>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><span>已收藏 '+state.memories.filter(function(m){ return m.a; }).length+' 条</span></div>'+
-    '<div class="chap">'+ch.name+' · '+ch.role+'</div>'+
-    '<div class="question">'+item.q+'</div>'+
-    '<div class="follow">'+item.follow+'</div>'+
-    '<textarea id="ans" maxlength="120" placeholder="记一句你听到的话，或者关键词……"></textarea>'+
-    '<div class="row2">'+
-      '<button class="btn plain" id="skipBtn" style="flex:1">还没机会问</button>'+
-      '<button class="btn" id="saveBtn" style="flex:2">记下来了</button>'+
-    '</div>'+
-    '<p class="hint" style="margin-top:8px">不用写完整，能让你想起当时的语气就够了。</p>'+
-    '</div>';
-  document.getElementById('saveBtn').onclick=function(){
-    const v=document.getElementById('ans').value.trim();
-    if(!v){ toast('可以记一个关键词，或者先跳过','gentle'); return; }
-    state.memories.push({chapter:ch.name,q:item.q,a:v});
-    track('answer',{card:state.idx+1,chapter:ch.name,recorded:true,len:v.length});
-    SFX.play('tap'); nextCard();
+function chapterBar(curCh){
+  return '<div class="cbar">' + CONFIG.chapters.map(function(c, i){
+    const cls = i === curCh ? 'now' : (i < curCh ? 'done' : '');
+    const n = state.memories.filter(function(m){ return m.chapter === c.name && m.a; }).length;
+    return '<div class="cb ' + cls + '">' + c.name + '<em>' + n + ' / 3</em></div>';
+  }).join('') + '</div>';
+}
+
+/* ---------- ② 问题卡 ---------- */
+function renderQ(){
+  const chIdx = Math.floor(state.idx / 3);
+  const qi = state.idx % 3;
+  const ch = CONFIG.chapters[chIdx];
+  const item = ch.qs[qi];
+  state.cur = { chapter: ch.name, item: item };
+  head(true, '第 ' + (state.idx + 1) + ' / ' + TOTAL + ' 张 · 已收藏 ' + filledCount() + ' 条',
+    state.idx / TOTAL);
+
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div class="lead">' +
+        '<img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+        '<div><div class="lt">' + (state.idx === 0 ? '一次问一个，问一两句就够了' : '上一句已经收好了') + '</div>' +
+        '<div class="ls">' + (state.idx === 0
+          ? '从具体的东西问起——房子、饭菜、天气，长辈最容易讲起来。'
+          : '接着往下问就好，不用一次问完，回家还能补。') + '</div></div>' +
+      '</div>' +
+      chapterBar(chIdx) +
+      '<div class="qcard"><div class="qt">“</div>' +
+        '<div class="qtext">' + esc(item.q) + '</div>' +
+        '<div class="qfollow">' + esc(item.follow) + '</div></div>' +
+      '<textarea class="ansbox" id="ans" maxlength="120" placeholder="记一句你听到的话，或者一个关键词……"></textarea>' +
+      '<div class="tip14">不用写完整，能让你想起当时的语气就够了。</div>' +
+      '<div class="eg">像这样记：<b>土房子 · 青瓦屋顶 · 冬天很冷</b><br>' +
+        '或者直接留一句原话：<b>「我们那会儿哪有电灯」</b></div>' +
+    '</div>' +
+    '<div class="bottomact"><div class="actrow">' +
+      '<button class="skip" id="skipBtn">还没机会问</button>' +
+      '<button class="save" id="saveBtn">记下来了</button>' +
+    '</div></div>';
+
+  $('saveBtn').onclick = function(){
+    const v = $('ans').value.trim();
+    if (!v){ SFX.play('gentle'); notify('可以记一个关键词，或者先跳过', 'gentle'); return; }
+    state.memories.push({ chapter: ch.name, q: item.q, a: v });
+    track('answer', { card: state.idx + 1, chapter: ch.name, recorded: true, len: v.length });
+    SFX.play('tap');
+    nextCard();
   };
-  document.getElementById('skipBtn').onclick=function(){
-    state.memories.push({chapter:ch.name,q:item.q,a:''});
-    track('answer',{card:state.idx+1,chapter:ch.name,recorded:false});
-    SFX.play('click'); nextCard();
+  $('skipBtn').onclick = function(){
+    state.memories.push({ chapter: ch.name, q: item.q, a: '' });
+    track('answer', { card: state.idx + 1, chapter: ch.name, recorded: false });
+    SFX.play('click');
+    nextCard();
   };
 }
 
 function nextCard(){
   state.idx++;
-  if(state.idx>=9) renderAlbum(); else renderQuestion();
+  if (state.idx >= TOTAL) renderAlbum(); else renderQ();
 }
 
-/* ===== 收藏馆 ===== */
+/* ---------- ③ 收藏馆 ---------- */
 function renderAlbum(){
-  state.phase='album';
-  const filled=state.memories.filter(function(m){ return m.a; });
-  track('feedback',{action:'album',filled:filled.length});
+  const filled = filledCount();
+  track('feedback', { action:'album', filled: filled });
+  head(true, '记忆收藏馆', 1);
   SFX.play('success');
-  app.innerHTML='<div class="card">'+
-    '<h2 style="color:var(--brand-deep);text-align:center;margin:4px 0 6px">记忆收藏馆</h2>'+
-    '<p class="hint" style="text-align:center">9 张卡里，你收藏了 '+filled.length+' 条记忆。</p>'+
-    '<div class="album" style="margin-top:10px">'+state.memories.map(function(m,i){
-      return '<div class="mem'+(m.a?'':' empty')+'"><div class="q">'+m.chapter+' · '+m.q+'</div>'+
-        '<div class="a">'+(m.a? m.a.replace(/</g,'&lt;') : '还没问，之后可以补上。')+'</div></div>';
-    }).join('')+'</div>'+
-    '<p class="hint" style="margin-top:12px">没问到的，可以下次回家再补。记忆不怕晚。</p>'+
-    '</div>'+
-    '<div class="card">'+
-    '<div class="hint">挑一条记忆，做一张卡片送给长辈</div>'+
-    '<select id="pickMem">'+state.memories.map(function(m,i){
-      return m.a? '<option value="'+i+'">'+m.chapter+'：'+m.a.slice(0,24)+'</option>' : '';
-    }).join('')+'</select>'+
-    '<textarea id="msg" maxlength="60" style="margin-top:8px;min-height:70px" placeholder="想对TA说的一句话，例如：谢谢您把这些讲给我听。"></textarea>'+
-    '<button class="btn" id="makeBtn">做一张感谢卡</button>'+
-    '<a class="btn plain" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+  state.pick = null;
+
+  const cells = state.memories.map(function(m, i){
+    if (!m.a){
+      return '<button class="cell empty" data-i="' + i + '"><span class="ca">待补</span></button>';
+    }
+    return '<button class="cell" data-i="' + i + '"><span class="cn">' + m.chapter + '</span>' +
+      '<span class="ca">' + esc(m.a) + '</span></button>';
+  }).join('');
+
+  const picks = '';
+
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">' +
+        '<img src="' + UI.asset(filled >= 5 ? 'cat-proud' : 'cat-touched') + '" alt="" ' +
+        'style="width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--brand-tint)">' +
+        '<div><div style="font-size:20px;font-weight:900;color:var(--ink)">记忆收藏馆</div>' +
+        '<div style="font-size:14px;font-weight:800;color:var(--ink-2);margin-top:2px">' +
+        '9 张卡里，你收藏了 <b style="color:var(--brand-deep);font-size:16px">' + filled + '</b> 条</div></div>' +
+      '</div>' +
+      '<div class="album3">' + cells + '</div>' +
+      '<div style="font-size:14px;font-weight:800;color:var(--ink-3);margin:6px 0 2px;text-align:center;line-height:1.5">' +
+        (filled ? '点一张卡，就能把它做成送给长辈的卡片' : '没问到的，可以下次回家再补。记忆不怕晚。') + '</div>' +
+      '<div class="pnote" style="margin-top:12px;text-align:center">这些句子不用一次问全。' +
+        '<b>一句话，就是一段家史的开头。</b><br>攒着攒着，就成了一本长辈的小书。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="makeBtn">做一张感谢卡</button>' +
+      '<button class="side" id="home">返回大厅</button>' +
     '</div>';
-  document.getElementById('makeBtn').onclick=function(){
-    const sel=document.getElementById('pickMem');
-    const msg=document.getElementById('msg').value.trim();
-    if(!sel || !sel.value){ toast('先记录一条记忆，才能做成卡片','gentle'); return; }
-    if(!msg){ toast('写一句想对TA说的话吧','gentle'); return; }
-    renderGift(state.memories[+sel.value], msg);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.cell'), function(b){
+    b.onclick = function(){
+      const i = Number(b.dataset.i);
+      const m = state.memories[i];
+      if (!m.a){ SFX.play('gentle'); notify('这一条还没记，下次回家补上', 'gentle'); return; }
+      SFX.play('tap');
+      state.pick = i;
+      Array.prototype.forEach.call(document.querySelectorAll('.cell'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    };
+  });
+
+  $('makeBtn').onclick = function(){
+    if (!filled){ SFX.play('gentle'); notify('先记录一条记忆，才能做成卡片', 'gentle'); return; }
+    if (state.pick === null){ SFX.play('gentle'); notify('先点一张卡，选一条记忆', 'gentle'); return; }
     SFX.play('click');
+    renderCompose();
   };
+  $('home').onclick = function(){ location.href = '../index.html'; };
 }
 
-/* ===== 感谢卡 ===== */
-function renderGift(mem, msg){
-  state.phase='gift';
-  track('answer',{action:'make_card',chapter:mem.chapter});
-  app.innerHTML='<div class="card view-enter">'+
-    '<div class="gift">'+
-      '<div class="to">给 '+mem.chapter+' 的记忆</div>'+
-      '<div class="memTxt">“'+mem.a.replace(/</g,'&lt;')+'”</div>'+
-      '<div class="msg">'+msg.replace(/</g,'&lt;')+'</div>'+
-    '</div>'+
-    '<button class="btn ghost" id="readBtn">读给长辈听</button>'+
-    '<button class="btn" id="saveBtn">保存在这台设备上</button>'+
-    '<button class="btn plain" id="againBtn">再做一张</button>'+
-    '<a class="btn plain" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
+/* ---------- ④ 写赠言 ---------- */
+function renderCompose(){
+  const m = state.memories[state.pick];
+  head(true, '写一句话送给长辈', 1);
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div class="lead" style="margin-bottom:12px">' +
+        '<img src="' + UI.asset('cat-pose-wave') + '" alt="">' +
+        '<div><div class="lt">一句话就够了</div>' +
+        '<div class="ls">把你记得的那个细节写进去，比「谢谢」两个字更打动人。</div></div>' +
+      '</div>' +
+      '<div class="qcard" style="padding:13px 15px 11px"><div class="qt">“</div>' +
+        '<div class="qtext" style="font-size:17px">' + esc(m.a) + '</div>' +
+        '<div class="qfollow">来自「' + m.chapter + '」那张卡</div></div>' +
+      '<textarea class="ansbox" id="msg" maxlength="60" style="min-height:148px" ' +
+        'placeholder="想对TA说的一句话，例如：谢谢您把这些讲给我听。"></textarea>' +
+      '<div class="tip14">写一句就好，越具体越有力量。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="okBtn">做成卡片</button>' +
+      '<button class="side" id="backBtn">回去换一条</button>' +
     '</div>';
-  document.getElementById('readBtn').onclick=function(){ SFX.play('tap'); speak(mem.a+'。'+msg); };
-  document.getElementById('saveBtn').onclick=function(){
-    try{
-      localStorage.setItem('eq_f3', JSON.stringify({memories:state.memories, card:{mem:mem,msg:msg}, at:Date.now()}));
-      track('end',{action:'save'});
-      toast('已保存在这台设备上','ok');
-    }catch(e){ toast('保存失败，可以先截图','gentle'); }
-    SFX.play('tap');
+  $('okBtn').onclick = function(){
+    const msg = $('msg').value.trim();
+    if (!msg){ SFX.play('gentle'); notify('写一句想对TA说的话吧', 'gentle'); return; }
+    SFX.play('click');
+    renderGift(m, msg);
   };
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); renderAlbum(); };
-  console.log('[长辈记忆收藏馆] 埋点汇总',window.__telemetry);
-  SFX.play('celebrate');
+  $('backBtn').onclick = function(){ SFX.play('click'); renderAlbum(); };
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
+/* ---------- ⑤ 感谢卡 ---------- */
+function renderGift(mem, msg){
+  track('answer', { action:'make_card', chapter: mem.chapter });
+  track('end', { action:'make_card', filled: filledCount() });
+  SFX.play('celebrate');
+  head(true, '感谢卡', 1);
+  screen.innerHTML =
+    '<div class="midwrap">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;justify-content:center">' +
+        '<img src="' + UI.asset('cat-touched') + '" alt="" style="width:56px;height:56px;flex:none;' +
+        'border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--brand-tint)">' +
+        '<div style="text-align:left"><div style="font-size:20px;font-weight:900;color:var(--ink)">' +
+        '这张卡做好了</div>' +
+        '<div style="font-size:14px;font-weight:800;color:var(--ink-2);margin-top:2px">' +
+        '读给TA听，比截图更有分量</div></div>' +
+      '</div>' +
+      '<div class="giftcard">' +
+        '<img class="gf" src="' + UI.asset('prop-gift') + '" alt="">' +
+        '<div class="gto">给「' + mem.chapter + '」的记忆</div>' +
+        '<div class="gmem">「' + esc(mem.a) + '」</div>' +
+        '<div class="gline"></div>' +
+        '<div class="gmsg">' + esc(msg) + '</div>' +
+      '</div>' +
+      '<div class="pnote">可以读给长辈听，也可以截图发给他。说出口的那一次，比卡片本身更珍贵。</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="readBtn">读给长辈听</button>' +
+      '<button class="side" id="againBtn">再做一张</button>' +
+    '</div>';
+  $('readBtn').onclick = function(){ SFX.play('tap'); UI.speak(mem.a + '。' + msg); };
+  $('againBtn').onclick = function(){
+    SFX.play('click');
+    try { localStorage.setItem('eq_f3', JSON.stringify({ memories: state.memories, at: Date.now() })); } catch(e){}
+    renderAlbum();
+  };
+}
 
+document.getElementById('quit').innerHTML = UI.icon('close');
 showRule();
 </script>
 </body>
