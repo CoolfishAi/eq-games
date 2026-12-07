@@ -7,11 +7,12 @@
 <style>
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .rules{display:flex;gap:var(--sp-2);justify-content:center}
   .rules i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
     background:var(--surface-2);border:2px solid var(--line);font-style:normal;font-weight:900;color:var(--ink-3)}
@@ -29,6 +30,7 @@
   .saybox{margin-top:auto;padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -38,16 +40,18 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt"><h2>身体的小主人</h2>
           <p>为什么玩：你的身体属于你自己。任何让你不舒服的接触，你都可以说不。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble">三条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密。</div>
-        <div class="bubble">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
+        <div class="bubble bubble--flat">三条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密。</div>
+        <div class="bubble bubble--flat">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
       </div>
       <div class="hint">这里没有吓人的画面，只有保护自己的办法。</div>
+      </div>
       <button class="btn btn--primary" id="start" style="margin-top:auto">学三条守则</button>
     </div>
   </section>
@@ -130,7 +134,7 @@ function bars(){
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -156,7 +160,7 @@ function renderQ(){
         Array.prototype.forEach.call($('qs').querySelectorAll('button'),function(y){ y.disabled=true; });
         b.classList.add('on');
         $('why').innerHTML='<div class="whybox">'+q.why+'</div>';
-        $('fb').innerHTML='<div class="bubble">记住这条守则，你就多了一个保护自己的办法。</div>';
+        $('fb').innerHTML='<div class="bubble bubble--flat">记住这条守则，你就多了一个保护自己的办法。</div>';
         $('next').style.display='';
         track('feedback',{stage:'quiz',ok:true,step:state.step,q:state.q});
       }else{
@@ -188,9 +192,9 @@ $('makeCard').onclick=function(){
   state.names=state.names.map(function(_,i){ var el=document.getElementById('n'+i); return el?el.value.trim():''; });
   var names=state.names.filter(Boolean);
   $('card').innerHTML='<div class="qtitle">我的身体守则卡</div>'+
-    '<div class="bubble">背心裤衩盖住的地方，不随便让人看或碰。</div>'+
-    '<div class="bubble">不舒服就说不——认识的人也一样。说不不是不礼貌。</div>'+
-    '<div class="bubble">让你害怕还要保密的，是坏秘密，要告诉大人。</div>'+
+    '<div class="bubble bubble--flat">背心裤衩盖住的地方，不随便让人看或碰。</div>'+
+    '<div class="bubble bubble--flat">不舒服就说不——认识的人也一样。说不不是不礼貌。</div>'+
+    '<div class="bubble bubble--flat">让你害怕还要保密的，是坏秘密，要告诉大人。</div>'+
     (names.length?'<div class="hint">我的信任名单：'+names.join('、')+'</div>':'<div class="hint">信任名单可以以后再填。</div>');
   $('parentNote').innerHTML='<b>给家长：</b>回家和孩子一起确认这份信任名单，聊聊每个人什么情况下可以帮忙。'+
     '告诉孩子：任何时候说“不”，都不会让你生气。';

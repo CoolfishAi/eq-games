@@ -47,23 +47,28 @@
   /* ---- 情境 ---- */
   .scard{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
     padding:12px 14px;margin-bottom:10px}
-  .scard .st{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:5px}
-  .scard .st img{width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface);
-    object-fit:cover;object-position:50% 20%}
+  .scard .st{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:6px}
+  .scard .st img{width:74px;height:74px;flex:none;border-radius:50%;background:var(--surface);
+    object-fit:cover;object-position:50% 16%;border:2px solid var(--surface);transition:.2s}
+  .scard .st span{flex:1;min-width:0;line-height:1.3}
   .scard .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
 
   .qtxt{font-size:18px;font-weight:900;color:var(--ink);margin:0 0 2px;line-height:1.4}
   .qsub{font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:10px}
-  .obtn{position:relative;width:100%;text-align:left;padding:16px 15px 16px 46px;border-radius:var(--r-md);
+  .obtn{position:relative;width:100%;text-align:left;padding:21px 16px 21px 48px;border-radius:var(--r-md);
     font-family:inherit;font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:10px}
-  .obtn .lb{position:absolute;left:12px;top:13px;width:22px;height:22px;border-radius:50%;
+  .obtn .lb{position:absolute;left:13px;top:16px;width:22px;height:22px;border-radius:50%;
     background:var(--surface-2);color:var(--ink-3);font-size:14px;font-weight:900;line-height:22px;text-align:center}
   .obtn.hit{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
   .obtn.hit .lb{background:var(--c-green);color:var(--ink-inv)}
+  .obtn.sel{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);background:var(--c-blue-t)}
+  .obtn.sel .lb{background:var(--c-blue);color:var(--ink-inv)}
   .obtn.no{opacity:.42}
   .obtn.shake{animation:shake .4s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .pop{animation:pop .45s}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1)}}
 
   .fbcard{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);padding:13px 14px;margin-top:4px}
   .fbcard .fh{display:flex;align-items:center;gap:7px;margin-bottom:6px}
@@ -72,11 +77,13 @@
 
   /* 已写好的句子 */
   .sofar{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:10px 12px;margin-bottom:10px}
-  .sofar .sl{font-size:14px;font-weight:900;color:var(--ink-3);margin-bottom:4px}
-  .sofar .sr{display:flex;gap:7px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;
-    padding:3px 0}
+    padding:9px 12px;margin-bottom:10px}
+  .sofar .sl{font-size:14px;font-weight:900;color:var(--ink-3);margin-bottom:3px}
+  .sofar .sr{display:flex;gap:7px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.45;
+    padding:2px 0}
   .sofar .sr b{flex:none;color:var(--c-green-d);font-weight:900}
+  .sofar.empty .sl{color:var(--line-d);margin-bottom:0}
+  .sofar .sr .ph{color:var(--ink-3)}
 
   /* 本步提示 */
   .steptip{display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);
@@ -94,12 +101,13 @@
   .lrow b{display:block;font-size:14px;font-weight:900;color:var(--c-green-d);margin-bottom:3px}
   .lrow span{font-size:15px;font-weight:700;color:var(--ink);line-height:1.5}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:12px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:safe center;min-height:0;
+    gap:2px;padding-top:2px}
 </style>
 </head>
 <body data-brand="e" data-ui="v2" data-need="cat-pose-stand,cat-wronged,cat-calm,cat-pose-cheer,cat-happy,cat-proud,prop-card,prop-bulb">
@@ -235,50 +243,79 @@ function renderStep(){
   const st = sc.steps[state.step];
   state.answered = false;
   state.tried = false;
+  state.picked = -1;
   state.cur = st;
   heads();
 
-  const sofar = '<div class="sofar"><div class="sl">已经说出的</div>' +
-    (state.lines.length
-      ? state.lines.map(function(t){
-          return '<div class="sr"><b>✓</b><span>' + esc(t) + '</span></div>';
-        }).join('')
-      : '<div class="sr" style="color:var(--ink-3)"><b style="color:var(--line-d)">·</b>' +
-        '<span>说清之后，这里会记下你的第一句话</span></div>') +
-    '</div>';
+  const sofar = state.lines.length
+    ? '<div class="sofar"><div class="sl">已经说出的</div>' +
+      state.lines.map(function(t){
+        return '<div class="sr"><b>✓</b><span>' + esc(t) + '</span></div>';
+      }).join('') + '</div>'
+    : '<div class="sofar empty"><div class="sl">说完第 ' + (state.step + 1) + ' 句，会记在这里</div></div>';
 
   screen.innerHTML =
-    '<div class="midwrap">' +
     stepsHTML() +
-    '<div class="scard"><div class="st"><img src="' + UI.asset(CONFIG.poses[state.step]) + '" alt="">' +
-      esc(sc.title) + '</div><div class="sd">' + esc(sc.desc) + '</div></div>' +
-    sofar +
-    '<div class="qtxt">第 ' + (state.step + 1) + ' 步 · ' + esc(CONFIG.stepNames[state.step]) + '</div>' +
-    '<div class="qsub">你会怎么说？</div>' +
-    '<div id="optbox">' + st.opts.map(function(o, i){
-      return '<button class="obtn" data-i="' + i + '"><span class="lb">' + 'ABC'[i] + '</span>' + esc(o) + '</button>';
-    }).join('') + '</div>' +
-    '<div id="fbSlot"></div>' +
-    '<div class="steptip"><img src="' + UI.asset('prop-bulb') + '" alt=""><span>' + CONFIG.stepTips[state.step] + '</span></div>' +
+    '<div class="midwrap">' +
+      '<div class="scard"><div class="st">' +
+        '<img id="scenePose" src="' + UI.asset(CONFIG.poses[state.step]) + '" alt="">' +
+        '<span>' + esc(sc.title) + '</span></div>' +
+        '<div class="sd">' + esc(sc.desc) + '</div></div>' +
+      sofar +
+      '<div class="qtxt">第 ' + (state.step + 1) + ' 步 · ' + esc(CONFIG.stepNames[state.step]) + '</div>' +
+      '<div class="qsub">你会怎么说？</div>' +
+      '<div id="optbox">' + st.opts.map(function(o, i){
+        return '<button class="obtn" data-i="' + i + '"><span class="lb">' + 'ABC'[i] + '</span>' + esc(o) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="steptip">' +
+        '<img src="' + UI.asset('prop-bulb') + '" alt=""><span>' + CONFIG.stepTips[state.step] + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="okBtn" disabled>先选一句</button>' +
     '</div>';
 
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
-    b.onclick = function(){ choose(Number(b.dataset.i)); };
+    b.onclick = function(){ pick(Number(b.dataset.i)); };
   });
+  document.getElementById('okBtn').onclick = function(){
+    if (state.picked < 0 || state.answered) return;
+    SFX.play('click');
+    choose(state.picked);
+  };
+}
+
+/* 选中：只换高亮，不判题 */
+function pick(i){
+  if (state.answered) return;
+  state.picked = i;
+  SFX.play('tap');
+  Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(el){
+    el.classList.toggle('sel', el.dataset.i === '' + i);
+    el.classList.remove('no');
+  });
+  const btn = document.getElementById('okBtn');
+  if (btn){ btn.disabled = false; btn.textContent = '就说这句'; }
 }
 
 function choose(i){
   if (state.answered) return;
   const st = state.cur;
+  const pose = document.getElementById('scenePose');
   if (i !== st.best){
     const el = document.querySelector('.obtn[data-i="' + i + '"]');
-    if (el){ el.classList.add('no', 'shake'); }
+    if (el){ el.classList.add('no', 'shake'); el.classList.remove('sel'); }
     state.tried = true;
+    state.picked = -1;
+    const btn = document.getElementById('okBtn');
+    if (btn){ btn.disabled = true; btn.textContent = '再选一句'; }
+    if (pose){ pose.src = UI.asset('cat-wronged'); pose.classList.add('pop'); }
     SFX.play('gentle');
     track('feedback', { scene: state.sIdx + 1, step: state.step + 1, accepted:false });
     notify('再想想：这句是在解决问题，还是在保护自己？', 'gentle');
     setTimeout(function(){
       Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(x){ x.classList.remove('shake'); });
+      if (pose) pose.classList.remove('pop');
     }, 420);
     return;
   }
@@ -290,26 +327,29 @@ function choose(i){
   track('feedback', { scene: state.sIdx + 1, step: state.step + 1, accepted:true, stars: stars });
   SFX.play('correct');
   heads();
+  const ok = document.getElementById('okBtn');
+  if (ok){ ok.disabled = true; ok.textContent = '答对了'; }
 
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(el){
+    el.classList.remove('sel');
     if (el.dataset.i === '' + st.best) el.classList.add('hit');
+    else el.classList.add('no');
   });
+  if (pose){ pose.src = UI.asset('cat-proud'); pose.classList.add('pop'); }
+  UI.confetti();
+
   const last = (state.sIdx === CONFIG.scenes.length - 1 && state.step === CONFIG.stepNames.length - 1);
-  document.getElementById('fbSlot').innerHTML =
-    '<div class="fbcard"><div class="fh"><span class="sth">' + (stars === 2 ? '★★' : '★') + '</span>' +
-      '<span style="font-size:14px;font-weight:900;color:var(--c-blue-d)">这样说的道理</span></div>' +
-      '<div class="fx">' + esc(st.why) + '</div></div>';
-  const btn = document.createElement('div');
-  btn.className = 'bottomact';
-  btn.innerHTML = '<button class="btn btn--primary main" id="nextBtn">' +
-    (last ? '看看我的道歉卡' : (state.step < CONFIG.stepNames.length - 1 ? '下一步' : '下一个情境')) + '</button>';
-  screen.appendChild(btn);
-  document.getElementById('nextBtn').onclick = function(){
-    SFX.play('click');
-    if (state.step < CONFIG.stepNames.length - 1){ state.step++; renderStep(); }
-    else if (state.sIdx < CONFIG.scenes.length - 1){ state.sIdx++; state.step = 0; state.lines = []; renderStep(); }
-    else endGame();
-  };
+  UI.feedback({
+    kind: 'good',
+    title: (stars === 2 ? '★★ ' : '★ ') + '这样说的道理',
+    sub: esc(st.why),
+    cta: last ? '看看我的道歉卡' : (state.step < CONFIG.stepNames.length - 1 ? '下一步' : '下一个情境'),
+    onAction: function(){
+      if (state.step < CONFIG.stepNames.length - 1){ state.step++; renderStep(); }
+      else if (state.sIdx < CONFIG.scenes.length - 1){ state.sIdx++; state.step = 0; state.lines = []; renderStep(); }
+      else endGame();
+    }
+  });
 }
 
 /* ---------- ④ 结算：道歉卡 ---------- */

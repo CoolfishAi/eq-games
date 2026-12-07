@@ -10,8 +10,9 @@
   .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
   .intro{display:flex;flex-direction:column;flex:1;min-height:0}
   .introbody{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .midwrap.top{justify-content:flex-start}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;
+    align-items:stretch;min-height:0}
+  .midwrap.top{justify-content:flex-start;overflow-y:auto;padding-bottom:96px}
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
   .bottomact .main{width:100%}
@@ -79,6 +80,9 @@
   .rec{background:var(--surface-2);border-radius:var(--r-md);padding:9px 12px;margin-top:8px;
     display:flex;align-items:center;gap:8px}
   .rec span{font-size:14px;font-weight:800;color:var(--ink);flex:1;min-width:0;line-height:1.45}
+  .empty{background:var(--surface);border:2px dashed var(--line-d);border-radius:var(--r-md);
+    padding:22px 14px;margin-top:8px;text-align:center;font-size:14px;font-weight:800;
+    color:var(--ink-3)}
   .rec .del{flex:none;border-radius:var(--r-pill);border:0;
     background:var(--surface);color:var(--ink-3);font-size:16px;font-weight:900;
     padding:11px 15px;line-height:1}
@@ -109,7 +113,7 @@ function track(type, extra){ window.__telemetry.events.push(Object.assign({type,
 window.addEventListener('pagehide', function(){ track('exit'); stopTimer(); });
 
 const CONFIG = {
-  parentGuide: '家长须遵守：孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
+  parentGuide: '孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
   rotationTip: '主持人轮换提醒：这次是孩子主持，下次可以换另一位家人当主持人。',
   modes: {
     short:{ label:'3 环节 · 短版', phases:['thanks','topic','fun'] },
@@ -146,6 +150,7 @@ function head(show, txt, pct){
   if (show){
     $('ptext').textContent = txt || '';
     $('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    $('barwrap').style.opacity = pct ? '1' : '0';
   }
 }
 function fmt(s){
@@ -174,7 +179,7 @@ function showRules(){
     mode:'full', grade:'mid', host:'', phaseIdx:0, left:0, running:false,
     data:{ thanks:[], charter:{ feeling:'', agreements:[], sign:'' }, topic:'', ideas:[], votes:[], fun:'' }
   };
-  head(false);
+  head(true, '', 0);
   screenEl.innerHTML =
     '<div class="intro"><div class="introbody">' +
       '<h1 class="tt">家庭会议小主持人</h1>' +
@@ -263,7 +268,7 @@ function renderPhase(){
     body =
       '<p class="tipsmall">先写下「我们家想要的感觉」。</p>' +
       '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="feelIn" placeholder="例如：我们家想要轻松一点" maxlength="60">' +
+        '<input class="wbox" id="feelIn" placeholder="例如：轻松一点，能好好说话" maxlength="60">' +
         '<button class="sbtn ghost" id="setFeeling">记下</button>' +
       '</div>' +
       (c.feeling ? '<div class="rec" style="margin-top:8px"><span>我们家想要：<b>' + esc(c.feeling) + '</b></span>' +
@@ -354,7 +359,7 @@ function renderPhase(){
 }
 
 function listRows(arr, kind){
-  if (!arr.length) return '<p class="tipsmall">还没有记录，先写一条吧。</p>';
+  if (!arr.length) return '<div class="empty">还没有记录，先写一条吧。</div>';
   return arr.map(function(v, i){
     return '<div class="rec"><span>' + esc(v) + '</span>' +
       '<button class="del" data-del="' + i + '" data-kind="' + kind + '">×</button></div>';
@@ -567,7 +572,7 @@ function showResult(){
   head(true, '会议结束', 1);
 
   screenEl.innerHTML =
-    '<div class="midwrap top">' +
+    '<div class="midwrap top" style="padding-bottom:162px">' +
       '<img class="endcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
       '<div style="font-size:21px;font-weight:900;color:var(--ink);text-align:center;margin-top:8px">' +
         '会议顺利结束啦</div>' +

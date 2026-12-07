@@ -7,11 +7,12 @@
 <style>
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .card-signal{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);min-height:160px}
   .card-signal .who{display:flex;gap:var(--sp-2);align-items:center}
   .card-signal .who img{width:52px;height:52px}
@@ -31,6 +32,7 @@
   .count{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -40,16 +42,18 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt"><h2>真朋友探测器</h2>
           <p>为什么玩：真朋友让你能做自己。看清一些让人不舒服的行为，才知道怎么保护好自己。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble">看一张行为卡，想想：这是让你舒服的相处，还是需要留个心眼的相处？</div>
-        <div class="bubble">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
+        <div class="bubble bubble--flat">看一张行为卡，想想：这是让你舒服的相处，还是需要留个心眼的相处？</div>
+        <div class="bubble bubble--flat">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
       </div>
       <div class="hint">如果某张卡让你想起不开心的事，可以随时跳过。</div>
+      </div>
       <button class="btn btn--primary" id="start" style="margin-top:auto">开始观察</button>
     </div>
   </section>
@@ -128,7 +132,7 @@ function S(){ return CONFIG.signals[state.idx]; }
 function av(){ return '<img src="'+UI.mascot(S().who==='kid_a'?'calm':'happy')+'" alt="">'; }
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -158,13 +162,13 @@ function render(){
             state.act=x.textContent; SFX.play('tap');
             Array.prototype.forEach.call($('actsZ').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
             x.classList.add('on');
-            $('fb').innerHTML='<div class="bubble">先照顾好自己，再告诉信任的大人。你做得对。</div>';
+            $('fb').innerHTML='<div class="bubble bubble--flat">先照顾好自己，再告诉信任的大人。你做得对。</div>';
             $('next').style.display='';
             track('feedback',{stage:'act',case:state.idx,act:state.act});
           };
         });
       }else{
-        $('fb').innerHTML='<div class="bubble">记住这条线索，下次就更容易看出来了。</div>';
+        $('fb').innerHTML='<div class="bubble bubble--flat">记住这条线索，下次就更容易看出来了。</div>';
         $('next').style.display='';
       }
       track('feedback',{stage:'verdict',case:state.idx,chosen:v,real:S().real});

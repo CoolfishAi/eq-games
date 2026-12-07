@@ -8,11 +8,12 @@
   /* 只写排布：卡牌/按钮/进度条/对话泡全部来自母版 */
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .stage-note{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);background:var(--brand-tint);
     border:2px solid var(--brand-soft);border-radius:var(--r-pill);padding:7px 14px;align-self:flex-start}
   .scene-card{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -32,6 +33,7 @@
   .whisper{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.7}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand">
@@ -42,18 +44,20 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="quit0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt">
           <h2>交朋友闯关站</h2>
           <p>为什么玩：加入大家、被拒绝时怎么办，都是可以练出来的小本领。</p>
         </div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4)">
-        <div class="bubble">想和别人一起玩，可是又不敢走过去——很多人都遇到过。</div>
-        <div class="bubble">这里有两关：先练<span style="color:var(--brand-deep)">怎么加入</span>，再练<span style="color:var(--brand-deep)">被拒绝时怎么回应</span>。</div>
+        <div class="bubble bubble--flat">想和别人一起玩，可是又不敢走过去——很多人都遇到过。</div>
+        <div class="bubble bubble--flat">这里有两关：先练<span style="color:var(--brand-deep)">怎么加入</span>，再练<span style="color:var(--brand-deep)">被拒绝时怎么回应</span>。</div>
       </div>
       <div class="hint">不用答对，也不用打分。每一关都可以重来。</div>
+      </div>
       <button class="btn btn--primary" id="startBtn" style="margin-top:auto">开始闯关</button>
     </div>
   </section>
@@ -169,7 +173,7 @@ $('quit0').innerHTML = UI.icon('close');
 $('quit1').innerHTML = UI.icon('close');
 $('quit2').innerHTML = UI.icon('close');
 $('quit3').innerHTML = UI.icon('close');
-$('leadAv').innerHTML = UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('startBtn').onclick = function(){
   SFX.play('tap'); track('answer', { stage:'start' });
   show('s1'); renderJoin();
@@ -181,7 +185,7 @@ function renderJoin(){
   state.picked = [];
   $('scene1').innerHTML =
     '<div class="rows"><span class="who">' + emo(c.who) + '</span>' +
-    '<div class="txt"><div class="bubble">' + c.title + '</div><div class="hint">' + c.text + '</div></div></div>';
+    '<div class="txt"><div class="bubble bubble--flat">' + c.title + '</div><div class="hint">' + c.text + '</div></div></div>';
   $('tip1').textContent = '按顺序点出四个小步骤：' + (state.scene + 1) + ' / ' + CONFIG.join.length;
   var opts = UI.shuffle(c.steps.slice());
   $('opts1').innerHTML = opts.map(function(s){ return '<button class="opt" data-s="' + s + '">' + s + '</button>'; }).join('');
@@ -227,7 +231,7 @@ function renderRefuse(){
   state.feel = null; state.act = null;
   $('scene2').innerHTML =
     '<div class="rows"><span class="who">' + emo('kid_a') + '</span>' +
-    '<div class="txt"><div class="bubble">' + c.title + '</div><div class="hint">' + c.text + '</div></div></div>';
+    '<div class="txt"><div class="bubble bubble--flat">' + c.title + '</div><div class="hint">' + c.text + '</div></div></div>';
   $('optsFeel').innerHTML = c.feels.map(function(f){ return '<button class="opt" data-f="' + f + '">' + f + '</button>'; }).join('');
   $('feelBack').innerHTML = '';
   $('optsAct').style.display = 'none';
@@ -261,7 +265,7 @@ function renderRefuse(){
           SFX.play('correct'); if (window.buzz) buzz(HAP.ok);
           stepHost('steps2', ['done','done'], 2);
           setBar('bar2', 2, 2);
-          $('fb2').innerHTML = '<div class="bubble">你选了「' + a + '」——被拒绝之后还有很多办法。</div>';
+          $('fb2').innerHTML = '<div class="bubble bubble--flat">你选了「' + a + '」——被拒绝之后还有很多办法。</div>';
           $('finish').style.display = '';
           track('feedback', { stage:'refuse', ok:true, round:state.round });
         };

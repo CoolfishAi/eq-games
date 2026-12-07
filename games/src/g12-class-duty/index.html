@@ -7,11 +7,12 @@
 <style>
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .badges{display:flex;gap:var(--sp-2);justify-content:center}
   .badges .b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
     background:var(--surface-2);border:2px solid var(--line);color:var(--ink-3)}
@@ -28,6 +29,7 @@
   .skipnote{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);text-align:center}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -37,16 +39,18 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt"><h2>值日生与班干部</h2>
           <p>为什么玩：班级里的事也会让人心里打结。竞选、值日、小组合作，都能找到办法。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble">三件小事：没选上怎么办、值日不想做怎么办、小组有人没做事怎么办。</div>
-        <div class="bubble">第一件如果让你想起不开心的事，可以直接跳过。</div>
+        <div class="bubble bubble--flat">三件小事：没选上怎么办、值日不想做怎么办、小组有人没做事怎么办。</div>
+        <div class="bubble bubble--flat">第一件如果让你想起不开心的事，可以直接跳过。</div>
       </div>
       <div class="hint">每一件都能点亮一枚班级徽章，跳过也不会扣分。</div>
+      </div>
       <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
     </div>
   </section>
@@ -55,7 +59,7 @@
     <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
       <div class="badges" id="badges"></div>
-      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="card story"><div class="bubble bubble--flat" id="story"></div></div>
       <div class="qtitle" id="qtitle"></div>
       <div class="cards" id="opts"></div>
       <div class="micros" id="micros" style="display:none"></div>
@@ -113,7 +117,7 @@ function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('
 function M(){ return CONFIG.missions[state.idx]; }
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function badges(){
@@ -136,7 +140,7 @@ function render(){
           SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
           Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(y){ y.disabled=true; });
           b.classList.add('on');
-          $('fb').innerHTML='<div class="bubble">一次结果不是最后的结果。你还能再试一次。</div>';
+          $('fb').innerHTML='<div class="bubble bubble--flat">一次结果不是最后的结果。你还能再试一次。</div>';
           done(); track('feedback',{stage:'election',ok:true});
         }else{
           SFX.play('gentle'); UI.toast(o.why,'gentle');
@@ -154,7 +158,7 @@ function render(){
           state.micro++; b.classList.add('on'); b.disabled=true; SFX.play('tap');
           if(state.micro===3){
             SFX.play('correct');
-            $('fb').innerHTML='<div class="bubble">'+M().whisper+'</div>'; done();
+            $('fb').innerHTML='<div class="bubble bubble--flat">'+M().whisper+'</div>'; done();
             track('feedback',{stage:'duty',ok:true});
           }
         }else{ SFX.play('gentle'); UI.toast('挑一件最小的事先做','gentle'); }
@@ -170,7 +174,7 @@ function render(){
           SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
           Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(y){ y.disabled=true; });
           b.classList.add('on');
-          $('fb').innerHTML='<div class="bubble">'+M().plan+'</div>';
+          $('fb').innerHTML='<div class="bubble bubble--flat">'+M().plan+'</div>';
           done(); track('feedback',{stage:'group',ok:true});
         }else{
           SFX.play('gentle'); UI.toast(o.why,'gentle');

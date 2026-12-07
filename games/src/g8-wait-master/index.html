@@ -7,11 +7,12 @@
 <style>
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
   .cards > button{min-height:82px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
@@ -32,6 +33,7 @@
   .saybox{margin-top:auto;padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -41,16 +43,18 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt"><h2>等待与自控大师</h2>
           <p>为什么玩：等待和停下都有办法。找到办法，就不用一直跟自己较劲。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble">先看别人是怎么等的，收进自己的“策略背包”。</div>
-        <div class="bubble">屏幕那一关练“停机三步”：保存 → 说最后一句 → 做下一件事。</div>
+        <div class="bubble bubble--flat">先看别人是怎么等的，收进自己的“策略背包”。</div>
+        <div class="bubble bubble--flat">屏幕那一关练“停机三步”：保存 → 说最后一句 → 做下一件事。</div>
       </div>
       <div class="hint">还有一次 30 秒的真实等待练习，不想等也可以跳过。</div>
+      </div>
       <button class="btn btn--primary" id="start" style="margin-top:auto">开始练等待</button>
     </div>
   </section>
@@ -61,7 +65,7 @@
       <div class="pbar"><i id="bar"></i></div>
     </div>
     <div class="wrap">
-      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="card story"><div class="bubble bubble--flat" id="story"></div></div>
       <div class="hint">等的时候，哪种办法更帮得上忙？</div>
       <div class="cards" id="opts"></div>
       <div class="ordercards" id="stop3" style="display:none"></div>
@@ -125,7 +129,7 @@ function S(){ return CONFIG.scenes[state.idx]; }
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -144,7 +148,7 @@ function render(){
         SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
         b.classList.add('on');
         state.picked.push(w.t);
-        $('fb').innerHTML='<div class="bubble">这个办法能帮上忙。收进背包！</div>';
+        $('fb').innerHTML='<div class="bubble bubble--flat">这个办法能帮上忙。收进背包！</div>';
         if(S().screen){
           $('stop3').style.display='';
           renderStop();
@@ -169,7 +173,7 @@ function renderStop(){
         b.querySelector('.n').textContent=state.stop.length; SFX.play('tap');
         if(state.stop.length===3){
           SFX.play('correct');
-          $('fb').innerHTML='<div class="bubble">约定的时间到了就停。停得下来，就是本事。</div>';
+          $('fb').innerHTML='<div class="bubble bubble--flat">约定的时间到了就停。停得下来，就是本事。</div>';
           $('next').style.display='';
           track('feedback',{stage:'stop3',ok:true});
         }

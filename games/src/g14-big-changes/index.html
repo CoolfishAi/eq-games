@@ -7,11 +7,12 @@
 <style>
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
-  .lead{display:flex;align-items:center;gap:var(--sp-3)}
-  .lead .txt{flex:1;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
+  .lead .txt{flex:none;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:66px;height:66px;flex:none}
+  .lead .av{width:172px;aspect-ratio:1;flex:none}
+  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .topics{display:flex;flex-direction:column;gap:var(--sp-2)}
   .topics > button{min-height:72px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
   .topics > button .ti{width:52px;height:52px;flex:none;display:grid;place-items:center}
@@ -27,6 +28,7 @@
   .saybox{margin-top:auto;padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -36,16 +38,18 @@
   <section class="screen sc on" id="s0">
     <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
+      <div class="introbody">
       <div class="lead">
-        <span class="av avatar float" id="leadAv"></span>
+        <span class="av float" id="leadAv"></span>
         <div class="txt"><h2>变化适应营</h2>
           <p>为什么玩：搬家、转学、和喜欢的东西告别，心里会难过。难过没关系，不用急着开心。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble">选一个你正在经历的变化，慢慢走三步。</div>
-        <div class="bubble">这里不会催你说“要开心”。<b style="color:var(--brand-deep)">难过可以一直留着</b>，新朋友也可以慢慢认识。</div>
+        <div class="bubble bubble--flat">选一个你正在经历的变化，慢慢走三步。</div>
+        <div class="bubble bubble--flat">这里不会催你说“要开心”。<b style="color:var(--brand-deep)">难过可以一直留着</b>，新朋友也可以慢慢认识。</div>
       </div>
       <div class="hint">每个主题都可以跳过，不想做的那一步可以不填。</div>
+      </div>
       <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
     </div>
   </section>
@@ -122,7 +126,7 @@ function T(){ return CONFIG.topics[state.t]; }
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.avatar('happy');
+$('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); topics(); };
 
 function topics(){
@@ -164,7 +168,7 @@ function renderStep(){
         state.feel=b.textContent; SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
         Array.prototype.forEach.call($('fg').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
         b.classList.add('on');
-        $('fb').innerHTML='<div class="bubble">'+ (state.t===1?'难过可以留着，想念也是爱的一种。':'你已经走过了这一步，慢慢来就好。') +'</div>';
+        $('fb').innerHTML='<div class="bubble bubble--flat">'+ (state.t===1?'难过可以留着，想念也是爱的一种。':'你已经走过了这一步，慢慢来就好。') +'</div>';
         $('next').style.display='';
         track('feedback',{stage:'feel',feel:state.feel,topic:state.t});
       };
@@ -181,7 +185,7 @@ $('next').onclick=function(){
     $('parentNote').innerHTML='<b>给家长：</b>孩子玩到宠物主题时，可以陪在旁边；他想聊就听，不想说也没关系。'+
       '这类话题没有标准答案，陪伴本身就是支持。';
     $('memory').innerHTML='<div class="qtitle">'+T().title+' · 我的记忆卡</div>'+
-      state.answers.filter(Boolean).map(function(a){ return '<div class="bubble">'+a+'</div>'; }).join('')+
+      state.answers.filter(Boolean).map(function(a){ return '<div class="bubble bubble--flat">'+a+'</div>'; }).join('')+
       '<div class="hint">'+ (state.feel?'你现在的感觉：'+state.feel+'。':'') +
       '心里装着旧的，手里也慢慢牵起新的。不用急。</div>';
     SFX.play('celebrate');

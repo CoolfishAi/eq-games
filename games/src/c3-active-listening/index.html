@@ -49,7 +49,7 @@
   .plist{display:flex;flex-direction:column;gap:8px}
   .psg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;
     background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:12px 13px;box-shadow:var(--sh-1)}
+    padding:15px 13px;box-shadow:var(--sh-1)}
   .psg .pn{width:28px;height:28px;flex:none;border-radius:50%;background:var(--brand-tint);
     color:var(--brand-deep);font-size:14px;font-weight:900;line-height:28px;text-align:center}
   .psg .pt{font-size:15px;font-weight:900;color:var(--ink);flex:1;min-width:0}
@@ -59,7 +59,7 @@
   .stp3{display:flex;gap:6px;margin-bottom:11px}
   .stp{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-sm);
     padding:8px 4px;text-align:center;font-size:14px;font-weight:900;color:var(--ink-3)}
-  .stp.done{background:var(--c-green-t);border-color:var(--c-green);color:var(--c-green-d)}
+  .stp.done{background:var(--surface);border-color:var(--c-green);color:var(--c-green-d)}
   .stp.now{background:var(--brand-tint);border-color:var(--brand);color:var(--brand-deep);
     border-bottom-width:4px}
   .quote{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);
@@ -79,6 +79,16 @@
     background:var(--surface);resize:none;line-height:1.6;display:block}
   .wbox::placeholder{color:var(--ink-3);font-weight:700}
   .wtip{font-size:14px;font-weight:800;color:var(--ink-3);text-align:center;margin-top:11px}
+  .earsum{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    padding:4px 14px;margin-top:12px;box-shadow:var(--sh-1)}
+  .es{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px dashed var(--line-d)}
+  .es:last-child{border-bottom:0}
+  .es i{width:24px;aspect-ratio:1;flex:none;border-radius:50%;background:var(--brand-tint);
+    color:var(--brand-deep);font-style:normal;font-size:14px;font-weight:900;
+    display:flex;align-items:center;justify-content:center}
+  .es b{font-size:15px;font-weight:900;color:var(--ink);flex:none}
+  .es span{font-size:14px;font-weight:800;color:var(--ink-3);margin-left:auto;
+    text-align:right;line-height:1.4;max-width:60%}
   .echips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
   .echip{font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
     background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);
@@ -249,7 +259,7 @@ function showPick(msg){
   state.msg = msg || '';
   head(true, '选一段来听', 0);
   screenEl.innerHTML =
-    '<div class="midwrap" style="justify-content:flex-start">' +
+    '<div class="midwrap" style="justify-content:flex-start;padding-top:12px">' +
       (state.msg ? '<div class="task" style="margin:0 0 10px">' + esc(state.msg) + '</div>' : '') +
       '<div class="qsub" style="margin-top:2px;text-align:left">这里是文字小剧场，读一读 TA 说的话，再戴上三只耳朵。</div>' +
       '<div class="plist">' + CONFIG.passages.map(function(p, i){
@@ -322,7 +332,7 @@ function renderStep(){
   }
 
   screenEl.innerHTML =
-    '<div class="midwrap" style="justify-content:flex-start;padding-top:11px">' +
+    '<div class="midwrap" style="padding-top:11px">' +
       '<div class="stp3">' + steps + '</div>' +
       '<div class="quote"><span class="ql">TA 刚说的话</span>' +
         '<div class="qt">「' + esc(p.text) + '」</div></div>' +
@@ -378,7 +388,7 @@ function submitStep(){
 
   screenEl.innerHTML =
     '<div class="midwrap">' +
-      '<img class="endcat" src="' + UI.asset('cat-happy') + '" alt="" style="width:96px">' +
+      '<img class="endcat" src="' + UI.asset('cat-happy') + '" alt="" style="width:118px">' +
       '<div class="fbcard" style="margin-top:10px">' +
         '<div class="ft">' + praise + '</div>' +
         '<div class="frow"><em>示范是这样说的</em><span>' + esc(demo) + '</span></div>' +
@@ -386,6 +396,10 @@ function submitStep(){
           (mine ? esc(mine) : '这次先看看示范，也很好') + '</span></div>' +
       '</div>' +
       '<div class="pnote">复述不用一字不差，听懂意思就很棒。</div>' +
+      '<div class="pn2">' + (isLast
+        ? '三只耳朵都用过一遍了。回选段页，可以换一段再练。'
+        : (state.step === 1 ? '下一只耳朵：TA 心里可能是什么滋味。'
+                            : '下一只耳朵：现在才轮到你说话。')) + '</div>' +
     '</div>' +
     '<div class="bottomact"><button class="btn btn--primary main" id="fbBtn">' +
       (isLast ? '回到选段' : '下一只耳朵') + '</button></div>';
@@ -407,14 +421,17 @@ function showEnd(){
     '<div class="midwrap">' +
       '<img class="endcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
       '<div class="bignum" style="font-size:26px;margin-top:8px">今天你认真听了 TA 说话</div>' +
-      '<div class="pnote">你练完了三只耳朵：先听内容，再猜感受，最后才回应。<br>' +
-        '<b>慢慢来，一次比一次顺。</b></div>' +
+      '<div class="earsum">' +
+        '<div class="es"><i>1</i><b>听内容</b><span>你复述了 TA 说的两件事</span></div>' +
+        '<div class="es"><i>2</i><b>猜感受</b><span>你找到了 TA 可能的滋味</span></div>' +
+        '<div class="es"><i>3</i><b>再回应</b><span>最后才把话还给了 TA</span></div>' +
+      '</div>' +
+      '<div class="pnote">先听内容，再猜感受，最后才开口。<b>慢慢来，一次比一次顺。</b></div>' +
       (state.level === 3 ? '<div class="task">' + esc(CONFIG.familyTask) + '</div>' : '') +
       '<div class="pn2" style="margin-top:10px">不用逐字对照，只要你接住了 TA，倾听就已经发生了。</div>' +
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="againBtn">再玩一次</button>' +
-      '<a class="side" href="../index.html">返回大厅</a>' +
     '</div>';
 
   $('againBtn').onclick = function(){ SFX.play('click'); showIntro(); };
