@@ -77,25 +77,26 @@ h2 .art-in .art-icon{width:1.4em;height:1.4em}
 const CONFIG = {
   gameId: 'f2',
   gameName: '家庭会议小主持人',
-  parentGuide: '家长须遵守：孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
+  parentGuide: '家长须遵守：孩子主持时，家长最后发言。决议没有对错，开会不是批斗会；情绪公约是全家一起答应的感觉，不是大人的规矩。',
   rotationTip: '主持人轮换提醒：这次是孩子主持，下次可以换另一位家人当主持人。',
   modes:{
     short:{label:'3 环节 · 短版', phases:['thanks','topic','fun']},
-    full:{label:'5 环节 · 完整版', phases:['thanks','topic','brain','vote','fun']}
+    full:{label:'6 环节 · 完整版', phases:['thanks','charter','topic','brain','vote','fun']}
   },
   /* icon 字段保留原有取值（转义写法，避免源文件混入 emoji 字面量）；
      界面渲染统一改用 art 字段对应的 ART 插画 */
   phases:{
     thanks:{name:'感谢轮',icon:'\uD83D\uDC90',art:'flowers',secs:180,prompt:'主持人邀请每人说一件感谢的事，把它记下来。',stuck:'卡壳引导：“我想先听你说，我来记。”也可以自己先说一句做示范。'},
+    charter:{name:'家庭情绪公约',icon:'\u2764\uFE0F',art:'heart',secs:180,prompt:'一起说出“我们家想要的感觉”，再约定一件大家愿意做的事，最后每人签个名或画个符号。',stuck:'卡壳引导：“你希望咱们家在一起时是什么感觉？轻松、热闹，还是安静？”先选一个词也可以。'},
     topic:{name:'本周议题',icon:'\uD83D\uDCCB',art:'agenda',secs:180,prompt:'从议题卡里选一张，或自己写一件本周想商量的事。',stuck:'卡壳引导：“我们这周想一起解决哪件小事？”先选一张卡也可以。'},
     brain:{name:'办法脑暴',icon:'\uD83D\uDCA1',art:'bulb',secs:240,prompt:'每人提一个办法，主持人先全部记下，不评价好不好。',stuck:'卡壳引导：“哪怕是很奇怪的办法也可以说，我们先收集起来。”'},
     vote:{name:'大家表决',icon:'\u270B',art:'hand',secs:180,prompt:'轮流点选大家同意的办法，可以选不止一个。',stuck:'卡壳引导：“你觉得哪个办法大家都愿意试试？”没有正确答案。'},
     fun:{name:'娱乐决定',icon:'\uD83C\uDFAE',art:'fun',secs:120,prompt:'投票决定周末一起做的一项活动。',stuck:'卡壳引导：“周末最想和家人一起做什么？投票最多的就定下来。”'}
   },
   topicCards:{
-    low:['周末去哪里玩','今晚一起读哪本书','谁来帮助整理玩具','晚饭想吃些什么'],
-    mid:['零花钱怎么安排','屏幕时间怎么定','周末安排怎么商量','家里的宠物谁照顾'],
-    high:['零花钱与储蓄计划','屏幕时间约定','周末家庭活动安排','家务分工怎么调整']
+    low:['周末去哪里玩','今晚一起读哪本书','谁来帮助整理玩具','压岁钱怎么花','暑假每天做什么'],
+    mid:['零花钱怎么安排','屏幕时间怎么定','压岁钱怎么用','暑假计划怎么定','家里的宠物谁照顾'],
+    high:['零花钱与储蓄计划','屏幕时间约定','压岁钱储蓄与分享','暑假计划与家务分工','周末家庭活动安排']
   },
   funOptions:['一起看一部电影','去公园散步','一起做顿饭','玩桌游','家庭读书会'],
   funIcons:['movie','park','cook2','boardgame','reading'],
@@ -143,12 +144,12 @@ function fmt(s){const m=Math.floor(Math.max(0,s)/60),ss=Math.max(0,s)%60;return 
 /* ===== ① 规则说明页 ===== */
 function showRules(){
   stopTimer();
-  state={mode:'full',grade:'mid',host:'',phaseIdx:0,data:{thanks:[],topic:'',ideas:[],votes:[],fun:''},left:0,running:false};
+  state={mode:'full',grade:'mid',host:'',phaseIdx:0,data:{thanks:[],charter:{feeling:'',agreements:[],sign:''},topic:'',ideas:[],votes:[],fun:''},left:0,running:false};
   view.html=
     '<div class="card">'+
       '<div class="hero-art" aria-hidden="true">'+ART.scene('meeting',{label:'家庭会议'})+'</div>'+
       '<h2><span class="host-role">'+ART.role('adult_a',{label:'小主持人'})+'</span>家庭会议小主持人</h2>'+
-      '<p>今天由你当主持人，按流程引导全家开一个 15 分钟的小会议：感谢 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 议题 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 想办法 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 表决 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 娱乐决定。每个环节都有倒计时和提示词。</p>'+
+      '<p>今天由你当主持人，按流程引导全家开一个小会议：感谢 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 家庭情绪公约 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 议题 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 想办法 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 表决 <span class="art-in">'+ART.symbol('arrow_right',{color:'currentColor'})+'</span> 娱乐决定。每个环节都有倒计时和提示词；短版跳过公约与表决。</p>'+
       '<p class="hint">'+CONFIG.parentGuide+'</p>'+
       '<p class="small">'+CONFIG.rotationTip+' 会议记录只保存在这台设备上。</p>'+
     '</div>'+
@@ -190,6 +191,20 @@ function renderPhase(){
       '<input id="in" placeholder="例如：谢谢爸爸今天接送我" maxlength="60">'+
       '<button class="btn" id="add">＋ 记下这一件</button>'+
       listItems(state.data.thanks,'thanks');
+  }else if(key==='charter'){
+    const c=state.data.charter;
+    body='<p class="hint">先写下“我们家想要的感觉”，再加一条大家愿意试的约定，最后每人签名或画个符号。</p>'+
+      '<input id="feelIn" placeholder="例如：我们家想要轻松一点" maxlength="60">'+
+      '<button class="btn ghost" id="setFeeling">记下这个感觉</button>'+
+      (c.feeling?'<p style="margin-top:10px"><span class="art-in">'+ART.icon('heart',{fill:'#E4736F'})+'</span>我们家想要：<b>'+escapeHtml(c.feeling)+'</b></p>':'')+
+      '<p class="hint" style="font-weight:800;color:var(--brand-deep);margin-top:14px">一起约定一件事</p>'+
+      '<input id="agreeIn" placeholder="例如：说话时不打断别人" maxlength="60">'+
+      '<button class="btn ghost" id="addAgree">＋ 加一条约定</button>'+
+      listItems(c.agreements,'charter')+
+      '<p class="hint" style="font-weight:800;color:var(--brand-deep);margin-top:14px">每人签名或画个符号</p>'+
+      '<input id="signIn" placeholder="例如：小宇、爸爸、妈妈" maxlength="60">'+
+      '<button class="btn ghost" id="setSign">写下签名</button>'+
+      (c.sign?'<p style="margin-top:10px">签名：<b>'+escapeHtml(c.sign)+'</b></p>':'');
   }else if(key==='topic'){
     body='<p class="hint">选一张议题卡，或自己写一件想商量的事。</p>'+
       '<div class="row">'+CONFIG.topicCards[state.grade].map(t=>'<button class="chip" data-topic="'+t+'">'+t+'</button>').join('')+'</div>'+
@@ -236,7 +251,7 @@ function renderPhase(){
 }
 function listItems(arr,kind){
   if(!arr.length)return '<p class="small">还没有记录，先写一条吧～</p>';
-  const mark=kind==='thanks'?ART.icon('flowers',{fill:'#E4736F'}):ART.icon('bulb',{color:'#E4736F'});
+  const mark=kind==='thanks'?ART.icon('flowers',{fill:'#E4736F'}):kind==='charter'?ART.icon('heart',{fill:'#E4736F'}):ART.icon('bulb',{color:'#E4736F'});
   return arr.map((v,i)=>'<div class="item"><span>'+mark+escapeHtml(v)+'</span><button class="del" data-del="'+i+'">×</button></div>').join('');
 }
 function bindPhase(){
@@ -258,6 +273,24 @@ function bindPhase(){
     SFX.play('tap');
     $('in').value='';renderPhase();
   };
+  if($('setFeeling'))$('setFeeling').onclick=function(){
+    const v=$('feelIn').value.trim();if(!v){notify('先写一个想要的感觉吧～','gentle');SFX.play('gentle');return;}
+    state.data.charter.feeling=v;
+    track('answer',{phase:'charter',kind:'feeling',text:v});track('feedback',{phase:'charter',ok:true});
+    SFX.play('tap');renderPhase();
+  };
+  if($('addAgree'))$('addAgree').onclick=function(){
+    const v=$('agreeIn').value.trim();if(!v){notify('先写一条约定吧～','gentle');SFX.play('gentle');return;}
+    state.data.charter.agreements.push(v);
+    track('answer',{phase:'charter',kind:'agreement',text:v});track('feedback',{phase:'charter',ok:true});
+    SFX.play('tap');renderPhase();
+  };
+  if($('setSign'))$('setSign').onclick=function(){
+    const v=$('signIn').value.trim();if(!v){notify('先签个名或画个符号吧～','gentle');SFX.play('gentle');return;}
+    state.data.charter.sign=v;
+    track('answer',{phase:'charter',kind:'sign',text:v});
+    SFX.play('tap');renderPhase();
+  };
   if($('setTopic'))$('setTopic').onclick=function(){
     const v=$('in').value.trim();if(!v){notify('先选一张卡或写一个议题吧～','gentle');SFX.play('gentle');return;}
     const bad=CONFIG.blameWords.find(w=>v.includes(w));
@@ -274,7 +307,7 @@ function bindPhase(){
   };
   document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=function(){SFX.play('tap');$('in').value=this.dataset.topic;});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){
-    const key=phaseKey(),arr=key==='thanks'?state.data.thanks:state.data.ideas;
+    const key=phaseKey(),arr=key==='thanks'?state.data.thanks:(key==='charter'?state.data.charter.agreements:state.data.ideas);
     arr.splice(Number(this.dataset.del),1);
     if(key==='vote')state.data.votes=state.data.votes.filter(i=>i<arr.length);
     SFX.play('click');
@@ -315,6 +348,10 @@ async function buildMinutes(){
   items.push({t:''});
   items.push({t:'感谢轮：', i:ART.icon('flowers',{fill:'#E4736F'})});
   state.data.thanks.forEach(v=>items.push({t:'  · '+v}));
+  items.push({t:'家庭情绪公约：', i:ART.icon('heart',{fill:'#E4736F'})});
+  if(state.data.charter.feeling) items.push({t:'  我们家想要：'+state.data.charter.feeling});
+  state.data.charter.agreements.forEach(v=>items.push({t:'  · '+v}));
+  if(state.data.charter.sign) items.push({t:'  签名：'+state.data.charter.sign});
   if(state.mode==='full'){
     items.push({t:'办法脑暴：', i:ART.icon('bulb',{color:'#E2A93B'})});
     state.data.ideas.forEach(v=>items.push({t:'  · '+v}));

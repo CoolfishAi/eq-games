@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>坚持小火苗</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .meter{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+    border-radius:var(--r-pill);background:var(--brand-tint);border:2px solid var(--brand-soft)}
+  .meter .lab{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);white-space:nowrap}
+  .meter .cells{display:flex;gap:var(--sp-1);flex:1;justify-content:flex-end}
+  .meter .cells i{width:18px;height:18px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line)}
+  .meter .cells i.on{background:var(--brand);border-color:var(--brand-deep)}
+  .quests{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .quests > button{min-height:82px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
+  .quests > button .qi{width:52px;height:52px;flex:none;display:grid;place-items:center}
+  .quests > button .qi svg{width:48px;height:48px}
+  .ladder{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .ladder .rung{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+    border:2px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+  .ladder .rung.on{background:var(--brand-tint);border-color:var(--brand-soft)}
+  .ladder .rung .n{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);font-weight:900;color:var(--ink-3)}
+  .ladder .rung.on .n{background:var(--brand);color:var(--ink-inv)}
+  .ladder .rung .t{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:900;line-height:1.5}
+  .choiceCards{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .choiceCards > button{min-height:64px;text-align:left;font-weight:800;padding:var(--sp-3)}
+  .restbox{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-4)}
+  .restring{width:150px;height:150px;border-radius:50%;border:8px solid var(--brand-soft);
+    border-top-color:var(--brand);display:grid;place-items:center}
+  .restring b{font-size:var(--fs-num-lg);font-weight:900;color:var(--brand-deep)}
+  .path{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);flex-wrap:wrap;justify-content:center}
+  .path .p{padding:7px 12px;border-radius:var(--r-pill);background:var(--brand-tint);
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep)}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .dim{opacity:.55}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>坚持小火苗</h2>
+          <p>为什么玩：大任务拆成小步，就不那么吓人了。休息和求助，也都算坚持。</p></div>
+      </div>
+      <div class="meter"><span class="lab">小火苗能量</span><span class="cells" id="meter"></span></div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">三件大任务，每件拆成 5 小步。走到第 3 步，会有一个“想放弃时刻”。</div>
+        <div class="bubble">那时候你可以<span style="color:var(--brand-deep)">歇一会儿、只差一点、或请人帮一步</span>。怎么选都对。</div>
+      </div>
+      <div class="hint">能量条只会往上加。中断也不会扣分，下次还能接着来。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">点亮小火苗</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="meter"><span class="lab">小火苗能量</span><span class="cells" id="meter1"></span></div>
+      <div class="quests" id="quests"></div>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head">
+      <a class="close" id="q2" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="hint" id="questTitle"></div>
+      <div class="ladder" id="ladder"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--ghost" id="stopToday">今天先到这里</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s3">
+    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="hint" id="pauseHint">想放弃的时刻来了。挑一句话给自己。</div>
+      <div class="choiceCards" id="choices"></div>
+      <div class="saybox" id="pauseFb"></div>
+      <div class="restbox" id="rest" style="display:none">
+        <div class="restring"><b id="restN">10</b></div>
+        <div class="hint">歇完了。进度还在，一点都没少。</div>
+      </div>
+      <button class="btn btn--primary" id="resume" style="display:none">继续往前</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s4">
+    <div class="play-head"><a class="close" id="q4" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="path" id="path"></div>
+      <div class="wrap" id="resultHost"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g19_grit_flame', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  quests:[
+    { name:'拼好 100 块拼图', icon:'pencil',
+      steps:['先把边框拼起来','找到四角','把同色的堆在一起','拼出一大片','放上最后一块'] },
+    { name:'种一颗豆子', icon:'plant_pot',
+      steps:['把种子埋进土里','给它浇点水','看到发芽了','长出第一片叶子','开出一朵小花'] },
+    { name:'连续跳 5 个绳', icon:'jump',
+      steps:['先跳 1 个','再跳 2 个','试着跳 3 个','差一点就 4 个','跳到 5 个啦'] }
+  ],
+  pause:['我先歇 10 秒再回来','我只差一点点了','请大人帮我一步'],
+  PRAISE:'歇一会儿、请人帮忙，都是坚持的办法。'
+};
+const state={ q:0, step:0, energy:0, paused:false, done:[] };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2','s3','s4'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function Q(){ return CONFIG.quests[state.q]; }
+function meter(host){
+  var h=''; for(var i=0;i<12;i++) h+='<i class="'+(i<state.energy?'on':'')+'"></i>';
+  $(host).innerHTML=h;
+}
+function addEnergy(){ state.energy=Math.min(12,state.energy+1); meter('meter'); meter('meter1');
+  SFX.play('star'); if(window.buzz) buzz(HAP.star); }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
+$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close'); $('q4').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy'); meter('meter');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); quests(); };
+
+function quests(){
+  meter('meter1');
+  $('quests').innerHTML=CONFIG.quests.map(function(q,i){
+    var got=state.done.indexOf(i)>=0;
+    return '<button class="opt '+(got?'on':'')+'" data-i="'+i+'"><span class="qi">'+UI.icon(q.icon)+'</span>'+
+      '<span>'+q.name+(got?'<br><span class="muted">已完成</span>':'')+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('quests').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      state.q=parseInt(b.getAttribute('data-i'),10); state.step=0; state.paused=false;
+      SFX.play('flip'); show('s2'); renderSteps();
+    };
+  });
+}
+function renderSteps(){
+  $('questTitle').textContent=Q().name+' · 拆成 5 小步';
+  $('bar').style.width=Math.round(state.step/5*100)+'%';
+  $('ladder').innerHTML=Q().steps.map(function(s,i){
+    return '<div class="rung '+(i<state.step?'on':'')+'"><span class="n">'+(i+1)+'</span>'+
+      '<span class="t">'+s+'</span>'+(i<state.step?UI.icon('check'):'')+'</div>';
+  }).join('');
+  $('fb').innerHTML='';
+  if(state.step<5){
+    var b=document.createElement('button'); b.className='btn btn--primary';
+    b.textContent='做到了第 '+(state.step+1)+' 步';
+    b.onclick=function(){
+      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      state.step++; addEnergy();
+      track('feedback',{stage:'step',q:state.q,n:state.step});
+      if(state.step===3 && !state.paused){ state.paused=true; show('s3'); renderPause(); }
+      else renderSteps();
+      if(state.step===5) finishQuest();
+    };
+    $('fb').appendChild(b);
+  }
+}
+function renderPause(){
+  $('pauseHint').textContent='“想放弃时刻”来了。挑一句话给自己，选哪个都对。';
+  $('choices').innerHTML=CONFIG.pause.map(function(p){ return '<button class="opt">'+p+'</button>'; }).join('');
+  $('pauseFb').innerHTML=''; $('rest').style.display='none'; $('resume').style.display='none';
+  Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var p=b.textContent; SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+      addEnergy(); UI.speak(p);
+      $('pauseFb').innerHTML='<div class="bubble">'+p+'<br>'+CONFIG.PRAISE+'</div>';
+      Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(y){ y.disabled=true; });
+      if(p.indexOf('歇 10 秒')>=0){ doRest(); }
+      else $('resume').style.display='';
+      track('feedback',{stage:'pause',choice:p,q:state.q});
+    };
+  });
+}
+function doRest(){
+  var n=10; $('rest').style.display=''; $('restN').textContent=n;
+  var t=setInterval(function(){
+    n--; $('restN').textContent=Math.max(0,n);
+    if(n<=0){ clearInterval(t); SFX.play('gentle'); $('resume').style.display=''; }
+  },1000);
+}
+$('resume').onclick=function(){ SFX.play('tap'); show('s2'); renderSteps(); };
+$('stopToday').onclick=function(){
+  SFX.play('tap'); track('end',{stage:'stop',q:state.q,step:state.step});
+  UI.toast('进度留着，下次还能接着来','gentle');
+  try{ localStorage.setItem('eq_g19',JSON.stringify({q:state.q,step:state.step,energy:state.energy,t:Date.now()})); }catch(e){}
+  quests();
+};
+function finishQuest(){
+  if(state.done.indexOf(state.q)<0) state.done.push(state.q);
+  SFX.play('celebrate');
+  $('path').innerHTML='<span class="p">从不会</span><span>→</span><span class="p">一点一点</span><span>→</span>'+
+    '<span class="p">做到了！</span>';
+  UI.mountResult($('resultHost'),{
+    stars:3, title:'小火苗烧得旺旺的',
+    sub:'一步一步来，就是坚持。',
+    gains:[{icon:'rocket',text:Q().name},{icon:'heart',text:'休息和求助都算数'}],
+    nextText:'再挑一件事', retryText:'回到大厅',
+    onNext:function(){ show('s1'); quests(); },
+    onRetry:function(){ location.href='../index.html'; }
+  });
+  try{ localStorage.setItem('eq_g19',JSON.stringify({done:state.done,energy:state.energy,t:Date.now()})); }catch(e){}
+  track('end',{stage:'quest',q:state.q,step:5});
+}
+['q0','q1','q2','q3','q4'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

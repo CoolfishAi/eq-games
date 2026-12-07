@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>后果预演机</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .choices{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .choices > button{min-height:64px;text-align:left;font-weight:800;padding:var(--sp-3)}
+  .machine{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);align-items:center}
+  .machine .eye{width:72px;height:72px;border-radius:50%;background:var(--brand-tint);border:4px solid var(--brand);
+    display:grid;place-items:center;animation:bl 1.4s var(--ease-soft) infinite}
+  @keyframes bl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .outbox{width:100%;display:flex;flex-direction:column;gap:var(--sp-2)}
+  .outrow{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-3);
+    background:var(--surface-2);border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:800;line-height:1.6}
+  .outrow .tagx{flex:none;padding:4px 8px;border-radius:var(--r-pill);background:var(--brand-tint);
+    color:var(--brand-deep);font-size:var(--fs-xs);font-weight:900;white-space:nowrap}
+  .reflect{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .reflect input{width:100%;min-height:48px}
+  .reflect .quick{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .reflect .quick > button{min-height:48px}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>后果预演机</h2>
+          <p>为什么玩：做决定之前，先看看可能会发生什么。每个选择都能走一遍。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">三步：<b style="color:var(--brand-deep)">选一选 → 看看后果 → 想一想下次</b>。</div>
+        <div class="bubble">这里没有唯一正确答案，也不是“标准做法”。每条路都可以看。</div>
+      </div>
+      <div class="hint">看完一条路，可以点“换个选择”回去走另一条。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">启动预演机</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="hint">你会怎么做？选一个看看。</div>
+      <div class="choices" id="choices"></div>
+      <div class="machine" id="machine" style="display:none">
+        <div class="eye" id="eye"></div>
+        <div class="outbox" id="outbox"></div>
+        <div class="reflect" id="reflect"></div>
+      </div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一个情境</button>
+      <button class="btn btn--ghost" id="undo" style="display:none">换个选择看看</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g9_choice_forecast', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  dilemmas:[
+    { story:'你在教室门口捡到一张同学很喜欢的限量卡，四周没人。',
+      options:[
+        { t:'先放回原处，或交给老师', out:{ self:['心里踏实，不用一直想着这件事'], others:['同学找回来会很开心','大家知道你是可以信任的'] } },
+        { t:'先拿回去看看，明天再说', out:{ self:['可能一晚上都在想这件事'], others:['同学会着急地找'] } },
+        { t:'问一圈同学是谁掉的', out:{ self:['多花一点时间，但心里清楚'], others:['卡能回到主人手里'] } }
+      ],
+      reflect:'下次遇到捡到东西，你想先做什么？' },
+    { story:'你看到好朋友抄了同学的作业，还考得比你好。',
+      options:[
+        { t:'私下问问他：要不要一起做', out:{ self:['你可以按自己的节奏学'], others:['朋友有机会把不会的补上'] } },
+        { t:'告诉全班', out:{ self:['可能一下子被大家注意'], others:['朋友会觉得很难堪'] } },
+        { t:'什么也不说，但自己不走这条路', out:{ self:['你守住了自己的做法'], others:['朋友可能继续这样'] } }
+      ],
+      reflect:'想让事情变好，有哪些说法？' },
+    { story:'你答应了帮同学讲题，可今天放学你想早点去踢球。',
+      options:[
+        { t:'先讲完题，再去踢球', out:{ self:['踢球会晚一点，但心里不打架'], others:['同学等到了你的帮助'] } },
+        { t:'说家里有事，直接去踢球', out:{ self:['玩得可能不太踏实'], others:['同学会一直等'] } },
+        { t:'跟同学约明天，并说清楚原因', out:{ self:['两件事都安排好了'], others:['同学知道怎么回事，不会白等'] } }
+      ],
+      reflect:'以后答应别人之前，可以先想什么？' },
+    { story:'小组作业里，有个同学一直没做事，明天就要交了。',
+      options:[
+        { t:'问问他是不是遇到什么困难', out:{ self:['你知道了真实原因'], others:['他有机会补上一部分'] } },
+        { t:'直接告诉老师他不干活', out:{ self:['任务可能有人来做'], others:['他可能觉得被针对'] } },
+        { t:'自己全做完，不说了', out:{ self:['今晚可能会很累'], others:['他没机会练习，也不知道问题'] } }
+      ],
+      reflect:'你想说的第一句话可以是什么？' },
+    { story:'同学新买了一双鞋，你想说“这鞋一点都不好看”。',
+      options:[
+        { t:'先问他喜不喜欢，再说说自己', out:{ self:['说完心里不别扭'], others:['他不会觉得被否定'] } },
+        { t:'直接说出来', out:{ self:['说完了，但气氛可能怪怪的'], others:['他可能不想再穿来学校'] } },
+        { t:'不说，但心里有点不舒服', out:{ self:['话憋在心里'], others:['什么都没发生'] } }
+      ],
+      reflect:'有什么说法既真实，又不伤人？' },
+    { story:'考试时，你发现好朋友偷偷看你的卷子。',
+      options:[
+        { t:'用手或书挡一下，考完跟他说', out:{ self:['你守住了自己的答案'], others:['他知道边界在哪里'] } },
+        { t:'让他看完', out:{ self:['你心里可能不舒服'], others:['他没学会，下次还是不会'] } },
+        { t:'马上大声说出来', out:{ self:['全班都会看过来'], others:['朋友会很窘'] } }
+      ],
+      reflect:'既能守住自己，又不让朋友难堪的办法是什么？' }
+  ],
+  quick:['下次我会先想一想','下次我会好好说出来','下次我会问一下对方']
+};
+
+const state={ idx:0, choice:null, reflect:'', explored:[] };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function D(){ return CONFIG.dilemmas[state.idx]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.choice=null; state.reflect='';
+  $('bar').style.width=Math.round(state.idx/6*100)+'%';
+  $('story').innerHTML='<b style="color:var(--brand-deep)">两难时刻：</b>'+D().story;
+  $('choices').style.display='';
+  $('choices').innerHTML=UI.shuffle(D().options.map(function(o,i){ return {o:o,i:i}; })).map(function(x){
+    return '<button class="opt" data-i="'+x.i+'">'+x.o.t+'</button>';
+  }).join('');
+  $('machine').style.display='none';
+  $('fb').innerHTML=''; $('next').style.display='none'; $('undo').style.display='none';
+  Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var i=parseInt(b.getAttribute('data-i'),10);
+      state.choice=i;
+      Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
+      forecast();
+      track('answer',{stage:'choose',case:state.idx,choice:i});
+    };
+  });
+}
+function forecast(){
+  var o=D().options[state.choice];
+  $('machine').style.display='';
+  $('eye').innerHTML=UI.icon('bulb');
+  $('outbox').innerHTML=''+
+    '<div class="outrow"><span class="tagx">对自己</span><span>'+o.out.self.join('<br>')+'</span></div>'+
+    '<div class="outrow"><span class="tagx">对别人</span><span>'+o.out.others.join('<br>')+'</span></div>';
+  $('reflect').innerHTML='<div class="hint" style="font-weight:900">'+D().reflect+'</div>'+
+    '<input class="inp" id="refInput" maxlength="80" placeholder="想到什么写什么，也可以不写">'+
+    '<div class="quick">'+CONFIG.quick.map(function(q){ return '<button class="opt" data-q="'+q+'">'+q+'</button>'; }).join('')+'</div>';
+  Array.prototype.forEach.call($('reflect').querySelectorAll('button'),function(b){
+    b.onclick=function(){ $('refInput').value=b.getAttribute('data-q'); state.reflect=b.getAttribute('data-q'); SFX.play('tap'); };
+  });
+  $('refInput').oninput=function(){ state.reflect=$('refInput').value; };
+  $('fb').innerHTML='<div class="bubble">这是其中一种可能。换个选择，还能看到别的路。</div>';
+  $('next').style.display=''; $('undo').style.display='';
+  if(state.explored.indexOf(state.choice)<0) state.explored.push(state.choice);
+  track('feedback',{stage:'forecast',case:state.idx,choice:state.choice});
+}
+$('undo').onclick=function(){
+  SFX.play('tap'); $('machine').style.display='none';
+  $('next').style.display='none'; $('undo').style.display='none';
+  track('feedback',{stage:'undo',case:state.idx});
+};
+$('next').onclick=function(){
+  SFX.play('tap');
+  if(state.idx<D().length-1){ state.idx++; render(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'决策三步学会了',
+      sub:'选之前想一想，对每个选择心里有数。',
+      gains:[{icon:'bulb',text:'选择 → 预判 → 复盘'},{icon:'heart',text:'每条路都能走'}],
+      nextText:'再练一遍', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.explored=[]; show('s1'); render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g9',JSON.stringify({n:6,t:Date.now()})); }catch(e){}
+    track('end',{cases:6});
+  }
+};
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

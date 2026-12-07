@@ -2,209 +2,335 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>双赢实验室</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:0 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;flex:none}
-h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(200,150,90,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
-.steps{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
-.step{flex:1;height:44px;border-radius:12px;background:var(--surface-2);border:2px solid var(--paper-edge);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;padding:0 4px}
-.step.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
-.step.done{background:var(--brand-tint);border-color:var(--brand-soft);color:var(--brand-deep)}
-.scene{background:linear-gradient(170deg,var(--ok-tint),var(--warm-tint));border-radius:18px;padding:14px;border:2px dashed var(--brand-soft);margin-bottom:12px;font-size:17px;line-height:1.7}
-.q{font-weight:700;color:var(--brand-deep);margin-bottom:8px}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{width:100%;text-align:left;min-height:56px;border-radius:14px;border:2px solid var(--paper-edge);background:var(--surface-2);font-family:inherit;font-size:16px;color:var(--ink);padding:10px 14px;cursor:pointer}
-.opt:active{transform:scale(.99)}
-.opt.hit{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep);font-weight:700}
-.opt.no{opacity:.5}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.fb b{color:var(--brand-deep)}
-.mid{text-align:center}
-.big{font-size:34px;font-weight:800;color:var(--brand-deep)}
-.formula{background:#FFFDF8;border:2px solid var(--brand-soft);border-radius:16px;padding:14px;margin-top:10px;font-size:15px;line-height:1.9;color:var(--ink)}
-.formula b{color:var(--brand-deep)}
+  /* ---- 开场 ---- */
+  .intro{display:flex;flex-direction:column;flex:1}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
+  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:10px 0 4px}
+  .herowrap img{width:118px;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
+  .herowrap img.prop{width:96px;margin-left:-14px}
+  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-lg);padding:13px 15px;margin-top:8px}
+  .howto div{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
+    color:var(--ink-2);line-height:1.5;padding:4px 0}
+  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+    font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
+  .pnote b{color:var(--ink);font-weight:900}
+
+  /* ---- 三步条 ---- */
+  .stp3{display:flex;gap:6px;margin-bottom:10px}
+  .stp{flex:1;position:relative;background:var(--surface-2);border:2px solid var(--line);
+    border-radius:var(--r-sm);padding:8px 4px;text-align:center;font-size:14px;font-weight:900;
+    color:var(--ink-3);line-height:1.25}
+  .stp i{display:block;font-style:normal;font-size:14px;opacity:.7;margin-bottom:1px}
+  .stp.done{background:var(--c-blue-t);border-color:var(--c-blue);color:var(--c-blue-d)}
+  .stp.now{background:var(--brand);border-color:var(--brand-deep);border-bottom-width:4px;color:var(--ink-inv)}
+  .stp.now i{opacity:.9}
+
+  /* ---- 情境卡 ---- */
+  .scard{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    border-radius:var(--r-lg);padding:12px 14px 13px;margin-bottom:12px}
+  .sinner{display:flex;gap:10px;align-items:flex-start}
+  .sface{width:62px;flex:none;margin-top:-2px}
+  .scard .sttl{font-size:17px;font-weight:900;color:var(--ink);line-height:1.35;margin-bottom:3px}
+  .scard .sdesc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
+  .scard .sidx{position:absolute;right:12px;top:-11px;background:var(--c-yellow-d);color:var(--ink-inv);
+    font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:3px 10px}
+
+  .qtxt{font-size:16px;font-weight:900;color:var(--ink);line-height:1.45;margin:0 0 9px;display:flex;gap:8px}
+  .qtxt em{flex:none;font-style:normal;width:24px;height:24px;border-radius:var(--r-xs);
+    background:var(--brand);color:var(--ink-inv);font-size:14px;display:grid;place-items:center}
+
+  .opts3{display:flex;flex-direction:column;gap:10px}
+  .obtn{width:100%;text-align:left;padding:16px 14px;border-radius:var(--r-md);font-family:inherit;
+    font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--surface);
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d);display:flex;gap:10px;align-items:flex-start}
+  .obtn .oi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);
+    font-size:14px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+  .obtn.hit{color:var(--c-green-d);background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);font-weight:900}
+  .obtn.hit .oi{background:var(--c-green);color:var(--ink-inv)}
+  .obtn.no{opacity:.42}
+
+  .why{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
+    padding:12px 13px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.6}
+  .why b{display:flex;align-items:center;gap:6px;color:var(--c-blue-d);font-size:15px;font-weight:900;margin-bottom:4px}
+  .why b svg{width:17px;height:17px}
+  .starline{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:900;color:var(--c-orange-d);margin-bottom:6px}
+  .starline svg{width:16px;height:16px;color:var(--c-yellow)}
+  .stances{display:flex;flex-direction:column;gap:5px;margin-top:9px;padding-top:9px;border-top:2px dashed var(--c-yellow)}
+  .strow{display:flex;align-items:center;gap:7px}
+  .who{width:22px;height:22px;border-radius:50%;background:var(--c-yellow-d);color:var(--ink-inv);
+    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none}
+  .who.me{background:var(--brand)}
+  .say{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.4}
+  .kbtip{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
+    padding:11px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:11px}
+  .kbtip b{color:var(--c-blue-d);font-weight:900}
+  .starrule{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;font-weight:800;
+    color:var(--ink-3);padding:10px 0 0}
+  .starrule svg{width:15px;height:15px;color:var(--c-yellow)}
+
+  /* ---- 结算公式 ---- */
+  .formula{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-lg);
+    padding:14px;margin:10px 0;text-align:center}
+  .formula .frow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+    font-size:15px;font-weight:900;color:var(--ink)}
+  .formula .fx{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);padding:5px 11px}
+  .formula .fo{color:var(--c-green-d);font-size:18px}
+  .formula .fnote{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:9px}
+  .formula .fex{font-size:14px;font-weight:800;color:var(--c-green-d);background:var(--surface);
+    border-radius:var(--r-sm);padding:9px 11px;margin-top:9px;line-height:1.5;text-align:left}
+  .revlist{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-lg);padding:9px 13px;margin-top:12px}
+  .revrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink-2);padding:6px 0}
+  .revrow .rn{width:20px;height:20px;border-radius:50%;background:var(--c-blue-t);color:var(--c-blue-d);
+    font-size:14px;display:grid;place-items:center;flex:none;font-weight:900}
+  .revrow .rs{margin-left:auto;display:flex;align-items:center;gap:3px;color:var(--c-orange-d);font-weight:900}
+  .revrow .rs svg{width:14px;height:14px;color:var(--c-yellow)}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="e">
-<div class="wrap">
-<header>
-  <a class="back" href="../index.html">← 返回大厅</a>
-  <h1>双赢实验室</h1>
-  <div id="soundSlot" style="margin-left:auto;display:flex"></div>
-</header>
-<div id="app"></div>
+<body data-brand="e" data-ui="v2" data-need="cat-pose-think,cat-proud,cat-happy,cat-calm,prop-scale,prop-bulb">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar" id="barwrap"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'e2', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此（原创情境） ===== */
 const CONFIG = {
-  gameName: '双赢实验室',
-  gameId: 'e2',
-  stepNames:['我的需要','对方的需要','双赢方案'],
-  scenes:[
-    { title:'遥控器之争',
+  stepNames: ['我的需要','对方的需要','双赢方案'],
+  scenes: [
+    { title:'遥控器之争', face:'cat-pose-think',
       desc:'你想看球赛，弟弟非要看动画片，遥控器在他手里。两个人声音越来越大。',
+      stances:[['你','我要看球赛'],['弟','我就要看动画片']],
       steps:[
         { q:'你真正想要的是什么？', opts:['我要看球赛，他必须让开。','我想放松一会儿，也想跟同学有共同话题。','我要证明我比他大，应该听我的。'], best:1,
-          why:'“看球赛”是立场，“想放松、想有共同话题”才是需要。找到需要，才有别的满足方式。' },
+          why:'「看球赛」是立场，「想放松、想有共同话题」才是需要。找到需要，才有别的满足方式。' },
         { q:'弟弟可能真正想要的是什么？', opts:['他就是想跟我作对。','他想在写完作业后放松一下，不想被排除在外。','他根本不懂球赛。'], best:1,
-          why:'把对方想成“故意作对”，路就堵死了。试着找他也说得通的理由。' },
+          why:'把对方想成「故意作对」，路就堵死了。试着找他也说得通的理由。' },
         { q:'哪种做法更可能两个人都接受？', opts:['把遥控器抢过来，我看我的。','让他一直看，我生闷气。','先各看二十分钟，或者一起看球赛的精彩片段，再陪他看一集动画。'], best:2,
           why:'双赢不是各退一半，而是找到能同时满足两边需要的第三种做法。' }
       ] },
-    { title:'桌子上的“三八线”',
+    { title:'桌子上的「三八线」', face:'cat-calm',
       desc:'同桌写作业时，胳膊总是伸到你这边，你的本子被挤得歪歪的。你已经忍了好几天。',
+      stances:[['你','他必须把手拿开'],['同桌','我写字也需要地方']],
       steps:[
         { q:'你真正想要的是什么？', opts:['他必须把手收回去。','我需要一块能安稳写字的桌面。','我要让他知道我不高兴。'], best:1,
-          why:'“手收回去”是要求，“需要写字的空间”才是需要。要求可以争，需要可以协商。' },
+          why:'「手收回去」是要求，「需要写字的空间」才是需要。要求可以争，需要可以协商。' },
         { q:'他可能真正想要的是什么？', opts:['他故意挤我。','他写字需要更大的空间，也不想总被提醒。','他不在乎我。'], best:1,
-          why:'很多“冒犯”不是恶意，是对方也有自己的困难。先看见困难，才谈得下去。' },
+          why:'很多「冒犯」不是恶意，是对方也有自己的困难。先看见困难，才谈得下去。' },
         { q:'哪种做法更可能两个人都接受？', opts:['把他的东西推到地上。','忍着不说，回家跟妈妈抱怨。','一起把两人的书本挪一挪，用铅笔在桌子中间画一条线，各自留出空间。'], best:2,
           why:'具体、可执行、双方都出力，才是稳定的双赢。' }
       ] },
-    { title:'小组作业谁来讲',
+    { title:'小组作业谁来讲', face:'cat-shy',
       desc:'小组要展示，你不想上台讲，另一个同学却很想讲。老师问你们谁负责。',
+      stances:[['你','我不想上台'],['同学','我想上台讲']],
       steps:[
         { q:'你真正想要的是什么？', opts:['我绝对不能上台。','我想把内容做好，但不想被所有人盯着。','我想让老师觉得我谦虚。'], best:1,
-          why:'“不上台”是立场，“想把事做好、又怕被盯着”才是需要。' },
+          why:'「不上台」是立场，「想把事做好、又怕被盯着」才是需要。' },
         { q:'同伴可能真正想要的是什么？', opts:['他想出风头，压我一头。','他想被看见、想练一练表达。','他就是不想做PPT。'], best:1,
-          why:'把“想讲”理解成“想被看见”，你就不会只想着防他。' },
+          why:'把「想讲」理解成「想被看见」，你就不会只想着防他。' },
         { q:'哪种做法更可能两个人都接受？', opts:['我勉强上台，讲砸了算他的。','让他讲，我什么都不做。','我做PPT和资料，他来讲；我们一起对一遍稿，讲完一起接受提问。'], best:2,
-          why:'按各自的需要分工，而不是按“谁更厉害”分工，两个人都能拿到自己想要的。' }
+          why:'按各自的需要分工，而不是按「谁更厉害」分工，两个人都能拿到自己想要的。' }
       ] },
-    { title:'最后一块蛋糕',
-      desc:'冰箱里只剩一块蛋糕。你想吃，妹妹也伸手去拿。妈妈说“你们自己商量”。',
+    { title:'最后一块蛋糕', face:'cat-pose-stand',
+      desc:'冰箱里只剩一块蛋糕。你想吃，妹妹也伸手去拿。妈妈说「你们自己商量」。',
+      stances:[['你','这一整块归我'],['妹','我也想吃']],
       steps:[
         { q:'你真正想要的是什么？', opts:['这一整块必须归我。','我想被公平对待，也想尝到蛋糕。','我要让妹妹哭。'], best:1,
-          why:'“整块归我”是立场，“公平”和“尝到”才是需要。' },
+          why:'「整块归我」是立场，「公平」和「尝到」才是需要。' },
         { q:'妹妹可能真正想要的是什么？', opts:['她就是贪吃。','她也想尝到，而且不想总被让着或总被忽略。','她想让我生气。'], best:1,
-          why:'两个孩子争，往往争的不是蛋糕，是“有没有被公平看见”。' },
+          why:'两个孩子争，往往争的不是蛋糕，是「有没有被公平看见」。' },
         { q:'哪种做法更可能两个人都接受？', opts:['我大，我先吃。','让妹妹吃，我假装不想吃。','一人一半；如果都想多吃，就猜拳决定谁多一口，输的人明天有优先权。'], best:2,
-          why:'双赢方案要写清楚规则，让“输的人”也有盼头，关系才不受伤。' }
+          why:'双赢方案要写清楚规则，让「输的人」也有盼头，关系才不受伤。' }
       ] }
   ]
 };
 
-/* ===== 状态 ===== */
-const app=document.getElementById('app');
-let state={ phase:'rule', sIdx:0, step:0, stars:0, answered:false, tried:false, cur:null };
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
 
-/* ===== 规则页 ===== */
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="card">'+
-    '<p>吵架时，我们常盯着“我要什么”（立场），却忘了问“我为什么想要”（需要）。</p>'+
-    '<p>三步：先找<b>我的需要</b>，再猜<b>对方的需要</b>，最后找一个<b>两边都能接受</b>的做法。</p>'+
-    '<div class="parent">家长引导语：可以拿家里最近的一次争执来练，先不急着评判谁对。</div>'+
-    '</div>'+
-    '<div class="card"><button class="btn" id="startBtn">进入实验室</button></div>';
-  document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
-}
-
-function startGame(){
-  state.phase='game'; state.sIdx=0; state.step=0; state.stars=0;
-  track('start',{scenes:CONFIG.scenes.length});
-  renderStep();
-}
-
-function renderStep(){
-  const sc=CONFIG.scenes[state.sIdx];
-  const st=sc.steps[state.step];
-  state.answered=false; state.tried=false; state.cur=st;
-  const total=CONFIG.scenes.length*3;
-  const pct=Math.round((state.sIdx*3+state.step)/total*100);
-  app.innerHTML='<div class="card">'+
-    '<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2)"><span>情境 '+(state.sIdx+1)+' / '+CONFIG.scenes.length+'</span><span>'+state.stars+' 颗星</span></div>'+
-    '<div class="steps">'+CONFIG.stepNames.map(function(n,i){
-      const cls=i===state.step?'step on':(i<state.step?'step done':'step');
-      return '<div class="'+cls+'">'+n+'</div>';
-    }).join('')+'</div>'+
-    '<div class="scene"><b style="color:var(--brand-deep)">'+sc.title+'</b><div style="margin-top:6px">'+sc.desc+'</div></div>'+
-    '<div class="q">'+st.q+'</div>'+
-    '<div class="opts" id="opts">'+st.opts.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o+'</button>'; }).join('')+'</div>'+
-    '<div id="fbSlot"></div>'+
-    '</div>';
-  app.querySelectorAll('.opt').forEach(function(b){
-    b.onclick=function(){ choose(+b.dataset.i); };
-  });
-}
-
-function choose(i){
-  if(state.answered) return;
-  const st=state.cur;
-  if(i!==st.best){
-    const el=document.querySelector('.opt[data-i="'+i+'"]'); if(el) el.classList.add('no');
-    state.tried=true;
-    SFX.play('gentle');
-    track('feedback',{scene:state.sIdx+1,step:state.step+1,accepted:false});
-    toast('再想想：这是“我要什么”，还是“我为什么想要”？');
-    return;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
   }
-  state.answered=true;
-  const stars=state.tried?1:2;
-  state.stars+=stars;
-  track('answer',{scene:state.sIdx+1,step:state.step+1,stars:stars});
-  track('feedback',{scene:state.sIdx+1,step:state.step+1,accepted:true,stars:stars});
-  SFX.play('correct'); buzz(HAP.ok);
-  app.querySelectorAll('.opt').forEach(function(el){ if(el.dataset.i===''+st.best) el.classList.add('hit'); });
-  const last=(state.sIdx===CONFIG.scenes.length-1 && state.step===2);
-  document.getElementById('fbSlot').innerHTML='<div class="fb view-enter">'+
-    '<div style="font-size:20px;letter-spacing:2px;color:var(--brand)">'+(stars===2?'★★':'★')+'</div>'+
-    '<div>'+st.why+'</div></div>'+
-    '<button class="btn" id="nextBtn">'+(last?'看看双赢公式':(state.step<2?'下一步':'下一个情境'))+'</button>';
-  document.getElementById('nextBtn').onclick=function(){
+}
+
+/* ---------- ① 开场 ---------- */
+function renderIntro(){
+  head(false);
+  screen.innerHTML =
+    '<div class="intro">' +
+      '<div class="introbody">' +
+        '<h2>双赢实验室</h2>' +
+        '<div class="lead">吵架时，我们常盯着「我要什么」，却忘了问「我为什么想要」。</div>' +
+        '<div class="herowrap"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+          '<img class="prop" src="' + UI.asset('prop-scale') + '" alt=""></div>' +
+        '<div class="howto">' +
+          '<div><b>1</b>先找我的需要</div>' +
+          '<div><b>2</b>再猜对方的需要</div>' +
+          '<div><b>3</b>找两边都能接受的做法</div>' +
+        '</div>' +
+        '<div class="pnote"><b>可以拿家里最近的一次争执来练</b>，先不急着评判谁对。做完再问：我们各自真正需要的是什么？</div>' +
+      '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">进入实验室</button></div>' +
+    '</div>';
+  document.getElementById('start').onclick = function(){
+    track('start', { scenes: CONFIG.scenes.length });
     SFX.play('click');
-    if(state.step<2){ state.step++; renderStep(); }
-    else if(state.sIdx<CONFIG.scenes.length-1){ state.sIdx++; state.step=0; renderStep(); }
-    else endGame();
+    startGame();
   };
 }
 
-/* ===== 结算 ===== */
-function endGame(){
-  state.phase='end';
-  track('end',{scenes:CONFIG.scenes.length,stars:state.stars});
-  localStorage.setItem('eq_e2', JSON.stringify(window.__telemetry));
-  console.log('[双赢实验室] 埋点汇总',window.__telemetry);
-  SFX.play('celebrate');
-  app.innerHTML='<div class="card mid view-enter">'+
-    '<h2 style="color:var(--brand-deep);margin:4px 0 6px">双赢公式</h2>'+
-    '<p class="hint">你练完了 '+CONFIG.scenes.length+' 场冲突，得到 '+state.stars+' 颗星。</p>'+
-    '<div class="big">'+state.stars+'</div>'+
-    '<div class="formula"><b>我的需要</b> + <b>对方的需要</b> → <b>第三种做法</b>'+
-      '<div style="margin-top:6px;color:var(--ink-2);font-size:14px">不是“你输我赢”，也不是“各退一半”，而是找一个两边都能说出“行”的办法。</div></div>'+
-    '<p class="hint" style="margin-top:12px">下次争执时，先问一句：我们各自真正需要的是什么？</p>'+
-    '<button class="btn" id="againBtn">再练一次</button>'+
-    '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" href="../index.html">返回大厅</a>'+
-    '</div>';
-  document.getElementById('againBtn').onclick=function(){ SFX.play('click'); startGame(); };
+function startGame(){
+  state = { sIdx:0, step:0, stars:0, answered:false, tried:false, cur:null, perScene:{} };
+  renderStep();
 }
 
-/* ===== 静音开关 ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
+/* ---------- ② 三步作答 ---------- */
+function renderStep(){
+  const sc = CONFIG.scenes[state.sIdx], st = sc.steps[state.step];
+  state.answered = false; state.tried = false; state.cur = st;
+  const total = CONFIG.scenes.length * 3;
+  head(true, '情境 ' + (state.sIdx + 1) + ' / ' + CONFIG.scenes.length, (state.sIdx * 3 + state.step) / total);
+  screen.innerHTML =
+    '<div class="stp3">' + CONFIG.stepNames.map(function(n, i){
+      const cls = i === state.step ? 'stp now' : (i < state.step ? 'stp done' : 'stp');
+      return '<div class="' + cls + '"><i>' + (i < state.step ? '✓' : (i + 1)) + '</i>' + n + '</div>';
+    }).join('') + '</div>' +
+    '<div class="scard"><span class="sidx">第 ' + (state.sIdx + 1) + ' 场</span>' +
+      '<div class="sinner"><img class="sface" src="' + UI.asset(sc.face) + '" alt="">' +
+        '<div><div class="sttl">' + esc(sc.title) + '</div>' +
+        '<div class="sdesc">' + esc(sc.desc) + '</div></div></div>' +
+      '<div class="stances">' + sc.stances.map(function(st, i){
+        return '<div class="strow"><span class="who' + (i === 0 ? ' me' : '') + '">' + esc(st[0]) + '</span>' +
+          '<span class="say">「' + esc(st[1]) + '」</span></div>';
+      }).join('') + '</div></div>' +
+    '<div class="qtxt"><em>' + (state.step + 1) + '</em><span>' + esc(st.q) + '</span></div>' +
+    '<div class="opts3" id="opts">' + st.opts.map(function(o, i){
+      return '<button class="obtn" data-i="' + i + '"><span class="oi">' + 'ABC'.charAt(i) + '</span><span>' + esc(o) + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="kbtip"><b>分清楚两件事：</b>立场是「我要什么」，需要是「我为什么想要」。先说出需要，才找得到第三种做法。</div>' +
+    '<div class="starrule">' + UI.icon('star') + '一次答对 2 星，试错后答对 1 星</div>' +
+    '<div id="fbSlot"></div>' +
+    '<div class="bottomact"><button class="side" id="skipBtn">先跳过这一题</button></div>';
 
-showRule();
+  Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
+    b.onclick = function(){ choose(Number(b.dataset.i)); };
+  });
+  document.getElementById('skipBtn').onclick = function(){
+    SFX.play('click');
+    advance();
+  };
+}
+
+function advance(){
+  if (state.step < 2){ state.step++; renderStep(); }
+  else if (state.sIdx < CONFIG.scenes.length - 1){ state.sIdx++; state.step = 0; renderStep(); }
+  else endGame();
+}
+
+function choose(i){
+  if (state.answered) return;
+  const st = state.cur;
+  if (i !== st.best){
+    const el = document.querySelector('.obtn[data-i="' + i + '"]');
+    if (el) el.classList.add('no');
+    state.tried = true;
+    SFX.play('gentle');
+    track('feedback', { scene: state.sIdx + 1, step: state.step + 1, accepted: false });
+    notify('再想想：这是「我要什么」，还是「我为什么想要」？', 'gentle');
+    return;
+  }
+  state.answered = true;
+  const stars = state.tried ? 1 : 2;
+  state.stars += stars;
+  state.perScene[state.sIdx] = (state.perScene[state.sIdx] || 0) + stars;
+  track('answer', { scene: state.sIdx + 1, step: state.step + 1, stars: stars });
+  track('feedback', { scene: state.sIdx + 1, step: state.step + 1, accepted: true, stars: stars });
+  SFX.play('correct');
+  Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(el){
+    if (Number(el.dataset.i) === st.best) el.classList.add('hit');
+  });
+  const last = (state.sIdx === CONFIG.scenes.length - 1 && state.step === 2);
+  $('fbSlot').innerHTML =
+    '<div class="why">' +
+      '<div class="starline">' + UI.icon('star') + (stars === 2 ? '又找到一个需要，+2 星' : '答对了，+1 星') + '</div>' +
+      '<b>' + UI.icon('bulb') + '为什么</b>' + esc(st.why) +
+    '</div>';
+  const kb = document.querySelector('.kbtip'), sr = document.querySelector('.starrule');
+  if (kb) kb.style.display = 'none';
+  if (sr) sr.style.display = 'none';
+  const foot = document.querySelector('.bottomact');
+  foot.innerHTML = '<button class="btn btn--primary main" id="nextBtn">' +
+    (last ? '看看双赢公式' : (state.step < 2 ? '下一步' : '下一个情境')) + '</button>';
+  document.getElementById('nextBtn').onclick = function(){ SFX.play('click'); advance(); };
+}
+
+/* ---------- ③ 结算 ---------- */
+function endGame(){
+  track('end', { scenes: CONFIG.scenes.length, stars: state.stars });
+  try { localStorage.setItem('eq_e2', JSON.stringify(window.__telemetry)); } catch(e){}
+  SFX.play('celebrate');
+  head(false);
+  const maxStars = CONFIG.scenes.length * 3 * 2;
+  screen.innerHTML =
+    '<div style="display:flex;flex-direction:column;flex:1">' +
+      '<div style="display:flex;flex-direction:column;padding-top:8px">' +
+        '<div style="text-align:center"><img src="' + UI.asset('cat-proud') + '" alt="" style="width:120px"></div>' +
+        '<div class="formula">' +
+          '<div class="frow"><span class="fx">我的需要</span><span class="fo">+</span>' +
+            '<span class="fx">对方的需要</span><span class="fo">→</span>' +
+            '<span class="fx">第三种做法</span></div>' +
+          '<div class="fnote">不是「你输我赢」，也不是「各退一半」，而是找一个两边都能说「行」的办法。</div>' +
+          '<div class="fex">例：先各看 20 分钟 → 一起看精彩片段 → 再陪弟弟看一集动画</div>' +
+        '</div>' +
+        '<div class="pnote" style="text-align:center">你练了 ' + CONFIG.scenes.length + ' 场冲突，拿到 <b>' + state.stars +
+          ' / ' + maxStars + '</b> 颗星。下次争执时，先问一句：我们各自真正需要的是什么？</div>' +
+      '</div>' +
+      '<div class="revlist">' + CONFIG.scenes.map(function(sc, i){
+        return '<div class="revrow"><span class="rn">' + (i + 1) + '</span>' + esc(sc.title) +
+          '<span class="rs">' + UI.icon('star') + (state.perScene[i] || 0) + ' 星</span></div>';
+      }).join('') + '</div>' +
+      '<div class="bottomact">' +
+        '<button class="btn btn--primary main" id="againBtn">再练一次</button>' +
+        '<button class="side" id="homeBtn">返回大厅</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
+  document.getElementById('homeBtn').onclick = function(){ location.href = '../index.html'; };
+}
+
+document.getElementById('quit').innerHTML = UI.icon('close');
+renderIntro();
 </script>
 </body>
 </html>

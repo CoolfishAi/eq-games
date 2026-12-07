@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>变化适应营</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .topics{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .topics > button{min-height:72px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
+  .topics > button .ti{width:52px;height:52px;flex:none;display:grid;place-items:center}
+  .topics > button .ti svg{width:48px;height:48px}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .writes{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .writes textarea{width:100%;min-height:72px;font-size:var(--fs-sm);font-weight:800}
+  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .feelgrid > button{min-height:56px}
+  .memory{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>变化适应营</h2>
+          <p>为什么玩：搬家、转学、和喜欢的东西告别，心里会难过。难过没关系，不用急着开心。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">选一个你正在经历的变化，慢慢走三步。</div>
+        <div class="bubble">这里不会催你说“要开心”。<b style="color:var(--brand-deep)">难过可以一直留着</b>，新朋友也可以慢慢认识。</div>
+      </div>
+      <div class="hint">每个主题都可以跳过，不想做的那一步可以不填。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="hint">最近，你的生活里有什么变化？</div>
+      <div class="topics" id="topics"></div>
+      <button class="btn btn--ghost" id="skipPet" style="display:none">跳过宠物这一题</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head">
+      <a class="close" id="q2" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="hint" id="stepHint"></div>
+      <div id="stage"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一步</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s3">
+    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="card memory" id="memory"></div>
+      <div class="wrap" id="resultHost"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g14_big_changes', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  topics:[
+    { key:'move', title:'搬家或转学', icon:'backpack',
+      steps:[
+        { title:'留住三件旧事', hint:'写下来或画下来都可以。', ph:'我最舍不得的是…', type:'write' },
+        { title:'在新地方发现三件事', hint:'不用马上喜欢，先看见就好。', ph:'我发现这里…', type:'write' },
+        { title:'交第一个朋友', hint:'看看谁和你喜欢一样的东西。', ph:'我想和谁说话…', type:'write' },
+        { title:'现在的感觉', hint:'选一个最接近的，没有对错。', type:'feel',
+          feels:['有点难过','有点期待','有点紧张','说不清'] }
+      ]},
+    { key:'pet', title:'宠物或喜欢的东西离开了', icon:'heart',
+      steps:[
+        { title:'好好说再见', hint:'想对它说的话，写在下面。', ph:'我想对你说…', type:'write' },
+        { title:'做一张记忆卡', hint:'记一件你们之间最开心的事。', ph:'我们最开心的一次…', type:'write' },
+        { title:'心里一直留着它', hint:'不用忘记，也不用急着开心。', ph:'我会记得…', type:'write' },
+        { title:'现在的感觉', hint:'想哭也可以。', type:'feel',
+          feels:['很想念','有点难过','空空的','说不清'] }
+      ]},
+    { key:'school', title:'换老师或换座位', icon:'books',
+      steps:[
+        { title:'写出你的担心', hint:'写出来，心里会松一点。', ph:'我担心…', type:'write' },
+        { title:'找一个新好处', hint:'慢慢找，找不到也可以空着。', ph:'也许这里…', type:'write' },
+        { title:'问一个问题', hint:'有不懂的可以问。', ph:'我想问…', type:'write' },
+        { title:'现在的感觉', hint:'选一个就好。', type:'feel',
+          feels:['有点不安','有点好奇','有点急','说不清'] }
+      ]}
+  ]
+};
+const state={ t:0, s:0, answers:[], feel:null, done:0 };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function T(){ return CONFIG.topics[state.t]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
+$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); topics(); };
+
+function topics(){
+  $('topics').innerHTML=CONFIG.topics.map(function(t,i){
+    return '<button class="opt" data-i="'+i+'"><span class="ti">'+UI.icon(t.icon)+'</span>'+t.title+'</button>';
+  }).join('');
+  $('skipPet').style.display='';
+  Array.prototype.forEach.call($('topics').querySelectorAll('button'),function(b){
+    b.onclick=function(){ state.t=parseInt(b.getAttribute('data-i'),10); state.s=0; state.answers=[]; state.feel=null;
+      SFX.play('flip'); show('s2'); renderStep(); };
+  });
+}
+$('skipPet').onclick=function(){ SFX.play('tap'); UI.toast('没关系，这一题先留着','gentle'); };
+function renderStep(){
+  var s=T().steps[state.s];
+  $('bar').style.width=Math.round(state.s/T().steps.length*100)+'%';
+  $('stepHint').textContent=T().title+' · 第 '+(state.s+1)+' / '+T().steps.length+' 步';
+  $('fb').innerHTML=''; $('next').style.display='none';
+  if(s.type==='write'){
+    $('stage').innerHTML='<div class="qtitle">'+s.title+'</div>'+
+      '<div class="hint">'+s.hint+' 空着也没关系。</div>'+
+      '<div class="writes"><textarea class="inp" id="ans" maxlength="120" placeholder="'+s.ph+'">'+
+      (state.answers[state.s]||'')+'</textarea></div>';
+    $('next').style.display='';
+    $('ans').oninput=function(){ state.answers[state.s]=$('ans').value.trim(); };
+  }else{
+    $('stage').innerHTML='<div class="qtitle">'+s.title+'</div>'+
+      '<div class="hint">'+s.hint+'</div>'+
+      '<div class="feelgrid" id="fg"></div>';
+    $('fg').innerHTML=s.feels.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
+    Array.prototype.forEach.call($('fg').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        state.feel=b.textContent; SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+        Array.prototype.forEach.call($('fg').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+        b.classList.add('on');
+        $('fb').innerHTML='<div class="bubble">'+ (state.t===1?'难过可以留着，想念也是爱的一种。':'你已经走过了这一步，慢慢来就好。') +'</div>';
+        $('next').style.display='';
+        track('feedback',{stage:'feel',feel:state.feel,topic:state.t});
+      };
+    });
+  }
+}
+$('next').onclick=function(){
+  SFX.play('tap');
+  if($('ans')) state.answers[state.s]=$('ans').value.trim();
+  state.s++;
+  if(state.s<T().steps.length){ renderStep(); }
+  else{
+    state.done++;
+    $('memory').innerHTML='<div class="qtitle">'+T().title+' · 我的记忆卡</div>'+
+      state.answers.filter(Boolean).map(function(a){ return '<div class="bubble">'+a+'</div>'; }).join('')+
+      '<div class="hint">'+ (state.feel?'你现在的感觉：'+state.feel+'。':'') +
+      '心里装着旧的，手里也慢慢牵起新的。不用急。</div>';
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'走过了这一程',
+      sub:'难过没关系。你已经在往前走了。',
+      gains:[{icon:'heart',text:'留住的记忆'},{icon:'change',text:'慢慢适应'}],
+      nextText:'换一个变化再练', retryText:'回到大厅',
+      onNext:function(){ state.t=(state.t+1)%3; state.s=0; state.answers=[]; state.feel=null; show('s1'); topics(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g14',JSON.stringify({topic:T().key,answers:state.answers,t:Date.now()})); }catch(e){}
+    track('end',{topic:T().key,done:state.done});
+  }
+};
+['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

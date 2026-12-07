@@ -8,7 +8,8 @@
   /* 页面只写排布；卡片、按钮、选项、反馈条全部走母版 */
   .story{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
     border-radius:var(--r-lg);padding:14px 12px;margin:12px 0 4px}
-  .line{display:block;font-size:17px;line-height:1.7;color:var(--ink);border-radius:var(--r-sm);`n    padding:8px 10px;border:2px solid transparent;transition:background .15s,border-color .15s}
+  .line{display:block;font-size:17px;line-height:1.7;color:var(--ink);border-radius:var(--r-sm);
+    padding:8px 10px;border:2px solid transparent;transition:background .15s,border-color .15s}
   .line .idx{display:block;font-size:14px;font-weight:900;color:var(--ink-3);letter-spacing:.5px}
   .line.tap{cursor:pointer}
   .line.tap:active{background:var(--surface-2)}
@@ -83,7 +84,18 @@ const CONFIG = {
       tip:'「奇怪的眼神」是情境线索，不是证据。可以先去问清楚，而不是自己在心里演完整个故事。' },
     { level:3, lines:['演讲结束，掌声很响。','你却一直想着刚才漏掉的那一句话。'],
       words:['懊恼','不甘心','开心','骄傲','平静','感激'], answers:['懊恼','不甘心'], evidence:[1],
-      tip:'掌声是别人的反馈，脑子里的那一句是自己的反馈。两个声音同时存在，很正常。' }
+      tip:'掌声是别人的反馈，脑子里的那一句是自己的反馈。两个声音同时存在，很正常。' },
+
+    /* ===== 中国校园场景本土化 ===== */
+    { level:2, lines:['今天轮到你值日，黑板还没擦。','大家背着书包走了，教室里只剩你一个。'],
+      words:['憋屈','孤单','开心','自豪','感激','平静'], answers:['憋屈','孤单'], evidence:[1],
+      tip:'「只剩你一个」是画面线索。值日不是惩罚，可以按分工表一起完成。' },
+    { level:2, lines:['课间铃响了，你刚拿出跳绳。','同学喊你一起去买卡片，你看了看手里的绳子。'],
+      words:['犹豫','纠结','开心','自豪','平静','感激'], answers:['犹豫','纠结'], evidence:[1],
+      tip:'两个动作、两个方向，就是「犹豫」。十分钟也可以先做一件最想做的。' },
+    { level:3, lines:['放学时，妈妈在校门口和同学妈妈聊天。','她看见你，笑着喊了一声你的小名。','同学都竖起耳朵看过来。'],
+      words:['尴尬','别扭','开心','自豪','感激','平静'], answers:['尴尬','别扭'], evidence:[2],
+      tip:'「同学都竖起耳朵」是别人的反应；被喊小名不自在，可以直接和妈妈说。' }
   ]
 };
 

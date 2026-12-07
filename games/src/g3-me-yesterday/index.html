@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>我只跟自己比</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .feelgrid > button{min-height:56px}
+  .optcards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .optcards > button{min-height:92px;display:flex;align-items:center;text-align:center;justify-content:center;font-weight:800}
+  .shine{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .shine label{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
+  .shine input{width:100%;min-height:48px}
+  .shine .eg{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.6}
+  .book{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .book .line{display:flex;gap:var(--sp-2);align-items:flex-start;font-size:var(--fs-sm);font-weight:800;line-height:1.6}
+  .book .line span{flex:none}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>我只跟自己比</h2>
+          <p>为什么玩：听见“别人家的孩子”时不好受，很正常。我们练一种不伤自己的比法。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4)">
+        <div class="bubble">每个人有自己的时刻表。有人先学会骑车，有人后学会写字。</div>
+        <div class="bubble">这里没有排名，只有<span style="color:var(--brand-deep)">昨天的我</span>和<span style="color:var(--brand-deep)">今天的我</span>。</div>
+      </div>
+      <div class="hint">感受没有对错。不写答案也可以跳过。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="card story"><div class="bubble" id="story"></div><div class="hint" id="hint"></div></div>
+      <div class="qtitle">第一步 · 听到这句话，你的感觉是？</div>
+      <div class="feelgrid" id="feels"></div>
+      <div class="qtitle" id="q2title" style="display:none">第二步 · 换一种说法对自己讲</div>
+      <div class="optcards" id="opts" style="display:none"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一种情境</button>
+      <button class="btn btn--ghost" id="skip" style="display:none">跳过这种情境</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="hint">下面四个小问题，想到什么写什么。写不出来可以直接下一步。</div>
+      <div class="card shine" id="shine"></div>
+      <button class="btn btn--primary" id="makeBook" style="margin-top:auto">做成我的闪光册</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s3">
+    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="card book" id="book"></div>
+      <button class="btn" id="readBook" style="display:none">读给我听</button>
+      <div class="wrap" id="resultHost"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g3_me_yesterday', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  compares:[
+    { story:'亲戚摸摸别人的头说：“你看哥哥考得多好。”你站在旁边。',
+      feels:['有点难受','有点嫉妒','想躲开','还好'],
+      reframe:[
+        { t:'哥哥有哥哥的时间表，我有我的', good:true },
+        { t:'我怎么比得上他', good:false, why:'这句话会让你越比越难受。换成：哥哥有他的时间表，我有我的。' }
+      ]},
+    { story:'同桌这次数学考了 98，你考了 85。卷子刚发下来。',
+      feels:['有点泄气','有点不服','想加油','还好'],
+      reframe:[
+        { t:'我上次 78，这次 85，我往前了', good:true },
+        { t:'我永远追不上他', good:false, why:'一次分数不是永远。换成：我上次 78，这次 85，我往前了。' }
+      ]},
+    { story:'好朋友先学会了骑自行车，你们一起骑车时他骑得很快。',
+      feels:['有点着急','羡慕','想练练','还好'],
+      reframe:[
+        { t:'他练了很久，我也可以慢慢练', good:true },
+        { t:'我就是学不会', good:false, why:'还没学会，不等于学不会。换成：他练了很久，我也可以慢慢练。' }
+      ]},
+    { story:'老师说“看看人家作业写得多整齐”，你把本子往里挪了挪。',
+      feels:['有点脸红','有点委屈','想写好','还好'],
+      reframe:[
+        { t:'我今天写一个最整齐的字给他看', good:true },
+        { t:'我的字一直都很丑', good:false, why:'一次不好看不代表一直。换成：我今天写一个最整齐的字给自己看。' }
+      ]},
+    { story:'弟弟先学会了系鞋带，家里人都夸他。你的鞋带还散着。',
+      feels:['有点不是滋味','有点急','想再试','还好'],
+      reframe:[
+        { t:'我上次不会，这次再练一次就会了', good:true },
+        { t:'弟弟比我聪明多了', good:false, why:'会系鞋带和聪明没关系。换成：我再练一次就会了。' }
+      ]},
+    { story:'同学在群里发了钢琴比赛获奖的视频，你练了三个月还没弹完整。',
+      feels:['羡慕','有点低落','想继续练','还好'],
+      reframe:[
+        { t:'我从不会弹到能弹一小段了', good:true },
+        { t:'我一点天赋都没有', good:false, why:'练过的三个月是真实存在的。换成：我从不会弹到能弹一小段了。' }
+      ]}
+  ],
+  shine:[
+    { q:'我最近学会的一件事是……', eg:'我学会了自己系鞋带 / 我会背一首古诗了' },
+    { q:'有一次我真的很勇敢，那天我……', eg:'我一个人去买了一次东西 / 我上台发言了' },
+    { q:'我帮过一个人的忙，是……', eg:'我教弟弟搭积木 / 我帮妈妈拿了快递' },
+    { q:'我喜欢自己的一个地方是……', eg:'我很会听别人说话 / 我画画很认真' }
+  ]
+};
+
+const state={ idx:0, step:0, feel:null, answers:['','','',''], done:0, page:'compare' };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function c(){ return CONFIG.compares[state.idx]; }
+function av(){ return '<img src="'+UI.mascot('calm')+'" alt="">'; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
+$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.step=0; state.feel=null;
+  $('story').innerHTML=av()+'<span style="font-weight:900;color:var(--brand-deep)">“别人家的孩子”时刻：</span>'+c().story;
+  $('hint').textContent='先选一个感受，不用答对。';
+  $('feels').innerHTML=c().feels.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
+  Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      state.feel=b.textContent;
+      Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      UI.feedback({kind:'good',title:'这种感觉不奇怪',sub:'很多人听到都会这样',cta:'继续',onAction:function(){ step2(); }});
+      track('answer',{stage:'feel',feel:state.feel,case:state.idx});
+    };
+  });
+  $('q2title').style.display='none'; $('opts').style.display='none';
+  $('fb').innerHTML=''; $('next').style.display='none'; $('skip').style.display='';
+  $('bar').style.width=Math.round(state.idx/6*100)+'%';
+}
+function step2(){
+  $('q2title').style.display=''; $('opts').style.display=''; $('skip').style.display='none';
+  var opts=UI.shuffle(c().reframe.slice());
+  $('opts').innerHTML=opts.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+o.t+'</button>'; }).join('');
+  Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var o=c().reframe[parseInt(b.getAttribute('data-i'),10)];
+      if(o.good){
+        SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+        Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(y){ y.disabled=true; });
+        b.classList.add('on');
+        $('fb').innerHTML='<div class="bubble">你找到了不伤自己的说法。别人有别人的节奏，你有你的。</div>';
+        $('next').style.display='';
+        state.step=2; track('feedback',{stage:'reframe',ok:true,case:state.idx});
+      }else{
+        /* 比较式不标红、不打叉 */
+        SFX.play('gentle'); UI.toast(o.why,'gentle');
+        track('feedback',{stage:'reframe',ok:false,case:state.idx});
+      }
+    };
+  });
+  $('bar').style.width=Math.round((state.idx+0.5)/6*100)+'%';
+}
+$('skip').onclick=function(){ SFX.play('tap'); nextCase(); };
+$('next').onclick=function(){ SFX.play('tap'); nextCase(); };
+function nextCase(){
+  state.done++;
+  if(state.idx<CONFIG.compares.length-1){ state.idx++; render(); }
+  else{ show('s2'); renderShine(); }
+}
+function renderShine(){
+  $('shine').innerHTML=CONFIG.shine.map(function(s,i){
+    return '<div class="shine"><label>'+(i+1)+'. '+s.q+'</label>'+
+      '<input class="inp" id="a'+i+'" maxlength="80" placeholder="想到什么写什么" value="'+(state.answers[i]||'').replace(/"/g,'&quot;')+'">'+
+      '<div class="eg">比如：'+s.eg+'</div></div>';
+  }).join('');
+}
+$('makeBook').onclick=function(){
+  SFX.play('tap'); track('answer',{stage:'shine'});
+  CONFIG.shine.forEach(function(s,i){
+    var el=document.getElementById('a'+i); if(el) state.answers[i]=el.value.trim();
+  });
+  var lines=CONFIG.shine.map(function(s,i){
+    return '<div class="line"><span>'+UI.icon('star')+'</span><span>'+(state.answers[i]||'（这一项先空着）')+'</span></div>';
+  }).join('');
+  $('book').innerHTML='<div class="qtitle">我的闪光册</div>'+lines+
+    '<div class="hint">你不需要和别人一样棒。你只要看见自己往前走了一点点。</div>';
+  $('readBook').style.display='';
+  SFX.play('celebrate');
+  UI.mountResult($('resultHost'),{
+    stars:3, title:'闪光册做好了！',
+    sub:'你不需要和别人一样棒。',
+    gains:[{icon:'star',text:'6 次小太阳'},{icon:'heart',text:'一本闪光册'}],
+    nextText:'读给我听', retryText:'回到大厅',
+    onNext:function(){ UI.speak('我的闪光册。'+CONFIG.shine.map(function(s,i){ return state.answers[i]||''; }).join('。')); },
+    onRetry:function(){ location.href='../index.html'; }
+  });
+  try{ localStorage.setItem('eq_g3',JSON.stringify({answers:state.answers,t:Date.now()})); }catch(e){}
+  track('end',{cases:6,filled:state.answers.filter(Boolean).length});
+};
+$('readBook').onclick=function(){
+  UI.speak('我的闪光册。'+CONFIG.shine.map(function(s,i){ return state.answers[i]||''; }).join('。'));
+};
+['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

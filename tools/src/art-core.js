@@ -614,7 +614,27 @@ const ART = (function(){
     e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
     e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
     e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
-    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'},
+    g1:{icon:'handshake',     tint:'#E8F7EF', main:'#2FA36B'},
+    g2:{icon:'refresh',       tint:'#E8F7EF', main:'#2FA36B'},
+    g3:{icon:'medal',         tint:'#E8F7EF', main:'#2FA36B'},
+    g4:{icon:'heart',         tint:'#E8F7EF', main:'#2FA36B'},
+    g5:{icon:'backpack',      tint:'#E8F7EF', main:'#2FA36B'},
+    g6:{icon:'hug2',          tint:'#E8F7EF', main:'#2FA36B'},
+    g7:{icon:'magnifier',     tint:'#E8F7EF', main:'#2FA36B'},
+    g8:{icon:'wait',          tint:'#E8F7EF', main:'#2FA36B'},
+    g9:{icon:'bulb',          tint:'#E8F7EF', main:'#2FA36B'},
+    g10:{icon:'sorry_card',   tint:'#E8F7EF', main:'#2FA36B'},
+    g11:{icon:'family',       tint:'#E8F7EF', main:'#2FA36B'},
+    g12:{icon:'flag',         tint:'#E8F7EF', main:'#2FA36B'},
+    g13:{icon:'gift',         tint:'#E8F7EF', main:'#2FA36B'},
+    g14:{icon:'change',       tint:'#E8F7EF', main:'#2FA36B'},
+    g15:{icon:'lock',         tint:'#E8F7EF', main:'#2FA36B'},
+    g16:{icon:'running',      tint:'#E8F7EF', main:'#2FA36B'},
+    g17:{icon:'trophy',       tint:'#E8F7EF', main:'#2FA36B'},
+    g18:{icon:'note',         tint:'#E8F7EF', main:'#2FA36B'},
+    g19:{icon:'rocket',       tint:'#E8F7EF', main:'#2FA36B'},
+    g20:{icon:'talk',         tint:'#E8F7EF', main:'#2FA36B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>隔代的爱</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .story .whoimg{width:64px;height:64px}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .mind{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
+    font-size:var(--fs-sm);font-weight:800;line-height:1.7}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .reply{padding:var(--sp-3);display:flex;gap:var(--sp-2);align-items:center}
+  .reply img{width:56px;height:56px;flex:none}
+  .letter{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>隔代的爱</h2>
+          <p>为什么玩：爷爷奶奶的爱是真的，你想长大也是真的。两件事都可以同时成立。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">先看看长辈心里在想什么，再试着说三句话：<b style="color:var(--brand-deep)">先谢谢 → 说我长大了 → 给个替代做法</b>。</div>
+        <div class="bubble">这里不会说长辈的坏话。我们只是把想法说清楚。</div>
+      </div>
+      <div class="hint">每一关都可以跳过。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="count" id="count" style="font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center"></div>
+      <div class="card story"><div class="bubble" id="story"></div>
+        <div class="qtitle" id="mindTitle" style="display:none">长辈心里可能想的是：</div>
+        <div class="mind" id="mind" style="display:none"></div>
+        <button class="btn btn--ghost" id="peek" style="display:none">看看长辈的心里话</button>
+      </div>
+      <div class="qtitle" id="q2title" style="display:none">用三句话说说看</div>
+      <div class="puzzle" id="puzzle" style="display:none">
+        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
+      </div>
+      <div class="reply card" id="reply" style="display:none"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一种情境</button>
+      <button class="btn btn--ghost" id="skip">先跳过</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="card letter" id="letter"></div>
+      <a class="btn" id="toF3" href="../f3-grandparent-memory/index.html">去做长辈访谈</a>
+      <div class="wrap" id="resultHost"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g11_grandparent_love', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  moments:[
+    { story:'奶奶总追着喂饭，你已经上小学了。',
+      mind:'奶奶怕你吃不饱，也怕你长得慢。她喂饭，是她表达关心的方式。',
+      parts:['奶奶谢谢您，我吃饱了','我已经会自己吃饭了','您坐下来，我们一起吃好不好'],
+      reply:'好，你自己吃，奶奶看着你吃也高兴。' },
+    { story:'爷爷说“你还小”，不让你帮忙做家务。',
+      mind:'爷爷看你小小的时候总抢着做事，怕你累着。他忘了你已经长大了。',
+      parts:['爷爷谢谢您心疼我','我现在已经会摆碗筷了','让我试一次，不行您再帮我'],
+      reply:'好，那你试试，我在旁边看着。' },
+    { story:'外婆买了一大袋零食，说“专门给你买的”。',
+      mind:'外婆见你一次不容易，她怕你吃不到，就多买了些。',
+      parts:['外婆谢谢您想着我','我已经会挑着吃了','我们分一点给全家一起吃吧'],
+      reply:'这孩子长大了，还想着大家，真高兴。' },
+    { story:'爷爷总问“这次考第几”，你觉得压力大。',
+      mind:'爷爷不太会聊天，问成绩是他能想到的关心方式。他不是要让你难受。',
+      parts:['爷爷我知道您关心我','我问这个问题会有压力','我们可以聊聊您小时候的事吗'],
+      reply:'好啊，我给你讲讲我小时候。' },
+    { story:'奶奶不让你自己过马路，一定要牵着。',
+      mind:'奶奶记得你小时候差点摔过，她心里一直记着这件事。',
+      parts:['奶奶谢谢您保护我','我已经学会看红绿灯了','您站在路口看着我过去好不好'],
+      reply:'行，我在这里看着你，你自己走。' }
+  ]
+};
+
+const state={ idx:0, seenMind:false, slot:[], letter:[] };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function M(){ return CONFIG.moments[state.idx]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.seenMind=false; state.slot=[];
+  $('count').textContent=(state.idx+1)+' / '+CONFIG.moments.length;
+  $('bar').style.width=Math.round(state.idx/CONFIG.moments.length*100)+'%';
+  $('story').innerHTML='<b style="color:var(--brand-deep)">和长辈之间：</b>'+M().story;
+  $('mindTitle').style.display='none'; $('mind').style.display='none';
+  $('peek').style.display=''; $('peek').textContent='看看长辈的心里话';
+  $('q2title').style.display='none'; $('puzzle').style.display='none';
+  $('reply').style.display='none'; $('fb').innerHTML='';
+  $('next').style.display='none'; $('skip').style.display='';
+}
+$('peek').onclick=function(){
+  SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
+  state.seenMind=true;
+  $('mindTitle').style.display=''; $('mind').style.display='';
+  $('mind').textContent=M().mind;
+  $('peek').style.display='none';
+  $('q2title').style.display=''; $('puzzle').style.display='';
+  $('pslot').innerHTML='';
+  $('ppool').innerHTML=UI.shuffle(M().parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-p');
+      if(p===M().parts[state.slot.length]){
+        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
+        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+        if(state.slot.length===3){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          $('reply').style.display='';
+          $('reply').innerHTML='<img src="'+UI.mascot('happy')+'" alt=""><div><b>'+M().reply+'</b>'+
+            '<div class="hint">你把话说清楚了，长辈也听见了。你们都还是相亲相爱的。</div></div>';
+          $('next').style.display=''; $('skip').style.display='none';
+          UI.speak(M().parts.join('。'));
+          track('feedback',{stage:'say',ok:true,case:state.idx});
+        }
+      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+    };
+  });
+  track('feedback',{stage:'mind',case:state.idx});
+};
+$('skip').onclick=function(){ SFX.play('tap'); nextCase(); };
+$('next').onclick=function(){
+  SFX.play('tap');
+  state.letter.push({ story:M().story, words:M().parts.join('，') });
+  nextCase();
+};
+function nextCase(){
+  if(state.idx<CONFIG.moments.length-1){ state.idx++; render(); }
+  else{
+    $('letter').innerHTML='<div class="qtitle">给长辈的一封悄悄话</div>'+
+      (state.letter.length?state.letter.map(function(l){
+        return '<div class="bubble">'+l.words+'</div>';
+      }).join(''):'<div class="hint">这一轮都跳过了。下次想说的时候再来。</div>')+
+      '<div class="hint">谢谢他们爱你，也允许自己长大。这两件事不冲突。</div>';
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'爱还在，你也长大了',
+      sub:'温和地说出来，长辈会听见的。',
+      gains:[{icon:'hug',text:'先谢谢再说'},{icon:'talk',text:'给出替代做法'}],
+      nextText:'再练一遍', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.letter=[]; show('s1'); render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g11',JSON.stringify({n:state.letter.length,t:Date.now()})); }catch(e){}
+    track('end',{cases:state.letter.length});
+  }
+}
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

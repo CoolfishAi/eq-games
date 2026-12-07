@@ -17,19 +17,29 @@ h1{font-size:19px;margin:0;color:var(--brand-deep);line-height:1.25}
 .btn.ghost{background:var(--brand-tint);color:var(--brand-deep);border:2px solid var(--brand-soft);box-shadow:none}
 .hint{font-size:15px;color:var(--ink-2)}
 .parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:14px;color:var(--ink-2);margin-top:10px}
+.seclab14{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:10px 0 2px}
 
 .bar{height:8px;border-radius:999px;background:var(--paper-edge);overflow:hidden;flex:1}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));transition:width .35s}
 .scene{background:linear-gradient(170deg,var(--surface-2),var(--brand-tint));border-radius:18px;padding:14px;border:2px dashed var(--brand-soft);margin-bottom:12px;font-size:17px;line-height:1.7}
 .thermo{display:flex;gap:16px;align-items:center;justify-content:center;margin:10px 0 6px}
 .tube{position:relative;width:46px;height:220px;border-radius:23px;background:var(--paper-edge);border:2px solid var(--paper-edge);overflow:hidden}
-.tube .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,var(--ok),var(--warm) 55%,var(--brand));transition:height .2s}
+.tube .fill{position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(0deg,var(--c-blue) 0%,var(--c-green) 35%,var(--c-yellow) 70%,var(--c-red) 100%);transition:height .2s}
 .scale{display:flex;flex-direction:column;justify-content:space-between;height:220px;font-size:14px;color:var(--ink-3)}
 .scale span{display:flex;align-items:center;height:20px}
 .num{font-size:44px;font-weight:800;color:var(--brand-deep);min-width:80px;text-align:center;line-height:1}
 .bandTxt{text-align:center;color:var(--ink-2);font-size:14px;margin-bottom:8px;min-height:20px}
 input[type=range]{width:100%;height:48px;-webkit-appearance:none;background:transparent;touch-action:none}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--ok),var(--warm),var(--brand))}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--c-blue) 0%,var(--c-green) 35%,var(--c-yellow) 70%,var(--c-red) 100%)}
+.zonebar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+.zonebar span{text-align:center;font-size:var(--fs-xs);font-weight:900;padding:5px 0;border-radius:9px}
+.zonebar .zblue{background:var(--c-blue-t);color:var(--c-blue-d)}
+.zonebar .zgreen{background:var(--c-green-t);color:var(--c-green-d)}
+.zonebar .zyellow{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+.zonebar .zred{background:var(--c-red-t);color:var(--c-red-d)}
+.zonelegend{margin-top:10px;font-size:var(--fs-xs);line-height:1.6;color:var(--ink-2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#FFF;border:3px solid var(--brand);margin-top:-12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:520px){.opts{grid-template-columns:repeat(3,1fr)}}
@@ -998,7 +1008,27 @@ const ART = (function(){
     e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
     e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
     e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
-    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'},
+    g1:{icon:'handshake',     tint:'#E8F7EF', main:'#2FA36B'},
+    g2:{icon:'refresh',       tint:'#E8F7EF', main:'#2FA36B'},
+    g3:{icon:'medal',         tint:'#E8F7EF', main:'#2FA36B'},
+    g4:{icon:'heart',         tint:'#E8F7EF', main:'#2FA36B'},
+    g5:{icon:'backpack',      tint:'#E8F7EF', main:'#2FA36B'},
+    g6:{icon:'hug2',          tint:'#E8F7EF', main:'#2FA36B'},
+    g7:{icon:'magnifier',     tint:'#E8F7EF', main:'#2FA36B'},
+    g8:{icon:'wait',          tint:'#E8F7EF', main:'#2FA36B'},
+    g9:{icon:'bulb',          tint:'#E8F7EF', main:'#2FA36B'},
+    g10:{icon:'sorry_card',   tint:'#E8F7EF', main:'#2FA36B'},
+    g11:{icon:'family',       tint:'#E8F7EF', main:'#2FA36B'},
+    g12:{icon:'flag',         tint:'#E8F7EF', main:'#2FA36B'},
+    g13:{icon:'gift',         tint:'#E8F7EF', main:'#2FA36B'},
+    g14:{icon:'change',       tint:'#E8F7EF', main:'#2FA36B'},
+    g15:{icon:'lock',         tint:'#E8F7EF', main:'#2FA36B'},
+    g16:{icon:'running',      tint:'#E8F7EF', main:'#2FA36B'},
+    g17:{icon:'trophy',       tint:'#E8F7EF', main:'#2FA36B'},
+    g18:{icon:'note',         tint:'#E8F7EF', main:'#2FA36B'},
+    g19:{icon:'rocket',       tint:'#E8F7EF', main:'#2FA36B'},
+    g20:{icon:'talk',         tint:'#E8F7EF', main:'#2FA36B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};
@@ -1310,6 +1340,13 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 const CONFIG = {
   gameName: '情绪温度计',
   gameId: 'd5',
+  /* Zones 四色：只描述能量状态，不贴好坏标签；与 A3 象限仪共用同一套语言 */
+  zones:[
+    { key:'blue',   name:'蓝区', range:'1–3',   cls:'zblue',   desc:'能量低：难过、疲惫、想安静' },
+    { key:'green',  name:'绿区', range:'4–6',   cls:'zgreen',  desc:'刚刚好：平静、能听课、能好好说' },
+    { key:'yellow', name:'黄区', range:'7–8',   cls:'zyellow', desc:'能量偏高：紧张、烦躁、兴奋' },
+    { key:'red',    name:'红区', range:'9–10',  cls:'zred',    desc:'很强：很生气或很慌，先保安全' }
+  ],
   scenes: [
     { title:'被同学打断了好几次', desc:'小组讨论时，你刚开口，话就被同一个人接过去，连续三次。',
       signals:['心跳变快','说话变大声','拳头握紧','想翻白眼','脸发烫','想立刻反驳'],
@@ -1358,11 +1395,24 @@ const CONFIG = {
 const app=document.getElementById('app');
 let state={ phase:'rule', idx:0, stage:'temp', temp:5, signal:null, tool:null, temps:[], tools:[] };
 
+function zoneOf(v){
+  if(v<=3) return CONFIG.zones[0];
+  if(v<=6) return CONFIG.zones[1];
+  if(v<=8) return CONFIG.zones[2];
+  return CONFIG.zones[3];
+}
 function bandOf(v){
-  if(v<=3) return '轻微：还能好好说话，提醒自己一下就行。';
-  if(v<=6) return '中等：身体开始有反应，需要主动降温。';
-  if(v<=8) return '偏强：容易说错话，先慢下来再处理。';
-  return '很强：先离开现场、先保安全，事后再谈。';
+  const z = zoneOf(v);
+  const detail = v<=3 ? '还能好好说话，提醒自己一下就行。'
+    : v<=6 ? '身体开始有反应，可以主动降温。'
+    : v<=8 ? '容易说错话，先慢下来再处理。'
+    : '先离开现场、先保安全，事后再谈。';
+  return z.name + ' · ' + detail;
+}
+function zoneBar(){
+  return '<div class="zonebar">' + CONFIG.zones.map(function(z){
+    return '<span class="'+z.cls+'">'+z.name+' '+z.range+'</span>';
+  }).join('') + '</div>';
 }
 
 /* ===== 规则页 ===== */
@@ -1372,7 +1422,11 @@ function showRule(){
     '<p>情绪不是“有”或“没有”，而是有<b>温度</b>的。给此刻的自己标一个 1–10 级。</p>'+
     '<p>标完温度，再找一个身体信号，最后挑一个适合这个温度的做法。</p>'+
     '<p class="hint">温度没有标准答案，你标几级就是几级。觉察本身，就是降温的第一步。</p>'+
-    '<div class="parent">家长引导语：可以和孩子一起给刚才的一次情绪“量体温”，不评价高低，只描述。</div>'+
+    '<div class="seclab14">情绪有四种颜色（Zones 四色语言）</div>'+
+    zoneBar()+
+    '<div class="zonelegend">'+CONFIG.zones.map(function(z){ return z.name+'：'+z.desc; }).join('　')+'</div>'+
+    '<p class="hint">四种颜色只描述身体的能量状态，没有好坏。无论哪一区，都可以找到合适的办法。</p>'+
+    '<div class="parent">家长引导语：可以和孩子一起给刚才的一次情绪"量体温"，不评价高低，只描述；也可以说"你现在像在蓝区还是黄区"。</div>'+
     '</div>'+
     '<div class="card"><button class="btn" id="startBtn">开始量体温</button></div>';
   document.getElementById('startBtn').onclick=function(){ SFX.play('click'); startGame(); };
@@ -1401,6 +1455,7 @@ function renderTemp(){
     '</div>'+
     '<div class="bandTxt" id="bandTxt">'+bandOf(5)+'</div>'+
     '<input type="range" id="range" min="1" max="10" step="1" value="5" aria-label="情绪温度">'+
+    zoneBar()+
     '<button class="btn" id="okBtn">就是这个温度</button>'+
     '</div>';
   const range=document.getElementById('range');
@@ -1496,6 +1551,8 @@ function endGame(){
     '<h2 style="color:var(--brand-deep);margin:4px 0 6px">体温记录完成</h2>'+
     '<p class="hint">你给 '+CONFIG.scenes.length+' 个情境量了温度，平均在 '+avg.toFixed(1)+' 度左右。</p>'+
     '<div class="big">'+avg.toFixed(1)+'</div>'+
+    zoneBar()+
+    '<p class="hint">今天的温度轨迹：'+state.temps.map(function(v){ return zoneOf(v).name+' '+v+'度'; }).join(' → ')+'</p>'+
     '<div class="toolList">'+state.tools.map(function(t,i){ return '<div>'+(i+1)+'. '+t+'</div>'; }).join('')+'</div>'+
     '<p class="hint" style="margin-top:12px">下次觉得“要炸了”的时候，先问自己：现在几度？到了 8 度以上，先离开，再处理。</p>'+
     '<button class="btn" id="againBtn">再量一次</button>'+

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>承认错误的勇气</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .fears{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .fears > button{min-height:56px}
+  .steps{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .steps > button{min-height:56px;display:flex;align-items:center;gap:var(--sp-2);text-align:left}
+  .steps > button .n{width:48px;height:48px;flex:none;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;font-weight:900;color:var(--ink-3)}
+  .steps > button.on .n{background:var(--brand);color:var(--ink-inv)}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .dilemmas{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .dilemmas > button{min-height:76px;text-align:left;font-weight:800;padding:var(--sp-3)}
+  .whybox{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
+    font-size:var(--fs-sm);font-weight:800;line-height:1.7}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>承认错误的勇气</h2>
+          <p>为什么玩：做错事说出来，事情反而会变小。这里没有责备，只有一起想办法。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">先说说你担心什么，再练四步：深呼吸 → 说真相 → 说感受 → 一起想办法。</div>
+        <div class="bubble">最后还有几道小辨析：什么时候是<span style="color:var(--brand-deep)">求助</span>，什么时候是让别人难堪。</div>
+      </div>
+      <div class="hint">害怕被骂是很正常的感受，不会有人因为你说了实话就生气。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始练习</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="count" id="count" style="font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center"></div>
+      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="qtitle">先说说，你可能会担心什么？</div>
+      <div class="fears" id="fears"></div>
+      <div class="qtitle" id="q2title" style="display:none">再按这个顺序练四步</div>
+      <div class="steps" id="steps" style="display:none"></div>
+      <div class="qtitle" id="q3title" style="display:none">把这句话拼完整</div>
+      <div class="puzzle" id="puzzle" style="display:none">
+        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
+      </div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一件事</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head">
+      <a class="close" id="q2" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar2"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="hint">有时我们需要大人帮忙。看看下面哪种说法是在求助。</div>
+      <div class="dilemmas" id="dilemmas"></div>
+      <div id="whyZone"></div>
+      <div class="saybox" id="fb2"></div>
+      <button class="btn btn--primary" id="toEnd" style="display:none">看看结果</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s3">
+    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g10_say_truth', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  accidents:[
+    { story:'你碰倒了窗台上的花瓶，碎了一地。妈妈快回来了。',
+      fears:['怕被骂','怕妈妈失望','怕被罚','怕说不清楚'],
+      steps:['先深呼吸一下','说清楚：花瓶是我碰倒的','说感受：我有点慌','一起想办法：我来扫干净'],
+      parts:['花瓶是我不小心碰倒的','我有点害怕','我们一起来收拾吧'] },
+    { story:'你弄丢了借同学的书，明天就要还了。',
+      fears:['怕同学生气','怕被说粗心','怕赔钱','怕被笑'],
+      steps:['先深呼吸一下','说清楚：书被我弄丢了','说感受：我很抱歉','一起想办法：我帮你找或买一本'],
+      parts:['/book 被我弄丢了','我心里很抱歉','我想帮你找回一本'] },
+    { story:'你偷偷多拿了一颗糖，装在口袋里。',
+      fears:['怕被说是坏孩子','怕被笑话','怕大人失望','怕说不出来'],
+      steps:['先深呼吸一下','说清楚：我多拿了一颗糖','说感受：我知道这样不对','一起想办法：我放回去并道歉'],
+      parts:['我多拿了一颗糖','我现在说出来','我把它放回去'] },
+    { story:'你打闹时把弟弟的画撕破了，那是他画了一下午的。',
+      fears:['怕弟弟哭','怕被说不让着','怕被骂','怕弟弟不理我'],
+      steps:['先深呼吸一下','说清楚：画是我撕破的','说感受：我很后悔','一起想办法：我们重新画一张'],
+      parts:['画是我不小心撕破的','我心里很难过','我陪你再画一张'] },
+    { story:'老师问是谁把粉笔盒碰翻的，其实是你。',
+      fears:['怕在全班面前说','怕老师批评','怕同学议论','怕被记名字'],
+      steps:['先深呼吸一下','说清楚：粉笔盒是我碰翻的','说感受：我有点紧张','一起想办法：我来收拾好'],
+      parts:['粉笔盒是我碰翻的','我有点紧张','我现在就来收拾'] }
+  ],
+  helpVsReport:[
+    { t:'同学摔倒了，我去告诉老师', help:true, why:'这是在帮同学，让大人来照顾他。' },
+    { t:'同学上课玩橡皮，我告诉老师', help:false, why:'他没遇到危险，可以提醒他，不一定要告诉老师。' },
+    { t:'有同学被几个人围着，看起来很不开心，我去找老师', help:true, why:'有人需要帮助，找大人是最稳妥的办法。' },
+    { t:'同学考得比我差，我跟大家说了', help:false, why:'这让同学难堪，不是求助。' }
+  ]
+};
+
+const state={ idx:0, fear:null, steps:[], slot:[], d:0, answered:false };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function A(){ return CONFIG.accidents[state.idx]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
+$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.fear=null; state.steps=[]; state.slot=[];
+  $('count').textContent=(state.idx+1)+' / '+CONFIG.accidents.length;
+  $('bar').style.width=Math.round(state.idx/5*100)+'%';
+  $('story').innerHTML='<b style="color:var(--brand-deep)">不小心的事：</b>'+A().story;
+  $('fears').innerHTML=A().fears.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
+  Array.prototype.forEach.call($('fears').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      state.fear=b.textContent;
+      Array.prototype.forEach.call($('fears').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      UI.feedback({kind:'good',title:'大人也会怕',sub:'有这种感觉很正常，我们先慢慢来',cta:'继续',onAction:function(){
+        $('q2title').style.display=''; stepTwo();
+      }});
+      track('answer',{stage:'fear',fear:state.fear,case:state.idx});
+    };
+  });
+  $('q2title').style.display='none'; $('steps').style.display='none';
+  $('q3title').style.display='none'; $('puzzle').style.display='none';
+  $('fb').innerHTML=''; $('next').style.display='none';
+}
+function stepTwo(){
+  $('steps').style.display='';
+  $('steps').innerHTML=UI.shuffle(A().steps.slice()).map(function(s){ return '<button class="opt" data-s="'+s+'"><span class="n">?</span>'+s+'</button>'; }).join('');
+  Array.prototype.forEach.call($('steps').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var s=b.getAttribute('data-s');
+      if(s===A().steps[state.steps.length]){
+        state.steps.push(s); b.classList.add('on');
+        b.querySelector('.n').textContent=state.steps.length; SFX.play('tap');
+        if(state.steps.length===A().steps.length){ SFX.play('correct'); stepThree(); }
+      }else{ SFX.play('gentle'); UI.toast('看看这一步该先做什么？','gentle'); }
+    };
+  });
+}
+function stepThree(){
+  $('q3title').style.display=''; $('puzzle').style.display='';
+  var parts=A().parts.map(function(p){ return p.replace('/book ',''); });
+  $('pslot').innerHTML='';
+  $('ppool').innerHTML=UI.shuffle(parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-p');
+      if(p===parts[state.slot.length]){
+        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
+        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+        if(state.slot.length===parts.length){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          $('fb').innerHTML='<div class="bubble">说出来之后，事情就变小了。爸爸妈妈会陪你一起想办法。</div>';
+          $('next').style.display='';
+          track('feedback',{stage:'sentence',ok:true,case:state.idx});
+        }
+      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+    };
+  });
+}
+$('next').onclick=function(){
+  SFX.play('tap');
+  if(state.idx<CONFIG.accidents.length-1){ state.idx++; render(); }
+  else{ show('s2'); $('bar2').style.width='0%'; renderDilemma(); }
+};
+function renderDilemma(){
+  state.answered=false;
+  $('whyZone').innerHTML='';
+  $('fb2').innerHTML=''; $('toEnd').style.display='none';
+  var d=CONFIG.helpVsReport[state.d];
+  $('dilemmas').innerHTML='<button class="opt" data-h="true">'+d.t+'</button>'+
+    '<button class="opt" data-h="false">'+d.t+'</button>';
+  Array.prototype.forEach.call($('dilemmas').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var h=b.getAttribute('data-h')==='true';
+      state.answered=true;
+      SFX.play('flip');
+      $('whyZone').innerHTML='<div class="whybox">'+d.why+'</div>';
+      if(h===d.help){
+        SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+      }else{
+        /* 辨析错了也不打叉，只解释 */
+        SFX.play('gentle');
+      }
+      $('toEnd').style.display='';
+      $('bar2').style.width=Math.round((state.d+1)/4*100)+'%';
+      track('feedback',{stage:'help',ok:h===d.help,case:state.d});
+    };
+  });
+}
+$('toEnd').onclick=function(){
+  SFX.play('tap');
+  if(state.d<CONFIG.helpVsReport.length-1){ state.d++; renderDilemma(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'说出来，事情就变小了',
+      sub:'求助是让事情变好，不是让别人难堪。你分得清了。',
+      gains:[{icon:'check',text:'承认四步'},{icon:'talk',text:'求助的分辨'}],
+      nextText:'再练一遍', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.d=0; show('s1'); render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g10',JSON.stringify({done:true,t:Date.now()})); }catch(e){}
+    track('end',{cases:5,dilemmas:4});
+  }
+};
+['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

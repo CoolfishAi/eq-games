@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>真朋友探测器</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .card-signal{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);min-height:160px}
+  .card-signal .who{display:flex;gap:var(--sp-2);align-items:center}
+  .card-signal .who img{width:52px;height:52px}
+  .card-signal .beh{font-size:var(--fs-body);font-weight:900;line-height:1.6}
+  .verdicts{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .verdicts > button{min-height:60px;font-weight:900}
+  .clue{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
+    font-size:var(--fs-sm);font-weight:800;line-height:1.7}
+  .acts{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .acts > button{min-height:56px;text-align:left;font-weight:800}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .count{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>真朋友探测器</h2>
+          <p>为什么玩：真朋友让你能做自己。看清一些让人不舒服的行为，才知道怎么保护好自己。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">看一张行为卡，想想：这是让你舒服的相处，还是需要留个心眼的相处？</div>
+        <div class="bubble">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
+      </div>
+      <div class="hint">如果某张卡让你想起不开心的事，可以随时跳过。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始观察</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="count" id="count"></div>
+      <div class="card card-signal" id="signal"></div>
+      <div class="verdicts" id="verdicts"></div>
+      <div id="zone"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一张</button>
+      <button class="btn btn--ghost" id="skip">跳过这一张</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="hint">遇到让你不舒服的事，可以用这三句话求助。</div>
+      <div class="puzzle">
+        <div class="slotline" id="pslot"></div>
+        <div class="pool" id="ppool"></div>
+      </div>
+      <div class="saybox" id="helpHint"></div>
+      <div class="wrap" id="resultHost"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g7_friend_detector', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  signals:[
+    { who:'kid_a', behavior:'我把秘密告诉了朋友，她没有告诉别人。', real:true,
+      clue:'能替你保守秘密、不拿你的事开玩笑的人，值得信任。' },
+    { who:'kid_b', behavior:'大家一起玩时，他总说“别叫她，我们不想和她玩”。', real:false,
+      clue:'把某个人排除在外，还要求你也这样做——这不是真朋友的样子。',
+      act:['我可以自己决定和谁玩','如果我不舒服，可以走开','把这件事告诉信任的大人'] },
+    { who:'kid_c', behavior:'我说错话时，她笑着学我的样子，还让其他人一起学。', real:false,
+      clue:'善意的玩笑会让两个人都能笑出来。只有一个人被笑，就不是玩笑了。',
+      act:['告诉她：这样我不舒服','不跟着一起笑','去找别的朋友玩'] },
+    { who:'kid_a', behavior:'他总说“按我说的做，不然就不跟你好了”。', real:false,
+      clue:'真朋友可以让彼此做自己，不会用“不跟你好了”来要求你。',
+      act:['我可以有自己的想法','不必为了留下而委屈自己','找一个能好好说话的朋友'] },
+    { who:'kid_b', behavior:'我生病那几天，她每天把作业拍照发给我。', real:true,
+      clue:'在你不方便的时候还惦记你的人，是值得珍惜的朋友。' },
+    { who:'kid_c', behavior:'我把笔借给他，他用了很久，还给我时说了谢谢。', real:true,
+      clue:'借了东西会归还、会道谢——这是舒服的相处。' },
+    { who:'kid_a', behavior:'他告诉我“这件事是我们俩的秘密，不许告诉任何人”，可我心里很慌。', real:false,
+      clue:'让你害怕、还要求保密的事，不是好朋友的秘密。要说出来。',
+      act:['心里慌就可以说出来','把这件事告诉信任的大人','这不是打小报告，是保护自己'] },
+    { who:'kid_b', behavior:'我被老师批评后，她走过来陪我坐了一会儿，什么也没问。', real:true,
+      clue:'不追问、只是陪着，也是一种很珍贵的朋友。' },
+    { who:'kid_c', behavior:'大家一起排队，他插到我前面，还说“你又不会怎么样”。', real:false,
+      clue:'不顾别人感受、还觉得无所谓，这不是相处得好，是不在意你。',
+      act:['说一句：我需要排在队伍里','先离开这个位置','请旁边的大人帮忙'] },
+    { who:'kid_a', behavior:'他说“我帮你写作业，你什么都听我的”。', real:false,
+      clue:'等一下——这件事其实有问题。帮你写作业不是帮忙，是在让你欠他。',
+      act:['作业要自己写','不必因为被帮忙就听别人的','把这件事告诉老师'] }
+  ],
+  help:['我遇到一件事，想跟你说。','这件事让我觉得不舒服。','你能陪我一起想办法吗？']
+};
+
+const state={ idx:0, seen:0, seenP:0, phase:0, chosen:null, act:null };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function S(){ return CONFIG.signals[state.idx]; }
+function av(){ return '<img src="'+UI.mascot(S().who==='kid_a'?'calm':'happy')+'" alt="">'; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.phase=0; state.chosen=null; state.act=null;
+  $('count').textContent=(state.idx+1)+' / '+CONFIG.signals.length;
+  $('bar').style.width=Math.round(state.idx/CONFIG.signals.length*100)+'%';
+  $('signal').innerHTML='<div class="who">'+av()+'<span class="hint">观察这一张</span></div>'+
+    '<div class="beh">'+S().behavior+'</div>';
+  $('verdicts').innerHTML='<button class="opt" data-v="real">舒服的相处</button>'+
+    '<button class="opt" data-v="care">要留个心眼</button>';
+  $('zone').innerHTML=''; $('fb').innerHTML='';
+  $('next').style.display='none'; $('skip').style.display='';
+  Array.prototype.forEach.call($('verdicts').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var v=b.getAttribute('data-v');
+      state.chosen=v;
+      Array.prototype.forEach.call($('verdicts').querySelectorAll('button'),function(y){ y.disabled=true; });
+      b.classList.add('on');
+      SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
+      /* 不判错：展示线索，引导重新看 */
+      $('zone').innerHTML='<div class="clue">'+S().clue+'</div>';
+      if(!S().real && S().act){
+        $('zone').innerHTML+='<div class="hint" style="font-weight:900;color:var(--brand-deep)">遇时可以这样做：</div><div class="acts" id="actsZ"></div>';
+        $('actsZ').innerHTML=UI.shuffle(S().act.slice()).map(function(a){ return '<button class="opt">'+a+'</button>'; }).join('');
+        Array.prototype.forEach.call($('actsZ').querySelectorAll('button'),function(x){
+          x.onclick=function(){
+            state.act=x.textContent; SFX.play('tap');
+            Array.prototype.forEach.call($('actsZ').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+            x.classList.add('on');
+            $('fb').innerHTML='<div class="bubble">先照顾好自己，再告诉信任的大人。你做得对。</div>';
+            $('next').style.display='';
+            track('feedback',{stage:'act',case:state.idx,act:state.act});
+          };
+        });
+      }else{
+        $('fb').innerHTML='<div class="bubble">记住这条线索，下次就更容易看出来了。</div>';
+        $('next').style.display='';
+      }
+      track('feedback',{stage:'verdict',case:state.idx,chosen:v,real:S().real});
+    };
+  });
+}
+$('skip').onclick=function(){ SFX.play('tap'); nextCase(); };
+$('next').onclick=function(){ SFX.play('tap'); nextCase(); };
+function nextCase(){
+  state.seen++;
+  if(state.idx<CONFIG.signals.length-1){ state.idx++; render(); }
+  else{
+    show('s2');
+    $('ppool').innerHTML=UI.shuffle(CONFIG.help.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
+    Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        var p=b.getAttribute('data-p');
+        if(p===CONFIG.help[state.seenP]){
+          state.seenP=state.seenP+1; b.classList.add('on'); b.disabled=true; SFX.play('tap');
+          $('pslot').innerHTML=CONFIG.help.slice(0,state.seenP).map(function(t){ return '<span>'+t+'</span>'; }).join('');
+          if(state.seenP===3){
+            SFX.play('correct');
+            $('helpHint').innerHTML='<div class="clue">求助不是打小报告。把不舒服的事说出来，是在保护自己，也是在帮别人。</div>';
+            track('end',{stage:'help'});
+            finish();
+          }
+        }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+      };
+    });
+  }
+}
+function finish(){
+  SFX.play('celebrate');
+  UI.mountResult($('resultHost'),{
+    stars:3, title:'你是聪明的观察员',
+    sub:'遇到伤害敢说，看见伤害也愿意帮。',
+    gains:[{icon:'lock',text:'10 条线索'},{icon:'talk',text:'求助三句话'}],
+    nextText:'再观察一次', retryText:'回到大厅',
+    onNext:function(){ state.idx=0; state.seen=0; state.seenP=0; show('s1'); render(); },
+    onRetry:function(){ location.href='../index.html'; }
+  });
+  try{ localStorage.setItem('eq_g7',JSON.stringify({seen:state.seen,t:Date.now()})); }catch(e){}
+  track('end',{seen:state.seen});
+}
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

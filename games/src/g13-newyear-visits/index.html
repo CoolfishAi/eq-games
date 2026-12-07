@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>春节走亲戚大冒险</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .fu{display:flex;gap:var(--sp-2);justify-content:center}
+  .fu i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);border:2px solid var(--line);font-style:normal;font-weight:900;color:var(--ink-3)}
+  .fu i.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
+  .fu i svg{width:18px;height:18px}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .feelgrid > button{min-height:56px}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .tipbox{padding:var(--sp-3)}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>春节走亲戚大冒险</h2>
+          <p>为什么玩：过年见到好多大人，有些问题让人不舒服。练几句礼貌又保护自己的话。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">五种常遇到的场景：问成绩、被逗弄、被要求表演、压岁钱、被捏脸。</div>
+        <div class="bubble">你不用忍着。可以<b style="color:var(--brand-deep)">温和地说出自己的感觉</b>。</div>
+      </div>
+      <div class="hint">每过一关点亮一张福卡。每关都有给爸妈的悄悄话。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">去走亲戚</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="fu" id="fu"></div>
+      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="qtitle">你心里可能是什么感觉？</div>
+      <div class="feelgrid" id="feels"></div>
+      <div class="qtitle" id="q2title" style="display:none">拼一句礼貌又能保护自己的话</div>
+      <div class="puzzle" id="puzzle" style="display:none">
+        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
+      </div>
+      <div class="tipbox" id="parentTip" style="display:none"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一家</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g13_newyear_visits', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  events:[
+    { story:'亲戚笑着问：“这次考了多少分啊？”全家人都看着你。',
+      feels:['有点紧张','不想回答','有点烦','还好'],
+      parts:['叔叔问这个，我知道是关心','不过我不想现在说','下次考好了再告诉大家'],
+      tip:'亲戚问成绩多半是没话找话。给孩子一个“模糊台阶句”，不必正面交代分数。' },
+    { story:'一位叔叔笑着说：“你妈妈不要你了吧？”还一直笑。',
+      feels:['有点难受','很生气','想哭','还好'],
+      parts:['叔叔这样逗我，我有点不舒服','妈妈很爱我，我知道','我们换个话题好不好'],
+      tip:'逗弄不是玩笑。教孩子说出“我不舒服”，比教他忍着更有用。' },
+    { story:'大家起哄让你表演节目，可是你不想唱。',
+      feels:['有点窘','不想表演','有点怕','还好'],
+      parts:['谢谢大家想听我唱歌','今天我有点害羞','我给大家鞠个躬好吗'],
+      tip:'礼貌不等于必须照做。给孩子一个既能拒绝、又不丢面子的台阶。' },
+    { story:'长辈说压岁钱“我先帮你存着”，你有点不放心。',
+      feels:['有点担心','想自己拿','不好意思说','还好'],
+      parts:['谢谢您给我压岁钱','我想自己数一数','然后请您帮我存起来'],
+      tip:'可以既表达感谢，也表达自己的想法。不是争夺，是一起商量。' },
+    { story:'一位阿姨伸手想捏你的脸，你不想被捏。',
+      feels:['有点抗拒','想躲开','不舒服','还好'],
+      parts:['阿姨您好，谢谢您喜欢我','我不太喜欢被捏脸','我们握个手好不好'],
+      tip:'身体界限要从小练。告诉孩子：不想被碰，可以礼貌地拒绝。' }
+  ]
+};
+const state={ idx:0, feel:null, slot:[], fu:0 };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function E(){ return CONFIG.events[state.idx]; }
+function fu(){ var h=''; for(var i=0;i<5;i++) h+='<i class="'+(i<state.fu?'on':'')+'">'+
+  (i<state.fu?UI.icon('star'):(i+1))+'</i>'; $('fu').innerHTML=h; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function render(){
+  state.feel=null; state.slot=[]; fu();
+  $('bar').style.width=Math.round(state.idx/5*100)+'%';
+  $('story').innerHTML='<b style="color:var(--brand-deep)">过年遇到：</b>'+E().story;
+  $('feels').innerHTML=E().feels.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
+  Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      state.feel=b.textContent; SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      UI.feedback({kind:'good',title:'这种感觉不奇怪',sub:'说出来比忍着舒服',cta:'继续',onAction:function(){
+        $('q2title').style.display=''; $('puzzle').style.display=''; renderPuzzle();
+     }});
+      track('answer',{stage:'feel',feel:state.feel,case:state.idx});
+    };
+  });
+  $('q2title').style.display='none'; $('puzzle').style.display='none';
+  $('parentTip').style.display='none'; $('fb').innerHTML=''; $('next').style.display='none';
+}
+function renderPuzzle(){
+  $('pslot').innerHTML='';
+  $('ppool').innerHTML=UI.shuffle(E().parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-p');
+      if(p===E().parts[state.slot.length]){
+        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
+        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+        if(state.slot.length===3){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          $('parentTip').style.display='';
+          $('parentTip').innerHTML='<b>给爸妈的悄悄话：</b>'+E().tip;
+          $('fb').innerHTML='<div class="bubble">你既礼貌，又说出了自己的想法。你可以的。</div>';
+          $('next').style.display='';
+          UI.speak(E().parts.join('。'));
+          state.fu++; fu();
+          track('feedback',{stage:'say',ok:true,case:state.idx});
+        }
+      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+    };
+  });
+}
+$('next').onclick=function(){
+  SFX.play('tap');
+  if(state.idx<CONFIG.events.length-1){ state.idx++; render(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'勇敢又礼貌的你',
+      sub:'过年见大人，你也有自己的办法了。',
+      gains:[{icon:'flag',text:'5 张福卡'},{icon:'talk',text:'礼貌说出感觉'}],
+      nextText:'再走一次', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.fu=0; show('s1'); render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g13',JSON.stringify({fu:state.fu,t:Date.now()})); }catch(e){}
+    track('end',{cases:5});
+  }
+};
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

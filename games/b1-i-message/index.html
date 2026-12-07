@@ -97,6 +97,7 @@ body[data-brand="c"]{--brand:#14C4B0;--brand-deep:#0A7469;--brand-soft:#9EEBE2;-
 body[data-brand="d"]{--brand:#1CB0F6;--brand-deep:#0B6E9E;--brand-soft:#B3E4FB;--brand-tint:#E2F4FE}
 body[data-brand="e"]{--brand:#A45CF5;--brand-deep:#6A2BB0;--brand-soft:#DCC0FB;--brand-tint:#F3E9FE}
 body[data-brand="f"]{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
+body[data-brand="g"]{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 
 /* 默认（无 data-brand 时按 A 组） */
 :root{
@@ -106,7 +107,7 @@ body[data-brand="f"]{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;-
 /* —— 分组色点（大厅/图例用） —— */
 :root{
   --group-a:#FF6FA5; --group-b:#FFC800; --group-c:#14C4B0;
-  --group-d:#1CB0F6; --group-e:#A45CF5; --group-f:#FF9600;
+  --group-d:#1CB0F6; --group-e:#A45CF5; --group-f:#FF9600; --group-g:#2FA36B;
 }
 
 /* ============================================================
@@ -617,6 +618,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 .g-d{--brand:#1CB0F6;--brand-deep:#0B6E9E;--brand-soft:#B3E4FB;--brand-tint:#E2F4FE}
 .g-e{--brand:#A45CF5;--brand-deep:#6A2BB0;--brand-soft:#DCC0FB;--brand-tint:#F3E9FE}
 .g-f{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
+.g-g{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 .toast{
   position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
   transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:99;
@@ -1643,7 +1645,27 @@ const ART = (function(){
     e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
     e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
     e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
-    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'},
+    g1:{icon:'handshake',     tint:'#E8F7EF', main:'#2FA36B'},
+    g2:{icon:'refresh',       tint:'#E8F7EF', main:'#2FA36B'},
+    g3:{icon:'medal',         tint:'#E8F7EF', main:'#2FA36B'},
+    g4:{icon:'heart',         tint:'#E8F7EF', main:'#2FA36B'},
+    g5:{icon:'backpack',      tint:'#E8F7EF', main:'#2FA36B'},
+    g6:{icon:'hug2',          tint:'#E8F7EF', main:'#2FA36B'},
+    g7:{icon:'magnifier',     tint:'#E8F7EF', main:'#2FA36B'},
+    g8:{icon:'wait',          tint:'#E8F7EF', main:'#2FA36B'},
+    g9:{icon:'bulb',          tint:'#E8F7EF', main:'#2FA36B'},
+    g10:{icon:'sorry_card',   tint:'#E8F7EF', main:'#2FA36B'},
+    g11:{icon:'family',       tint:'#E8F7EF', main:'#2FA36B'},
+    g12:{icon:'flag',         tint:'#E8F7EF', main:'#2FA36B'},
+    g13:{icon:'gift',         tint:'#E8F7EF', main:'#2FA36B'},
+    g14:{icon:'change',       tint:'#E8F7EF', main:'#2FA36B'},
+    g15:{icon:'lock',         tint:'#E8F7EF', main:'#2FA36B'},
+    g16:{icon:'running',      tint:'#E8F7EF', main:'#2FA36B'},
+    g17:{icon:'trophy',       tint:'#E8F7EF', main:'#2FA36B'},
+    g18:{icon:'note',         tint:'#E8F7EF', main:'#2FA36B'},
+    g19:{icon:'rocket',       tint:'#E8F7EF', main:'#2FA36B'},
+    g20:{icon:'talk',         tint:'#E8F7EF', main:'#2FA36B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};

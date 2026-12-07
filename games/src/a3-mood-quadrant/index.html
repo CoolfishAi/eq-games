@@ -2,264 +2,447 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>心情象限仪</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface-2);color:var(--ink);touch-action:manipulation;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:14px 16px 60px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.back{font-size:15px;color:var(--ink-2);text-decoration:none;background:var(--brand-tint);padding:10px 14px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
-h1{font-size:21px;margin:0;color:var(--brand-deep)}
-.card{background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(90,120,170,.15);margin-bottom:14px}
-.btn{width:100%;min-height:54px;border:none;border-radius:16px;background:var(--brand);color:var(--ink-inv);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;margin-top:6px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--brand-tint);color:var(--brand-deep);text-decoration:none;display:block;text-align:center;border:2px solid var(--brand-soft)}
-.sel{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid var(--brand-soft);padding:0 10px;background:var(--surface);color:var(--ink)}
-label.chk{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
-.hint{font-size:15px;color:var(--ink-2)}
-.parent{background:var(--brand-tint);border-left:5px solid var(--brand-soft);padding:12px 14px;border-radius:12px;font-size:15px;color:var(--ink-2)}
-canvas{width:100%;max-width:360px;aspect-ratio:1/1;display:block;margin:10px auto;border-radius:16px;cursor:crosshair;touch-action:manipulation}
-.accept{text-align:center;font-size:16px;color:var(--brand-deep);font-weight:700;min-height:30px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.chip{min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--paper-edge);background:var(--surface);font-size:16px;cursor:pointer;touch-action:manipulation}
-.chip.sel{background:var(--brand);color:var(--ink-inv);border-color:var(--brand)}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.day{aspect-ratio:1/1;min-height:40px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink-3)}
-.day.rec{color:var(--ink-inv);font-weight:700}
-.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:14px;color:var(--ink-3);margin-top:6px}
-.compare{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
-.cbox{text-align:center;min-width:110px}
-.dot{width:44px;height:44px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:var(--ink-inv);font-weight:700}
-.review{font-size:15px;color:var(--ink-2)}
-.bar{height:14px;border-radius:999px;margin:4px 0 10px}
-</style>
+  #screen{display:flex;flex-direction:column;flex:1}
 
+  /* ---- 设置 ---- */
+  .setup{display:flex;flex-direction:column;flex:1}
+  .setup h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
+  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-lg);padding:13px 15px;margin-top:12px}
+  .howto div{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
+    color:var(--ink-2);line-height:1.5;padding:4px 0}
+  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+    font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:16px 0 8px}
+  .pickcol{display:flex;flex-direction:column;gap:8px}
+  .pickb{width:100%;padding:12px 14px;text-align:left;font-family:inherit;font-size:15px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);display:flex;align-items:center;gap:10px;line-height:1.3}
+  .pickb .pd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-d);flex:none;
+    display:grid;place-items:center;font-size:14px;color:var(--ink-inv)}
+  .pickb.on{color:var(--brand-deep);border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint)}
+  .pickb.on .pd{background:var(--brand);border-color:var(--brand)}
+  .pickb .pd svg{width:14px;height:14px}
+  .preview{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 2px}
+  .pq{border-radius:var(--r-md);padding:10px 11px;font-size:14px;font-weight:900;line-height:1.35}
+  .pq span{display:block;font-size:14px;font-weight:700;opacity:.8;margin-top:3px}
+  .pr{background:var(--c-red-t);color:var(--c-red-d)}
+  .py{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+  .pb{background:var(--c-blue-t);color:var(--c-blue-d)}
+  .pg{background:var(--c-green-t);color:var(--c-green-d)}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:12px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
+  .pnote b{color:var(--ink);font-weight:900}
+
+  /* ---- 定位 ---- */
+  .locate{display:flex;flex-direction:column;flex:1}
+  .say{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+  .say img{width:56px;flex:none}
+  .say .bub{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
+    padding:9px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.45;flex:1}
+
+  .quadbox{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-xl);padding:9px;margin:0 auto 2px;max-width:330px;width:100%}
+  .quadbox canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:var(--r-md);touch-action:manipulation}
+  .qtag{position:absolute;font-size:14px;font-weight:900;padding:3px 8px;border-radius:var(--r-pill);
+    background:rgba(255,255,255,.88);color:var(--ink-2);pointer-events:none;box-shadow:none}
+  .qtag.tl{left:15px;top:15px;color:var(--c-red-d)}
+  .qtag.tr{right:15px;top:15px;color:var(--c-yellow-d)}
+  .qtag.bl{left:15px;bottom:15px;color:var(--c-blue-d)}
+  .qtag.br{right:15px;bottom:15px;color:var(--c-green-d)}
+
+  .picked{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);
+    border-bottom:5px solid var(--line-d);border-radius:var(--r-md);padding:9px 12px;margin:8px 0 6px;min-height:52px}
+  .picked .ld{width:26px;height:26px;border-radius:50%;flex:none;background:var(--surface-2)}
+  .picked .lt{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.3}
+  .picked .lt b{display:block;font-size:16px;font-weight:900;color:var(--ink);margin-top:1px}
+
+  .wordwrap{margin-top:4px;min-height:110px}
+  .wordttl{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin-bottom:8px}
+  .words{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wbtn{padding:14px 10px;border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:4px solid var(--line-d)}
+  .wbtn.on{color:var(--ink-inv);background:var(--brand);border-color:var(--brand-deep);border-bottom-color:var(--brand-deep)}
+  .wempty{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.5}
+  .tipcard{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-md);
+    padding:11px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:10px}
+  .tipcard b{color:var(--ink);font-weight:900}
+
+  /* ---- 记录 ---- */
+  .sec{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px;margin-bottom:12px}
+  .sec h3{font-size:16px;font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+  .sec h3 svg{width:18px;height:18px;color:var(--brand)}
+  .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:14px;font-weight:900;
+    color:var(--ink-3);text-align:center;margin-bottom:5px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cd{aspect-ratio:1/1;border-radius:var(--r-xs);background:var(--surface-2);display:grid;place-items:center;
+    font-size:14px;font-weight:800;color:var(--ink-3)}
+  .cd.blank{background:transparent}
+  .cd.rec{color:var(--ink-inv);font-weight:900}
+  .cd.today{outline:3px solid var(--c-blue);outline-offset:1px}
+
+  .cmprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+  .cmpbox{text-align:center;flex:1;min-width:0}
+  .cmpdot{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
+    font-size:15px;font-weight:900;color:var(--ink-inv);line-height:1.1;padding:0 4px}
+  .cmpdot.none{background:var(--surface-2);color:var(--ink-3);font-size:20px}
+  .cmplb{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.35}
+  .cmplb b{display:block;font-size:15px;font-weight:900;color:var(--ink)}
+  .cmparrow{flex:none;display:grid;place-items:center;color:var(--line-d)}
+  .cmparrow svg{width:22px;height:22px}
+
+  .rvtxt{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:8px}
+  .rvrow{margin-bottom:8px}
+  .rvlb{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--ink-2);margin-bottom:3px}
+  .rvbar{height:12px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}
+  .rvbar i{display:block;height:100%;border-radius:var(--r-pill);min-width:10px}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+</style>
 </head>
-<body data-brand="a">
-<div class="wrap">
-<header><a class="back" href="../index.html">← 返回大厅</a><h1>心情象限仪</h1><div id="soundSlot" style="margin-left:auto;display:flex"></div></header>
-<div id="app"></div>
+<body data-brand="a" data-ui="v2" data-need="cat-calm,cat-proud,cat-happy,cat-pose-stand,cat-pose-cheer,prop-calendar,cat-pose-think">
+
+<div class="app">
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
+  </div>
+  <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点（逐字落实） ===== */
 window.__telemetry = { gameId: 'a3', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* 设计说明：
-   - 四象限颜色只用于区分不同感受，没有好坏对错；
-   - 所有心情记录只写入本机 localStorage，不上传。 */
-
-/* ===== 全部参数集中在此 ===== */
 const CONFIG = {
-  gameName:'心情象限仪', gameId:'a3',
-  precisionOptions:[4,16,64], defaultPrecision:4,
-  quadrants:{
-    red:{name:'高能·不舒服',color:'#FF9A9E',words:['生气','着急','紧张','烦躁','害怕','委屈']},
-    yellow:{name:'高能·舒服',color:'#FFD86B',words:['开心','兴奋','自豪','惊喜','期待','感动']},
-    blue:{name:'低能·不舒服',color:'#9FC5F8',words:['难过','失望','疲惫','孤单','没劲','后悔']},
-    green:{name:'低能·舒服',color:'#A8E6A1',words:['平静','放松','安心','满足','温暖','舒服']}
+  shareHint: '分享心情是一种亲密，不是汇报。',
+  quadrants: {
+    red:    { name:'高能 · 不舒服', color:'rgba(255,160,163,1)', word:'生气、着急、紧张…',
+              words:['生气','着急','紧张','烦躁','害怕','委屈'] },
+    yellow: { name:'高能 · 舒服',   color:'rgba(255,214,102,1)', word:'开心、兴奋、自豪…',
+              words:['开心','兴奋','自豪','惊喜','期待','感动'] },
+    blue:   { name:'低能 · 不舒服', color:'rgba(152,199,247,1)', word:'难过、失望、疲惫…',
+              words:['难过','失望','疲惫','孤单','没劲','后悔'] },
+    green:  { name:'低能 · 舒服',   color:'rgba(146,225,170,1)', word:'平静、放松、安心…',
+              words:['平静','放松','安心','满足','温暖','舒服'] }
   },
-  simpleLabel:'简单模式（8岁以下，只看四色块）',
-  shareHint:'分享心情是一种亲密，不是汇报。',
-  recordKey:'eq_a3_records'
+  recordKey: 'eq_a3_records'
 };
 
-const app=document.getElementById('app');
-let state={phase:'rule',opts:{simple:false,precision:CONFIG.defaultPrecision},point:null,word:null,saved:false};
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
 
-function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function shiftKey(days){ const d=new Date(); d.setDate(d.getDate()+days); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function loadRecords(){ try{ return JSON.parse(localStorage.getItem(CONFIG.recordKey)||'{}'); }catch(e){ return {}; } }
-function saveRecords(r){ localStorage.setItem(CONFIG.recordKey,JSON.stringify(r)); }
-function quadrantOf(x,y){ const right=x>=0.5, top=y<0.5; if(top&&!right) return 'red'; if(top&&right) return 'yellow'; if(!top&&!right) return 'blue'; return 'green'; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show) document.getElementById('ptext').textContent = txt || '';
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function shiftKey(days){
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function loadRecords(){ try { return JSON.parse(localStorage.getItem(CONFIG.recordKey) || '{}'); } catch(e){ return {}; } }
+function saveRecords(r){ try { localStorage.setItem(CONFIG.recordKey, JSON.stringify(r)); } catch(e){} }
+function quadrantOf(x, y){
+  const right = x >= 0.5, top = y < 0.5;
+  if (top && !right) return 'red';
+  if (top && right) return 'yellow';
+  if (!top && !right) return 'blue';
+  return 'green';
+}
 
-function showRule(){
-  state.phase='rule';
-  app.innerHTML='<div class="view-enter"><div class="card">'+
-    '<p>在画布上点一个位置，说说今天的心情：横轴是 <b>舒服不舒服</b>，竖轴是 <b>能量高不高</b>。心情没有对错，你怎么感觉都可以。</p>'+
-    '<p class="hint">'+CONFIG.shareHint+'</p>'+
-    '<div class="parent">家长引导语：'+CONFIG.shareHint+'先接纳孩子说出的感受，再一起找找合适的词。</div>'+
-    '</div>'+
-    '<div class="card">'+
-      '<label class="chk"><input type="checkbox" id="simple" '+(state.opts.simple?'checked':'')+'> '+CONFIG.simpleLabel+'</label>'+
-      '<div class="hint">定位精度（简单模式固定为四象限）</div>'+
-      '<select id="prec" class="sel" '+(state.opts.simple?'disabled':'')+'>'+CONFIG.precisionOptions.map(function(n){return '<option value="'+n+'"'+(n===state.opts.precision?' selected':'')+'>'+n+' 档定位</option>';}).join('')+'</select>'+
-      '<button class="btn" id="startBtn">开始定位</button>'+
-    '</div></div>';
-  const s=document.getElementById('simple');
-  s.onchange=function(){ state.opts.simple=s.checked; document.getElementById('prec').disabled=s.checked; };
-  document.getElementById('startBtn').onclick=function(){
+/* ---------- ① 设置 ---------- */
+function renderSetup(){
+  head(false);
+  state = { simple:false, precision:4, point:null, word:null, saved:false };
+  const opts = [
+    { v:4, t:'只看四大块', d:'最简单，适合第一次玩' },
+    { v:16, t:'细分 4 × 4', d:'能说清更细的位置' },
+    { v:64, t:'细分 8 × 8', d:'高年级可以挑战' }
+  ];
+  screen.innerHTML =
+    '<div class="setup">' +
+      '<h2>心情象限仪</h2>' +
+      '<div class="lead">在方块上点一个位置，说说今天的心情。</div>' +
+      '<div class="howto">' +
+        '<div><b>1</b>横着看：舒服 ↔ 不舒服</div>' +
+        '<div><b>2</b>竖着看：能量高 ↔ 能量低</div>' +
+        '<div><b>3</b>点一下，再从词里挑一个</div>' +
+      '</div>' +
+      '<div class="preview">' +
+        '<div class="pq pr">高能 · 不舒服<span>生气 着急 紧张</span></div>' +
+        '<div class="pq py">高能 · 舒服<span>开心 兴奋 自豪</span></div>' +
+        '<div class="pq pb">低能 · 不舒服<span>难过 失望 疲惫</span></div>' +
+        '<div class="pq pg">低能 · 舒服<span>平静 放松 安心</span></div>' +
+      '</div>' +
+      '<div class="flab">用哪种精度</div>' +
+      '<div class="pickcol" id="precs">' + opts.map(function(o){
+        return '<button class="pickb' + (o.v === 4 ? ' on' : '') + '" data-p="' + o.v + '">' +
+          '<span class="pd">' + (o.v === 4 ? UI.icon('check') : '') + '</span>' +
+          '<span>' + o.t + '<span style="display:block;font-size:14px;font-weight:700;color:var(--ink-3)">' + o.d + '</span></span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<div class="pnote"><b>' + CONFIG.shareHint + '</b>先接纳孩子说出的感受，再一起找找合适的词。</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">开始定位</button></div>' +
+    '</div>';
+
+  Array.prototype.forEach.call(document.querySelectorAll('#precs .pickb'), function(b){
+    b.onclick = function(){
+      state.precision = Number(b.dataset.p);
+      state.simple = state.precision === 4;
+      Array.prototype.forEach.call(document.querySelectorAll('#precs .pickb'), function(x){
+        x.classList.remove('on');
+        x.querySelector('.pd').innerHTML = '';
+      });
+      b.classList.add('on');
+      b.querySelector('.pd').innerHTML = UI.icon('check');
+      SFX.play('tap');
+    };
+  });
+  document.getElementById('start').onclick = function(){
+    track('start', { precision: state.precision });
     SFX.play('click');
-    state.opts.precision=parseInt(document.getElementById('prec').value,10)||4;
-    startGame();
+    renderLocate();
   };
 }
 
-function startGame(){
-  state.phase='game'; state.point=null; state.word=null; state.saved=false;
-  track('start',{simple:state.opts.simple,precision:state.opts.precision});
-  renderGame();
-}
-
-function renderGame(){
-  app.innerHTML='<div class="view-enter"><div class="card">'+
-    '<div class="accept" id="accept" aria-live="polite">'+CONFIG.shareHint+' 点一下画布，告诉我今天的心情吧。</div>'+
-    '<canvas id="meter" width="600" height="600"></canvas>'+
-    '<div id="wordArea"></div>'+
-    '</div>'+
-    '<div id="recordArea"></div></div>';
-  const cv=document.getElementById('meter');
-  cv.addEventListener('click',onMeterClick);
+/* ---------- ② 定位 ---------- */
+function renderLocate(){
+  head(true, '点一个位置');
+  screen.innerHTML =
+    '<div class="locate">' +
+      '<div class="say"><img src="' + UI.asset('cat-calm') + '" alt="">' +
+        '<div class="bub" id="sayBub">点一下方块，告诉我今天的心情在哪里。</div></div>' +
+      '<div class="quadbox" id="quadbox">' +
+        '<canvas id="meter" width="600" height="600"></canvas>' +
+        (state.simple ? '' :
+          '<div class="qtag tl">高能 · 不舒服</div>' +
+          '<div class="qtag tr">高能 · 舒服</div>' +
+          '<div class="qtag bl">低能 · 不舒服</div>' +
+          '<div class="qtag br">低能 · 舒服</div>') +
+      '</div>' +
+      '<div class="picked" id="picked"><span class="ld"></span>' +
+        '<span class="lt">还没有选位置<b>点一下方块试试</b></span></div>' +
+      '<div class="wordwrap" id="wordArea"><div class="wempty">点亮位置以后，这里会出现可以挑的词。</div></div>' +
+      '<div class="tipcard" id="tipCard"><b>说不清也没关系。</b>可以先说身体的感觉：胸口紧、手心凉、肩膀沉。</div>' +
+      '<div class="bottomact">' +
+        '<button class="btn btn--primary main" id="confirmBtn" disabled style="opacity:.45">确认今天的心情</button>' +
+      '</div>' +
+    '</div>';
+  const cv = document.getElementById('meter');
+  cv.addEventListener('click', onMeterClick);
+  document.getElementById('confirmBtn').onclick = confirmRecord;
   drawMeter();
 }
 
 function drawMeter(){
-  const cv=document.getElementById('meter'); if(!cv) return;
-  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, half=W/2, q=CONFIG.quadrants;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle=q.red.color;    ctx.fillRect(0,0,half,half);
-  ctx.fillStyle=q.yellow.color; ctx.fillRect(half,0,half,half);
-  ctx.fillStyle=q.blue.color;   ctx.fillRect(0,half,half,half);
-  ctx.fillStyle=q.green.color;  ctx.fillRect(half,half,half,half);
-  const steps = state.opts.simple?0:(state.opts.precision===16?4:(state.opts.precision===64?8:0));
-  if(steps>0){
-    ctx.strokeStyle='rgba(255,255,255,.65)'; ctx.lineWidth=2;
-    for(let i=1;i<steps;i++){ const p=W*i/steps; ctx.beginPath(); ctx.moveTo(p,0); ctx.lineTo(p,H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,p); ctx.lineTo(W,p); ctx.stroke(); }
+  const cv = $('meter');
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, half = W / 2, q = CONFIG.quadrants;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = q.red.color;    ctx.fillRect(0, 0, half, half);
+  ctx.fillStyle = q.yellow.color; ctx.fillRect(half, 0, half, half);
+  ctx.fillStyle = q.blue.color;   ctx.fillRect(0, half, half, half);
+  ctx.fillStyle = q.green.color;  ctx.fillRect(half, half, half, half);
+
+  const steps = state.precision === 16 ? 4 : (state.precision === 64 ? 8 : 0);
+  if (steps > 0){
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.lineWidth = 2;
+    for (let i = 1; i < steps; i++){
+      const p = W * i / steps;
+      ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
+    }
   }
-  if(!state.opts.simple){
-    ctx.fillStyle='rgba(255,255,255,.92)'; ctx.font='bold 22px sans-serif';
-    ctx.fillText('高能·不舒服',16,32); ctx.fillText('高能·舒服',half+16,32);
-    ctx.fillText('低能·不舒服',16,H-16); ctx.fillText('低能·舒服',half+16,H-16);
-    ctx.fillStyle='rgba(60,70,90,.75)'; ctx.font='18px sans-serif';
-    ctx.fillText('不舒服 ← 愉悦度 → 舒服',W/2-130,H+0-4);
-  }
-  if(state.point){
-    const px=state.point.x*W, py=state.point.y*H;
-    ctx.beginPath(); ctx.arc(px,py,18,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
-    ctx.lineWidth=5; ctx.strokeStyle='#33415C'; ctx.stroke();
+  /* 十字轴 */
+  ctx.strokeStyle = 'rgba(255,255,255,.95)';
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(half, 0); ctx.lineTo(half, H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, half); ctx.lineTo(W, half); ctx.stroke();
+
+  if (state.point){
+    const px = state.point.x * W, py = state.point.y * H;
+    ctx.beginPath(); ctx.arc(px, py, 44, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, 27, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,1)'; ctx.fill();
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = 'rgba(58,74,96,1)';
+    ctx.stroke();
   }
 }
 
 function onMeterClick(e){
-  if(state.saved) return;
-  const cv=document.getElementById('meter'), r=cv.getBoundingClientRect();
-  let x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-  x=Math.max(0,Math.min(1,x)); y=Math.max(0,Math.min(1,y));
-  if(!state.opts.simple && state.opts.precision>=16){
-    const n=state.opts.precision===16?4:8;
-    x=(Math.floor(x*n)+0.5)/n; y=(Math.floor(y*n)+0.5)/n;
+  if (state.saved) return;
+  const cv = $('meter'), r = cv.getBoundingClientRect();
+  let x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  x = Math.max(0, Math.min(1, x));
+  y = Math.max(0, Math.min(1, y));
+  if (state.precision >= 16){
+    const n = state.precision === 16 ? 4 : 8;
+    x = (Math.floor(x * n) + 0.5) / n;
+    y = (Math.floor(y * n) + 0.5) / n;
   }
-  state.point={x:x,y:y,q:quadrantOf(x,y)}; state.word=null;
-  track('answer',{action:'locate',q:state.point.q,precision:state.opts.precision});
+  state.point = { x:x, y:y, q: quadrantOf(x, y) };
+  state.word = null;
+  track('answer', { action:'locate', q: state.point.q, precision: state.precision });
   SFX.play('tap');
-  document.getElementById('accept').textContent='谢谢你告诉我你的心情，这里没有对错。';
-  renderWords(); drawMeter();
+  drawMeter();
+  $('sayBub').textContent = '这里没有对错，谢谢你愿意说。';
+  const q = CONFIG.quadrants[state.point.q];
+  $('picked').innerHTML = '<span class="ld" style="background:' + q.color + '"></span>' +
+    '<span class="lt">你落在<b>' + q.name + '</b></span>';
+  renderWords();
+  $('confirmBtn').disabled = true;
+  $('confirmBtn').style.opacity = '.45';
 }
 
 function renderWords(){
-  const area=document.getElementById('wordArea'); if(!area) return;
-  const q=CONFIG.quadrants[state.point.q];
-  area.innerHTML='<div class="view-enter"><div class="hint" style="margin-top:12px">这个象限的词云，选一个最像现在心情的词：</div>'+
-    '<div class="chips">'+q.words.map(function(w){return '<button class="chip'+(state.word===w?' sel':'')+'" data-w="'+w+'">'+w+'</button>';}).join('')+'</div>'+
-    '<button class="btn" id="confirmBtn" '+(state.word?'':'disabled style="opacity:.5"')+'>确认并点亮今天</button></div>';
-  Array.prototype.forEach.call(area.querySelectorAll('.chip'),function(b){
-    b.onclick=function(){ SFX.play('click'); state.word=b.getAttribute('data-w'); track('answer',{action:'choose-word',word:state.word,q:state.point.q}); renderWords(); };
+  const area = $('wordArea');
+  if (!area || !state.point) return;
+  const q = CONFIG.quadrants[state.point.q];
+  area.innerHTML =
+    '<div class="wordttl">这个区域里，哪个词最像现在的心情</div>' +
+    '<div class="words">' + q.words.map(function(w){
+      return '<button class="wbtn' + (state.word === w ? ' on' : '') + '" data-w="' + w + '">' + w + '</button>';
+    }).join('') + '</div>';
+  Array.prototype.forEach.call(area.querySelectorAll('.wbtn'), function(b){
+    b.onclick = function(){
+      state.word = b.dataset.w;
+      track('answer', { action:'choose-word', word: state.word, q: state.point.q });
+      SFX.play('click');
+      renderWords();
+      const btn = $('confirmBtn');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    };
   });
-  const c=document.getElementById('confirmBtn');
-  if(c) c.onclick=confirmRecord;
 }
 
 function confirmRecord(){
-  if(!state.word||state.saved) return;
-  state.saved=true;
-  const rec={date:todayKey(),q:state.point.q,x:state.point.x,y:state.point.y,word:state.word,precision:state.opts.precision,simple:state.opts.simple};
-  const all=loadRecords(); all[rec.date]=rec; saveRecords(all);
-  track('feedback',{result:'accepted',q:rec.q,word:rec.word});
-  SFX.play('correct'); buzz(HAP.ok); speak('谢谢你告诉我你的心情');
-  document.getElementById('accept').textContent='已记下啦：'+rec.word+'。'+CONFIG.shareHint;
-  renderRecordArea();
-  const btn=document.getElementById('confirmBtn'); if(btn){ btn.disabled=true; btn.textContent='今天已点亮 ✓'; }
+  if (!state.word || state.saved) return;
+  state.saved = true;
+  const rec = { date: todayKey(), q: state.point.q, x: state.point.x, y: state.point.y,
+                word: state.word, precision: state.precision };
+  const all = loadRecords();
+  all[rec.date] = rec;
+  saveRecords(all);
+  track('feedback', { result:'accepted', q: rec.q, word: rec.word });
+  SFX.play('correct');
+  notify('记下了：' + rec.word);
+  renderRecord();
 }
 
-function renderRecordArea(){
-  const area=document.getElementById('recordArea'); if(!area) return;
-  let html='<div class="view-enter"><div class="card"><div class="hint">本月心情日历（颜色代表象限，空白是还没记录的日子，没关系）</div>'+calendarHTML()+'</div>';
-  if(!state.opts.simple){
-    html+='<div class="card"><div class="hint">和上周同一天比一比</div>'+compareHTML()+
-      '<button class="btn ghost" id="cmpBtn">看看上周同一天</button></div>'+
-      '<div class="card"><div class="hint">本月回顾</div>'+reviewHTML()+'</div>';
-  }
-  html+='<div class="parent">家长引导语：先听完孩子的分享，再问一个开放式问题，比如"今天什么时候你觉得最舒服？"</div>'+
-    '<button class="btn" id="doneBtn">完成今日打卡</button></div>';
-  area.innerHTML=html;
-  const cmp=document.getElementById('cmpBtn');
-  if(cmp) cmp.onclick=function(){ SFX.play('click'); track('answer',{action:'compare-last-week'}); showCompare(); };
-  document.getElementById('doneBtn').onclick=function(){ SFX.play('click'); endGame(); };
+/* ---------- ③ 记录与回顾 ---------- */
+function renderRecord(){
+  head(true, '今天的记录');
+  const all = loadRecords(), cur = all[todayKey()], prev = all[shiftKey(-7)];
+  screen.innerHTML =
+    '<div class="sec">' +
+      '<h3>' + UI.icon('check') + '今天记好了：' + esc(state.word) + '</h3>' +
+      '<div class="rvtxt">颜色只用来区分不同的感受，没有哪种更好。</div>' +
+      '<div class="cmprow">' +
+        cmpBox(prev, '上周同一天') +
+        '<div class="cmparrow">' + UI.icon('right') + '</div>' +
+        cmpBox(cur, '今天') +
+      '</div>' +
+    '</div>' +
+    '<div class="sec">' +
+      '<h3>' + UI.icon('clock') + '本月心情日历</h3>' + calendarHTML() +
+    '</div>' +
+    '<div class="sec">' +
+      '<h3>' + UI.icon('star') + '这个月的回顾</h3>' + reviewHTML() +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="doneBtn">完成今日打卡</button>' +
+      '<button class="side" id="againBtn">重新点一次</button>' +
+    '</div>';
+  document.getElementById('doneBtn').onclick = function(){ SFX.play('click'); endGame(); };
+  document.getElementById('againBtn').onclick = function(){
+    SFX.play('click');
+    state.saved = false; state.point = null; state.word = null;
+    renderLocate();
+  };
+}
+
+function cmpBox(rec, label){
+  if (!rec) return '<div class="cmpbox"><div class="cmpdot none">?</div><div class="cmplb">' + label + '<b>暂无记录</b></div></div>';
+  return '<div class="cmpbox"><div class="cmpdot" style="background:' + CONFIG.quadrants[rec.q].color + '">' +
+    esc(rec.word) + '</div><div class="cmplb">' + label + '<b>' + esc(rec.word) + '</b></div></div>';
 }
 
 function calendarHTML(){
-  const all=loadRecords(), now=new Date(), y=now.getFullYear(), m=now.getMonth();
-  const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
-  let cells='';
-  for(let i=0;i<first;i++) cells+='<div class="day" style="background:transparent"></div>';
-  for(let d=1;d<=days;d++){
-    const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    const rec=all[key];
-    cells+='<div class="day'+(rec?' rec':'')+'" '+(rec?'style="background:'+CONFIG.quadrants[rec.q].color+'" title="'+rec.word+'"':'')+'>'+d+'</div>';
+  const all = loadRecords(), now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<div class="cd blank"></div>';
+  for (let d = 1; d <= days; d++){
+    const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const rec = all[key];
+    const isToday = key === todayKey();
+    cells += '<div class="cd' + (rec ? ' rec' : '') + (isToday ? ' today' : '') + '"' +
+      (rec ? ' style="background:' + CONFIG.quadrants[rec.q].color + '"' : '') + '>' + d + '</div>';
   }
-  return '<div class="weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="calendar">'+cells+'</div>';
-}
-
-function compareHTML(){
-  const all=loadRecords(), cur=all[todayKey()], prev=all[shiftKey(-7)];
-  function box(rec,label){ if(!rec) return '<div class="cbox"><div class="dot" style="background:var(--surface-2);color:var(--ink-3)">?</div><div class="hint">'+label+'：暂无记录</div></div>';
-    return '<div class="cbox"><div class="dot" style="background:'+CONFIG.quadrants[rec.q].color+'">'+rec.word.slice(0,1)+'</div><div class="hint">'+label+'：'+rec.word+'</div></div>'; }
-  return '<div class="compare">'+box(prev,'上周同一天')+box(cur,'今天')+'</div>';
-}
-function showCompare(){
-  const box=document.querySelector('#recordArea .compare'); if(!box) return;
-  const m=compareHTML().match(/<div class="compare">([\s\S]*)<\/div>/);
-  if(m) box.innerHTML='<div class="view-enter">'+m[1]+'</div>';
+  return '<div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>' +
+    '<div class="cal">' + cells + '</div>';
 }
 
 function reviewHTML(){
-  const all=loadRecords(), now=new Date(), prefix=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  const cnt={red:0,yellow:0,blue:0,green:0};
-  Object.keys(all).forEach(function(k){ if(k.indexOf(prefix)===0 && all[k].q) cnt[all[k].q]++; });
-  let total=0; Object.keys(cnt).forEach(function(k){ total+=cnt[k]; });
-  let bars=''; Object.keys(cnt).forEach(function(k){ const q=CONFIG.quadrants[k]; bars+='<div class="review">'+q.name+'：'+cnt[k]+' 天</div><div class="bar" style="background:'+q.color+';width:'+(total?Math.max(8,cnt[k]/total*100):8)+'%"></div>'; });
-  return '<div class="review">这个月你记录了 '+total+' 天心情。每一种心情都值得被看见，没有哪一种更好或更差。</div>'+bars;
+  const all = loadRecords(), now = new Date();
+  const prefix = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  const cnt = { red:0, yellow:0, blue:0, green:0 };
+  let total = 0;
+  Object.keys(all).forEach(function(k){
+    if (k.indexOf(prefix) === 0 && all[k].q){ cnt[all[k].q]++; total++; }
+  });
+  if (!total) return '<div class="rvtxt">这个月还没有记录，今天就是第一天。</div>';
+  let bars = '';
+  ['yellow','green','red','blue'].forEach(function(k){
+    const q = CONFIG.quadrants[k];
+    const pct = total ? Math.round(cnt[k] / total * 100) : 0;
+    bars += '<div class="rvrow"><div class="rvlb"><span>' + q.name + '</span><span>' + cnt[k] + ' 天</span></div>' +
+      '<div class="rvbar"><i style="width:' + Math.max(6, pct) + '%;background:' + q.color + '"></i></div></div>';
+  });
+  return '<div class="rvtxt">这个月记录了 ' + total + ' 天心情。每一种心情都值得被看见。</div>' + bars;
 }
 
+/* ---------- ④ 结算 ---------- */
 function endGame(){
-  state.phase='end';
-  track('end',{result:'complete',word:state.word,q:state.point?state.point.q:null});
-  localStorage.setItem('eq_a3',JSON.stringify(window.__telemetry));
-  console.log('[心情象限仪] 埋点汇总',window.__telemetry);
+  track('end', { result:'complete', word: state.word, q: state.point ? state.point.q : null });
+  try { localStorage.setItem('eq_a3', JSON.stringify(window.__telemetry)); } catch(e){}
   SFX.play('celebrate');
-  app.innerHTML='<div class="view-enter"><div class="card" style="text-align:center">'+
-    '<h2 style="color:var(--brand-deep)">今天的打卡完成啦</h2>'+
-    '<p>谢谢你认真感受自己的心情。愿意分享心情，是一种很棒的亲密。</p>'+
-    '<p class="hint">'+CONFIG.shareHint+'</p>'+
-    '<button class="btn" id="replayBtn">再玩一次</button>'+
-    '<a class="btn ghost" href="../index.html">返回大厅</a>'+
-    '</div></div>';
-  document.getElementById('replayBtn').onclick=function(){ SFX.play('click'); startGame(); };
+  head(false);
+  const q = state.point ? CONFIG.quadrants[state.point.q] : null;
+  UI.mountResult(screen, {
+    title: '今天的心情记好了',
+    sub: q ? ('你在「' + q.name + '」里选了「' + state.word + '」。' + CONFIG.shareHint) : CONFIG.shareHint,
+    gains: [{ icon: 'check', text: '记录 1 天' }, { icon: 'book', text: '选了 1 个词' }],
+    stars: 3
+  });
 }
 
-/* ===== 静音开关（全局共享 eq_sound 偏好） ===== */
-(function(){
-  var slot=document.getElementById('soundSlot');
-  if(!slot) return;
-  slot.innerHTML=soundToggleHTML();
-  bindSoundToggle(slot);
-})();
-
-showRule();
+document.getElementById('quit').innerHTML = UI.icon('close');
+renderSetup();
 </script>
 </body>
 </html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>幼小衔接第一课</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .missions{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center}
+  .missions > span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);border:2px solid var(--line);color:var(--ink-3)}
+  .missions > span.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
+  .missions > span svg{width:20px;height:20px}
+  .card-mission{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+  .cards > button{min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
+  .ordercards{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .ordercards > button{min-height:56px;text-align:left;display:flex;align-items:center;gap:var(--sp-2)}
+  .ordercards > button .n{width:48px;height:48px;flex:none;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;font-weight:900;color:var(--ink-3)}
+  .ordercards > button.on .n{background:var(--brand);color:var(--ink-inv)}
+  .whisper{padding:var(--sp-3);background:var(--brand-tint);border-left:4px solid var(--brand);
+    border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.7}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .waitline{min-height:60px;padding:var(--sp-3);background:var(--surface-2);border:2px dashed var(--brand-soft);
+    border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);line-height:1.7}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>幼小衔接第一课</h2>
+          <p>为什么玩：上小学有很多小规则。先在这里练一练，心里就有底了。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">五件小事：举手发言、下课十分钟、整理书包、上课倾听、敢说出需要。</div>
+        <div class="bubble">没有计时，没有对错，做到一步就点亮一枚勋章。</div>
+      </div>
+      <div class="hint">随时可以跳过任何一关。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">去上第一课</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="hint">今天要练的五件小事</div>
+      <div class="missions" id="missions"></div>
+      <div class="card card-mission" id="missionCard"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一件小事</button>
+      <button class="btn btn--ghost" id="skip">先跳过这一件</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g5_school_ready', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  skills:[
+    { key:'hand', name:'举手发言', icon:'hand',
+      title:'想说的时候，先举手',
+      story:'老师问了一个问题，你知道答案，可是有点紧张。',
+      type:'choice',
+      options:['先举手，说错也没关系','不举手，在下面小声说','等别人说完再说'],
+      good:'先举手，说错也没关系',
+      whisper:'“我先举手，说错也没关系。”——举手不是考试，是告诉大家你想说。' },
+    { key:'break', name:'下课十分钟', icon:'clock',
+      title:'十分钟先做四件小事',
+      story:'还没到下课时间，可是你已经想去操场了。十分钟该怎么安排？',
+      type:'order',
+      items:['先上厕所','再去喝水','准备下节课的书','剩下时间再去玩'],
+      whisper:'先照顾身体，再准备学习，剩下的时间才是玩的。' },
+    { key:'bag', name:'整理书包', icon:'backpack',
+      title:'明天要用的，今天放进去',
+      story:'明天有语文、数学和体育课。看看哪些东西该进书包。',
+      type:'multi',
+      items:['语文课本','水壶','作业本','玩具车','数学课本','跳绳'],
+      good:['语文课本','水壶','作业本','数学课本','跳绳'],
+      whisper:'一样一样对着课程表放，第二天就不会手忙脚乱。' },
+    { key:'listen', name:'上课倾听', icon:'ear',
+      title:'眼睛看老师，手放好',
+      story:'老师说：请大家看黑板上的这道题。你该怎么做？',
+      type:'choice',
+      options:['眼睛看老师，手放好','接着画自己的画','和同桌说话'],
+      good:'眼睛看老师，手放好',
+      whisper:'听的时候身体安静下来，话就更容易听进去。' },
+    { key:'need', name:'敢说出需要', icon:'talk',
+      title:'不舒服时，敢举手告诉老师',
+      story:'上课时你想上厕所，或者身体不舒服，可是怕打断老师。',
+      type:'puzzle',
+      parts:['老师，','我有点不舒服，','我可以去一下吗？'],
+      whisper:'说出自己的需要，不是打扰别人，是照顾自己。' }
+  ]
+};
+
+const state={ idx:0, lit:0, picked:[], slot:[], done:false };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function S(){ return CONFIG.skills[state.idx]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function renderMissions(){
+  $('missions').innerHTML=CONFIG.skills.map(function(s,i){
+    return '<span class="'+(i<state.lit?'on':'')+'">'+
+      (i<state.lit?UI.icon('check'):'<b>'+(i+1)+'</b>')+'</span>';
+  }).join('');
+}
+function render(){
+  state.picked=[]; state.slot=[];
+  var s=S();
+  renderMissions();
+  $('missionCard').innerHTML=
+    '<div class="bubble"><b style="color:var(--brand-deep)">'+s.name+'：</b>'+s.title+'</div>'+
+    '<div class="hint">'+s.story+'</div>'+
+    '<div id="zone"></div>'+
+    '<div id="whisper" class="whisper" style="display:none">'+s.whisper+'</div>';
+  $('fb').innerHTML=''; $('next').style.display='none'; $('skip').style.display='';
+  if(s.type==='choice') renderChoice(s);
+  if(s.type==='order') renderOrder(s);
+  if(s.type==='multi') renderMulti(s);
+  if(s.type==='puzzle') renderPuzzle(s);
+}
+function doneOne(whisper){
+  SFX.play('lamp'); if(window.buzz) buzz(HAP.ok);
+  state.lit=Math.max(state.lit,state.idx+1);
+  document.getElementById('whisper').style.display='';
+  UI.speak(whisper);
+  $('next').style.display=''; $('skip').style.display='none';
+  track('feedback',{stage:'skill',skill:S().key,ok:true});
+}
+function gentle(msg){ SFX.play('gentle'); UI.toast(msg,'gentle'); track('feedback',{stage:'skill',skill:S().key,ok:false}); }
+function renderChoice(s){
+  var z=document.getElementById('zone');
+  z.className='cards';
+  z.innerHTML=UI.shuffle(s.options.slice()).map(function(o){ return '<button class="opt">'+o+'</button>'; }).join('');
+  Array.prototype.forEach.call(z.querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      if(b.textContent===s.good){
+        b.classList.add('on'); doneOne(s.whisper);
+      }else gentle('再想想，怎样做更舒服？');
+    };
+  });
+}
+function renderOrder(s){
+  var z=document.getElementById('zone');
+  z.className='ordercards';
+  z.innerHTML=UI.shuffle(s.items.slice()).map(function(t){ return '<button class="opt" data-t="'+t+'"><span class="n">?</span>'+t+'</button>'; }).join('');
+  Array.prototype.forEach.call(z.querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var t=b.getAttribute('data-t');
+      if(t===s.items[state.picked.length]){
+        state.picked.push(t); b.classList.add('on');
+        b.querySelector('.n').textContent=state.picked.length;
+        SFX.play('tap');
+        if(state.picked.length===s.items.length) doneOne(s.whisper);
+      }else gentle('看看现在应该先做哪一件？');
+    };
+  });
+}
+function renderMulti(s){
+  var z=document.getElementById('zone');
+  z.className='cards';
+  z.innerHTML=UI.shuffle(s.items.slice()).map(function(t){ return '<button class="opt" data-t="'+t+'">'+t+'</button>'; }).join('');
+  Array.prototype.forEach.call(z.querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var t=b.getAttribute('data-t');
+      if(s.good.indexOf(t)>=0){
+        b.classList.toggle('on');
+        if(b.classList.contains('on')){ SFX.play('tap'); state.picked.push(t); }
+        else state.picked=state.picked.filter(function(x){ return x!==t; });
+        if(state.picked.length===s.good.length) doneOne(s.whisper);
+      }else gentle('这个是玩的东西，上学那天先留在家里。');
+    };
+  });
+}
+function renderPuzzle(s){
+  var z=document.getElementById('zone');
+  z.className='puzzle';
+  z.innerHTML='<div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>';
+  $('ppool').innerHTML=UI.shuffle(s.parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var p=b.getAttribute('data-p');
+      if(p===s.parts[state.slot.length]){
+        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
+        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+        if(state.slot.length===s.parts.length) doneOne(s.whisper);
+      }else gentle('再看看哪句话在最前面？');
+    };
+  });
+}
+$('skip').onclick=function(){ SFX.play('tap'); next(); };
+$('next').onclick=function(){ SFX.play('tap'); next(); };
+function next(){
+  if(state.idx<CONFIG.skills.length-1){ state.idx++; render(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'五枚勋章集齐！',
+      sub:'你已经准备好了。上小学是一件可以慢慢习惯的事。',
+      gains:[{icon:'medal',text:'5 个小秘密'},{icon:'backpack',text:'整理书包'}],
+      nextText:'再练一遍', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.lit=0; render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g5',JSON.stringify({lit:state.lit,t:Date.now()})); }catch(e){}
+    track('end',{lit:state.lit});
+  }
+}
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

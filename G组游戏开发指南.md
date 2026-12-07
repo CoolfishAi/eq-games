@@ -385,7 +385,7 @@
 
 在 `games/src/g19-grit-flame/index.html` 开发"坚持小火苗"，年龄 6-10 岁。**与 G2 分工：G2 管"失败那一刻的情绪"，本款管"长任务不放弃"。**
 
-- 骨架：`<body data-brand="g" data-ui="v2" data-need="kid_a,fire,rocket,star,refresh,check,idea,heart">`。
+- 骨架：`<body data-brand="g" data-ui="v2" data-need="kid_a,rocket,star,refresh,check,idea,heart">`。（母版 ICONS 无 `fire`，小火苗用 `rocket`/`star` 代绘，勿申报 `fire`）
 - `CONFIG.QUESTS`：3 个大任务，各拆 5 小步（可视化进度阶梯 `.steps`）：
   1. 100 块拼图（边框 → 角落 → 同色堆 → 大面积 → 最后一块）
   2. 种一颗豆子（埋种子 → 浇水 → 发芽 → 长叶 → 开花）

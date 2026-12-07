@@ -57,9 +57,9 @@ track('start');
 const CONFIG = {
   gameName: '心情小乐园',
   /* 每组一个情绪脸作为章节头像，让"这一章学什么"一眼可见 */
-  chapterEmo: { a:'happy', b:'excited', c:'surprise', d:'calm', e:'proud', f:'touched' },
+  chapterEmo: { a:'happy', b:'excited', c:'surprise', d:'calm', e:'proud', f:'touched', g:'proud' },
   /* 节点横向摆动幅度（百分比），做蜿蜒路径 */
-  wave: [50, 27, 70, 31, 68, 48],
+  wave: [50, 27, 70, 31, 68, 48, 40],
   rowGap: 104,
   topPad: 76
 };
@@ -106,6 +106,28 @@ const GAMES = [
     { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', desc:'当一次主持人，带全家开 15 分钟家庭会议', dir:'f2-family-meeting' },
     { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', desc:'九张访谈卡，收藏长辈的童年与现在', dir:'f3-grandparent-memory' },
     { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
+  ]},
+  { g:'G', brand:'g', title:'社交与自我成长', desc:'交朋友、面对失败，长出自己的力量', items:[
+    { id:'g1', no:'G1', name:'交朋友闯关站', age:'6-9岁', desc:'学会加入大家，被拒绝也有办法', dir:'g1-friend-quest' },
+    { id:'g2', no:'G2', name:'失败也没关系', age:'6-10岁', desc:'把跌倒变成台阶，再试一次', dir:'g2-try-again' },
+    { id:'g3', no:'G3', name:'我只跟自己比', age:'7-11岁', desc:'别人家的孩子之外，看见自己的闪光', dir:'g3-me-yesterday' },
+    { id:'g4', no:'G4', name:'焦虑安抚小站', age:'5-9岁', desc:'怕黑、和大人分开，勇气一小步一小步长', dir:'g4-brave-steps' },
+    { id:'g5', no:'G5', name:'幼小衔接第一课', age:'5-7岁', desc:'举手、下课十分钟、整理书包，做准备好了的小学生', dir:'g5-school-ready' },
+    { id:'g6', no:'G6', name:'手足嫉妒变形记', age:'5-10岁', desc:'酸酸的变成甜甜的，手足也能好好说', dir:'g6-sibling-feelings' },
+    { id:'g7', no:'G7', name:'真朋友探测器', age:'8-12岁', desc:'看清真朋友的样子，遇到伤害敢说出来', dir:'g7-friend-detector' },
+    { id:'g8', no:'G8', name:'等待与自控大师', age:'5-9岁', desc:'等得住、停得下，屏幕上也能好好说再见', dir:'g8-wait-master' },
+    { id:'g9', no:'G9', name:'后果预演机', age:'8-12岁', desc:'选之前先想想，对每个选择心里有数', dir:'g9-choice-forecast' },
+    { id:'g10', no:'G10', name:'承认错误的勇气', age:'6-10岁', desc:'说出来，事情就变小了', dir:'g10-say-truth' },
+    { id:'g11', no:'G11', name:'隔代的爱', age:'7-12岁', desc:'谢谢爷爷奶奶，也说出"我长大了"', dir:'g11-grandparent-love' },
+    { id:'g12', no:'G12', name:'值日生与班干部', age:'7-11岁', desc:'竞选、值日、小组合作，班级里的成长课', dir:'g12-class-duty' },
+    { id:'g13', no:'G13', name:'春节走亲戚大冒险', age:'6-11岁', desc:'被问成绩被逗弄，勇敢又礼貌地回应', dir:'g13-newyear-visits' },
+    { id:'g14', no:'G14', name:'变化适应营', age:'6-11岁', desc:'搬家、转学、告别，心里装着旧朋友', dir:'g14-big-changes' },
+    { id:'g15', no:'G15', name:'身体的小主人', age:'5-9岁', desc:'我的身体我做主，不舒服就说不', dir:'g15-body-owner' },
+    { id:'g16', no:'G16', name:'身体活力释放', age:'5-10岁', desc:'跳一跳、伸一伸，让心里松开', dir:'g16-energy-dance' },
+    { id:'g17', no:'G17', name:'输得起训练营', age:'6-10岁', desc:'输了会难过，难过之后还想再来', dir:'g17-good-sport' },
+    { id:'g18', no:'G18', name:'承诺小管家', age:'6-10岁', desc:'拉钩约定，没做到也有办法补上', dir:'g18-promise-keeper' },
+    { id:'g19', no:'G19', name:'坚持小火苗', age:'6-10岁', desc:'一步一步来，休息和求助也算坚持', dir:'g19-grit-flame' },
+    { id:'g20', no:'G20', name:'停一下好好说', age:'5-9岁', desc:'哭可以，哭完我们再试试好好说', dir:'g20-stop-and-say' }
   ]}
 ];
 

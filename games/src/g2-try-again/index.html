@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>失败也没关系</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .kindrow{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .kindrow > button{flex:1 1 28%;min-width:100px}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .optgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+  .optgrid > button{min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
+  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .feelgrid > button{min-height:56px}
+  .stair{display:flex;gap:var(--sp-1);align-items:center;justify-content:center;padding:var(--sp-2) 0}
+  .stair > i{width:22%;height:14px;border-radius:var(--r-pill);background:var(--surface-2);border:2px solid var(--line)}
+  .stair > i.on{background:var(--brand);border-color:var(--brand-deep)}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
+  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
+  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+  .puzzle .pool > button{min-height:48px}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>失败也没关系</h2>
+          <p>为什么玩：一次没做好，不代表我不好。换个办法，就能再往前一步。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4)">
+        <div class="bubble">积木倒了、比赛没赢、考试没考好——这些事谁都会遇到。</div>
+        <div class="bubble">在这里练一句话：<b>“我还没学会”，不是“我不行”。</b></div>
+      </div>
+      <div class="hint">感受没有对错，选什么都行。每一步都可以重来。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始练习</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head">
+      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
+      <div class="pbar"><i id="bar"></i></div>
+    </div>
+    <div class="wrap">
+      <div class="kindrow" id="kinds"></div>
+      <div class="card story"><div class="bubble" id="storyText"></div><div class="hint" id="storyHint"></div></div>
+      <div class="qtitle" id="q1title">第一步 · 你现在的感受是？</div>
+      <div class="feelgrid" id="feels"></div>
+      <div class="qtitle" id="q2title" style="display:none">第二步 · 换个想法看看</div>
+      <div class="optgrid" id="thoughts" style="display:none"></div>
+      <div class="qtitle" id="q3title" style="display:none">第三步 · 接下来怎么做？</div>
+      <div class="optgrid" id="actions" style="display:none"></div>
+      <div class="qtitle" id="q4title" style="display:none">第四步 · 把这句话拼完整</div>
+      <div class="puzzle" id="puzzle" style="display:none">
+        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
+      </div>
+      <div class="stair" id="stair"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一件事</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g2_try_again', version: 1, events: [] };
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data||{})); }
+track('start');
+
+const CONFIG = {
+  cases:[
+    { kind:'game', label:'游戏没通关', story:'你搭的积木塔在第 7 层倒了，前面 6 层都是你自己搭的。',
+      feels:['好失望','有点生气','有点想哭','还好'],
+      thoughts:[
+        { t:'我还没学会搭稳的方法', grow:true },
+        { t:'我就是搭不好', grow:false },
+        { t:'再试一次就知道了', grow:true }
+      ],
+      actions:[{t:'再试一次'},{t:'换个更宽的底座'},{t:'请朋友帮着扶一下'}],
+      reply:'塔倒了，可是搭前 6 层的本领还在你身上。' },
+    { kind:'game', label:'游戏没通关', story:'赛车游戏跑了好几次，一直没拿到第一名。',
+      feels:['有点急','不甘心','想放弃','还好'],
+      thoughts:[
+        { t:'我还没找到转弯的窍门', grow:true },
+        { t:'我永远不会玩这个', grow:false },
+        { t:'看看别人怎么拐弯', grow:true }
+      ],
+      actions:[{t:'再看一次示范'},{t:'先练转弯那一段'},{t:'换个简单点的赛道'}],
+      reply:'找不到窍门只是暂时的事，练一练就会变熟。' },
+    { kind:'game', label:'游戏没通关', story:'和同学比赛跳绳，你比上次少跳了 3 个。',
+      feels:['有点懊恼','难为情','想再来','还好'],
+      thoughts:[
+        { t:'今天状态不好，下次能更好', grow:true },
+        { t:'我一点都不行', grow:false },
+        { t:'我上次能跳那么多，说明我会', grow:true }
+      ],
+      actions:[{t:'休息一下再跳'},{t:'先练 30 秒'},{t:'请同学数数给我听'}],
+      reply:'一次少跳几个，不会把你上次会的本事拿走。' },
+    { kind:'match', label:'比赛输了', story:'班级接力赛，你这一棒掉了棒，队伍得了第三名。',
+      feels:['很内疚','想躲起来','不服气','还好'],
+      thoughts:[
+        { t:'我下次可以先练接棒', grow:true },
+        { t:'都是我害的', grow:false },
+        { t:'队友也说这不怪我', grow:true }
+      ],
+      actions:[{t:'跟队友说声抱歉'},{t:'自己练接棒'},{t:'下次比赛再上场'}],
+      reply:'一次失误不等于你这个人不好，队友还等着你下一次上场。' },
+    { kind:'match', label:'比赛输了', story:'下棋输了，对手连赢三局。',
+      feels:['不服气','有点气','想再比','还好'],
+      thoughts:[
+        { t:'我还没看出他的招数规律', grow:true },
+        { t:'我脑子就是不行', grow:false },
+        { t:'输的这局我学到了一招', grow:true }
+      ],
+      actions:[{t:'请他讲讲怎么赢的'},{t:'自己也摆一盘'},{t:'下次再挑战'}],
+      reply:'每一盘输棋，都能换来一个新招数。' },
+    { kind:'match', label:'比赛输了', story:'跑步比赛没进前三，你站在跑道边不想说话。',
+      feels:['难过','觉得自己慢','想再跑','还好'],
+      thoughts:[
+        { t:'我比上次快了 2 秒', grow:true },
+        { t:'我永远跑不快', grow:false },
+        { t:'练起跑能再快一点', grow:true }
+      ],
+      actions:[{t:'看看自己的成绩记录'},{t:'练起跑动作'},{t:'报名下次比赛'}],
+      reply:'和自己的上次比，你已经往前了。' },
+    { kind:'exam', label:'考试考砸了', story:'数学卷子发了下来，分数比你预想的低很多。',
+      feels:['心里一沉','怕被说','想藏起来','还好'],
+      thoughts:[
+        { t:'这张卷子能告诉我哪里不会', grow:true },
+        { t:'我数学就是差', grow:false },
+        { t:'这两道题我上次做对过', grow:true }
+      ],
+      actions:[{t:'先看看错在哪'},{t:'把不会的题圈出来'},{t:'找个时间问老师'}],
+      reply:'卷子不是判决书，它是一张“哪里还能练”的地图。',
+      puzzle:['这次没考好','我发现了两道题还不会','我想先练这一类'] },
+    { kind:'exam', label:'考试考砸了', story:'语文听写错了好几个字，你把本子塞到了书包最底下。',
+      feels:['有点慌','怕妈妈生气','想再写一遍','还好'],
+      thoughts:[
+        { t:'错的字写几遍就会记住', grow:true },
+        { t:'我记性太差了', grow:false },
+        { t:'上次听写我全对过', grow:true }
+      ],
+      actions:[{t:'把错的字抄一遍'},{t:'请爸爸妈妈听我写'},{t:'明天再听写一次'}],
+      reply:'错字改过来，就是你会了的字。',
+      puzzle:['这次听写错了几个','我发现是那几个字没记住','我想再听写一次'] },
+    { kind:'exam', label:'考试考砸了', story:'英语测验的分数不太理想，回家路上你一直低着头。',
+      feels:['闷闷的','怕被问','想说出来','还好'],
+      thoughts:[
+        { t:'我还没复习到这一课', grow:true },
+        { t:'我学不会英语', grow:false },
+        { t:'上次我背单词很快', grow:true }
+      ],
+      actions:[{t:'今晚复习那一课'},{t:'请爸妈陪我读一遍'},{t:'下次测验再试试'}],
+      reply:'把没复习的那课补上，下次就不一样了。',
+      puzzle:['这次分数不太理想','我发现那一课没复习','我想今晚补一补'] }
+  ]
+};
+
+const app=document.getElementById('app');
+const state={ idx:0, step:0, feel:null, thought:null, action:null, slot:[], done:0 };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function c(){ return CONFIG.cases[state.idx]; }
+function stair(n){ var h=''; for(var i=0;i<4;i++) h+='<i class="'+(i<n?'on':'')+'"></i>'; $('stair').innerHTML=h; }
+function bar(){ $('bar').style.width=Math.round((state.idx+(state.step/4))/9*100)+'%'; }
+function floatAv(){ return '<img src="'+UI.mascot('calm')+'" alt="">'; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function renderKinds(){
+  var kinds=[['game','游戏没通关'],['match','比赛输了'],['exam','考试考砸了']];
+  $('kinds').innerHTML=kinds.map(function(k){
+    return '<button class="chip '+(c().kind===k[0]?'on':'')+'" data-k="'+k[0]+'">'+k[1]+'</button>';
+  }).join('');
+  Array.prototype.forEach.call($('kinds').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var k=b.getAttribute('data-k');
+      var hit=CONFIG.cases.findIndex(function(x){ return x.kind===k; });
+      if(hit>=0){ state.idx=hit; state.step=0; SFX.play('flip'); render(); }
+      else UI.toast('这一类还在准备中，先看别的','gentle');
+    };
+  });
+}
+function render(){
+  state.step=0; state.feel=null; state.thought=null; state.action=null; state.slot=[];
+  var x=c();
+  renderKinds();
+  $('storyText').innerHTML='<span style="font-weight:900;color:var(--brand-deep)">'+x.label+'：</span>'+x.story;
+  $('storyHint').textContent='这件事里，你会有哪种感觉？选一个就好。';
+  $('fb').innerHTML=''; $('next').style.display='none';
+  $('q1title').style.display=''; $('feels').style.display='';
+  $('feels').innerHTML=x.feels.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
+  Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
+      state.feel=b.textContent;
+      Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      /* 感受不判分：任意选择都接纳 */
+      UI.feedback({kind:'good', title:'这种感觉很正常', sub:'很多人遇到这种事都会这样', cta:'继续', onAction:function(){
+        state.step=1; step2();
+      }});
+      track('answer',{stage:'feel',feel:state.feel,case:state.idx});
+    };
+  });
+  $('q2title').style.display='none'; $('thoughts').style.display='none';
+  $('q3title').style.display='none'; $('actions').style.display='none';
+  $('q4title').style.display='none'; $('puzzle').style.display='none';
+  stair(0); bar();
+}
+function step2(){
+  var x=c(); $('q2title').style.display=''; $('thoughts').style.display='';
+  var opts=UI.shuffle(x.thoughts.slice());
+  $('thoughts').innerHTML=opts.map(function(t){ return '<button class="opt" data-g="'+t.grow+'">'+t.t+'</button>'; }).join('');
+  Array.prototype.forEach.call($('thoughts').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var grow=b.getAttribute('data-g')==='true';
+      if(grow){
+        SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+        state.thought=b.textContent; state.step=2;
+        $('thoughts').querySelectorAll('button').forEach(function(y){ y.disabled=true; });
+        b.classList.add('on');
+        $('fb').innerHTML='<div class="hint" style="color:var(--brand-deep);font-weight:900">'+x.reply+'</div>';
+        step3();
+        track('feedback',{stage:'thought',ok:true,case:state.idx});
+      }else{
+        /* 固定型想法：不标红、不打叉 */
+        SFX.play('gentle');
+        UI.toast('这句话像小刺猬，看看下一种想法','gentle');
+        track('feedback',{stage:'thought',ok:false,case:state.idx});
+      }
+    };
+  });
+  stair(1); bar();
+}
+function step3(){
+  var x=c(); $('q3title').style.display=''; $('actions').style.display='';
+  $('actions').innerHTML=x.actions.map(function(a){ return '<button class="opt" data-a="'+a.t+'">'+a.t+'</button>'; }).join('');
+  Array.prototype.forEach.call($('actions').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+      state.action=b.getAttribute('data-a'); state.step=3;
+      Array.prototype.forEach.call($('actions').querySelectorAll('button'),function(y){ y.disabled=true; });
+      b.classList.add('on');
+      if(x.puzzle){ $('q4title').style.display=''; $('puzzle').style.display=''; renderPuzzle(); }
+      else { $('next').style.display=''; }
+      track('answer',{stage:'action',action:state.action,case:state.idx});
+    };
+  });
+  stair(2); bar();
+}
+function renderPuzzle(){
+  var x=c(); state.slot=[];
+  $('puzzle').style.display='';
+  $('puzzle').querySelectorAll('button').forEach(function(b){ b.disabled=false; b.classList.remove('on'); });
+  $('pslot').innerHTML='<span class="muted" style="background:transparent;font-weight:800">按顺序点出三句话</span>';
+  $('ppool').innerHTML=UI.shuffle(x.puzzle.slice()).map(function(s){ return '<button class="opt" data-p="'+s+'">'+s+'</button>'; }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      var s=b.getAttribute('data-p');
+      if(s===x.puzzle[state.slot.length]){
+        state.slot.push(s); b.classList.add('on'); b.disabled=true;
+        SFX.play('tap');
+        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+        if(state.slot.length===3){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          $('fb').innerHTML='<div class="bubble">你把话说清楚了，爸爸妈妈会更懂你。</div>';
+          $('next').style.display=''; step4();
+          track('feedback',{stage:'puzzle',ok:true,case:state.idx});
+        }
+      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+    };
+  });
+  function step4(){ state.step=4; stair(4); bar(); }
+}
+$('next').onclick=function(){
+  SFX.play('tap'); state.done++;
+  if(state.idx<CONFIG.cases.length-1){ state.idx++; render(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'九级台阶爬完啦',
+      sub:'每一次跌倒，都是一个让你往上走的台阶。',
+      gains:[{icon:'refresh',text:'再试一次'},{icon:'bulb',text:'换个方法'},{icon:'heart',text:'跟爸妈开口'}],
+      nextText:'再玩一次', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g2',JSON.stringify({done:true,t:Date.now()})); }catch(e){}
+    track('end',{cases:9});
+  }
+};
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

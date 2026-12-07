@@ -2,476 +2,619 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>感恩罐家庭版</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.55;touch-action:manipulation}
-.app{max-width:640px;margin:0 auto;padding:10px 14px 56px;min-height:100vh}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.back{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:24px;background:var(--surface);color:var(--ink-2);text-decoration:none;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.title{font-size:20px;font-weight:800;color:var(--brand-deep)}
-.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin-bottom:14px}
-h2{font-size:19px;margin:0 0 10px;color:var(--brand-deep)}
-p{margin:6px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:none;border-radius:26px;background:var(--brand);color:var(--ink-inv);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px var(--brand-tint);margin:5px 4px 0 0}
-.btn.ghost{background:var(--surface-2);color:var(--ink-2);box-shadow:none}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:48px;padding:8px 14px;border-radius:24px;background:var(--surface-2);border:2px solid transparent;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;color:var(--ink)}
-.chip.on{border-color:var(--warm);background:var(--warm-tint);color:var(--warn);font-weight:800}
-input,textarea,select{font-size:16px;font-family:inherit;padding:12px;border:2px solid var(--paper-edge);border-radius:14px;width:100%;background:var(--surface);min-height:48px}
-textarea{min-height:84px;resize:vertical}
-.hint{font-size:14px;color:var(--ink-2)}
-.small{font-size:14px;color:var(--ink-3)}
+  #screen{display:flex;flex-direction:column;flex:1}
 
-.note{background:linear-gradient(150deg,var(--surface),var(--warm-tint));border:2px dashed var(--warm);border-radius:16px;padding:14px;min-height:48px;user-select:none;display:flex;align-items:center;gap:10px;cursor:grab}
-.note.dragging{cursor:grabbing;opacity:.92;transform:scale(1.02);pointer-events:none}
-.note .grip{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;border-radius:12px;background:var(--paper-2);border:2px solid var(--warm);touch-action:none;cursor:grab}
-.note .grip:active{cursor:grabbing}
-.note .txt{flex:1;min-width:0;word-break:break-word}
-.jarwrap{text-align:center;position:relative}
-#jar{width:100%;max-width:320px;height:auto;touch-action:manipulation}
-.jarwrap.drop{filter:drop-shadow(0 0 14px var(--brand))}
-.count{display:inline-block;background:var(--warm-tint);color:var(--warn);border-radius:20px;padding:8px 14px;font-weight:800}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.08);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal.show{display:flex}
-.modal .box{background:var(--surface);border-radius:22px;padding:22px;max-width:400px;width:100%;text-align:center}
-.readcard{background:linear-gradient(160deg,var(--surface),var(--warm-tint));border:2px dashed var(--warm);border-radius:20px;padding:24px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.readcard .txt{font-size:19px;line-height:1.7;margin:10px 0}
-.heart{color:var(--brand)}
-img.album{width:100%;border-radius:14px;border:2px solid var(--warm)}
-/* —— 插画排版：行内图标 / 场景主视觉 —— */
-/* 母版 .art 是 display:block，图标在文字流里需要显式改回 inline */
-.art.art-icon{display:inline-block;vertical-align:-.18em}
-.art-in{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.2em;margin-right:.34em}
-.art-in.end{margin-right:0;margin-left:.34em}
-.art-in .art-icon{width:1.3em;height:1.3em}
-.art-in .art-person{width:1.5em;height:2em;vertical-align:-.42em}
-.btn .art-in{margin-right:.42em}
-h2 .art-in .art-icon{width:1.4em;height:1.4em}
-.hero-art{display:flex;gap:4px;align-items:center;justify-content:center;margin:4px 0 10px}
-.hero-art .art-scene{width:100%;max-width:150px;height:auto}
-.note .grip .art-icon{width:28px;height:28px}
-.readcard .art-in{vertical-align:-.3em}
-.readcard .art-in .art-icon{width:44px;height:44px}
-@media print{body *{visibility:hidden}.printonly,.printonly *{visibility:visible}.printonly{position:absolute;left:0;top:0;width:100%}}
+  /* ---- 设置 ---- */
+  .setup{display:flex;flex-direction:column;flex:1}
+  .setup h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
+  .setup .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .setcat{display:flex;justify-content:center;margin:4px 0 2px}
+  .setcat img{width:136px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
+  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-lg);padding:13px 15px;margin:10px 0 6px}
+  .howto div{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
+    color:var(--ink-2);line-height:1.5;padding:4px 0}
+  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+    font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .recent{background:var(--c-yellow-t);border:2px dashed var(--c-yellow);border-radius:var(--r-md);
+    padding:11px 13px;margin-top:10px}
+  .recent .rt{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d);margin-bottom:6px}
+  .recent .ri{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;padding:3px 0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent.empty .ri{white-space:normal;color:var(--ink-2)}
+  .recent .rt,.recent .ri{text-align:left}
+  .minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .mini{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:8px 4px;text-align:center}
+  .mini b{display:block;font-size:21px;font-weight:900;color:var(--brand-deep);line-height:1.1}
+  .mini span{font-size:14px;font-weight:800;color:var(--ink-3)}
+  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
+    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
+  .pnote .pn-t{font-size:14px;font-weight:900;color:var(--ink-3);margin-bottom:3px}
+  .flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:16px 0 8px}
+  #meInput{width:100%;min-height:54px;border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:0 14px;font-family:inherit;font-size:16px;font-weight:800;
+    color:var(--ink);background:var(--surface);outline:none}
+  #meInput:focus{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
+  .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pickb{min-height:56px;font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:0 10px;line-height:1.3}
+  .pickb.on{color:var(--brand-deep);border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint)}
+  .themebox{display:none;margin-top:10px}
+  .themebox.on{display:block}
+  .tline{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{min-height:48px;padding:0 14px;border-radius:var(--r-pill);font-family:inherit;font-size:15px;
+    font-weight:900;color:var(--ink-2);background:var(--surface);border:2px solid var(--line)}
+  .tbtn.on{color:var(--brand-deep);border-color:var(--brand);background:var(--brand-tint)}
+
+  /* ---- 写纸条 ---- */
+  .segrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .seg{min-height:50px;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);border-radius:var(--r-md)}
+  .seg.on{color:var(--brand-deep);border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint)}
+  .ppick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .ppick button{padding:12px 12px;border-radius:var(--r-pill);font-family:inherit;font-size:14px;
+    font-weight:900;color:var(--ink-2);background:var(--surface);border:2px solid var(--line)}
+  .ppick button.on{color:var(--brand-deep);border-color:var(--brand);background:var(--brand-tint)}
+  .fld{width:100%;min-height:50px;border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:0 12px;font-family:inherit;font-size:15px;font-weight:700;
+    color:var(--ink);background:var(--surface);outline:none;margin-bottom:8px}
+  .fld:focus{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
+  textarea.fld{min-height:88px;padding:12px;resize:none;line-height:1.5}
+
+  .notepaper{position:relative;background:linear-gradient(160deg,var(--c-yellow-t) 0%,var(--surface) 90%);
+    border:2px dashed var(--c-yellow);border-radius:var(--r-md);padding:14px 14px 14px 46px;
+    min-height:88px;display:flex;align-items:center;gap:10px;margin:6px 0;user-select:none}
+  .notepaper.dragging{opacity:.9;transform:scale(1.02);pointer-events:none;z-index:9;position:relative}
+  .notepaper .grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:30px;height:52px;
+    display:grid;place-items:center;border-radius:var(--r-xs);background:var(--surface);border:2px solid var(--c-yellow);
+    color:var(--c-yellow-d);touch-action:none;cursor:grab}
+  .notepaper .grip::before{content:"";width:14px;height:14px;
+    background:linear-gradient(180deg,currentColor 0 3px,transparent 3px 5.5px,currentColor 5.5px 8.5px,transparent 8.5px 11px,currentColor 11px 14px)}
+  .notepaper .ptxt{font-size:15px;font-weight:800;line-height:1.55;color:var(--ink)}
+  .notepaper .ptxt.ph{color:var(--ink-3);font-weight:700}
+  .cntbadge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:900;
+    color:var(--c-yellow-d);background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    border-radius:var(--r-pill);padding:4px 12px}
+  .cntbadge svg{width:14px;height:14px}
+
+  .jarbox{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:10px 12px 14px;text-align:center;margin-top:12px}
+  .jarbox canvas{width:100%;max-width:232px;height:auto;display:block;margin:0 auto}
+  .jarhint{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:2px 0 10px}
+  .jarhint b{color:var(--brand-deep);font-size:16px}
+
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
+  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+
+  /* ---- 开罐 / 读 ---- */
+  .openwrap{display:flex;flex-direction:column;flex:1;justify-content:center;align-items:center;text-align:center}
+  .openwrap h2{font-size:24px;font-weight:900;margin:10px 0 6px}
+  .openwrap .sub{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;max-width:290px;margin-bottom:14px}
+  .openwrap img.hero{width:150px;filter:drop-shadow(0 12px 16px rgba(74,59,51,.16))}
+  .readcard{background:linear-gradient(160deg,var(--surface) 0%,var(--c-yellow-t) 100%);
+    border:2px solid var(--c-yellow);border-bottom:7px solid var(--c-yellow-d);
+    border-radius:var(--r-xl);padding:26px 20px;text-align:center;margin:10px 0}
+  .readcard .hh{width:42px;height:42px;color:var(--c-red);margin:0 auto 10px}
+  .readcard .hh svg{width:42px;height:42px}
+  .readcard .rt{font-size:19px;font-weight:900;line-height:1.6;color:var(--ink)}
+  .readcard .ra{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:12px}
+  .readstep{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+  .readstep i{width:8px;height:8px;border-radius:50%;background:var(--line-d)}
+  .readstep i.on{background:var(--brand);width:20px;border-radius:var(--r-pill)}
+  .readwrap{flex:1;display:flex;flex-direction:column}
+  .readbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .readcat{width:86px;margin-bottom:2px;filter:drop-shadow(0 8px 12px rgba(74,59,51,.16))}
+  .readtip{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;margin-top:12px;line-height:1.5}
+
+  .albumimg{width:100%;border-radius:var(--r-md);border:2px solid var(--c-yellow);display:block}
+  .albtop{text-align:center;margin:4px 0 10px}
+  .albcat{width:96px;filter:drop-shadow(0 8px 12px rgba(74,59,51,.16));margin-bottom:2px}
+  .albtop h2{font-size:22px;font-weight:900;margin:0;color:var(--ink)}
+  .albmeta{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:2px}
+  .albrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .albmini{padding:12px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);
+    font-family:inherit;font-size:var(--fs-sm);font-weight:900;color:var(--ink-2)}
+  .modalbox{position:fixed;inset:0;background:rgba(35,30,28,.42);display:none;align-items:center;
+    justify-content:center;padding:22px;z-index:100}
+  .modalbox.show{display:flex}
+  .modalbox .inner{background:var(--surface);border-radius:var(--r-xl);padding:22px;width:100%;max-width:360px;text-align:center}
+  .modalbox h3{font-size:19px;font-weight:900;margin:0 0 8px}
+  .modalbox p{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.5;margin:0 0 16px}
+  .mbtns{display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
-<body data-brand="f">
+<body data-brand="f" data-ui="v2" data-need="prop-jar,prop-heart,cat-pose-cheer,cat-pose-wave,cat-happy,cat-calm">
+
 <div class="app">
-  <div class="top">
-    <a class="back" href="../index.html"><span class="art-in" id="backIco"></span>返回大厅</a>
-    <span class="title">感恩罐家庭版</span>
+  <div class="play-head" id="phead" style="display:none">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext"></span>
   </div>
   <div id="screen"></div>
 </div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="请家长确认"><div class="box" id="modalBox" aria-live="polite"></div></div>
-<div class="printonly" id="printArea" style="display:none"></div>
+<div class="modalbox" id="modal" role="dialog" aria-modal="true"><div class="inner" id="modalBox"></div></div>
+<div id="printArea" style="display:none"></div>
 
 <script>
-/* ===== 全部可配置内容集中在 CONFIG ===== */
+window.__telemetry = { gameId: 'f1', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
 const CONFIG = {
-  gameId: 'f1',
-  gameName: '感恩罐家庭版',
-  parentGuide: '家长引导语：先由家长口头约定——纸条写好后全家都会看到，请只写让别人听了舒服的话；第一张请家长先示范。',
+  parentGuide: '先由家长口头约定：纸条写好后全家都会看到，只写让别人听了舒服的话；第一张请家长先示范。',
   dailyMax: 3,
-  people: ['爸爸','妈妈','爷爷','奶奶','孩子','其他家人'],
-  templates: [
-    {key:'normal', label:'谢谢 TA 做…因为…', make:(p,a,r)=>'谢谢'+p+'做'+a+'，因为'+r+'。'},
-    {key:'self', label:'谢谢自己（高年级）', make:(p,a,r)=>'谢谢自己'+a+'，因为'+r+'。'}
-  ],
-  hardThemes: ['谢谢帮倒忙的人','谢谢自己'],
-  jar: {width:320, height:270, fill:'#ffb35c', glow:'#ff8fab'}
+  people: ['爸爸', '妈妈', '爷爷', '奶奶', '孩子', '其他家人'],
+  hardThemes: ['谢谢帮倒忙的人', '谢谢自己'],
+  jar: { width: 320, height: 270 }
 };
 
-/* ===== 统一埋点 ===== */
-window.__telemetry = { gameId: 'f1', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+const screen = document.getElementById('screen');
+const phead = document.getElementById('phead');
+let state = {};
+let albumUrl = '', noteRaf = 0;
 
-const $=(id)=>document.getElementById(id);
-const screenEl=$('screen');
-
-/* 视图切换：内容统一包一层 .view-enter，配合令牌 @keyframes viewIn 做淡入上移 */
-const view={ set html(v){ screenEl.innerHTML='<div class="view-enter">'+v+'</div>'; } };
-
-/* 统一提示：全局 toast + 朗读（保留"提示即朗读"的原有行为） */
-function notify(msg,tone){ toast(msg,tone); speak(msg); }
-
-/* ===== 统一交互基座：静音开关 + 音效 ===== */
-(function(){
-  const top=document.querySelector('.top');
-  if(top) top.insertAdjacentHTML('beforeend', soundToggleHTML());
-  bindSoundToggle();
-})();
-
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function today(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
-function loadNotes(){ try{return JSON.parse(localStorage.getItem('eq_f1_notes')||'[]');}catch(e){return [];} }
-function saveNotes(){ try{localStorage.setItem('eq_f1_notes',JSON.stringify(state.notes));}catch(e){} }
+function loadNotes(){ try { return JSON.parse(localStorage.getItem('eq_f1_notes') || '[]'); } catch(e){ return []; } }
+function saveNotes(){ try { localStorage.setItem('eq_f1_notes', JSON.stringify(state.notes)); } catch(e){} }
+function todayCount(author){
+  return state.notes.filter(function(n){ return n.date === today() && (!author || n.author === author); }).length;
+}
+function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+function head(show, txt, pct){
+  phead.style.display = show ? 'flex' : 'none';
+  if (show){
+    document.getElementById('ptext').textContent = txt || '';
+    document.getElementById('bar').style.width = (pct * 100) + '%';
+  }
+}
 
-let state={};
-let albumUrl='';
-window.addEventListener('pagehide',function(){track('exit');});
+/* ---------- 设置 ---------- */
+function renderSetup(){
+  head(false);
+  state = { me:'', grade:'basic', theme:'普通', notes: loadNotes(), mode:'normal', person:'妈妈',
+            act:'', reason:'', free:'', readIndex:0, openTaps:0 };
+  const recent = state.notes.length
+    ? '<div class="recent"><div class="rt">罐子里最近的纸条 · 共 ' + state.notes.length + ' 张</div>' +
+      state.notes.slice(-3).reverse().map(function(n){
+        return '<div class="ri">' + esc(n.text) + '</div>';
+      }).join('') + '</div>'
+    : '<div class="recent empty"><div class="rt">罐子还空着</div>' +
+      '<div class="ri">第一张由家长示范，写给家里任何一个人。</div></div>';
+  screen.innerHTML =
+    '<div class="setup">' +
+      '<h2>感恩罐</h2>' +
+      '<div class="lead">每天可以写 0～3 张感谢纸条，写好后放进罐子，罐子会一点点亮起来。</div>' +
+      '<div class="setcat"><img src="' + UI.asset('prop-jar') + '" alt="感恩罐"></div>' +
+      '<div class="howto">' +
+        '<div><b>1</b>选一句模板，填三样就成句</div>' +
+        '<div><b>2</b>按住纸条把手，拖进罐子里</div>' +
+        '<div><b>3</b>周末开罐，全家一张张读出来</div>' +
+      '</div>' +
+      '<div class="flab">我的称呼</div>' +
+      '<input id="meInput" placeholder="例如：小宇" maxlength="12">' +
+      '<div class="flab">学段</div>' +
+      '<div class="pickrow" id="grades">' +
+        '<button class="pickb on" data-g="basic">低年级 · 选模板</button>' +
+        '<button class="pickb" data-g="advanced">高年级 · 自由写</button>' +
+      '</div>' +
+      '<div class="themebox" id="themebox">' +
+        '<div class="flab">本周主题</div>' +
+        '<div class="tline" id="themes">' + CONFIG.hardThemes.map(function(t){
+          return '<button class="tbtn" data-t="' + t + '">' + t + '</button>';
+        }).join('') + '</div>' +
+      '</div>' +
+      recent +
+      '<div class="minis">' +
+        '<div class="mini"><b>' + todayCount(state.me) + '</b><span>今天写的</span></div>' +
+        '<div class="mini"><b>' + state.notes.length + '</b><span>罐子里</span></div>' +
+        '<div class="mini"><b>' + Math.max(0, 12 - state.notes.length) + '</b><span>满罐还差</span></div>' +
+      '</div>' +
+      '<div class="pnote"><div class="pn-t">给家长的一句话</div>' + CONFIG.parentGuide + '</div>' +
+      '<div class="bottomact"><button class="btn btn--primary" id="start">开始写纸条</button></div>' +
+    '</div>';
 
-/* ===== ① 规则说明页 ===== */
-function showRules(){
-  state={me:'',grade:'basic',theme:'普通',notes:loadNotes(),mode:'normal',person:'妈妈',act:'',reason:'',free:'',readIndex:0,openTaps:0};
-  const chips=CONFIG.people.map(p=>'<button class="chip'+(p==='妈妈'?' on':'')+'" data-p="'+p+'">'+p+'</button>').join('');
-  view.html=
-    '<div class="card">'+
-      '<h2><span class="art-in">'+ART.icon('jar_heart',{fill:'#E4736F'})+'</span>感恩罐家庭版</h2>'+
-      '<p>全家每人每天可以写 0～3 张感谢纸条，写好拖进罐子里，罐子会一点点亮起来。周末开罐日，大家围坐一起读出来。</p>'+
-      '<p class="hint">'+CONFIG.parentGuide+'</p>'+
-      '<p class="small">不比谁写得多，只记录家里暖暖的小事。内容只保存在这台设备上。</p>'+
-    '</div>'+
-    '<div class="card">'+
-      '<h2>我是</h2>'+
-      '<input id="meInput" placeholder="填你的称呼，例如：小宇" maxlength="12">'+
-      '<p class="hint" style="margin-top:12px">学段设置</p>'+
-      '<div class="row"><button class="chip on" data-g="basic">低年级 · 选模板</button><button class="chip" data-g="advanced">高年级 · 自由写＋难点主题</button></div>'+
-      '<div id="themeBox" style="display:none;margin-top:12px">'+
-        '<p class="hint">本周主题（感恩的难点）</p>'+
-        '<div class="row">'+CONFIG.hardThemes.map(t=>'<button class="chip" data-t="'+t+'">'+t+'</button>').join('')+'</div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="card center"><button class="btn" id="start"><span class="art-in">'+ART.icon('play')+'</span>开始写纸条</button>'+
-      '<p class="small" style="margin-top:10px">今天已有 '+todayCount('')+' 张纸条</p></div>';
-  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=function(){
-    document.querySelectorAll('[data-g]').forEach(x=>x.classList.remove('on'));
-    this.classList.add('on'); state.grade=this.dataset.g;
-    $('themeBox').style.display=state.grade==='advanced'?'block':'none';
-    SFX.play('tap');
+  Array.prototype.forEach.call(document.querySelectorAll('#grades .pickb'), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#grades .pickb'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      state.grade = b.dataset.g;
+      document.getElementById('themebox').classList.toggle('on', state.grade === 'advanced');
+      if (state.grade === 'advanced') state.mode = 'free';
+      SFX.play('tap');
+    };
   });
-  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=function(){
-    document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('on'));
-    this.classList.add('on'); state.theme=this.dataset.t;
-    state.mode=state.theme==='谢谢自己'?'self':'normal';
-    SFX.play('tap');
+  Array.prototype.forEach.call(document.querySelectorAll('.tbtn'), function(b){
+    b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tbtn'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      state.theme = b.dataset.t;
+      state.mode = state.theme === '谢谢自己' ? 'self' : 'normal';
+      SFX.play('tap');
+    };
   });
-  $('start').onclick=function(){
-    const me=$('meInput').value.trim();
-    if(!me){notify('先写下你的称呼吧～','gentle');SFX.play('gentle');return;}
-    state.me=me;
-    track('start',{grade:state.grade,theme:state.theme});
+  document.getElementById('start').onclick = function(){
+    const me = document.getElementById('meInput').value.trim();
+    if (!me){ notify('先写下你的称呼吧～', 'gentle'); SFX.play('gentle'); return; }
+    state.me = me;
+    track('start', { grade: state.grade, theme: state.theme });
     SFX.play('click');
     renderWrite();
   };
 }
-function todayCount(author){
-  return state.notes.filter(n=>n.date===today() && (!author||n.author===author)).length;
-}
 
-/* ===== ② 游戏主流程：写纸条 + 感恩罐 ===== */
+/* ---------- 写纸条 ---------- */
 function noteText(){
-  /* 直接读输入框当前值，避免依赖 oninput 回写导致读不到 */
-  if(state.mode==='free') return ($('freeInput')?$('freeInput').value:state.free).trim();
-  const p = state.mode==='self' ? '自己' : state.person;
-  const act=($('actInput')?$('actInput').value:state.act).trim();
-  const reason=($('reasonInput')?$('reasonInput').value:state.reason).trim();
-  if(!act||!reason) return '';
-  const tpl=CONFIG.templates.find(t=>t.key===state.mode)||CONFIG.templates[0];
-  return tpl.make(p,act,reason);
+  if (state.mode === 'free') return (($('freeInput') ? $('freeInput').value : state.free) || '').trim();
+  const p = state.mode === 'self' ? '自己' : state.person;
+  const act = (($('actInput') ? $('actInput').value : state.act) || '').trim();
+  const reason = (($('reasonInput') ? $('reasonInput').value : state.reason) || '').trim();
+  if (!act || !reason) return '';
+  return '谢谢' + p + '，' + act + '，因为' + reason + '。';
 }
 function renderWrite(){
-  const text=noteText();
-  const mine=todayCount(state.me);
-  view.html=
-    '<div class="card">'+
-      '<h2><span class="art-in">'+ART.icon('pencil',{fill:'#E4736F'})+'</span>写一张感谢纸条</h2>'+
-      '<div class="row">'+
-        '<button class="chip'+(state.mode==='normal'?' on':'')+'" data-m="normal">模板：谢谢TA做…因为…</button>'+
-        '<button class="chip'+(state.mode==='free'?' on':'')+'" data-m="free">自由写</button>'+
-      '</div>'+
-      (state.mode==='free' ?
-        '<textarea id="freeInput" placeholder="谢谢……因为……" style="margin-top:12px">'+escapeHtml(state.free)+'</textarea>' :
-        '<div style="margin-top:12px">'+
-          '<p class="hint">想谢谢谁</p>'+
-          '<div class="row">'+CONFIG.people.map(p=>'<button class="chip'+(p===state.person?' on':'')+'" data-p="'+p+'">'+p+'</button>').join('')+'</div>'+
-          '<p class="hint" style="margin-top:10px">TA 做了什么</p><input id="actInput" placeholder="例如：给我煮了热粥" value="'+escapeHtml(state.act)+'">'+
-          '<p class="hint" style="margin-top:10px">因为什么让我感谢</p><input id="reasonInput" placeholder="例如：我那天很冷，喝完暖暖的" value="'+escapeHtml(state.reason)+'">'+
-        '</div>')+
-      '<div style="margin-top:12px" class="note" id="dragNote">'+
-        '<span class="grip" id="dragGrip" role="button" tabindex="0" aria-label="按住拖动纸条到感恩罐">'+ART.icon('hand')+'</span>'+
-        '<span class="txt"><span class="art-in">'+ART.icon('note',{fill:'#E4736F'})+'</span><span id="noteTxt" aria-live="polite">'+(text||'（写好后在上面预览）')+'</span></span>'+
-      '</div>'+
-      '<p class="hint" style="margin-top:8px">按住左边的把手把纸条拖进下面的罐子，或点按钮放入</p>'+
-      '<div class="row"><button class="btn" id="putBtn" style="min-height:56px"><span class="art-in">'+ART.icon('jar_heart',{fill:'#fff'})+'</span>放入感恩罐</button>'+
-        '<span class="count">今天我写了 '+mine+'/'+CONFIG.dailyMax+' 张</span></div>'+
-    '</div>'+
-    '<div class="card jarwrap" id="jarWrap" data-dropzone>'+
-      '<canvas id="jar" width="'+CONFIG.jar.width+'" height="'+CONFIG.jar.height+'"></canvas>'+
-      '<p class="hint" aria-live="polite">罐子里已有 <b>'+state.notes.length+'</b> 张纸条 <span class="art-in">'+ART.icon('star')+'</span></p>'+
-      '<div class="row" style="justify-content:center">'+
-        '<button class="btn ghost" id="openBtn"><span class="art-in">'+ART.icon('firework')+'</span>周末开罐日</button>'+
-        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
-      '</div>'+
+  const mine = todayCount(state.me);
+  head(true, '第 ' + (mine + 1) + ' 张 · 今天最多 ' + CONFIG.dailyMax + ' 张', mine / CONFIG.dailyMax);
+  screen.innerHTML =
+    '<div class="segrow">' +
+      '<button class="seg' + (state.mode === 'normal' ? ' on' : '') + '" data-m="normal">模板填空</button>' +
+      '<button class="seg' + (state.mode === 'free' ? ' on' : '') + '" data-m="free">自由写</button>' +
+    '</div>' +
+    (state.mode === 'free'
+      ? '<textarea class="fld" id="freeInput" placeholder="谢谢……因为……">' + esc(state.free) + '</textarea>'
+      : (state.mode === 'self'
+        ? '<div class="flab" style="margin-top:0">谢谢自己做了什么</div><input class="fld" id="actInput" placeholder="例如：忍住没有发脾气" value="' + esc(state.act) + '">' +
+          '<div class="flab">因为什么</div><input class="fld" id="reasonInput" placeholder="例如：我后来有点为自己骄傲" value="' + esc(state.reason) + '">'
+        : '<div class="flab" style="margin-top:0">想谢谢谁</div>' +
+          '<div class="ppick">' + CONFIG.people.map(function(p){
+            return '<button class="' + (p === state.person ? 'on' : '') + '" data-p="' + p + '">' + p + '</button>';
+          }).join('') + '</div>' +
+          '<div class="flab">TA 做了什么</div><input class="fld" id="actInput" placeholder="例如：给我煮了热粥" value="' + esc(state.act) + '">' +
+          '<div class="flab">因为什么让我感谢</div><input class="fld" id="reasonInput" placeholder="例如：那天我很冷，喝完暖暖的" value="' + esc(state.reason) + '">')) +
+    '<div class="notepaper" id="dragNote">' +
+      '<span class="grip" id="dragGrip" role="button" tabindex="0" aria-label="按住拖到罐子里"></span>' +
+      '<span class="ptxt ph" id="noteTxt">写好后这里会预览纸条</span>' +
+    '</div>' +
+    '<div class="jarbox" id="jarWrap" data-dropzone>' +
+      '<canvas id="jar" width="' + CONFIG.jar.width + '" height="' + CONFIG.jar.height + '"></canvas>' +
+      '<div class="jarhint">罐子里已有 <b>' + state.notes.length + '</b> 张纸条</div>' +
+      '<span class="cntbadge">' + UI.icon('star') + '今天我写了 ' + mine + ' / ' + CONFIG.dailyMax + ' 张</span>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="putBtn">放进感恩罐</button>' +
+      '<button class="side" id="openBtn">周末开罐日</button>' +
     '</div>';
   bindWrite();
-  if(!_raf) _raf=requestAnimationFrame(drawJar);
+  refreshPreview();
+  if (!noteRaf) noteRaf = requestAnimationFrame(drawJar);
 }
-function escapeHtml(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
 function bindWrite(){
-  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=function(){
-    state.mode=this.dataset.m; SFX.play('tap'); renderWrite();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function(b){
+    b.onclick = function(){ state.mode = b.dataset.m; SFX.play('tap'); renderWrite(); };
   });
-  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=function(){
-    state.person=this.dataset.p; SFX.play('tap'); renderWrite();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function(b){
+    b.onclick = function(){ state.person = b.dataset.p; SFX.play('tap'); renderWrite(); };
   });
-  if($('freeInput')) $('freeInput').oninput=function(){state.free=this.value;refreshPreview();};
-  if($('actInput')) $('actInput').oninput=function(){state.act=this.value;refreshPreview();};
-  if($('reasonInput')) $('reasonInput').oninput=function(){state.reason=this.value;refreshPreview();};
-  $('putBtn').onclick=addNote;
-  $('openBtn').onclick=function(){ SFX.play('click'); showOpening(); };
+  if ($('freeInput')) $('freeInput').oninput = function(){ state.free = this.value; refreshPreview(); };
+  if ($('actInput')) $('actInput').oninput = function(){ state.act = this.value; refreshPreview(); };
+  if ($('reasonInput')) $('reasonInput').oninput = function(){ state.reason = this.value; refreshPreview(); };
+  $('putBtn').onclick = addNote;
+  $('openBtn').onclick = function(){ SFX.play('click'); renderOpening(); };
   bindDrag();
 }
-/* ===== 拖拽（Pointer Events：移动端可用）=====
-   手柄上 touch-action:none，body 不加，保证页面仍可正常滚动 */
+
 function bindDrag(){
-  const grip=$('dragGrip'), note=$('dragNote'), wrap=$('jarWrap');
-  if(!grip||!note||!wrap) return;
-  let dragging=false, startX=0, startY=0, moved=false, lastY=null, scrollTimer=null;
-  const reset=()=>{
-    dragging=false; moved=false;
+  const grip = $('dragGrip'), note = $('dragNote'), wrap = $('jarWrap');
+  if (!grip || !note || !wrap) return;
+  let dragging = false, startX = 0, startY = 0, moved = false, lastY = null, timer = null;
+  function reset(){
+    dragging = false; moved = false;
     note.classList.remove('dragging');
-    note.style.transform='';
-    wrap.classList.remove('drop');
-    if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null;}
-  };
-  /* 拖到视口上下边缘时自动滚动页面，方便把纸条送到远处的罐子 */
-  const autoScroll=(e)=>{
-    const edge=72, h=window.innerHeight, y=e.clientY;
-    let dy=0;
-    if(y<edge) dy=-Math.ceil((edge-y)/6);
-    else if(y>h-edge) dy=Math.ceil((y-(h-edge))/6);
-    if(dy) window.scrollBy(0,dy);
-  };
-  grip.addEventListener('pointerdown',function(e){
-    if(e.button!==undefined && e.button!==0) return;
-    dragging=true; moved=false;
-    startX=e.clientX; startY=e.clientY;
-    try{ grip.setPointerCapture(e.pointerId); }catch(err){}
+    note.style.transform = '';
+    wrap.style.borderColor = '';
+    if (timer){ clearInterval(timer); timer = null; }
+  }
+  function autoScroll(e){
+    const edge = 76, h = window.innerHeight, y = e.clientY;
+    let dy = 0;
+    if (y < edge) dy = -Math.ceil((edge - y) / 6);
+    else if (y > h - edge) dy = Math.ceil((y - (h - edge)) / 6);
+    if (dy) window.scrollBy(0, dy);
+  }
+  grip.addEventListener('pointerdown', function(e){
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    try { grip.setPointerCapture(e.pointerId); } catch(err){}
     note.classList.add('dragging');
     e.preventDefault();
-    if(!scrollTimer) scrollTimer=setInterval(function(){ if(dragging&&lastY!=null) autoScroll({clientY:lastY}); },40);
+    if (!timer) timer = setInterval(function(){ if (dragging && lastY != null) autoScroll({ clientY: lastY }); }, 40);
   });
-  grip.addEventListener('pointermove',function(e){
-    if(!dragging) return;
-    lastY=e.clientY;
-    if(Math.abs(e.clientX-startX)>6||Math.abs(e.clientY-startY)>6) moved=true;
-    /* 纸条跟手移动（transform 不影响布局） */
-    note.style.transform='translate('+Math.round(e.clientX-startX)+'px,'+Math.round(e.clientY-startY)+'px)';
-    const el=document.elementFromPoint(e.clientX,e.clientY);
-    const hit=el&&el.closest?el.closest('[data-dropzone]'):null;
-    wrap.classList.toggle('drop',hit===wrap);
+  grip.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    lastY = e.clientY;
+    if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) moved = true;
+    note.style.transform = 'translate(' + Math.round(e.clientX - startX) + 'px,' + Math.round(e.clientY - startY) + 'px)';
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const hit = el && el.closest ? el.closest('[data-dropzone]') : null;
+    wrap.style.borderColor = hit === wrap ? 'var(--brand)' : '';
   });
-  grip.addEventListener('pointerup',function(e){
-    if(!dragging) return;
-    const el=document.elementFromPoint(e.clientX,e.clientY);
-    const hit=el&&el.closest?el.closest('[data-dropzone]'):null;
-    const dropped=(hit===wrap&&moved);
-    try{ grip.releasePointerCapture(e.pointerId); }catch(err){}
+  grip.addEventListener('pointerup', function(e){
+    if (!dragging) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const hit = el && el.closest ? el.closest('[data-dropzone]') : null;
+    const dropped = (hit === wrap && moved);
+    try { grip.releasePointerCapture(e.pointerId); } catch(err){}
     reset();
-    if(dropped) addNote();
+    if (dropped) addNote();
   });
-  grip.addEventListener('pointercancel',reset);
-  /* 键盘可达性：手柄聚焦后回车/空格也放入罐子 */
-  grip.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); addNote(); }
+  grip.addEventListener('pointercancel', reset);
+  grip.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); addNote(); }
   });
 }
+
 function refreshPreview(){
-  const t=noteText(); $('noteTxt').textContent=(t||'（写好后在上面预览）');
+  const t = noteText(), el = $('noteTxt');
+  if (!el) return;
+  el.textContent = t || '写好后这里会预览纸条';
+  el.classList.toggle('ph', !t);
 }
+
 function addNote(){
-  const text=noteText();
-  if(!text){notify('还差一点点，把句子写完整试试～','gentle');SFX.play('gentle');return;}
-  if(todayCount(state.me)>=CONFIG.dailyMax){
-    notify('今天你已经写了 '+CONFIG.dailyMax+' 张啦，明天再来吧～','gentle');SFX.play('gentle');return;
+  const text = noteText();
+  if (!text){ notify('还差一点点，把句子写完整试试～', 'gentle'); SFX.play('gentle'); return; }
+  if (todayCount(state.me) >= CONFIG.dailyMax){
+    notify('今天已经写了 ' + CONFIG.dailyMax + ' 张啦，明天再来', 'gentle'); SFX.play('gentle'); return;
   }
-  const note={id:Date.now()+''+Math.floor(Math.random()*1000),author:state.me,text,theme:state.theme,date:today(),ts:Date.now()};
-  state.notes.push(note); saveNotes();
-  track('answer',{mode:state.mode,author:state.me,theme:state.theme});
-  track('feedback',{ok:true,count:state.notes.length});
-  SFX.play('correct'); buzz(HAP.ok);
-  notify('纸条飞进罐子里啦！','ok');
-  state.act='';state.reason='';state.free='';
+  state.notes.push({ id: Date.now() + '' + Math.floor(Math.random() * 1000), author: state.me, text: text, theme: state.theme, date: today(), ts: Date.now() });
+  saveNotes();
+  track('answer', { mode: state.mode, author: state.me, theme: state.theme });
+  track('feedback', { ok: true, count: state.notes.length });
+  SFX.play('correct');
+  notify('纸条飞进罐子里啦');
+  state.act = ''; state.reason = ''; state.free = '';
   renderWrite();
 }
 
-/* ===== Canvas 感恩罐动画 ===== */
-let _raf=0;
-function rr(ctx,x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
-}
-/* 罐中漂浮的小爱心：直接画路径，避免逐帧异步加载 SVG */
-function drawHeart(ctx,x,y,s,color){
-  ctx.save();
-  ctx.translate(x,y-s*0.84);ctx.scale(s/24,s/24);
+/* ---------- Canvas 罐子 ---------- */
+function rr(ctx, x, y, w, h, r){
   ctx.beginPath();
-  ctx.moveTo(12,20);
-  ctx.bezierCurveTo(3,14,3,9.5,7.4,9.5);
-  ctx.bezierCurveTo(10,9.5,12,12,12,12);
-  ctx.bezierCurveTo(12,12,14,9.5,16.6,9.5);
-  ctx.bezierCurveTo(21,9.5,21,14,12,20);
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
-  ctx.fillStyle=color;ctx.fill();
+}
+function drawHeart(ctx, x, y, s, color){
+  ctx.save();
+  ctx.translate(x, y - s * 0.84);
+  ctx.scale(s / 24, s / 24);
+  ctx.beginPath();
+  ctx.moveTo(12, 20);
+  ctx.bezierCurveTo(3, 14, 3, 9.5, 7.4, 9.5);
+  ctx.bezierCurveTo(10, 9.5, 12, 12, 12, 12);
+  ctx.bezierCurveTo(12, 12, 14, 9.5, 16.6, 9.5);
+  ctx.bezierCurveTo(21, 9.5, 21, 14, 12, 20);
+  ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
   ctx.restore();
 }
 function drawJar(){
-  const c=$('jar');
-  if(c && c.isConnected){
-    const ctx=c.getContext('2d'),W=c.width,H=c.height,n=state.notes.length;
-    const t=Date.now()/1000;
-    ctx.clearRect(0,0,W,H);
-    const light=Math.min(1,n/12);
-    const g=ctx.createRadialGradient(W/2,H-70,10,W/2,H-70,180);
-    g.addColorStop(0,'rgba(255,143,171,'+(0.12+0.35*light)+')');
-    g.addColorStop(1,'rgba(255,179,92,0)');
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    // 罐身
-    ctx.lineWidth=5;ctx.strokeStyle='#ffd0a6';ctx.fillStyle='rgba(255,255,255,.65)';
-    rr(ctx,70,70,180,172,28);ctx.fill();ctx.stroke();
-    // 罐盖
-    ctx.fillStyle='#ffb35c';rr(ctx,92,50,136,26,12);ctx.fill();
-    // 液面
-    const level=Math.min(1,n/12)*(150);
-    if(level>0){
-      ctx.save();rr(ctx,74,74,172,164,24);ctx.clip();
-      const lg=ctx.createLinearGradient(0,H-level,0,H);
-      lg.addColorStop(0,'rgba(255,179,92,.85)');lg.addColorStop(1,'rgba(255,122,156,.85)');
-      ctx.fillStyle=lg;ctx.fillRect(74,H-238-level+164,172,level+80);
+  const c = $('jar');
+  if (c && c.isConnected){
+    const ctx = c.getContext('2d'), W = c.width, H = c.height, n = state.notes.length;
+    const t = Date.now() / 1000;
+    ctx.clearRect(0, 0, W, H);
+    const light = Math.min(1, n / 12);
+    const g = ctx.createRadialGradient(W / 2, H - 70, 10, W / 2, H - 70, 180);
+    g.addColorStop(0, 'rgba(255,143,171,' + (0.12 + 0.35 * light) + ')');
+    g.addColorStop(1, 'rgba(255,179,92,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,208,166,1)'; ctx.fillStyle = 'rgba(255,255,255,.7)';
+    rr(ctx, 70, 70, 180, 172, 28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,179,92,1)'; rr(ctx, 92, 50, 136, 26, 12); ctx.fill();
+    const level = Math.min(1, n / 12) * 150;
+    if (level > 0){
+      ctx.save(); rr(ctx, 74, 74, 172, 164, 24); ctx.clip();
+      const lg = ctx.createLinearGradient(0, H - level, 0, H);
+      lg.addColorStop(0, 'rgba(255,179,92,.85)');
+      lg.addColorStop(1, 'rgba(255,122,156,.85)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(74, H - 238 - level + 164, 172, level + 80);
       ctx.restore();
     }
-    // 漂浮爱心
-    for(let i=0;i<Math.min(n,8);i++){
-      const x=95+((i*47)%140),y=H-60-((t*22+i*31)%140);
-      drawHeart(ctx,x,y,20,'rgba(255,122,156,'+(0.45+0.4*Math.sin(t+i))+')');
+    for (let i = 0; i < Math.min(n, 8); i++){
+      const x = 95 + ((i * 47) % 140), y = H - 60 - ((t * 22 + i * 31) % 140);
+      drawHeart(ctx, x, y, 20, 'rgba(255,122,156,' + (0.45 + 0.4 * Math.sin(t + i)) + ')');
     }
-    ctx.fillStyle='#8a8aa0';ctx.font='15px sans-serif';ctx.textAlign='center';
-    ctx.fillText(n?'罐子亮起来了！':'等第一张纸条…',W/2,H-12);
+    ctx.fillStyle = 'rgba(138,138,160,1)'; ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(n ? '罐子亮起来了' : '等第一张纸条…', W / 2, H - 12);
   }
-  _raf=requestAnimationFrame(drawJar);
+  noteRaf = requestAnimationFrame(drawJar);
 }
 
-/* ===== 开罐日：共同开启 ===== */
-function showOpening(){
-  if(!state.notes.length){notify('罐子还空着，先写一张吧～','gentle');SFX.play('gentle');return;}
-  state.readIndex=0;state.openTaps=0;
-  view.html=
-    '<div class="card center">'+
-      '<h2><span class="art-in">'+ART.icon('firework')+'</span>周末开罐日</h2>'+
-      '<p class="hint">全家围坐，一起开启。请家长喊“一、二、三”，小朋友点三下按钮。</p>'+
-      '<div class="hero-art" aria-hidden="true">'+ART.scene('jar',{label:'感恩罐'})+ART.scene('sparkle',{label:'开罐日'})+'</div>'+
-      '<button class="btn" id="openTap">全家一起开罐（'+(3-state.openTaps)+'）</button>'+
+/* ---------- 开罐日 ---------- */
+function renderOpening(){
+  if (!state.notes.length){ notify('罐子还空着，先写一张吧～', 'gentle'); SFX.play('gentle'); return; }
+  state.readIndex = 0; state.openTaps = 0;
+  head(true, '周末开罐日', 0);
+  screen.innerHTML =
+    '<div class="openwrap">' +
+      '<img class="hero" src="' + UI.asset('prop-jar') + '" alt="">' +
+      '<h2>周末开罐日</h2>' +
+      '<div class="sub">全家围坐，一起开启。请家长喊「一、二、三」，小朋友点三下按钮。</div>' +
+      '<div class="bottomact" style="width:100%"><button class="btn btn--primary" id="openTap">全家一起开罐（3）</button></div>' +
     '</div>';
-  $('openTap').onclick=function(){
+  document.getElementById('openTap').onclick = function(){
     state.openTaps++;
     SFX.play('tap');
-    if(state.openTaps>=3){SFX.play('celebrate');renderRead();}
-    else{this.textContent='全家一起开罐（'+(3-state.openTaps)+'）';}
+    if (state.openTaps >= 3){ SFX.play('celebrate'); renderRead(); }
+    else this.textContent = '全家一起开罐（' + (3 - state.openTaps) + '）';
   };
 }
+
 function renderRead(){
-  const n=state.notes[state.readIndex];
-  view.html=
-    '<div class="card">'+
-      '<h2><span class="art-in">'+ART.icon('books',{fill:'#E4736F'})+'</span>一起读出第 '+(state.readIndex+1)+' / '+state.notes.length+' 张</h2>'+
-      '<div class="readcard"><div class="art-in" aria-hidden="true">'+ART.icon('heart',{color:'#E4736F'})+'</div>'+
-        '<div class="txt" aria-live="polite">'+escapeHtml(n.text)+'</div>'+
-        '<div class="small">—— '+escapeHtml(n.author)+' 写的</div></div>'+
-      '<div class="row" style="margin-top:14px">'+
-        '<button class="btn" id="next">'+(state.readIndex<state.notes.length-1?'下一张 <span class="art-in end">'+ART.icon('arrow_right')+'</span>':'读完，生成合集 <span class="art-in end">'+ART.icon('firework')+'</span>')+'</button>'+
-        '<button class="btn ghost" id="readAloud"><span class="art-in">'+ART.icon('volume_on')+'</span>读出来</button>'+
-      '</div>'+
+  const n = state.notes[state.readIndex];
+  const last = state.readIndex >= state.notes.length - 1;
+  head(true, '第 ' + (state.readIndex + 1) + ' / ' + state.notes.length + ' 张', (state.readIndex + 1) / state.notes.length);
+  screen.innerHTML =
+    '<div class="readwrap">' +
+      '<div class="readstep">' + state.notes.map(function(_, i){
+        return '<i class="' + (i <= state.readIndex ? 'on' : '') + '"></i>';
+      }).join('') + '</div>' +
+      '<div class="readbody">' +
+        '<img class="readcat" src="' + UI.asset('cat-happy') + '" alt="">' +
+        '<div class="readcard">' +
+          '<div class="hh">' + UI.icon('heart') + '</div>' +
+          '<div class="rt">' + esc(n.text) + '</div>' +
+          '<div class="ra">—— ' + esc(n.author) + ' 写的</div>' +
+        '</div>' +
+        '<div class="readtip">读完可以问一句：这句里哪个词最像你们家？</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="next">' + (last ? '读完，生成合集' : '下一张') + '</button>' +
+      '<button class="side" id="readAloud">读出来</button>' +
     '</div>';
   SFX.play('star');
-  speak(n.text);
-  $('next').onclick=async function(){
+  UI.speak(n.text);
+  document.getElementById('readAloud').onclick = function(){ SFX.play('tap'); UI.speak(n.text); };
+  document.getElementById('next').onclick = function(){
     SFX.play('click');
-    if(state.readIndex<state.notes.length-1){state.readIndex++;renderRead();}
-    else{await showAlbum();}
+    if (!last){ state.readIndex++; renderRead(); }
+    else {
+      UI.feedback({
+        kind: 'good',
+        title: '这一罐都读完了',
+        sub: '一共 ' + state.notes.length + ' 张纸条，全都读给大家听了。',
+        cta: '看看本周合集',
+        onAction: function(){ showAlbum(); }
+      });
+      track('feedback', { kind:'read-all', count: state.notes.length });
+    }
   };
-  $('readAloud').onclick=function(){ SFX.play('tap'); speak(n.text); };
 }
 
-/* ===== 合集长图 + 导出（家长确认）+ 打印 ===== */
-function wrapText(ctx,text,maxW){
-  const lines=[];let cur='';
-  for(const ch of text){ if(ctx.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch;}else cur+=ch; }
-  if(cur)lines.push(cur);return lines;
-}
-async function buildAlbum(){
-  const c=document.createElement('canvas');c.width=640;
-  const ctx=c.getContext('2d');
-  ctx.font='16px sans-serif';
-  const rows=[];
-  state.notes.forEach(n=>wrapText(ctx,n.text+' —— '+n.author,516).forEach(l=>rows.push(l)));
-  c.height=180+rows.length*30+60;
-  const g=ctx.createLinearGradient(0,0,0,c.height);
-  g.addColorStop(0,'#fff7ec');g.addColorStop(1,'#ffeef4');
-  ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
-  ctx.textAlign='center';ctx.fillStyle='#d2642e';ctx.font='bold 30px sans-serif';
-  ctx.fillText('本周感恩合集',320,66);
-  await ART.drawArt(ctx,ART.icon('heart',{color:'#ff7a9c'}),118,42,42,42);
-  await ART.drawArt(ctx,ART.icon('heart',{color:'#ff7a9c'}),480,42,42,42);
-  ctx.fillStyle='#8a8aa0';ctx.font='15px sans-serif';
-  ctx.fillText('只保存在本机 · '+new Date().toLocaleDateString('zh-CN'),320,100);
-  ctx.textAlign='left';ctx.font='16px sans-serif';ctx.fillStyle='#5a5a6a';
-  for(let i=0;i<rows.length;i++){
-    ctx.fillText(rows[i],76,150+i*30);
-    await ART.drawArt(ctx,ART.icon('heart',{color:'#ff9d6c'}),44,138+i*30,20,20);
+/* ---------- 合集 ---------- */
+function wrapText(ctx, text, maxW){
+  const lines = []; let cur = '';
+  for (const ch of text){
+    if (ctx.measureText(cur + ch).width > maxW){ lines.push(cur); cur = ch; }
+    else cur += ch;
   }
-  ctx.textAlign='center';ctx.fillStyle='#ff7a9c';ctx.font='20px sans-serif';
-  ctx.fillText('谢谢你们，让家更暖',302,c.height-30);
-  await ART.drawArt(ctx,ART.icon('heart',{color:'#ff7a9c'}),432,c.height-42,26,26);
+  if (cur) lines.push(cur);
+  return lines;
+}
+function buildAlbum(){
+  const c = document.createElement('canvas');
+  c.width = 640;
+  const ctx = c.getContext('2d');
+  ctx.font = '16px sans-serif';
+  const rows = [];
+  state.notes.forEach(function(n){
+    wrapText(ctx, n.text + ' —— ' + n.author, 500).forEach(function(l){ rows.push(l); });
+  });
+  c.height = 172 + rows.length * 30 + 54;
+  const g = ctx.createLinearGradient(0, 0, 0, c.height);
+  g.addColorStop(0, 'rgba(255,247,236,1)');
+  g.addColorStop(1, 'rgba(255,238,244,1)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(210,100,46,1)';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText('家庭感恩合集', 320, 64);
+  ctx.fillStyle = 'rgba(138,138,160,1)';
+  ctx.font = '15px sans-serif';
+  ctx.fillText('只保存在本机 · ' + new Date().toLocaleDateString('zh-CN'), 320, 96);
+  ctx.textAlign = 'left';
+  ctx.font = '16px sans-serif';
+  ctx.fillStyle = 'rgba(90,90,106,1)';
+  rows.forEach(function(line, i){
+    ctx.fillStyle = 'rgba(255,157,108,1)';
+    ctx.beginPath(); ctx.arc(58, 140 + i * 30, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(90,90,106,1)';
+    ctx.fillText(line, 76, 140 + i * 30);
+  });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,122,156,1)';
+  ctx.font = '20px sans-serif';
+  ctx.fillText('谢谢你们，让家更暖', 320, c.height - 28);
   return c.toDataURL('image/png');
 }
-function finish(){
-  track('end',{notes:state.notes.length});
-  try{localStorage.setItem('eq_f1',JSON.stringify(window.__telemetry));}catch(e){}
-  console.log('[感恩罐家庭版] 埋点汇总',window.__telemetry);
-}
-async function showAlbum(){
-  albumUrl=await buildAlbum();finish();
-  SFX.play('celebrate');
-  view.html=
-    '<div class="card center">'+
-      '<h2><span class="art-in">'+ART.icon('heart',{color:'#E4736F'})+'</span>本周感恩合集</h2>'+
-      '<img class="album" id="albumImg" src="'+albumUrl+'" alt="本周感恩合集长图">'+
-      '<div class="row" style="justify-content:center;margin-top:12px">'+
-        '<button class="btn" id="dl"><span class="art-in">'+ART.icon('download')+'</span>下载长图</button>'+
-        '<button class="btn ghost" id="pr">打印</button>'+
-        '<button class="btn ghost" id="again"><span class="art-in">'+ART.icon('refresh')+'</span>再写一轮</button>'+
-        '<a class="btn ghost" href="../index.html">返回大厅</a>'+
-      '</div>'+
+
+function showAlbum(){
+  albumUrl = buildAlbum();
+  track('end', { notes: state.notes.length });
+  try { localStorage.setItem('eq_f1', JSON.stringify(window.__telemetry)); } catch(e){}
+  head(false);
+  screen.innerHTML =
+    '<div class="albtop">' +
+      '<img class="albcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
+      '<h2>本周感恩合集</h2>' +
+      '<div class="albmeta">' + state.notes.length + ' 张纸条 · 长图可保存或打印</div>' +
+    '</div>' +
+    '<img class="albumimg" src="' + albumUrl + '" alt="本周感恩合集长图">' +
+    '<div class="minis">' +
+      '<div class="mini"><b>' + state.notes.length + '</b><span>张纸条</span></div>' +
+      '<div class="mini"><b>' + new Set(state.notes.map(function(n){ return n.author; })).size + '</b><span>位家人</span></div>' +
+      '<div class="mini"><b>' + Math.min(100, Math.round(state.notes.length / 12 * 100)) + '%</b><span>罐子水位</span></div>' +
+    '</div>' +
+    '<div class="pnote" style="margin-top:10px"><div class="pn-t">读完之后</div>家长可以问一句：这周谁让你觉得暖暖的？你最想谢谢谁？</div>' +
+    '<div class="bottomact">' +
+      '<button class="btn btn--primary main" id="dl">下载长图</button>' +
+      '<div class="albrow">' +
+        '<button class="albmini" id="pr">打印</button>' +
+        '<button class="albmini" id="again">再写一轮</button>' +
+      '</div>' +
     '</div>';
-  $('dl').onclick=function(){
+  SFX.play('celebrate');
+  document.getElementById('dl').onclick = function(){
     SFX.play('draw');
-    $('modalBox').innerHTML='<h2>请家长确认</h2><p>下载的长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>'+
-      '<div class="row" style="justify-content:center"><button class="btn" id="okDl">家长确认下载</button><button class="btn ghost" id="noDl">取消</button></div>';
-    $('modal').classList.add('show');
-    $('okDl').onclick=function(){
+    document.getElementById('modalBox').innerHTML =
+      '<h3>请家长确认</h3><p>长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>' +
+      '<div class="mbtns"><button class="btn btn--primary" id="okDl">家长确认下载</button>' +
+      '<button class="side" id="noDl" style="background:none;border:0;font-family:inherit;font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px">取消</button></div>';
+    document.getElementById('modal').classList.add('show');
+    document.getElementById('okDl').onclick = function(){
       SFX.play('correct');
-      const a=document.createElement('a');a.href=albumUrl;a.download='本周感恩合集.png';a.click();
-      $('modal').classList.remove('show');
+      const a = document.createElement('a');
+      a.href = albumUrl; a.download = '本周感恩合集.png'; a.click();
+      document.getElementById('modal').classList.remove('show');
+      track('answer', { kind:'download' });
     };
-    $('noDl').onclick=function(){ SFX.play('click'); $('modal').classList.remove('show'); };
+    document.getElementById('noDl').onclick = function(){
+      SFX.play('click');
+      document.getElementById('modal').classList.remove('show');
+    };
   };
-  $('pr').onclick=function(){
+  document.getElementById('pr').onclick = function(){
     SFX.play('click');
-    $('printArea').style.display='block';
-    $('printArea').innerHTML='<img style="width:100%" src="'+albumUrl+'">';
-    try{window.print();}catch(e){}
-    setTimeout(()=>{$('printArea').style.display='none';},800);
+    const p = document.getElementById('printArea');
+    p.style.display = 'block';
+    p.innerHTML = '<img style="width:100%" src="' + albumUrl + '">';
+    try { window.print(); } catch(e){}
+    setTimeout(function(){ p.style.display = 'none'; }, 800);
   };
-  $('again').onclick=function(){ SFX.play('click'); showRules(); };
+  document.getElementById('again').onclick = function(){ SFX.play('click'); renderSetup(); };
 }
 
-showRules();
-document.getElementById('backIco').innerHTML=ART.symbol('back',{color:'currentColor'});
+document.getElementById('quit').innerHTML = UI.icon('close');
+renderSetup();
 </script>
 </body>
 </html>

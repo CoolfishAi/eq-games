@@ -97,6 +97,7 @@ body[data-brand="c"]{--brand:#14C4B0;--brand-deep:#0A7469;--brand-soft:#9EEBE2;-
 body[data-brand="d"]{--brand:#1CB0F6;--brand-deep:#0B6E9E;--brand-soft:#B3E4FB;--brand-tint:#E2F4FE}
 body[data-brand="e"]{--brand:#A45CF5;--brand-deep:#6A2BB0;--brand-soft:#DCC0FB;--brand-tint:#F3E9FE}
 body[data-brand="f"]{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
+body[data-brand="g"]{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 
 /* 默认（无 data-brand 时按 A 组） */
 :root{
@@ -106,7 +107,7 @@ body[data-brand="f"]{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;-
 /* —— 分组色点（大厅/图例用） —— */
 :root{
   --group-a:#FF6FA5; --group-b:#FFC800; --group-c:#14C4B0;
-  --group-d:#1CB0F6; --group-e:#A45CF5; --group-f:#FF9600;
+  --group-d:#1CB0F6; --group-e:#A45CF5; --group-f:#FF9600; --group-g:#2FA36B;
 }
 
 /* ============================================================
@@ -617,6 +618,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 .g-d{--brand:#1CB0F6;--brand-deep:#0B6E9E;--brand-soft:#B3E4FB;--brand-tint:#E2F4FE}
 .g-e{--brand:#A45CF5;--brand-deep:#6A2BB0;--brand-soft:#DCC0FB;--brand-tint:#F3E9FE}
 .g-f{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
+.g-g{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 .toast{
   position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
   transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:99;
@@ -688,6 +690,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 </style>
 <style>
   #screen{display:flex;flex-direction:column;flex:1}
+  body[data-v="cmp"] #screen{justify-content:center}
 
   /* ---- 设置页 ---- */
   .setup{display:flex;flex-direction:column;flex:1}
@@ -747,7 +750,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   /* ---- 温度对比 ---- */
   .thermos{display:flex;justify-content:space-around;gap:14px;margin:16px 0 6px}
   .thermo{flex:1;text-align:center}
-  .tube{width:54px;height:170px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);
+  .tube{width:54px;height:210px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);
     border-radius:var(--r-pill);box-shadow:inset 0 2px 6px rgba(74,59,51,.1);position:relative;overflow:hidden}
   .tube i{position:absolute;bottom:0;left:0;width:100%;height:50%;transition:height .6s ease;
     background:linear-gradient(0deg,var(--c-red),var(--c-yellow))}
@@ -761,6 +764,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     padding:12px;margin-bottom:8px;font-size:15px;font-weight:800;color:var(--ink)}
   .rankitem.done{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
   .rtip{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);text-align:center;margin:6px 0}
+  .scaleline{display:flex;justify-content:space-between;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-bottom:2px}
   .seclab14{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 8px}
   .howto{display:flex;flex-direction:column;gap:10px;margin-top:16px}
   .hintrow{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2)}
@@ -1680,7 +1684,27 @@ const ART = (function(){
     e2:{icon:'handshake',     tint:'#F0EDFB', main:'#9C5476'},
     e3:{icon:'sorry_card',    tint:'#FBEDF2', main:'#C77B9C'},
     e4:{icon:'tower',         tint:'#E8F2FA', main:'#6E8CD6'},
-    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'}
+    f3:{icon:'family',        tint:'#FDF0E8', main:'#E2A93B'},
+    g1:{icon:'handshake',     tint:'#E8F7EF', main:'#2FA36B'},
+    g2:{icon:'refresh',       tint:'#E8F7EF', main:'#2FA36B'},
+    g3:{icon:'medal',         tint:'#E8F7EF', main:'#2FA36B'},
+    g4:{icon:'heart',         tint:'#E8F7EF', main:'#2FA36B'},
+    g5:{icon:'backpack',      tint:'#E8F7EF', main:'#2FA36B'},
+    g6:{icon:'hug2',          tint:'#E8F7EF', main:'#2FA36B'},
+    g7:{icon:'magnifier',     tint:'#E8F7EF', main:'#2FA36B'},
+    g8:{icon:'wait',          tint:'#E8F7EF', main:'#2FA36B'},
+    g9:{icon:'bulb',          tint:'#E8F7EF', main:'#2FA36B'},
+    g10:{icon:'sorry_card',   tint:'#E8F7EF', main:'#2FA36B'},
+    g11:{icon:'family',       tint:'#E8F7EF', main:'#2FA36B'},
+    g12:{icon:'flag',         tint:'#E8F7EF', main:'#2FA36B'},
+    g13:{icon:'gift',         tint:'#E8F7EF', main:'#2FA36B'},
+    g14:{icon:'change',       tint:'#E8F7EF', main:'#2FA36B'},
+    g15:{icon:'lock',         tint:'#E8F7EF', main:'#2FA36B'},
+    g16:{icon:'running',      tint:'#E8F7EF', main:'#2FA36B'},
+    g17:{icon:'trophy',       tint:'#E8F7EF', main:'#2FA36B'},
+    g18:{icon:'note',         tint:'#E8F7EF', main:'#2FA36B'},
+    g19:{icon:'rocket',       tint:'#E8F7EF', main:'#2FA36B'},
+    g20:{icon:'talk',         tint:'#E8F7EF', main:'#2FA36B'}
   };
   function thumb(gameId, opt){
     opt = opt || {};
@@ -2076,7 +2100,12 @@ const CONFIG = {
     { id:'e29', age:3, text:'同学从我身边走过没有停。', alts:['他可能没注意到我','也许赶着去上课'] },
     { id:'e30', age:3, text:'老师看起来有点严肃。', alts:['也许正在忙','不一定和我有关'] },
     { id:'e31', age:3, text:'游戏输了，队友怪了我一句。', alts:['大家都有点着急','下次可以配合得更好'] },
-    { id:'e32', age:3, text:'我发现朋友和别人玩得很开心。', alts:['朋友可以有好几个伙伴','下次也能一起玩'] }
+    { id:'e32', age:3, text:'我发现朋友和别人玩得很开心。', alts:['朋友可以有好几个伙伴','下次也能一起玩'] },
+
+    /* ===== 中国家庭高频痛点：别人家的孩子（认知重构轻量版） ===== */
+    { id:'e33', age:2, text:'妈妈说我表姐每次都考第一。', alts:['表姐为考试准备了很久','每个家的节奏不一样'] },
+    { id:'e34', age:3, text:'爸爸拿我和邻居哥哥比，说我还不够努力。', alts:['爸爸想鼓励我，只是说法不太好','我在别的方面也在进步'] },
+    { id:'e35', age:3, text:'同学说「你还不如某某某」，我一下子不想说话了。', alts:['拿别人比较，不是对我的全部评价','我可以和昨天的自己比'] }
   ]
 };
 
@@ -2100,6 +2129,7 @@ function pickEvent(){
 /* ---------- 设置页 ---------- */
 function renderSetup(){
   head(false);
+  document.body.dataset.v = '';
   screen.innerHTML =
     '<div class="setup">' +
       '<h2>想法变变变</h2>' +
@@ -2219,6 +2249,7 @@ function renderIdea(){
 /* ---------- 温度对比 ---------- */
 function renderCompare(){
   head(true, '第 3 步 · 看温度', .75);
+  document.body.dataset.v = 'cmp';
   const rankOn = state.grade === 3 && !state.duoMode;
   screen.innerHTML =
     '<div class="askline" style="margin-top:6px">两种想法，两种心情温度</div>' +
@@ -2230,6 +2261,9 @@ function renderCompare(){
     '<div class="cmpnote" id="cmpnote"></div>' +
     '<div class="seclab14">拖动滑块：新想法下，你现在是多少度？</div>' +
     '<input type="range" min="0" max="10" value="6" id="tempSlider">' +
+    '<div class="scaleline"><span>0 · 平静</span><span>5 · 有点起伏</span><span>10 · 很强烈</span></div>' +
+    '<div class="fbcat"><img src="' + UI.pose('think') + '" alt="">' +
+      '<div class="fbubble">温度没有标准答案，你觉得几度就是几度。</div></div>' +
     (rankOn ?
       '<div class="seclab14">高年级小挑战：哪一句最有可能？从高到低点一点</div>' +
       '<div id="rankList">' + [state.idea].concat(state.ev.alts).map(function(t, i){

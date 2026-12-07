@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>值日生与班干部</title>
+<style>
+  .sc{display:none}.sc.on{display:flex}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  .lead{display:flex;align-items:center;gap:var(--sp-3)}
+  .lead .txt{flex:1;min-width:0}
+  .lead h2{margin:0;font-size:var(--fs-h2);font-weight:900;line-height:1.3;letter-spacing:-.3px}
+  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .lead .av{width:66px;height:66px;flex:none}
+  .badges{display:flex;gap:var(--sp-2);justify-content:center}
+  .badges .b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);border:2px solid var(--line);color:var(--ink-3)}
+  .badges .b.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
+  .badges .b svg{width:22px;height:22px}
+  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
+  .cards{display:flex;flex-direction:column;gap:var(--sp-2)}
+  .cards > button{min-height:60px;text-align:left;font-weight:800;padding:var(--sp-3)}
+  .micros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+  .micros > button{min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-weight:800}
+  .micros > button svg{width:48px;height:48px}
+  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .skipnote{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);text-align:center}
+  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+
+<div class="app" id="app">
+
+  <section class="screen sc on" id="s0">
+    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="lead">
+        <span class="av avatar float" id="leadAv"></span>
+        <div class="txt"><h2>值日生与班干部</h2>
+          <p>为什么玩：班级里的事也会让人心里打结。竞选、值日、小组合作，都能找到办法。</p></div>
+      </div>
+      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+        <div class="bubble">三件小事：没选上怎么办、值日不想做怎么办、小组有人没做事怎么办。</div>
+        <div class="bubble">第一件如果让你想起不开心的事，可以直接跳过。</div>
+      </div>
+      <div class="hint">每一件都能点亮一枚班级徽章，跳过也不会扣分。</div>
+      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s1">
+    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap">
+      <div class="badges" id="badges"></div>
+      <div class="card story"><div class="bubble" id="story"></div></div>
+      <div class="qtitle" id="qtitle"></div>
+      <div class="cards" id="opts"></div>
+      <div class="micros" id="micros" style="display:none"></div>
+      <div class="saybox" id="fb"></div>
+      <button class="btn btn--primary" id="next" style="display:none">下一件</button>
+      <button class="btn btn--ghost" id="skip" style="display:none">先跳过这一件</button>
+    </div>
+  </section>
+
+  <section class="screen sc" id="s2">
+    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
+    <div class="wrap" id="resultHost" style="justify-content:center"></div>
+  </section>
+</div>
+
+<script>
+window.__telemetry = { gameId: 'g12_class_duty', version: 1, events: [] };
+function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+track('start');
+
+const CONFIG = {
+  missions:[
+    { key:'election', title:'竞选没选上',
+      story:'班干部竞选，你准备了很久，可是票数不够。回到座位上，你不想说话。',
+      q:'这时候，你心里可以怎么想？',
+      opts:[
+        { t:'这次没选上，我下次还能试', good:true },
+        { t:'我根本不适合当班干部', good:false, why:'一次结果不代表你这个人。换成：这次没选上，我下次还能试。' },
+        { t:'大家都不喜欢我', good:false, why:'投票不等于喜不喜欢。换成：这次没选上，我下次还能试。' }
+      ]},
+    { key:'duty', title:'值日有点累',
+      story:'今天轮到你值日，扫地、摆桌椅、倒垃圾。你只想早点去玩。',
+      q:'先挑一件最小的事开始做吧。',
+      micros:[
+        { t:'先摆好桌椅', icon:'chair' },
+        { t:'再扫一小块地', icon:'broom' },
+        { t:'最后倒垃圾', icon:'trash' }
+      ],
+      whisper:'一次只做一件小事，值日就没那么吓人了。'},
+    { key:'group', title:'小组有人没做事',
+      story:'小组作业明天要交，可是有个同学一直没动手。你有点着急。',
+      q:'先说哪一句话更合适？',
+      opts:[
+        { t:'我来问问你需不需要帮忙', good:true },
+        { t:'你什么都不干，老师我要告状', good:false, why:'先弄清楚原因，比直接告状更容易把事情做好。' },
+        { t:'随便吧，我自己做完', good:false, why:'你做完了，他还是没学会。先问一句试试。' }
+      ],
+      plan:'如果他说有困难，就分一小块给他；如果他还是不做事，再一起找老师想办法。' }
+  ]
+};
+
+const state={ idx:0, lit:0, micro:0, done:false };
+function $(id){ return document.getElementById(id); }
+function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
+function M(){ return CONFIG.missions[state.idx]; }
+
+$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
+$('leadAv').innerHTML=UI.avatar('happy');
+$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+
+function badges(){
+  $('badges').innerHTML=CONFIG.missions.map(function(m,i){
+    return '<span class="b '+(i<state.lit?'on':'')+'">'+(i<state.lit?UI.icon('check'):'<b>'+(i+1)+'</b>')+'</span>';
+  }).join('');
+}
+function render(){
+  badges(); state.micro=0; state.done=false;
+  $('story').innerHTML='<b style="color:var(--brand-deep)">'+M().title+'：</b>'+M().story;
+  $('qtitle').textContent=M().q;
+  $('fb').innerHTML=''; $('next').style.display='none';
+  if(M().key==='election'){
+    $('opts').style.display=''; $('micros').style.display='none'; $('skip').style.display='';
+    $('opts').innerHTML=UI.shuffle(M().opts.slice()).map(function(o){ return '<button class="opt" data-g="'+o.good+'">'+o.t+'</button>'; }).join('');
+    Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        var o=M().opts.find(function(x){ return x.t===b.textContent; });
+        if(o.good){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(y){ y.disabled=true; });
+          b.classList.add('on');
+          $('fb').innerHTML='<div class="bubble">一次结果不是最后的结果。你还能再试一次。</div>';
+          done(); track('feedback',{stage:'election',ok:true});
+        }else{
+          SFX.play('gentle'); UI.toast(o.why,'gentle');
+          track('feedback',{stage:'election',ok:false});
+        }
+      };
+    });
+  }else if(M().key==='duty'){
+    $('opts').style.display='none'; $('micros').style.display=''; $('skip').style.display='';
+    $('micros').innerHTML=M().micros.map(function(m){ return '<button class="opt" data-t="'+m.t+'">'+UI.icon(m.icon)+'<span>'+m.t+'</span></button>'; }).join('');
+    Array.prototype.forEach.call($('micros').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        var t=b.getAttribute('data-t');
+        if(t===M().micros[state.micro].t){
+          state.micro++; b.classList.add('on'); b.disabled=true; SFX.play('tap');
+          if(state.micro===3){
+            SFX.play('correct');
+            $('fb').innerHTML='<div class="bubble">'+M().whisper+'</div>'; done();
+            track('feedback',{stage:'duty',ok:true});
+          }
+        }else{ SFX.play('gentle'); UI.toast('挑一件最小的事先做','gentle'); }
+      };
+    });
+  }else{
+    $('opts').style.display=''; $('micros').style.display='none'; $('skip').style.display='none';
+    $('opts').innerHTML=UI.shuffle(M().opts.slice()).map(function(o){ return '<button class="opt" data-g="'+o.good+'">'+o.t+'</button>'; }).join('');
+    Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(b){
+      b.onclick=function(){
+        var o=M().opts.find(function(x){ return x.t===b.textContent; });
+        if(o.good){
+          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+          Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(y){ y.disabled=true; });
+          b.classList.add('on');
+          $('fb').innerHTML='<div class="bubble">'+M().plan+'</div>';
+          done(); track('feedback',{stage:'group',ok:true});
+        }else{
+          SFX.play('gentle'); UI.toast(o.why,'gentle');
+          track('feedback',{stage:'group',ok:false});
+        }
+      };
+    });
+  }
+}
+function done(){
+  state.done=true; state.lit=Math.max(state.lit,state.idx+1);
+  badges(); $('next').style.display=''; $('skip').style.display='none';
+}
+$('skip').onclick=function(){ SFX.play('tap'); nextMission(); };
+$('next').onclick=function(){ SFX.play('tap'); nextMission(); };
+function nextMission(){
+  if(state.idx<CONFIG.missions.length-1){ state.idx++; render(); }
+  else{
+    SFX.play('celebrate');
+    UI.mountResult($('resultHost'),{
+      stars:3, title:'班级因你更好',
+      sub:'竞选、值日、小组合作，你都找到了自己的办法。',
+      gains:[{icon:'star',text:state.lit+' 枚徽章'},{icon:'talk',text:'好好说出口'}],
+      nextText:'再练一遍', retryText:'回到大厅',
+      onNext:function(){ state.idx=0; state.lit=0; show('s1'); render(); },
+      onRetry:function(){ location.href='../index.html'; }
+    });
+    try{ localStorage.setItem('eq_g12',JSON.stringify({lit:state.lit,t:Date.now()})); }catch(e){}
+    track('end',{lit:state.lit});
+  }
+}
+['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+</script>
+</body>
+</html>

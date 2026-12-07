@@ -468,6 +468,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 .g-d{--brand:#1CB0F6;--brand-deep:#0B6E9E;--brand-soft:#B3E4FB;--brand-tint:#E2F4FE}
 .g-e{--brand:#A45CF5;--brand-deep:#6A2BB0;--brand-soft:#DCC0FB;--brand-tint:#F3E9FE}
 .g-f{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
+.g-g{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 .toast{
   position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
   transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:99;
