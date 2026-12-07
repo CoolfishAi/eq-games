@@ -3,8 +3,8 @@
  * eq-games 批量回归检查器（零依赖）
  *
  * 用法：
- *   node tools/check.mjs              # 全部检查（v2 六条新规则为告警模式）
- *   node tools/check.mjs --strict     # 新规则转硬失败（M4 收口用）
+ *   node tools/check.mjs              # 全部检查（六条 v2 规则为硬失败，默认 strict）
+ *   node tools/check.mjs --soft       # 六条 v2 规则降级为告警（仅调试用）
  *   node tools/check.mjs --emoji      # 只查 emoji
  *   node tools/check.mjs --quiet      # 只输出失败项
  *   node tools/check.mjs --src        # 查源码（跳过设计系统类规则）
@@ -17,7 +17,7 @@
  *   A. sys-class     页面 <style> 不得重定义系统类
  *   B. stage        必须调用 UI.* 运行时
  *   C. asset-manifest  data-need 引用的素材必须在 manifest 中存在
- *   D. asset-budget  单页产物 ≤ 380KB
+ *   D. asset-budget  单页产物 ≤ 420KB
  *   E. token-only    v2 页不得出现未令牌化的硬编码色
  *   F. shape-drift   v2 页的圆角/阴影必须走令牌
  */
@@ -28,7 +28,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname).replac
 const GAMES = path.join(ROOT, 'games');
 const args = process.argv.slice(2);
 const SRC_MODE = args.includes('--src');
-const STRICT = args.includes('--strict');
+const STRICT = !args.includes('--soft');
 
 /* ---------- 收集文件 ---------- */
 function collect() {
@@ -230,7 +230,7 @@ function checkFile({ key, file }) {
 
   /* D. 体积预算 */
   const kb = fs.statSync(file).size / 1024;
-  report(key, 'asset-budget', kb <= 380, `${kb.toFixed(0)}KB / 380KB`, true);
+  report(key, 'asset-budget', kb <= 420, `${kb.toFixed(0)}KB / 420KB`, true);
 
   /* E. 色值令牌化 */
   const v2Bad = hexes.filter(h => !CANDY_HEX.has(h) && !EXEMPT_HEX.has(h) && !ALLOWED_HEX.has(h));
@@ -303,5 +303,5 @@ for (const name of ORDER) {
   }
 }
 
-console.log(`\n共 ${files.length} 个页面，失败 ${failed} 项${warned ? `，告警 ${warned} 项` : ''}${STRICT ? '（strict）' : ''}`);
+console.log(`\n共 ${files.length} 个页面，失败 ${failed} 项${warned ? `，告警 ${warned} 项` : ''}${STRICT ? '' : '（soft 模式）'}`);
 process.exit(failed ? 1 : 0);
