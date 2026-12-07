@@ -98,6 +98,7 @@
   .rbtn{width:100%;text-align:left;padding:15px 14px;border-radius:var(--r-md);font-family:inherit;
     font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
+  .rhint{font-size:14px;font-weight:800;color:var(--ink-3);margin:0 0 9px}
 
   /* ---- 方案卡 ---- */
   .plan{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
@@ -336,13 +337,12 @@ function showReason(){
   screen.innerHTML =
     '<div class="midwrap">' +
     '<div style="display:flex;justify-content:center;margin-bottom:2px">' +
-      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:124px">' +
+      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:124px;flex:none">' +
     '</div>' +
     '<div class="whycard"><img src="' + UI.asset('prop-' + (c.id === 'parent' ? 'house' : 'card')) + '" alt="">' +
       '<div><div class="wn">' + esc(c.name) + '</div>' +
       '<div class="wt">' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + ' · 这张卡为什么有用？</div></div></div>' +
-    '<div class="rbtn" style="border:0;background:none;padding:0 0 6px;font-size:14px;font-weight:800;color:var(--ink-3);margin:0">' +
-      '选一句你同意的，没有标准答案</div>' +
+    '<div class="rhint">选一句你同意的，没有标准答案</div>' +
     '<div id="rs">' + c.reasons.map(function(r, i){
       return '<button class="rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
     }).join('') + '</div>' +
@@ -426,6 +426,7 @@ function showPlan(){
     cards: state.choices.slice(), order: state.order.slice(), date: new Date().toISOString().slice(0, 10) };
   head(true, '我的方案卡', 1);
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div style="text-align:center;margin:2px 0 8px"><img src="' + UI.asset('cat-happy') + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t)"></div>' +
     '<div class="plan">' +
       '<div class="ph">情景：' + esc(sc.text) + '</div>' +
@@ -437,6 +438,7 @@ function showPlan(){
       }).join('') +
     '</div>' +
     '<div class="pnote" style="margin-bottom:4px">方案只保存在这台设备的灭火手册里。</div>' +
+    '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="saveBtn">保存到灭火手册</button>' +
       '<button class="side" id="nextBtn">换个情景再玩</button>' +

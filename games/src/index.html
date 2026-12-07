@@ -64,6 +64,15 @@ const CONFIG = {
   topPad: 76
 };
 
+/* ===== 审校闸门：敏感主题须专业签署后才上架 =====
+ * 待审校的三款只构建、不在大厅开放；节点显示为"审校"锁定态，点击给出说明。
+ * 解除方法：专业人士在《G组敏感主题心理专业审校材料清单.md》逐条签署后，
+ * 把对应 id 从 PENDING_REVIEW 删除（或清空数组）即自动上架，无需改动其他代码。
+ */
+const PENDING_REVIEW = ['g7', 'g14', 'g15'];
+function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
+function liveItems(grp){ return grp.items.filter(function(it){ return !isReview(it.id); }); }
+
 const GAMES = [
   { g:'A', brand:'a', title:'认识情绪', desc:'说出“我现在是什么感觉”', items:[
     { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
@@ -134,7 +143,7 @@ const GAMES = [
 /* ===== 进度：本机记录即完成凭证 ===== */
 function isDone(id){ try { return !!localStorage.getItem('eq_' + id); } catch(e){ return false; } }
 const FLAT = [];
-GAMES.forEach(grp => grp.items.forEach(it => FLAT.push(it)));
+GAMES.forEach(grp => liveItems(grp).forEach(it => FLAT.push(it)));
 let currentId = (FLAT.find(it => !isDone(it.id)) || FLAT[FLAT.length - 1]).id;
 const doneCount = FLAT.filter(it => isDone(it.id)).length;
 
@@ -171,7 +180,8 @@ const board = document.getElementById('board');
 let nowEl = null;
 
 GAMES.forEach((grp, gi) => {
-  const done = grp.items.filter(it => isDone(it.id)).length;
+  const live = liveItems(grp);
+  const done = live.filter(it => isDone(it.id)).length;
   const band = document.createElement('section');
   band.className = 'chapter-band';
   band.id = 'ch-' + grp.g;
@@ -183,8 +193,8 @@ GAMES.forEach((grp, gi) => {
     '<div class="txt">' +
       '<h2>第 ' + (gi + 1) + ' 章</h2>' +
       '<p>' + grp.title + '</p>' +
-      '<div class="progress"><i style="width:' + Math.round(done / grp.items.length * 100) + '%"></i></div>' +
-      '<div class="meta"><span>' + grp.desc + '</span><span>' + done + ' / ' + grp.items.length + '</span></div>' +
+      '<div class="progress"><i style="width:' + Math.round(done / live.length * 100) + '%"></i></div>' +
+      '<div class="meta"><span>' + grp.desc + '</span><span>' + done + ' / ' + live.length + '</span></div>' +
     '</div>' +
     '<span class="avatar">' + UI.avatar(CONFIG.chapterEmo[grp.brand]) + '</span>';
   band.appendChild(ch);
@@ -221,16 +231,17 @@ GAMES.forEach((grp, gi) => {
     '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>';
 
   pts.forEach(p => {
-    const st = isDone(p.it.id) ? 'done' : (p.it.id === currentId ? 'now' : 'lock');
+    const review = isReview(p.it.id);
+    const st = review ? 'lock' : (isDone(p.it.id) ? 'done' : (p.it.id === currentId ? 'now' : 'lock'));
     const el = document.createElement('div');
     el.className = 'node ' + st;
     el.style.left = p.x + '%';
     el.style.top = p.y + 'px';
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');
-    el.setAttribute('aria-label', p.it.no + ' ' + p.it.name + (st === 'lock' ? '，未解锁' : ''));
-    el.innerHTML = (st === 'done' ? UI.icon('check') : st === 'lock' ? UI.icon('lock') : UI.icon('star')) +
-      '<span class="lb">' + p.it.no + '</span>';
+    el.setAttribute('aria-label', p.it.no + ' ' + p.it.name + (review ? '，专业审校中，暂未开放' : st === 'lock' ? '，未解锁' : ''));
+    el.innerHTML = (review || st === 'lock' ? UI.icon('lock') : st === 'done' ? UI.icon('check') : UI.icon('star')) +
+      '<span class="lb">' + (review ? '审校' : p.it.no) + '</span>';
     el.onclick = () => openNode(p.it, st);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNode(p.it, st); } };
     wrap.appendChild(el);
@@ -248,6 +259,7 @@ GAMES.forEach((grp, gi) => {
 
 /* ===== 节点点击：半屏关卡预告 ===== */
 function openNode(it, st){
+  if (isReview(it.id)) { SFX.play('gentle'); UI.toast('这一关正在做专业审校，通过后会开放'); return; }
   if (st === 'lock') { UI.toast('先完成前面的关卡，一关一关来'); return; }
   SFX.play('click');
   track('open_game_peek', { gameId: it.id });
@@ -284,9 +296,10 @@ document.getElementById('tabMap').onclick = e => { e.preventDefault(); window.sc
 document.getElementById('tabStar').onclick = e => {
   e.preventDefault(); SFX.play('click');
   const rows = GAMES.map(g => {
-    const d = g.items.filter(it => isDone(it.id)).length;
+    const live = liveItems(g);
+    const d = live.filter(it => isDone(it.id)).length;
     return '<div class="opt" style="justify-content:space-between"><span>' + g.g + ' · ' + g.title +
-      '</span><b style="color:var(--brand-deep)">' + d + ' / ' + g.items.length + '</b></div>';
+      '</span><b style="color:var(--brand-deep)">' + d + ' / ' + live.length + '</b></div>';
   }).join('');
   UI.sheet('<h2>我的进度</h2><p>完成 ' + doneCount + ' / ' + FLAT.length + ' 关，攒了 ' + (doneCount * 30) + ' 颗星星。</p><div class="opts">' + rows + '</div>' +
     '<button class="btn" style="margin-top:16px" onclick="UI.closeSheet()">知道了</button>');
