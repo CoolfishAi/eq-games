@@ -2220,7 +2220,6 @@ function pick(i){
     av.classList.add('pop');
   }
   if (stars === 2) UI.confetti();
-  document.getElementById('cnt').textContent = '已收集 ' + Object.keys(state.got).length + ' 词';
 
   const title = isBest ? '太贴切了' : (isOk ? '这个词也说得通' : '还有一个更贴近的词');
   const sub = '<b>' + card.best + '</b> 最贴近。' +
@@ -2255,7 +2254,6 @@ function reveal(){
     el.classList.add(w === card.best ? 'ok' : 'dim');
   });
   SFX.play('tap');
-  document.getElementById('cnt').textContent = '已收集 ' + Object.keys(state.got).length + ' 词';
   const last = state.idx === state.list.length - 1;
   setTimeout(function(){
     UI.feedback({
