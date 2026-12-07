@@ -728,8 +728,8 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .scene .txt{font-size:17px;line-height:1.6;color:var(--ink);font-weight:700}
 
   .askline{margin:14px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
-  #words{display:grid;grid-template-columns:1fr;gap:10px}
-  #words>button{min-height:74px;justify-content:center;font-size:20px;font-weight:900;padding:8px 14px}
+  #words{display:grid;grid-template-columns:1fr;gap:8px}
+  #words>button{min-height:70px;justify-content:center;font-size:20px;font-weight:900;padding:8px 14px}
   .skip{width:100%;background:none;border:0;font-family:inherit;font-size:var(--fs-sm);
     font-weight:800;color:var(--ink-3);padding:12px;letter-spacing:.3px}
 
@@ -753,6 +753,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .tail img{width:140px;animation:bob 3.8s ease-in-out infinite}
   .tail i{display:block;width:104px;height:13px;margin-top:-6px;border-radius:50%;background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
   .mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:2px}
+  .mid.top{justify-content:flex-start;padding-top:4px}
   .pop{animation:pop .45s}
   @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14) rotate(-4deg)}100%{transform:scale(1)}}
 </style>
@@ -2177,7 +2178,7 @@ function renderCard(){
   state.options = shuffle([card.best].concat(card.ok.slice(0, n === 4 ? 1 : 2), card.bad.slice(0, n === 4 ? 2 : 3)));
   setBar(state.idx / state.list.length * 100, '第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 题');
   screen.innerHTML =
-    '<div class="mid">' +
+    '<div class="mid top">' +
     '<div class="scene"><div class="av" id="sceneAv"><img src="' + UI.mascot('calm') + '" alt=""></div>' +
       '<div><span class="cat">' + card.c + '</span><div class="txt">' + card.s + '</div></div></div>' +
     '<div class="askline">哪个词最贴近这个人的感受？</div>' +
