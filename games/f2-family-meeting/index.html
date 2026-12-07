@@ -171,7 +171,7 @@ body::before{
 .screen.on{display:flex}
 .center{text-align:center}
 .muted{color:var(--ink-3);font-size:var(--fs-xs)}
-.hint{font-size:var(--fs-sm);color:var(--ink-2);line-height:var(--lh-body)}
+.hint{font-size:var(--fs-sm);color:var(--ink-2);line-height:var(--lh-body);text-wrap:pretty}
 
 /* 顶部条：返回 · 标题 · 声音槽 */
 header,.topbar,.top{
@@ -264,9 +264,10 @@ header h1,.topbar h1,.top h1{
 .chapter h2{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:1.2px}
 .chapter p{margin:2px 0 10px;font-size:23px;font-weight:900;letter-spacing:-.4px;line-height:1.25}
 .chapter .meta{
-  display:flex;justify-content:space-between;margin-top:8px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;
   font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
 }
+.chapter .meta > :last-child{flex:none;white-space:nowrap}
 .avatar{
   flex:none;width:78px;height:78px;border-radius:50%;overflow:hidden;
   background:var(--brand-tint);border:3px solid #fff;
@@ -337,6 +338,16 @@ header h1,.topbar h1,.top h1{
   border-right:2px solid var(--line);border-bottom:2px solid var(--line);
   border-radius:0 0 3px 0;rotate:45deg;
 }
+/* 同一套外观，但在文档流里当正文块用（可换行、可多行） */
+.bubble--flat{
+  position:static;transform:none;display:block;animation:none;
+  white-space:normal;padding:11px 14px;line-height:1.55;
+  font-size:var(--fs-sm);color:var(--ink-2);border-radius:var(--r-md);
+}
+.bubble--flat::after{display:none}
+.bubble--flat > b,.bubble--flat > strong{color:var(--brand-deep)}
+/* 插画卡默认横排图文；若卡里直接放的是正文气泡，改竖排逐条堆叠 */
+.card--art:has(> .bubble--flat){flex-direction:column;align-items:stretch}
 
 /* ============================================================
    06 游戏页
@@ -682,6 +693,20 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .tile:hover{border-color:#8FDDFF}
 }
 
+/* 窄屏（≤360，iPhone SE 一类）：HUD 与章节卡收紧，避免横向溢出 */
+@media (max-width:360px){
+  .hud{gap:5px}
+  .pill{height:34px;padding:0 9px;gap:5px;font-size:var(--fs-xs)}
+  .pill svg{width:16px;height:16px}
+  .pill--char img{width:20px;height:20px}
+  .hud .icon-btn{width:38px;height:38px;border-radius:12px}
+  .hud .icon-btn svg{width:18px;height:18px}
+  .chapter{padding:12px 13px;gap:10px;border-bottom-width:5px}
+  .chapter p{font-size:20px}
+  .chapter .meta{gap:10px}
+  .avatar{width:60px;height:60px}
+}
+
 /* 焦点可见 */
 :where(button,a,input,textarea,select,[tabindex]):focus-visible{
   outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm);
@@ -694,8 +719,9 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
   .intro{display:flex;flex-direction:column;flex:1;min-height:0}
   .introbody{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .midwrap.top{justify-content:flex-start}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;
+    align-items:stretch;min-height:0}
+  .midwrap.top{justify-content:flex-start;overflow-y:auto;padding-bottom:96px}
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
   .bottomact .main{width:100%}
@@ -763,6 +789,9 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .rec{background:var(--surface-2);border-radius:var(--r-md);padding:9px 12px;margin-top:8px;
     display:flex;align-items:center;gap:8px}
   .rec span{font-size:14px;font-weight:800;color:var(--ink);flex:1;min-width:0;line-height:1.45}
+  .empty{background:var(--surface);border:2px dashed var(--line-d);border-radius:var(--r-md);
+    padding:22px 14px;margin-top:8px;text-align:center;font-size:14px;font-weight:800;
+    color:var(--ink-3)}
   .rec .del{flex:none;border-radius:var(--r-pill);border:0;
     background:var(--surface);color:var(--ink-3);font-size:16px;font-weight:900;
     padding:11px 15px;line-height:1}
@@ -2039,7 +2068,7 @@ function track(type, extra){ window.__telemetry.events.push(Object.assign({type,
 window.addEventListener('pagehide', function(){ track('exit'); stopTimer(); });
 
 const CONFIG = {
-  parentGuide: '家长须遵守：孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
+  parentGuide: '孩子主持时，家长最后发言。决议没有对错，开会不是批斗会。',
   rotationTip: '主持人轮换提醒：这次是孩子主持，下次可以换另一位家人当主持人。',
   modes: {
     short:{ label:'3 环节 · 短版', phases:['thanks','topic','fun'] },
@@ -2076,6 +2105,7 @@ function head(show, txt, pct){
   if (show){
     $('ptext').textContent = txt || '';
     $('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    $('barwrap').style.opacity = pct ? '1' : '0';
   }
 }
 function fmt(s){
@@ -2104,7 +2134,7 @@ function showRules(){
     mode:'full', grade:'mid', host:'', phaseIdx:0, left:0, running:false,
     data:{ thanks:[], charter:{ feeling:'', agreements:[], sign:'' }, topic:'', ideas:[], votes:[], fun:'' }
   };
-  head(false);
+  head(true, '', 0);
   screenEl.innerHTML =
     '<div class="intro"><div class="introbody">' +
       '<h1 class="tt">家庭会议小主持人</h1>' +
@@ -2193,7 +2223,7 @@ function renderPhase(){
     body =
       '<p class="tipsmall">先写下「我们家想要的感觉」。</p>' +
       '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="feelIn" placeholder="例如：我们家想要轻松一点" maxlength="60">' +
+        '<input class="wbox" id="feelIn" placeholder="例如：轻松一点，能好好说话" maxlength="60">' +
         '<button class="sbtn ghost" id="setFeeling">记下</button>' +
       '</div>' +
       (c.feeling ? '<div class="rec" style="margin-top:8px"><span>我们家想要：<b>' + esc(c.feeling) + '</b></span>' +
@@ -2284,7 +2314,7 @@ function renderPhase(){
 }
 
 function listRows(arr, kind){
-  if (!arr.length) return '<p class="tipsmall">还没有记录，先写一条吧。</p>';
+  if (!arr.length) return '<div class="empty">还没有记录，先写一条吧。</div>';
   return arr.map(function(v, i){
     return '<div class="rec"><span>' + esc(v) + '</span>' +
       '<button class="del" data-del="' + i + '" data-kind="' + kind + '">×</button></div>';
@@ -2497,7 +2527,7 @@ function showResult(){
   head(true, '会议结束', 1);
 
   screenEl.innerHTML =
-    '<div class="midwrap top">' +
+    '<div class="midwrap top" style="padding-bottom:162px">' +
       '<img class="endcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
       '<div style="font-size:21px;font-weight:900;color:var(--ink);text-align:center;margin-top:8px">' +
         '会议顺利结束啦</div>' +
