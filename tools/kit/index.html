@@ -13,11 +13,17 @@ body{padding:0}
 .kit-head{padding:40px 0 8px}
 .kit-head h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px;color:var(--ink)}
 .kit-head p{margin:8px 0 0;font-size:15px;color:var(--ink-2);max-width:640px;line-height:1.7}
-.sec{margin:48px 0 0;scroll-margin-top:20px}
+.sec{margin:48px 0 0;scroll-margin-top:78px}
 .sec>h2{font-size:20px;font-weight:900;margin:0 0 4px;color:var(--ink);letter-spacing:-.3px}
 .sec>h2 span{font-size:13px;font-weight:800;color:var(--ink-3);margin-left:8px;letter-spacing:0}
 .sec>p.desc{margin:0 0 18px;font-size:14px;color:var(--ink-3);line-height:1.7}
 .panel{background:#fff;border:2px solid var(--line);border-bottom:6px solid var(--line-d);border-radius:24px;padding:22px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rules>div{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;
+  background:#F8FBFE;border:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-2)}
+.rules>div>b{flex:0 0 134px;white-space:nowrap;font-size:13px;font-weight:900;color:var(--ink);font-family:ui-monospace,Menlo,monospace;letter-spacing:-.2px}
+.rules>div code{background:#EAF3FA;border-radius:5px;padding:0 4px;font-size:12px;color:#0B6E9E}
+@media (max-width:760px){ .rules{grid-template-columns:1fr} }
 .stage-box{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .phone{width:390px;flex:none;background:var(--bg-a);border-radius:26px;overflow:hidden;position:relative;
   border:2px solid var(--line);box-shadow:0 20px 40px -30px rgba(43,58,74,.6);padding:0 16px 16px}
@@ -51,7 +57,7 @@ body{padding:0}
 
   <div class="kit-head">
     <h1>UI 套件 · 糖果闯关 v2</h1>
-    <p>这里放的是 31 页共用的全部"型"。母版改这里，产物跟着变；页面重定义系统类会直接校验失败。左边是组件在真机宽度下的样子，右边是用法与纪律。</p>
+    <p>这里放的是 51 页共用的全部"型"。母版改这里，产物跟着变；页面重定义系统类会直接校验失败。左边是组件在真机宽度下的样子，右边是用法与纪律。</p>
   </div>
 
   <div class="brandbar" id="brandbar">
@@ -62,12 +68,13 @@ body{padding:0}
     <button class="chip" data-b="d">D 调节冷静</button>
     <button class="chip" data-b="e">E 冲突合作</button>
     <button class="chip" data-b="f">F 家庭场景</button>
+    <button class="chip" data-b="g">G 社交自我</button>
   </div>
 
   <!-- ============ 01 色板 ============ -->
   <section class="sec" id="color">
-    <h2>01 色板<span>六糖果色 + 六组品牌色</span></h2>
-    <p class="desc">主按钮恒为糖果绿，分组色只做页面染色（章节卡、进度、标题）。这样六个分组不会出现六种按钮。</p>
+    <h2>01 色板<span>七糖果色 + 七组品牌色</span></h2>
+    <p class="desc">主按钮恒为糖果绿，分组色只做页面染色（章节卡、进度、标题）。这样七个分组不会出现七种按钮。</p>
     <div class="panel">
       <div class="swatches" id="swatches"></div>
       <div style="height:18px"></div>
@@ -151,7 +158,7 @@ body{padding:0}
   <!-- ============ 05 游戏页 ============ -->
   <section class="sec" id="play">
     <h2>05 游戏页<span>进度 · 题干 · 卡牌 · 反馈</span></h2>
-    <p class="desc">30 页的游戏画面都从这套骨架长出来。页面只决定"有几张卡、什么内容"。</p>
+    <p class="desc">50 个游戏的画面都从这套骨架长出来。页面只决定"有几张卡、什么内容"。</p>
     <div class="stage-box">
       <div class="phone">
         <div class="play-head">
@@ -177,6 +184,26 @@ body{padding:0}
         <b>卡牌四态</b>：默认白底 + 两级描边；<code>.sel</code> 蓝框 + 外发光 + 上浮 2px；<code>.ok</code> 绿底去阴影（否则蓝色选中环会留着）；<code>.bad</code> 左右抖 320ms。<br><br>
         头像图统一 240×240 透明 webp，卡牌里 <code>object-fit:contain</code>。因为素材自带方形留白，四张并排时不会一大一小。<br><br>
         进度条起始必须是 <code>(当前+1)/总数</code>，从 0 开始会像坏掉。
+      </div>
+    </div>
+
+    <h2 style="margin-top:34px">05b 陪练猫<span>空白处站一只猫，说一句话</span></h2>
+    <p class="desc">内容不满一屏时，剩下的空白不要留白，放猫 + 一句话。猫负责"陪"，话负责"点题"——不是通用鼓励语，要和当前题目的情绪对得上。</p>
+    <div class="stage-box">
+      <div class="phone" style="padding-bottom:0">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="opt">有点酸</div>
+          <div class="opt">想哭</div>
+        </div>
+        <div class="coach" style="flex:none;margin-top:18px">
+          <img data-face="wronged" alt="">
+          <div class="cb">心里有点酸，说明你很在乎这个人。</div>
+        </div>
+      </div>
+      <div class="note">
+        <b>结构</b>：<code>.coach</code>（<code>flex:1</code> 吃掉剩余空白）+ <code>img</code> 96×96 + <code>.cb</code> 气泡（左下角改小圆角，尾巴朝猫）。<br><br>
+        <b>垂直位置</b>：<code>align-items:center</code> 让猫落在空白区中间。试过 <code>flex-start</code>（猫紧跟选项，下方留一大片空）和 <code>flex-end</code>（猫贴屏幕边，像被挤出去），center 最平衡。<br><br>
+        <b>文案</b>：跟题目情绪对齐。竞选落选就配 <code>calm</code> +「没选上，不代表你不好」，不能配"自豪"。
       </div>
     </div>
   </section>
@@ -258,7 +285,7 @@ body{padding:0}
 
   <!-- ============ 08 素材 ============ -->
   <section class="sec" id="assets">
-    <h2>08 素材墙<span>12 表情 · 7 姿势 · 28 道具</span></h2>
+    <h2>08 素材墙<span>12 表情 · 7 姿势 · 32 道具</span></h2>
     <p class="desc">全部透明底 webp，头像 240、全身 480、道具 200。加载时按 data-need 只内联该页用到的子集。</p>
     <div class="panel">
       <h3 style="margin:0 0 12px;font-size:15px;font-weight:900;color:var(--ink-2)">表情（12）</h3>
@@ -267,23 +294,36 @@ body{padding:0}
       <h3 style="margin:0 0 12px;font-size:15px;font-weight:900;color:var(--ink-2)">姿势（7）</h3>
       <div class="assets" id="assetsPose"></div>
       <div style="height:22px"></div>
-      <h3 style="margin:0 0 12px;font-size:15px;font-weight:900;color:var(--ink-2)">道具（28）</h3>
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:900;color:var(--ink-2)">道具（32）</h3>
       <div class="assets" id="assetsProp"></div>
     </div>
   </section>
 
   <!-- ============ 09 纪律 ============ -->
   <section class="sec" id="rules">
-    <h2>09 六条硬纪律<span>违反即校验失败</span></h2>
-    <p class="desc">"保证一致性"靠的不是文档，是这六条在 <code>tools/check.mjs</code> 里拦着。</p>
+    <h2>09 十九条校验<span>全部自动跑</span></h2>
+    <p class="desc">"保证一致性"靠的不是文档，是这十九条在 <code>tools/check.mjs</code> 里拦着。任何一条失败，构建就不该发出去。</p>
     <div class="panel">
-      <div class="opts">
-        <div class="opt"><b style="min-width:120px;display:inline-block">sys-class</b>系统类只在母版定义，页面重定义 <code>.btn</code> 之类直接失败</div>
-        <div class="opt"><b style="min-width:120px;display:inline-block">stage</b>页面必须调用 UI 运行时，不许自己拼结构</div>
-        <div class="opt"><b style="min-width:120px;display:inline-block">asset-manifest</b>data-need 里写的素材必须在清单中存在</div>
-        <div class="opt"><b style="min-width:120px;display:inline-block">asset-budget</b>单页产物不超过 380KB</div>
-        <div class="opt"><b style="min-width:120px;display:inline-block">token-only</b>不许出现未令牌化的硬编码色</div>
-        <div class="opt"><b style="min-width:120px;display:inline-block">shape-drift</b>圆角和阴影必须走令牌，防止"一个圆角通吃"回潮</div>
+      <div class="rules">
+        <div><b>js-syntax</b>内联脚本能被 <code>new Function</code> 解析</div>
+        <div><b>zero-dep</b>不许出现外链脚本、外链图、@import</div>
+        <div><b>telemetry</b>埋点五时机齐全，本地落盘键名合规</div>
+        <div><b>emoji</b>界面里一个 emoji 都不许有，一律走 SVG 图标</div>
+        <div><b>deprecated-class</b>禁用类名不许复活</div>
+        <div><b>hard-color</b>正文里不许出现散装色值</div>
+        <div><b>min-font</b>正文不小于 14px</div>
+        <div><b>no-master</b>源码不许内联母版块，走 <code>sync.mjs</code> 注入</div>
+        <div><b>design</b>间距、圆角、层级要落在设计系统里</div>
+        <div><b>tap-target</b>可点元素不小于 48px</div>
+        <div><b>icons</b>图标名必须在 19 个之内，写错会返回空串</div>
+        <div><b>sys-class</b>系统类只在母版定义，页面重写同名类直接失败</div>
+        <div><b>stage</b>页面必须调用 UI 运行时，不许自己拼结构</div>
+        <div><b>asset-manifest</b>data-need 里写的素材必须在清单中存在</div>
+        <div><b>asset-budget</b>单页产物不超过 420KB</div>
+        <div><b>token-only</b>不许出现未令牌化的硬编码色</div>
+        <div><b>shape-drift</b>圆角和阴影必须走令牌，防止"一个圆角通吃"回潮</div>
+        <div><b>timer-guard</b>定时器回调里重新取元素必须判空，否则切屏就崩</div>
+        <div><b>need-cover</b>用到的猫图必须写进 data-need，漏了会静默回落成 calm</div>
       </div>
     </div>
   </section>
@@ -311,7 +351,8 @@ document.getElementById('swatches').innerHTML = CANDY.map(([n,hex,use])=>
 
 const BRANDS = [['a','#FF6FA5','#C0396E','认识情绪'],['b','#FFC800','#9A6B00','表达沟通'],
   ['c','#14C4B0','#0A7469','同理心'],['d','#1CB0F6','#0B6E9E','调节冷静'],
-  ['e','#A45CF5','#6A2BB0','冲突合作'],['f','#FF9600','#A85E00','家庭场景']];
+  ['e','#A45CF5','#6A2BB0','冲突合作'],['f','#FF9600','#A85E00','家庭场景'],
+  ['g','#2FA36B','#166534','社交自我']];
 document.getElementById('brandsw').innerHTML = BRANDS.map(([g,face,deep,name])=>
   `<div class="sw"><div class="bar" style="background:linear-gradient(90deg,${face} 60%,${deep} 60%)"></div>
    <div class="meta">${g} 组 · ${name}<em>${face} / ${deep}</em></div></div>`).join('');

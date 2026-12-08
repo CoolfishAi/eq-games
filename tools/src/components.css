@@ -562,3 +562,19 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ===== 陪练猫 =====
+   内容不满一屏时，用猫 + 一句话吃掉剩余空白。
+   .coach 的 flex:1 负责吸收空间，align-items:center 让猫落在空白区中间。
+   页面只需：<div class="coach"><img src="猫"><div class="cb">一句话</div></div> */
+.coach{flex:1;min-height:104px;display:flex;align-items:center;gap:11px;padding-bottom:var(--sp-3)}
+.coach > img{width:96px;height:96px;flex:none;object-fit:contain}
+.coach .cb{flex:1;min-width:0;background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--r-lg);border-bottom-left-radius:var(--r-xs);padding:12px 14px;
+  font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+
+@media (max-width:360px){
+  .coach > img{width:76px;height:76px}
+  .coach{gap:9px}
+  .coach .cb{padding:10px 12px;font-size:var(--fs-xs)}
+}

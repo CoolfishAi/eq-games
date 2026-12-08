@@ -227,6 +227,20 @@ window.UI = (function () {
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
     confetti();
+    recordStars(o);
+  }
+
+  /* 记星级：大厅/成就页靠它算真实星星数。
+     页面不必自己存，只要走 mountResult 就会写一条 eq_stars_<当前页目录>。 */
+  function recordStars(o) {
+    try {
+      var seg = (location.pathname.split('/').filter(Boolean).slice(-2)[0]) || '';
+      if (!seg || seg === 'games' || seg === 'src') return;
+      var st = Math.max(1, Math.min(3, parseInt(o.stars, 10) || 3));
+      var key = 'eq_stars_' + seg;
+      var prev = parseInt(localStorage.getItem(key), 10) || 0;
+      if (st > prev) localStorage.setItem(key, String(st));
+    } catch (e) {}
   }
 
   /* ---------------- 撒花 ---------------- */
@@ -250,6 +264,7 @@ window.UI = (function () {
 
   /* ---------------- 朗读 / toast ---------------- */
   function speak(text) {
+    try { if (localStorage.getItem('eq_tts') === '0') return; } catch (e) {}
     if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN'; u.rate = 0.92;
