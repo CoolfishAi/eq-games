@@ -94,7 +94,19 @@ function listPages(baseDir) {
 const isV2 = html => /data-ui\s*=\s*["']v2["']/i.test(html);
 
 /* ---------- 母版注入 ---------- */
+/** 声明「本页只支持浅色」。Android Chrome 的强制深色（Auto Dark）见到
+ *  color-scheme:light 会放过页面；meta 与 :root CSS 双写，兼容只认其一的浏览器。 */
+function ensureColorScheme(html) {
+  if (/<meta[^>]+name=["']color-scheme["']/i.test(html)) return html;
+  const tag = '<meta name="color-scheme" content="light">';
+  if (/<meta[^>]+charset[^>]*>/i.test(html)) {
+    return html.replace(/(<meta[^>]+charset[^>]*>)/i, '$1\n' + tag);
+  }
+  return html.replace(/<head[^>]*>/i, m => m + '\n' + tag);
+}
+
 function injectAll(html) {
+  html = ensureColorScheme(html);
   const v2 = isV2(html);
   return v2 ? injectV2(html) : injectLegacy(html);
 }
