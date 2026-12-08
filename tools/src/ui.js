@@ -267,11 +267,18 @@ window.UI = (function () {
   /* ---------------- 朗读 / toast ---------------- */
   function speak(text) {
     try { if (localStorage.getItem('eq_tts') === '0') return; } catch (e) {}
-    if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN'; u.rate = 0.92;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    /* 判值不判键：有些 WebView 里 speechSynthesis 存在但为 null，
+       'in window' 会放过它，下一行 cancel() 就抛了 */
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      if (!speak._warned) { speak._warned = 1; toast('这台设备不支持朗读'); }
+      return;
+    }
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN'; u.rate = 0.92;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
   }
   var toastTimer = null;
   function toast(text, kind) {
