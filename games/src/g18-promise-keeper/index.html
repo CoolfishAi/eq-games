@@ -266,7 +266,7 @@ function saveAndNext(){
       stars:3, title:'承诺小管家上岗！',
       sub:'说到做到很棒，没做到时勇敢补上，也一样棒。',
       gains:[{icon:'check',text:'拉钩约定'},{icon:'clock',text:'提醒办法'},{icon:'heart',text:'补救锦囊'}],
-      nextText:'再玩一次', retryText:'回到大厅',
+      nextText:'再玩一次', retryText:'回大厅',
       onNext:function(){ state.idx=0; state.bank=[]; show('s1'); phaseHook(); },
       onRetry:function(){ location.href='../index.html'; }
     });

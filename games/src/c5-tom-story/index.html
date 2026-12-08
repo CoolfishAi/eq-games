@@ -17,7 +17,10 @@
   .story p{margin:0 0 10px;font-size:17px;line-height:1.72;color:var(--ink);font-weight:700}
   .story p:last-child{margin-bottom:0}
 
-  .q{margin:18px 0 8px;font-size:var(--fs-h2);font-weight:900;line-height:1.35;letter-spacing:-.3px}
+  .q{margin:18px 0 8px;font-size:var(--fs-h2);font-weight:900;line-height:1.35;letter-spacing:-.3px;
+    display:flex;align-items:center;gap:8px}
+  .q>span{flex:1;min-width:0}
+  #spk{flex:none;margin:0}
   .leadline{display:flex;align-items:center;gap:7px;margin:0 0 10px;color:var(--ink-3);
     font-size:var(--fs-sm);font-weight:800;line-height:1.4}
   .leadline svg{width:17px;height:17px;flex:none;color:var(--c-yellow)}
@@ -139,7 +142,8 @@ function renderStep(){
       '<img class="who" src="' + UI.mascot('calm') + '" alt="">' +
       st.lines.map(function(l){ return '<p>' + l + '</p>'; }).join('') +
     '</div>' +
-    '<h1 class="q">' + step.q + '</h1>' +
+    '<h1 class="q"><span>' + step.q + '</span>' +
+      '<button class="speak" id="spk" aria-label="朗读故事和问题"></button></h1>' +
     '<div class="leadline">' + UI.icon('bulb') + '<span>想想：他此刻知道什么？不知道什么？</span></div>' +
     '<div id="opts">' + step.options.map(function(o, i){
       return '<button class="opt" data-i="' + i + '"><i class="idx">' + 'ABC'[i] + '</i><span>' + o + '</span></button>';
@@ -149,6 +153,11 @@ function renderStep(){
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ choose(+b.dataset.i); };
   });
+  const spk = document.getElementById('spk');
+  spk.innerHTML = UI.icon('sound') + '听一听';
+  const sayText = st.lines.join('') + step.q;
+  spk.onclick = function(){ UI.speak(sayText); SFX.play('click'); };
+  UI.speak(sayText);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

@@ -29,6 +29,7 @@
   .case .note b{color:var(--brand-deep);font-weight:900}
 
   .askline{margin:16px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px;text-align:center}
+  #spk{margin:0 0 0 8px;vertical-align:middle}
   #opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   #opts>button{min-height:74px;justify-content:center;font-size:18px;font-weight:900}
   #opts>button.no{background:var(--c-red-t);border-color:var(--c-red);border-bottom-color:var(--c-red-d);
@@ -130,7 +131,8 @@ function renderFace(){
       '<div class="facewrap"><div class="frame">' + facePic(f.img) + '</div></div>' +
       '<div class="note">观察：<b>眉毛 · 眼睛 · 嘴巴 · 脸颊</b></div>' +
     '</div>' +
-    '<div class="askline">这个表情更像什么心情？</div>' +
+    '<div class="askline">这个表情更像什么心情？' +
+      '<button class="speak" id="spk" aria-label="朗读这道题"></button></div>' +
     '<div id="opts">' + f.options.map(function(o, i){
       return '<button class="opt" data-i="' + i + '">' + o + '</button>';
     }).join('') + '</div>' +
@@ -140,6 +142,10 @@ function renderFace(){
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ guess(+b.dataset.i); };
   });
+  const spk = document.getElementById('spk');
+  spk.innerHTML = UI.icon('sound') + '听一听';
+  spk.onclick = function(){ UI.speak('这个表情更像什么心情？' + f.options.join('，')); };
+  UI.speak('这个表情更像什么心情？' + f.options.join('，'));
   window.scrollTo(0, 0);
 }
 

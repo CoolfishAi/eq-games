@@ -226,7 +226,7 @@ function finish(){
     stars:3, title:'策略背包装满啦',
     sub:'等待和停下，都有办法。你已经收好了'+state.bag.length+'种。',
     gains:[{icon:'clock',text:state.bag.length+' 种策略'},{icon:'heart',text:'自己选的办法'}],
-    nextText:'再练一遍', retryText:'回到大厅',
+    nextText:'再练一遍', retryText:'回大厅',
     onNext:function(){ state.idx=0; state.bag=[]; show('s1'); render(); },
     onRetry:function(){ location.href='../index.html'; }
   });

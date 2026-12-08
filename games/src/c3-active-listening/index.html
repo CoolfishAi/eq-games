@@ -69,6 +69,9 @@
     padding:13px 15px;margin-bottom:11px}
   .quote .ql{display:inline-block;font-size:14px;font-weight:900;color:var(--c-blue-d);
     background:var(--surface);border-radius:var(--r-pill);padding:2px 9px;margin-bottom:7px}
+  .qlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .qlrow .ql{margin-bottom:0}
+  #spk{flex:none;margin:0;padding:5px 12px}
   .quote .qt{font-size:16px;font-weight:800;color:var(--ink);line-height:1.6}
   .earlab{display:flex;align-items:center;gap:7px;margin-bottom:6px}
   .earlab .ei{width:34px;aspect-ratio:1;flex:none}
@@ -340,7 +343,8 @@ function renderStep(){
   screenEl.innerHTML =
     '<div class="midwrap" style="padding-top:11px">' +
       '<div class="stp3">' + steps + '</div>' +
-      '<div class="quote"><span class="ql">TA 刚说的话</span>' +
+      '<div class="quote"><div class="qlrow"><span class="ql">TA 刚说的话</span>' +
+        '<button class="speak" id="spk" aria-label="朗读这段话"></button></div>' +
         '<div class="qt">「' + esc(p.text) + '」</div></div>' +
       body +
       (state.step > 0
@@ -354,6 +358,12 @@ function renderStep(){
 
   const ta = $('txt');
   if (ta) ta.addEventListener('input', function(){ state.text = ta.value; });
+  const spk = $('spk');
+  if (spk){
+    spk.innerHTML = UI.icon('sound') + '听 TA 说';
+    spk.onclick = function(){ UI.speak(p.text); SFX.play('click'); };
+    UI.speak(p.text);
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll('.echip'), function(c){
     c.onclick = function(){

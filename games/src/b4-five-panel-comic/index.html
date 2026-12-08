@@ -60,7 +60,10 @@
   .f5.done{background:var(--c-green-t);border-color:var(--c-green);color:var(--c-green-d)}
   .f5.done b{color:var(--c-green-d)}
 
-  .qlab{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:3px}
+  .qlab{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:3px;
+    display:flex;align-items:center;gap:8px}
+  .qlab>span{flex:1;min-width:0}
+  #spk{flex:none;margin:0;padding:5px 12px}
   .qsub{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.5;margin-bottom:9px}
 
   .wbox{width:100%;min-height:112px;border-radius:var(--r-md);border:2px solid var(--line);
@@ -216,7 +219,8 @@ function renderPanel(){
         const cls = i === state.idx ? 'f5 now' : (i < state.idx ? 'f5 done' : 'f5');
         return '<div class="' + cls + '"><b>' + (i + 1) + '</b>' + x.label + '</div>';
       }).join('') + '</div>' +
-      '<div class="qlab">' + p.label + '</div>' +
+      '<div class="qlab"><span>' + p.label + '</span>' +
+        '<button class="speak" id="spk" aria-label="朗读这一格的要求"></button></div>' +
       '<div class="qsub">' + p.prompt + '</div>' +
       '<textarea class="wbox" id="txt" maxlength="90" placeholder="' + esc(p.placeholder) + '">' +
         esc(state.panels[state.idx].text) + '</textarea>' +
@@ -242,6 +246,14 @@ function renderPanel(){
 
   const txt = $('txt');
   txt.addEventListener('input', function(){ state.panels[state.idx].text = txt.value; });
+
+  const spk = $('spk');
+  if (spk){
+    const sayText = '第' + (state.idx + 1) + '格，' + p.label + '。' + p.prompt;
+    spk.innerHTML = UI.icon('sound') + '听一听';
+    spk.onclick = function(){ UI.speak(sayText); SFX.play('click'); };
+    UI.speak(sayText);
+  }
 
   if ($('wordRow')){
     Array.prototype.forEach.call(document.querySelectorAll('.wc'), function(b){

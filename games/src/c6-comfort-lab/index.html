@@ -18,7 +18,10 @@
   .scene .who{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin-bottom:4px}
   .scene .txt{font-size:16px;line-height:1.65;color:var(--ink);font-weight:700}
 
-  .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
+  .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px;
+    display:flex;align-items:center;gap:8px}
+  .q>span{flex:1;min-width:0}
+  #spk{flex:none;margin:0}
   .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
   .midwrap .coach{flex:0 0 auto}
   #opts{display:flex;flex-direction:column;gap:12px}
@@ -138,7 +141,8 @@ function renderScene(){
     '<div class="scene"><div class="av"><img src="' + UI.mascot('sad') + '" alt=""></div>' +
       '<div><div class="who">' + sc.who + '</div><div class="txt">' + sc.text + '</div></div>' +
     '</div>' +
-    '<h1 class="q">你会对他说哪一句？</h1>' +
+    '<h1 class="q"><span>你会对他说哪一句？</span>' +
+      '<button class="speak" id="spk" aria-label="朗读场景和选项"></button></h1>' +
     '<div id="opts">' + sc.opts.map(function(o, i){
       return '<button class="opt" data-i="' + i + '" data-t="' + o.type + '">' +
         '<span class="tp">' + o.type + '</span><span>' + o.t + '</span></button>';
@@ -149,6 +153,11 @@ function renderScene(){
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ choose(+b.dataset.i); };
   });
+  const spk = document.getElementById('spk');
+  spk.innerHTML = UI.icon('sound') + '听一听';
+  const sayText = sc.who + '。' + sc.text + '你会对他说哪一句？';
+  spk.onclick = function(){ UI.speak(sayText); SFX.play('click'); };
+  UI.speak(sayText);
   window.scrollTo(0, 0);
 }
 
@@ -233,7 +242,7 @@ function endGame(){
     title: '练习完成',
     sub: '你陪 ' + CONFIG.scenes.length + ' 个人走过了一段难受的时刻。安慰不是替对方解决问题，而是让他知道：你不是一个人。',
     gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'heart', text: '5 段陪伴' }],
-    nextText: '再练一次',
+    nextText: '再练一遍',
     retryText: '回大厅',
     onNext: function(){ state.idx = 0; state.stars = 0; renderScene(); },
     onRetry: function(){ location.href = '../index.html'; }

@@ -301,7 +301,7 @@ function finish(){
     stars:3, title:'你是输得起的小选手',
     sub:'输了会难过很正常，难过之后还想再来，就是了不起。',
     gains:[{icon:'trophy',text:'三关挑战'},{icon:'refresh',text:'再战精神'},{icon:'heart',text:'照顾了自己的心情'}],
-    nextText:'再玩一次', retryText:'回到大厅',
+    nextText:'再玩一次', retryText:'回大厅',
     onNext:function(){ state.round=0; state.energy=0; state.finished=[false,false,false]; show('s1'); renderRounds(); renderRound(); },
     onRetry:function(){ location.href='../index.html'; }
   });

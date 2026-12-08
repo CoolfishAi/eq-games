@@ -262,7 +262,7 @@ function finish(){
     stars:3, title:'阶梯亮起来了',
     sub:'你比刚开始时，往前走了一点点。',
     gains:[{icon:'star',text:state.lit+' 级勇气'},{icon:'heart',text:'陪自己做了一次呼吸'}],
-    nextText:'换个主题再练', retryText:'回到大厅',
+    nextText:'换个主题再练', retryText:'回大厅',
     onNext:function(){ state.theme=(state.theme+1)%2; show('s1'); renderTheme(); },
     onRetry:function(){ location.href='../index.html'; }
   });

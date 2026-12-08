@@ -21,7 +21,8 @@
   .line.sel{background:var(--c-blue-t);border-color:var(--c-blue)}
   .line.ev{background:var(--c-green-t);border-color:var(--c-green)}
   .askline{display:flex;align-items:center;gap:8px;margin:14px 0 12px}
-  .askline h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.3px}
+  .askline h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.3px;flex:1;min-width:0}
+  #spk{flex:none;margin:0}
   .askline .lv{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
     background:var(--brand-tint);border-radius:var(--r-pill);padding:4px 10px}
   .opts2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -124,6 +125,14 @@ function setBar(){
   document.getElementById('cnt').textContent = '第 ' + Math.min(state.idx + 1, CONFIG.cards.length) + ' / ' + CONFIG.cards.length;
 }
 
+/* 当前该读的一句话：题目阶段读情境全文，指认线索阶段读新问句 */
+function askText(){
+  if (state.stage === 'evidence') return '哪一句让你这样猜？点一下那句话';
+  const c = state.cur;
+  if (!c) return '他此刻更可能是哪种心情？';
+  return '情境' + (state.idx + 1) + '。' + c.lines.join('') + '他此刻更可能是哪种心情？';
+}
+
 /* ===== 一张情境卡 ===== */
 function renderCard(){
   const c = CONFIG.cards[state.idx];
@@ -132,13 +141,18 @@ function renderCard(){
   screen.innerHTML =
     '<div class="midwrap">' +
     '<div class="story" id="story"><img class="who" src="' + UI.asset('cat-pose-think') + '" alt="">' +
-      '<span class="cap">情境 ' + (state.idx + 1) + '</span><div id="lines"></div></div>' +
-    '<div class="askline"><h2>他此刻更可能是哪种心情？</h2><span class="lv">' + c.level + ' 句</span></div>' +
+      '<span class="cap">情境 ' + (state.idx + 1) + ' · ' + c.level + ' 句</span><div id="lines"></div></div>' +
+    '<div class="askline"><h2>他此刻更可能是哪种心情？</h2>' +
+      '<button class="speak" id="spk" aria-label="朗读这道题"></button></div>' +
     '<div class="opts2" id="opts"></div>' +
     '</div>' +
     '<div class="tail" id="tail"><img src="' + UI.pose('think') + '" alt="">' +
       '<span>想一想：他说话的内容、脸上的表情、手上的动作，哪一句最像？</span></div>';
   renderStory(false);
+  const spk = document.getElementById('spk');
+  spk.innerHTML = UI.icon('sound') + '听一听';
+  spk.onclick = function(){ UI.speak(askText()); SFX.play('click'); };
+  UI.speak(askText());
   document.getElementById('opts').innerHTML = c.words.map(function(w, i){
     return '<button class="opt" data-i="' + i + '">' + w + '</button>';
   }).join('');
@@ -198,6 +212,7 @@ function pickEmotion(i){
   document.getElementById('opts').style.display = 'none';
   const askH = document.querySelector('.askline h2');
   if (askH) askH.textContent = '哪一句让你这样猜？点一下它';
+  UI.speak(askText());
   const askBox = document.querySelector('.askline');
   if (askBox) askBox.insertAdjacentHTML('afterend', '<p class="step2tip">点一下那句话；也可以跳过，直接看答案。</p>');
   const tail = document.getElementById('tail');

@@ -211,7 +211,7 @@ function nextMission(){
       stars:3, title:'班级因你更好',
       sub:'竞选、值日、小组合作，你都找到了自己的办法。',
       gains:[{icon:'star',text:state.lit+' 枚徽章'},{icon:'sparkle',text:'好好说出口'}],
-      nextText:'再练一遍', retryText:'回到大厅',
+      nextText:'再练一遍', retryText:'回大厅',
       onNext:function(){ state.idx=0; state.lit=0; show('s1'); render(); },
       onRetry:function(){ location.href='../index.html'; }
     });

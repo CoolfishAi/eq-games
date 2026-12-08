@@ -249,7 +249,7 @@ $('makeBook').onclick=function(){
     stars:3, title:'闪光册做好了！',
     sub:'你不需要和别人一样棒。',
     gains:[{icon:'star',text:'6 次小太阳'},{icon:'heart',text:'一本闪光册'}],
-    nextText:'读给我听', retryText:'回到大厅',
+    nextText:'读给我听', retryText:'回大厅',
     onNext:function(){ UI.speak('我的闪光册。'+CONFIG.shine.map(function(s,i){ return state.answers[i]||''; }).join('。')); },
     onRetry:function(){ location.href='../index.html'; }
   });

@@ -217,7 +217,7 @@ $('makeCard').onclick=function(){
     stars:3, title:'你是身体的小主人',
     sub:'说“不”不是不礼貌。你有权保护自己。',
     gains:[{icon:'lock',text:'3 条守则'},{icon:'heart',text:'信任名单'}],
-    nextText:'再学一遍', retryText:'回到大厅',
+    nextText:'再学一遍', retryText:'回大厅',
     onNext:function(){ state.step=0; state.rules=[]; show('s1'); render(); },
     onRetry:function(){ location.href='../index.html'; }
   });

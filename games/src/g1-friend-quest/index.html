@@ -316,7 +316,7 @@ $('finish').onclick = function(){
       title:'友谊灯全亮啦！',
       sub:'你已经知道怎么加入大家，也知道被拒绝时怎么做。',
       gains:[{icon:'check',text:'入群四步'},{icon:'heart',text:'被拒绝也没关系'}],
-      nextText:'再玩一次', retryText:'回到大厅',
+      nextText:'再玩一次', retryText:'回大厅',
       onNext:function(){ state.scene=0; state.round=0; state.done1=false; show('s1'); renderJoin(); },
       onRetry:function(){ location.href='../index.html'; }
     });

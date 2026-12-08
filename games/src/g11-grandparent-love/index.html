@@ -198,7 +198,7 @@ function nextCase(){
       stars:3, title:'爱还在，你也长大了',
       sub:'温和地说出来，长辈会听见的。',
       gains:[{icon:'heart',text:'先谢谢再说'},{icon:'sparkle',text:'给出替代做法'}],
-      nextText:'再练一遍', retryText:'回到大厅',
+      nextText:'再练一遍', retryText:'回大厅',
       onNext:function(){ state.idx=0; state.letter=[]; show('s1'); render(); },
       onRetry:function(){ location.href='../index.html'; }
     });
