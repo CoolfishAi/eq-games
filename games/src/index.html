@@ -209,9 +209,18 @@ const doneCount = FLAT.filter(it => isDone(it.id)).length;
 function streak(){
   try {
     const d = JSON.parse(localStorage.getItem('eq_streak') || 'null');
-    if (d && d.day && (Date.now() - d.day) < 36 * 3600 * 1000) return d.n || 1;
+    if (d) {
+      /* 旧格式存的是 day(时间戳)，新格式存 date(日期串)，两种都认 */
+      const key = d.date || (d.day ? new Date(d.day).toDateString() : null);
+      if (key) {
+        const today = new Date().toDateString();
+        const yest = new Date(Date.now() - 86400000).toDateString();
+        /* 今天还没玩，但昨天玩过 —— 连续没断，照旧显示 */
+        if (key === today || key === yest) return d.n || 1;
+      }
+    }
   } catch(e){}
-  return 1;
+  return 0;
 }
 /* 星级：母版 mountResult 每关会写 eq_stars_<目录>；老进度没有记录时保底 1 星 */
 function starsOf(dir){
