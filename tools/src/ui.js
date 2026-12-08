@@ -222,6 +222,8 @@ window.UI = (function () {
   }
   /* 结算页挂载 + 撒花（页面拿 HTML 之后调一次） */
   function mountResult(host, o) {
+    var _fb = document.querySelector('.feedback');
+    if (_fb) _fb.classList.remove('show');
     host.innerHTML = result(o);
     var n = document.getElementById('eqNext'), r = document.getElementById('eqRetry');
     if (n && o.onNext) n.onclick = o.onNext;
