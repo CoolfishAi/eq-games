@@ -1,0 +1,74 @@
+[
+  {
+    "d": "g2-try-again",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 440,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "失败也没关系 为什么玩：一次没做好，不代表我不好。换个办法，就能再往前一步。 听"
+  },
+  {
+    "d": "g4-brave-steps",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 429,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "焦虑安抚小站 为什么玩：勇气不是一下子变大，而是一小步一小步长出来的。 听一听"
+  },
+  {
+    "d": "g6-sibling-feelings",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 438,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "手足嫉妒变形记 为什么玩：看见弟弟妹妹得到关注，心里酸酸的，这不代表你不好。 听"
+  },
+  {
+    "d": "g8-wait-master",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 454,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "等待与自控大师 为什么玩：等待和停下都有办法。找到办法，就不用一直跟自己较劲。 "
+  },
+  {
+    "d": "g16-energy-dance",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 454,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "身体活力释放 为什么玩：生气、兴奋、累了，身体可以帮心里松一松。动一动，再静静躺"
+  },
+  {
+    "d": "g18-promise-keeper",
+    "has": true,
+    "label": "听一听",
+    "x": 164,
+    "y": 454,
+    "w": 102,
+    "h": 41,
+    "overflowX": false,
+    "visible": true,
+    "text": "承诺小管家 为什么玩：答应了没做到，不代表你不好。把大事拆小，再想个提醒办法就好"
+  }
+]

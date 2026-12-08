@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "a2",
+    "has": false
+  },
+  {
+    "tag": "c2",
+    "has": true,
+    "label": "听一听",
+    "w": 102,
+    "h": 41,
+    "x": 282,
+    "right": 384,
+    "overflow": false,
+    "vis": true
+  },
+  {
+    "tag": "c5",
+    "has": true,
+    "label": "听一听",
+    "w": 102,
+    "h": 41,
+    "x": 312,
+    "right": 414,
+    "overflow": false,
+    "vis": true
+  },
+  {
+    "tag": "c6",
+    "has": true,
+    "label": "听一听",
+    "w": 102,
+    "h": 41,
+    "x": 312,
+    "right": 414,
+    "overflow": false,
+    "vis": true
+  },
+  {
+    "tag": "b4",
+    "has": false
+  },
+  {
+    "tag": "c3",
+    "has": true,
+    "label": "听 TA 说",
+    "w": 109,
+    "h": 35,
+    "x": 288,
+    "right": 397,
+    "overflow": false,
+    "vis": true
+  }
+]

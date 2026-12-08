@@ -1,0 +1,70 @@
+
+✓ 51 个页面 × 320/390 两档，未发现横向溢出、越界或运行时错误
+
+✓ 51 个页面，未发现键盘不可达元素或焦点异常
+
+== 单页体积（预算 420.0 KB，超预算标 !）==
+
+  页面                                 体积       素材    素材数      占预算
+  e1-peace-table                387.2KB  187.2KB     16      92% 
+  c2-face-detective             383.8KB   65.7KB     15      91% 
+  d3-emotion-extinguisher       353.5KB  158.0KB     12      84% 
+  d1-turtle-technique           352.4KB  158.4KB     10      84% 
+  d5-emotion-thermometer        343.5KB  151.5KB     11      82% 
+  a1-emotion-match              321.1KB   22.1KB     13      76% 
+  f3-grandparent-memory         319.2KB  137.7KB     10      76% 
+  a3-mood-quadrant              306.5KB  126.0KB      8      73% 
+  g16-energy-dance              297.8KB   65.5KB      9      71% 
+  e2-win-win-lab                287.0KB  112.8KB      8      68% 
+  g7-friend-detector            284.8KB   86.1KB      7      68% 
+  g9-choice-forecast            284.4KB   86.1KB      7      68% 
+  f4-chores-quest               281.7KB   99.8KB      8      67% 
+  b2-emotion-weather            274.5KB  107.2KB     10      65% 
+  g1-friend-quest               273.4KB   64.6KB      7      65% 
+  g10-say-truth                 272.4KB   65.5KB      7      65% 
+  g6-sibling-feelings           270.9KB   65.5KB      7      64% 
+  a6-emotion-mirror             270.1KB  104.7KB      9      64% 
+  g11-grandparent-love          269.4KB   65.5KB      7      64% 
+  g13-newyear-visits            269.0KB   65.5KB      7      64% 
+  e3-apology-steps              266.7KB   98.1KB      8      64% 
+  c1-perspective                265.1KB   95.8KB      6      63% 
+  g17-good-sport                260.2KB   65.5KB      6      62% 
+  d4-reframe                    260.1KB   85.8KB      6      62% 
+  index（大厅）                     259.8KB    0.0KB      0      62% 
+  g18-promise-keeper            259.6KB   65.5KB      6      62% 
+  f2-family-meeting             258.2KB   84.8KB      7      61% 
+  g20-stop-and-say              258.0KB   65.5KB      6      61% 
+  g4-brave-steps                258.0KB   65.5KB      6      61% 
+  g19-grit-flame                257.7KB   65.5KB      6      61% 
+  g8-wait-master                256.8KB   65.5KB      6      61% 
+  f1-gratitude-jar              256.6KB   82.0KB      6      61% 
+  g15-body-owner                255.9KB   65.5KB      6      61% 
+  g12-class-duty                255.8KB   65.5KB      6      61% 
+  g14-big-changes               255.6KB   65.5KB      6      61% 
+  a2-emotion-words              252.7KB   84.9KB      6      60% 
+  e4-tower-challenge            252.6KB   89.9KB      7      60% 
+  a4-body-signals               250.0KB   85.6KB      5      60% 
+  c4-kindness-box               245.6KB   83.7KB      6      58% 
+  b3-story-theater              240.6KB   76.8KB      4      57% 
+  c3-active-listening           239.1KB   74.6KB      7      57% 
+  b5-voice-theater              237.4KB   72.8KB      6      57% 
+  g2-try-again                  232.8KB   43.9KB      5      55% 
+  b1-i-message                  229.4KB   74.1KB      5      55% 
+  g3-me-yesterday               229.0KB   43.9KB      5      55% 
+  c6-comfort-lab                228.7KB   74.2KB      5      54% 
+  g5-school-ready               228.2KB   43.9KB      5      54% 
+  d2-breathing-bottle           206.4KB   43.9KB      3      49% 
+  b4-five-panel-comic           201.9KB   48.1KB      3      48% 
+  c5-tom-story                  199.4KB   53.9KB      3      47% 
+  a5-situation-guess            188.7KB   42.7KB      2      45% 
+
+== 汇总 ==
+  页面数          51（v2 51）
+  产物总计        13649.0 KB
+  单页均值        267.6 KB
+  单页最大        387.2 KB  e1-peace-table
+  单页最小        188.7 KB  a5-situation-guess
+  素材库          51 项 / 513.5 KB
+  超预算页面      0 个
+
+已写出 D:\CoolfishAi\eq-games\产物体积报表.md

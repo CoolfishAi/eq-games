@@ -1,0 +1,142 @@
+[
+  {
+    "dir": "a2-emotion-words",
+    "visibleChars": 121,
+    "totalChars": 130,
+    "speakBtn": false,
+    "firstLine": "情绪星球 读一张情境卡，挑出最贴切的心情词 选中的词会收进你的情绪星球图鉴 入门 · 4 选 1 先认识最常见的心情词 进阶 · 6 选 1 同一个情境，可能好几个词都接近 高手 "
+  },
+  {
+    "dir": "a5-situation-guess",
+    "visibleChars": 89,
+    "totalChars": 101,
+    "speakBtn": false,
+    "firstLine": "第 1 / 15 情境 1 第 1 句 轮到他发言时，教室突然安静下来。 他此刻更可能是哪种心情？ 1 句 紧张 生气 开心 无聊 骄傲 难过 想一想：他说话的内容、脸上的表情、手"
+  },
+  {
+    "dir": "b4-five-panel-comic",
+    "visibleChars": 218,
+    "totalChars": 255,
+    "speakBtn": false,
+    "firstLine": "五格情绪漫画 把今天的一件小事，画成五格。 画得像不像不重要，把事说清楚就好。 1 起因 发生了什么 2 感受 心里怎么想 3 身体 身上哪有感觉 4 应对 我当时做了什么 5 结"
+  },
+  {
+    "dir": "b5-voice-theater",
+    "visibleChars": 158,
+    "totalChars": 171,
+    "speakBtn": false,
+    "firstLine": "声音情绪剧场 同一句「我回来了」， 换一种语气，意思就全变了。 听音猜心情 8 轮 · 听一句，猜说话人的心情 去听 我来配音 选一种心情，录一句，自己听回放 去录 听不出来也没关"
+  },
+  {
+    "dir": "c2-face-detective",
+    "visibleChars": 73,
+    "totalChars": 83,
+    "speakBtn": false,
+    "firstLine": "第 1 / 12 张 基础 C-01 观察： 眉毛 · 眼睛 · 嘴巴 · 脸颊 这个表情更像什么心情？ 开心 生气 难过 害怕 先看眉毛、眼睛、嘴巴，哪一处最特别？"
+  },
+  {
+    "dir": "c3-active-listening",
+    "visibleChars": 173,
+    "totalChars": 194,
+    "speakBtn": false,
+    "firstLine": "三只耳朵倾听局 一步一步来， 先听完，再回应。 1 听内容 他说了哪两件事 2 猜感受 他心里可能是什么滋味 3 再回应 现在才轮到我说话 入门 · 两只耳朵 先复述，再说感受 进"
+  },
+  {
+    "dir": "c5-tom-story",
+    "visibleChars": 157,
+    "totalChars": 169,
+    "speakBtn": false,
+    "firstLine": "故事 1 / 5 盒子里的「惊喜」 妈妈把一个旧帽子装进漂亮的新盒子，对小宇说：「给你的惊喜，你自己打开看看。」 小宇还没打开过盒子，好朋友问他：「你猜里面是什么？」 小宇最可能怎"
+  },
+  {
+    "dir": "c6-comfort-lab",
+    "visibleChars": 136,
+    "totalChars": 149,
+    "speakBtn": false,
+    "firstLine": "场景 1 / 5 好朋友 · 小满 这次数学只考了 62 分。小满趴在桌上，卷子揉成了一团。 你会对他说哪一句？ 共情 这次没考好，你肯定挺难受的。 给建议 下次多刷几套题就好了。"
+  },
+  {
+    "dir": "f2-family-meeting",
+    "visibleChars": 154,
+    "totalChars": 173,
+    "speakBtn": false,
+    "firstLine": "家庭会议小主持人 今天由你主持，按流程带全家开一个小会议。 感谢 情绪公约 议题 想办法 表决 娱乐 今天的主持人是 议程版本 3 环节 · 短版 6 环节 · 完整版 议题卡学段"
+  },
+  {
+    "dir": "g2-try-again",
+    "visibleChars": 113,
+    "totalChars": 118,
+    "speakBtn": false,
+    "firstLine": "失败也没关系 为什么玩：一次没做好，不代表我不好。换个办法，就能再往前一步。 积木倒了、比赛没赢、考试没考好——这些事谁都会遇到。 在这里练一句话：“我还没学会”，不是“我不行”。"
+  },
+  {
+    "dir": "g4-brave-steps",
+    "visibleChars": 102,
+    "totalChars": 107,
+    "speakBtn": false,
+    "firstLine": "焦虑安抚小站 为什么玩：勇气不是一下子变大，而是一小步一小步长出来的。 怕黑、和大人分开，心里会有点毛毛的——这很正常。 这里没有“必须做到”。你愿意试哪一步，就从哪一步开始。 可"
+  },
+  {
+    "dir": "g6-sibling-feelings",
+    "visibleChars": 94,
+    "totalChars": 100,
+    "speakBtn": false,
+    "firstLine": "手足嫉妒变形记 为什么玩：看见弟弟妹妹得到关注，心里酸酸的，这不代表你不好。 先选一个模式：有弟弟妹妹，或者和好朋友一起练。 这里没有“要让着谁”。两个人的感受都算数。 我有弟弟妹"
+  },
+  {
+    "dir": "g7-friend-detector",
+    "visibleChars": 134,
+    "totalChars": 139,
+    "speakBtn": false,
+    "firstLine": "真朋友探测器 为什么玩：真朋友让你能做自己。看清一些让人不舒服的行为，才知道怎么保护好自己。 看一张行为卡，想想：这是让你舒服的相处，还是需要留个心眼的相处？ 看错了没关系，线索会"
+  },
+  {
+    "dir": "g8-wait-master",
+    "visibleChars": 123,
+    "totalChars": 128,
+    "speakBtn": false,
+    "firstLine": "等待与自控大师 为什么玩：等待和停下都有办法。找到办法，就不用一直跟自己较劲。 先看别人是怎么等的，收进自己的“策略背包”。 屏幕那一关练“停机三步”：保存 → 说最后一句 → 做"
+  },
+  {
+    "dir": "g9-choice-forecast",
+    "visibleChars": 115,
+    "totalChars": 120,
+    "speakBtn": false,
+    "firstLine": "后果预演机 为什么玩：做决定之前，先看看可能会发生什么。每个选择都能走一遍。 三步：选一选 → 看看后果 → 想一想下次。 这里没有唯一正确答案，也不是“标准做法”。每条路都可以看"
+  },
+  {
+    "dir": "g10-say-truth",
+    "visibleChars": 140,
+    "totalChars": 145,
+    "speakBtn": false,
+    "firstLine": "承认错误的勇气 为什么玩：做错事说出来，事情反而会变小。这里没有责备，只有一起想办法。 先说说你担心什么，再练四步：深呼吸 → 说真相 → 说感受 → 一起想办法。 最后还有几道小"
+  },
+  {
+    "dir": "g12-class-duty",
+    "visibleChars": 122,
+    "totalChars": 127,
+    "speakBtn": false,
+    "firstLine": "值日生与班干部 为什么玩：班级里的事也会让人心里打结。竞选、值日、小组合作，都能找到办法。 三件小事：没选上怎么办、值日不想做怎么办、小组有人没做事怎么办。 第一件如果让你想起不开"
+  },
+  {
+    "dir": "g14-big-changes",
+    "visibleChars": 119,
+    "totalChars": 124,
+    "speakBtn": false,
+    "firstLine": "变化适应营 为什么玩：搬家、转学、和喜欢的东西告别，心里会难过。难过没关系，不用急着开心。 选一个你正在经历的变化，慢慢走三步。 这里不会催你说“要开心”。难过可以一直留着，新朋友"
+  },
+  {
+    "dir": "g16-energy-dance",
+    "visibleChars": 122,
+    "totalChars": 127,
+    "speakBtn": false,
+    "firstLine": "身体活力释放 为什么玩：生气、兴奋、累了，身体可以帮心里松一松。动一动，再静静躺一会儿。 先说现在的心情，再做 2 到 3 组动作，最后一定要收在“月亮静躺”。 每个动作都可以跳过"
+  },
+  {
+    "dir": "g18-promise-keeper",
+    "visibleChars": 116,
+    "totalChars": 121,
+    "speakBtn": false,
+    "firstLine": "承诺小管家 为什么玩：答应了没做到，不代表你不好。把大事拆小，再想个提醒办法就好。 三步：先拉钩约定，再找个提醒办法，最后想想卡住了怎么办。 这里没有“失信”这个词。我们只说“还没"
+  }
+]

@@ -1,0 +1,10 @@
+[
+ {
+  "engine": "webkit",
+  "fatal": "browserType.launch: Executable doesn't exist at C:\\Users\\C5\\AppData\\Local\\ms-playwright\\webkit-2215\\Playwright.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks l"
+ },
+ {
+  "engine": "firefox",
+  "fatal": "browserType.launch: Executable doesn't exist at C:\\Users\\C5\\AppData\\Local\\ms-playwright\\firefox-1495\\firefox\\firefox.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ L"
+ }
+]

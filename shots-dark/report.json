@@ -1,0 +1,34 @@
+[
+  {
+    "name": "hall",
+    "basePx": 8180,
+    "crossPx": 8186,
+    "realPx": 6,
+    "maxDelta": 217,
+    "pct": "0.511%"
+  },
+  {
+    "name": "a1",
+    "basePx": 2025,
+    "crossPx": 791,
+    "realPx": -1234,
+    "maxDelta": 37,
+    "pct": "0.049%"
+  },
+  {
+    "name": "d2",
+    "basePx": 1,
+    "crossPx": 3519,
+    "realPx": 3518,
+    "maxDelta": 57,
+    "pct": "0.220%"
+  },
+  {
+    "name": "c2",
+    "basePx": 0,
+    "crossPx": 0,
+    "realPx": 0,
+    "maxDelta": 0,
+    "pct": "0.000%"
+  }
+]
