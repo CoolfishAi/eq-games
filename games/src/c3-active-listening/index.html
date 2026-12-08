@@ -207,7 +207,7 @@ function esc(s){
 }
 function lastStep(){ return state.level === 1 ? 2 : 3; }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
   if (show){
     $('ptext').textContent = txt || '';
     $('barwrap').innerHTML = UI.progress(pct || 0, 1);

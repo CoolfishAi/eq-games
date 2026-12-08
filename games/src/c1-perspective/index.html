@@ -173,7 +173,7 @@ const state = { level:1, list:[], idx:0, answers:{}, active:'a', roles:[], stars
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
   if (show){ document.getElementById('ptext').textContent = txt; document.getElementById('bar').style.width = (pct * 100) + '%'; }
 }
 

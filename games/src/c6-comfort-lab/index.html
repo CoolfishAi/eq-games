@@ -20,6 +20,7 @@
 
   .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
   .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap .coach{flex:0 0 auto}
   #opts{display:flex;flex-direction:column;gap:12px}
   #opts>button{justify-content:flex-start;align-items:center;text-align:left;min-height:72px;padding:10px 14px;
     font-size:16px;font-weight:800;line-height:1.45}
@@ -56,7 +57,7 @@
   .bottomact>button{width:100%}
 </style>
 </head>
-<body data-brand="c" data-ui="v2" data-need="cat-sad,cat-happy,cat-calm,cat-pose-cheer">
+<body data-brand="c" data-ui="v2" data-need="cat-sad,cat-happy,cat-calm,cat-pose-cheer,cat-pose-think">
 
 <div class="app">
   <div class="play-head">
@@ -142,6 +143,8 @@ function renderScene(){
       return '<button class="opt" data-i="' + i + '" data-t="' + o.type + '">' +
         '<span class="tp">' + o.type + '</span><span>' + o.t + '</span></button>';
     }).join('') + '</div>' +
+    '<div class="coach"><img src="' + UI.pose('think') + '" alt="">' +
+      '<div class="cb">先让他知道你听见了，再给办法。<br>选哪个都能接着玩。</div></div>' +
     '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ choose(+b.dataset.i); };

@@ -180,14 +180,14 @@ function pickEmotion(i){
   }
   state.picked = word;
   SFX.play('correct');
-  if (c.lines.length < 2) { finishRound(false); return; }
-  state.stage = 'evidence';
-  const who = document.querySelector('.story .who');
-  if (who) who.src = UI.asset('cat-pose-cheer');
   Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function(el){
     el.disabled = true;
     if (+el.dataset.i === i) el.classList.add('on');
   });
+  if (c.lines.length < 2) { finishRound(false); return; }
+  state.stage = 'evidence';
+  const who = document.querySelector('.story .who');
+  if (who) who.src = UI.asset('cat-pose-cheer');
   renderStory(true);
   document.querySelector('.story').classList.add('focus');
   document.querySelector('.midwrap').classList.add('step2');
