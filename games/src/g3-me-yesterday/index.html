@@ -51,6 +51,9 @@
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+  /* 闪光册最多 4 行，卡片限高避免结算按钮被挤出屏 */
+  #book{max-height:238px;overflow-y:auto}
+  #resultHost .mascot{height:196px}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand">
