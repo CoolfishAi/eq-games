@@ -152,7 +152,8 @@ function renderStory(tappable, keepSel){
   const c = state.cur;
   document.getElementById('lines').innerHTML = c.lines.map(function(l, i){
     const cls = 'line' + (tappable ? ' tap' : '') + (keepSel && state.sel === i ? ' sel' : '');
-    return '<div class="' + cls + '" data-i="' + i + '"><span class="idx">第 ' + (i + 1) + ' 句</span>' + l + '</div>';
+    const a11y = tappable ? ' role="button" tabindex="0" aria-label="证据候选：第 ' + (i + 1) + ' 句"' : '';
+    return '<div class="' + cls + '" data-i="' + i + '"' + a11y + '><span class="idx">第 ' + (i + 1) + ' 句</span>' + l + '</div>';
   }).join('');
   if (!tappable) return;
   Array.prototype.forEach.call(document.querySelectorAll('.line.tap'), function(el){
@@ -161,6 +162,9 @@ function renderStory(tappable, keepSel){
       Array.prototype.forEach.call(document.querySelectorAll('.line.tap'), function(x){ x.classList.remove('sel'); });
       el.classList.add('sel');
       SFX.play('click');
+    };
+    el.onkeydown = function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
     };
   });
 }

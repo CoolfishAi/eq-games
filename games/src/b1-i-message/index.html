@@ -165,9 +165,12 @@ function renderLevel(){
 function paintSlots(){
   const lv = level();
   const host = document.getElementById('slots');
+  /* 重绘会销毁节点，先把焦点记在哪个槽上，画完挪回去——否则键盘放完一块就丢焦点 */
+  const keep = host.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
   host.innerHTML = lv.slots.map(function(s, i){
     const b = state.placed[i] ? blockById(state.placed[i]) : null;
-    return '<div class="slot' + (b ? ' filled' : '') + (state.selected && !b ? ' now' : '') + '" data-i="' + i + '">' +
+    return '<div class="slot' + (b ? ' filled' : '') + (state.selected && !b ? ' now' : '') + '" data-i="' + i + '"' +
+      ' role="button" tabindex="0" aria-label="' + s.label + (b ? '，已放入：' + b.text + '，按回车取出' : '，按回车放入选中的句子块') + '">' +
       '<span class="k">' + s.label + '</span>' +
       '<span class="v">' + (b ? b.text : '点一个句子块放进来') + '</span></div>';
   }).join('');
@@ -189,7 +192,14 @@ function paintSlots(){
         UI.toast('先在下面点一个句子块', 'gentle');
       }
     };
+    el.onkeydown = function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    };
   });
+  if (keep !== null) {
+    const t = host.querySelector('.slot[data-i="' + keep + '"]');
+    if (t) t.focus();
+  }
 }
 
 function paintPool(){
