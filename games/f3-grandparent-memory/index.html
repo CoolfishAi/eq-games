@@ -462,11 +462,12 @@ header h1,.topbar h1,.top h1{
    08 结算
    ============================================================ */
 .result{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+  overflow-y:auto;min-height:0;
   padding:20px 8px 0;text-align:center;position:relative;
 }
 .result .mascot{
-  height:232px;width:auto;display:block;
+  height:200px;width:auto;display:block;
   animation:jump 1.6s var(--ease-pop) infinite;
   filter:drop-shadow(0 16px 18px rgba(43,58,74,.16));
 }
@@ -2004,6 +2005,8 @@ window.UI = (function () {
   }
   /* 结算页挂载 + 撒花（页面拿 HTML 之后调一次） */
   function mountResult(host, o) {
+    var _fb = document.querySelector('.feedback');
+    if (_fb) _fb.classList.remove('show');
     host.innerHTML = result(o);
     var n = document.getElementById('eqNext'), r = document.getElementById('eqRetry');
     if (n && o.onNext) n.onclick = o.onNext;
