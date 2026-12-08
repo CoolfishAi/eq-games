@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -2455,7 +2455,7 @@ function bindPhase(){
     if (bad){
       const neutral = '我想和你商量：关于这件事，我希望我们一起想个办法，而不是责怪谁。';
       $('neutralBox').innerHTML = '<div class="prompt" style="margin-top:8px;border-left-color:var(--c-yellow);' +
-        'background:var(--c-yellow-t);color:var(--c-yellow-d)">出现了「' + esc(bad) +
+        'background:var(--c-yellow-t);color:var(--c-yellow-ink)">出现了「' + esc(bad) +
         '」这样的词，会议容易变成批斗会。可以换成中性说法：<br><b>' + neutral + '</b><br>' +
         '<button class="sbtn ghost" id="useNeutral" style="margin-top:8px;padding:9px 14px">用这个说法</button></div>';
       $('useNeutral').onclick = function(){ SFX.play('tap'); $('in').value = neutral; $('neutralBox').innerHTML = ''; };
@@ -2621,7 +2621,7 @@ function showResult(){
       '<button class="btn btn--primary main" id="dlBtn">下载会议纪要</button>' +
       '<div class="actrow2" style="margin-top:8px">' +
         '<button class="btn btn--ghost" id="againBtn">再开一次</button>' +
-        '<a class="btn btn--ghost" href="../index.html" style="text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none">返回大厅</a>' +
+        '<a class="btn btn--ghost" href="../index.html" style="text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none">回大厅</a>' +
       '</div>' +
     '</div>';
 

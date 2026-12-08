@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -821,7 +821,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .fbcard{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-lg);
     padding:12px 14px;margin-top:12px}
   .fbcard .fh{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-  .fbcard .sth{font-size:17px;font-weight:900;color:var(--c-yellow-d);letter-spacing:2px}
+  .fbcard .sth{font-size:17px;font-weight:900;color:var(--c-yellow-ink);letter-spacing:2px}
   .fbcard .fx{font-size:15px;font-weight:800;color:var(--c-green-d);line-height:1.5}
 
   /* ---- 结算 ---- */
@@ -830,7 +830,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .wall img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;
     background:var(--brand-tint);display:block;margin:0 auto 3px}
   .wall b{display:block;font-size:14px;font-weight:900;color:var(--ink-2);line-height:1.2}
-  .wall em{display:block;font-style:normal;font-size:14px;color:var(--c-yellow-d);font-weight:900;letter-spacing:1px}
+  .wall em{display:block;font-style:normal;font-size:14px;color:var(--c-yellow-ink);font-weight:900;letter-spacing:1px}
   .bigstar{text-align:center;font-size:44px;font-weight:900;color:var(--brand-deep);line-height:1;margin:6px 0 2px}
   .bigstar small{font-size:16px;color:var(--ink-3);margin-left:4px}
 
@@ -2302,7 +2302,7 @@ function endGame(){
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="againBtn">再练一次</button>' +
-      '<button class="side" id="home">返回大厅</button>' +
+      '<button class="side" id="home">回大厅</button>' +
     '</div>';
   $('againBtn').onclick = function(){ SFX.play('click'); startGame(false); };
   $('home').onclick = function(){ location.href = '../index.html'; };

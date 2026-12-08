@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -2254,7 +2254,7 @@ function renderIntro(){
         '</div>' +
         '<div class="excard"><span>举个例子</span>积木被撞翻 → 停 3 秒 → 缩壳深呼吸 → 想一个办法</div>' +
         '<div class="pnote"><b>每一步按住圆形按钮 3 秒</b>，跟着做，做完才能解锁后面的办法。松开就暂停，不算错。</div>' +
-        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-d)">' + esc(CONFIG.parentTip) + '</div>' +
+        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-ink)">' + esc(CONFIG.parentTip) + '</div>' +
         '<div class="coreline">' + CONFIG.coreLine + '</div>' +
       '</div>' +
       '<div class="bottomact"><button class="btn btn--primary" id="start">开始挑战</button></div>' +
@@ -2454,11 +2454,11 @@ function finish(){
         '<div class="segs">' + segs + '</div>' +
         '<div class="pnote" style="text-align:center">每一次停下来想办法，都是很棒的一步。下次真的要生气时，先试一次「停 — 缩壳 — 想」。</div>' +
         '<div class="coreline">' + CONFIG.coreLine + '</div>' +
-        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-d);text-align:left">' + esc(CONFIG.parentTip) + '</div>' +
+        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-ink);text-align:left">' + esc(CONFIG.parentTip) + '</div>' +
       '</div>' +
       '<div class="bottomact">' +
         '<button class="btn btn--primary main" id="againBtn">再玩一次</button>' +
-        '<button class="side" id="homeBtn">返回大厅</button>' +
+        '<button class="side" id="homeBtn">回大厅</button>' +
       '</div>' +
     '</div>';
   document.getElementById('againBtn').onclick = function(){ SFX.play('click'); startGame(); };

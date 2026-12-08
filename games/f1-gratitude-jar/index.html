@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -775,7 +775,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     font-size:14px;display:grid;place-items:center;margin-top:1px}
   .recent{background:var(--c-yellow-t);border:2px dashed var(--c-yellow);border-radius:var(--r-md);
     padding:11px 13px;margin-top:10px}
-  .recent .rt{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d);margin-bottom:6px}
+  .recent .rt{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-ink);margin-bottom:6px}
   .recent .ri{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;padding:3px 0;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .recent.empty .ri{white-space:normal;color:var(--ink-2)}
@@ -825,13 +825,13 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .notepaper.dragging{opacity:.9;transform:scale(1.02);pointer-events:none;z-index:9;position:relative}
   .notepaper .grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:30px;height:52px;
     display:grid;place-items:center;border-radius:var(--r-xs);background:var(--surface);border:2px solid var(--c-yellow);
-    color:var(--c-yellow-d);touch-action:none;cursor:grab}
+    color:var(--c-yellow-ink);touch-action:none;cursor:grab}
   .notepaper .grip::before{content:"";width:14px;height:14px;
     background:linear-gradient(180deg,currentColor 0 3px,transparent 3px 5.5px,currentColor 5.5px 8.5px,transparent 8.5px 11px,currentColor 11px 14px)}
   .notepaper .ptxt{font-size:15px;font-weight:800;line-height:1.55;color:var(--ink)}
   .notepaper .ptxt.ph{color:var(--ink-3);font-weight:700}
   .cntbadge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:900;
-    color:var(--c-yellow-d);background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    color:var(--c-yellow-ink);background:var(--c-yellow-t);border:2px solid var(--c-yellow);
     border-radius:var(--r-pill);padding:4px 12px}
   .cntbadge svg{width:14px;height:14px}
 

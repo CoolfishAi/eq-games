@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -775,7 +775,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .zrow em{display:block;font-style:normal;font-size:14px;font-weight:800;opacity:.85;margin-top:1px}
   .zb{background:var(--c-blue-t);color:var(--c-blue-d)}
   .zg{background:var(--c-green-t);color:var(--c-green-d)}
-  .zy{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+  .zy{background:var(--c-yellow-t);color:var(--c-yellow-ink)}
   .zr{background:var(--c-red-t);color:var(--c-red-d)}
   .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
@@ -2510,7 +2510,7 @@ function endGame(){
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="againBtn">再量一次</button>' +
-      '<button class="side" id="home">返回大厅</button>' +
+      '<button class="side" id="home">回大厅</button>' +
     '</div>';
   $('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
   $('home').onclick = function(){ location.href = '../index.html'; };

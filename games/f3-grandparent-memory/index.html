@@ -39,7 +39,7 @@
   /* —— 糖果六色（face=面色 / deep=硬底边与文字 / tint=浅底） —— */
   --c-green:#58CC02;  --c-green-d:#46A302;  --c-green-t:#E8F8DC;
   --c-blue:#1CB0F6;   --c-blue-d:#1490C9;   --c-blue-t:#E2F4FE;
-  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC;
+  --c-yellow:#FFC800; --c-yellow-d:#DEA600; --c-yellow-t:#FFF6DC; --c-yellow-ink:#8A6A00;
   --c-purple:#CE82FF; --c-purple-d:#A65FD6; --c-purple-t:#F4E8FF;
   --c-pink:#FF6FA5;   --c-pink-d:#E05086;   --c-pink-t:#FFE9F1;
   --c-red:#FF4B4B;    --c-red-d:#DC3A3A;    --c-red-t:#FFE9E9;
@@ -238,7 +238,7 @@ header h1,.topbar h1,.top h1{
 }
 .pill svg{width:18px;height:18px;flex:none}
 .pill--flame{color:var(--c-orange)}
-.pill--coin{color:var(--c-yellow-d)}
+.pill--coin{color:var(--c-yellow-ink)}
 .pill--char{margin-left:auto;color:var(--c-pink-d);border-color:#FBD9E5;border-bottom-color:#F2C2D5}
 .pill--char img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:center 26%;flex:none}
 .hud .icon-btn{
@@ -803,9 +803,9 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 
   .qcard{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
     border-radius:var(--r-lg);padding:18px 15px 15px;margin-bottom:9px}
-  .qcard .qt{position:absolute;left:12px;top:2px;font-size:40px;font-weight:900;color:var(--c-yellow-d);opacity:.5;line-height:1}
+  .qcard .qt{position:absolute;left:12px;top:2px;font-size:40px;font-weight:900;color:var(--c-yellow-ink);opacity:.5;line-height:1}
   .qcard .qtext{position:relative;font-size:20px;font-weight:900;color:var(--ink);line-height:1.5;padding-left:22px}
-  .qfollow{font-size:14px;font-weight:800;color:var(--c-yellow-d);line-height:1.5;margin-top:6px;padding-left:22px}
+  .qfollow{font-size:14px;font-weight:800;color:var(--c-yellow-ink);line-height:1.5;margin-top:6px;padding-left:22px}
 
   .ansbox{width:100%;min-height:180px;border-radius:var(--r-md);border:2px solid var(--line);
     padding:11px 13px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
@@ -843,7 +843,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .giftcard{position:relative;background:var(--c-yellow-t);border:3px dashed var(--c-yellow);
     border-radius:var(--r-xl);padding:30px 20px 32px;text-align:center;margin-bottom:12px}
   .giftcard img.gf{width:60px;flex:none;margin-bottom:4px}
-  .gto{font-size:15px;font-weight:900;color:var(--c-yellow-d);letter-spacing:1px}
+  .gto{font-size:15px;font-weight:900;color:var(--c-yellow-ink);letter-spacing:1px}
   .giftcard .gmem{font-size:16px;font-weight:800;color:var(--ink);line-height:1.7;margin:10px 0;
     position:relative;padding:0 6px}
   .giftcard .gline{height:2px;background:var(--c-yellow);opacity:.5;margin:12px auto;width:56%}
@@ -2307,7 +2307,7 @@ function renderAlbum(){
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="makeBtn">做一张感谢卡</button>' +
-      '<button class="side" id="home">返回大厅</button>' +
+      '<button class="side" id="home">回大厅</button>' +
     '</div>';
 
   Array.prototype.forEach.call(document.querySelectorAll('.cell'), function(b){
