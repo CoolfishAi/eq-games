@@ -97,7 +97,7 @@ design-samples/   早期方向样稿，已归档
 
 `report.mjs` 统计每页产物实际字节、素材占用、占预算比，`--md` 写出 `产物体积报表.md`。
 
-当前：51 页共 13551.8KB，均值 265.7KB，最大 `e1-peace-table` 385.3KB，最小 `a5-situation-guess` 186.2KB，素材库 51 项 513.5KB，超预算 0 个。
+当前：51 页共 13649.0KB，均值 267.6KB，最大 `e1-peace-table` 387.2KB，最小 `a5-situation-guess` 188.7KB，素材库 51 项 513.5KB，超预算 0 个。
 
 预算定在 420KB：单页要能在地铁弱网下打开，而最大的页面已经用掉 92%，再紧就没有改动余地。
 
@@ -108,6 +108,17 @@ design-samples/   早期方向样稿，已归档
 Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路径动态加载，可用 `EQ_PW` 环境变量指定 `playwright-core` 位置。
 
 越界检测会跳过祖先带 `overflow-x: auto/scroll` 的元素，否则横向滑动列表（大厅章节行、呼吸页的胶囊）全是误报。
+
+## 朗读覆盖
+
+50 个游戏页里 48 个有朗读，靠两种既有范式：
+
+- **按钮式** — `.speak` 按钮（`UI.icon('sound') + '听一听'`），文字情境题的标配，孩子想听再点
+- **自动式** — 进新步骤就 `UI.speak(text)` 读一次，用于选项是图形、文字必须念出来的页面
+
+`UI.speak` 读 `eq_tts`（关闭即静默），设备不支持时只提示一次「这台设备不支持朗读」。
+
+图形/动作型页面（如叠叠塔、呼吸瓶的操作提示）刻意不加朗读，念出来是噪音；`b5` 声音剧场自带 `speechSynthesis` 念台词、`f2` 家庭会议是家长主持的工具，两页都不加。
 
 ## 键盘可达性体检
 
@@ -121,9 +132,9 @@ Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路
 
 ## UI 系统
 
-- `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色；末尾含 `(prefers-reduced-motion:reduce)` 降级块（动画归零、彩纸隐藏、呼吸动画停）
+- `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色；末尾含 `(prefers-reduced-motion:reduce)` 降级块（动画归零、彩纸隐藏、呼吸动画停）；`:root` 首行声明 `color-scheme:light`，构建器同时补 `<meta name="color-scheme" content="light">`，专挡 Android Chrome 的「强制深色」把这套极浅蓝页面整页反色
 - `components.css` — HUD、章节卡、关卡节点、选项卡、反馈条、结算页、底部弹窗、Toast；末尾三个 `@media`：`(min-width:600px)` 宽屏光晕、`(orientation:landscape) and (max-height:520px)` 横屏引导层、`(max-width:360px)` 窄屏收紧
-- `ui.js` — 舞台运行时：`UI.stage/screen/feedback/result/mountResult/confetti/speak/toast/progress/hearts/sheet/...`，以及素材取用 `UI.pose/avatar/asset/icon`
+- `ui.js` — 舞台运行时：`UI.stage/screen/feedback/result/mountResult/confetti/speak/toast/progress/hearts/sheet/...`，以及素材取用 `UI.pose/avatar/asset/icon`；末段的 `coverNarrate()` 给带 `.lead` 封面的页面自动挂「朗读说明」按钮
 
 取素材时注意返回类型不一样：`UI.pose('stand')`、`UI.asset(key)`、`UI.mascot(emo)` 返回的是 **data URI 字符串**，`UI.avatar(emo)`、`UI.img(src)`、`UI.icon(name)` 返回的是**标签字符串**。往 `innerHTML` 里塞 URI 会变成一坨文本节点把页面撑爆，要写成 `UI.img(UI.pose('stand'))`。
 
