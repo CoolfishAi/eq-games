@@ -130,6 +130,20 @@ Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路
 
 写页面时的规矩：**凡是能点的地方就用 `<button>`**，原生按钮的 Tab 与 Enter/Space 浏览器全包了。确实要用 `div` / `span` 的（句子线索、槽位这类），必须补 `role="button" tabindex="0"` + 自己处理 Enter/Space——只加 `tabindex` 的话能聚焦但按 Enter 没反应，比不能聚焦更让人迷惑。
 
+## 跨内核验收
+
+项目一直宣称"单文件、浏览器直开"，但长期只在 Chromium 上验过。家长最可能的打开方式是 iPhone 微信的内置浏览器，那是 WKWebView（Safari 内核），必须单独验。
+
+用 Playwright 的 WebKit 和 Firefox 各跑 51 页（脚本 `probe.mjs`，需要 `playwright-core` 1.65 以上才认 webkit-2388 / firefox-1572 这两个二进制），检查 `pageerror`、横向溢出、`data-ui="v2"` 是否注入、以及 `speechSynthesis` / `AudioContext` / `localStorage` 是否存在。
+
+结果：**两个内核各 51 页，报错 0、横向溢出 0、未注入 0**。同一页在三个内核里的 `body.scrollHeight` 完全一致（比值 1.000），说明版式没有因为内核不同而变形。
+
+截图像素比对有 15–28% 的差异，查下来是字体光栅化：字体栈首选 `PingFang SC`，Windows 上没有这个字，Chromium 和 WebKit 各自回退并用不同的光栅化引擎，字形边缘逐像素不同。iOS 真机有 PingFang SC，不会出现这个差异。**所以这个数字不能当作"渲染不一致"的证据，能当证据的是高度一致 + 无溢出 + 无报错。**
+
+顺带验出一个降级路径：Playwright 的 WebKit 构建里 `speechSynthesis` 和 `AudioContext` 都是 `undefined`，而 51 页照样零报错——说明 `UI.speak` 的能力检测和 `SFX` 的 `AudioContext || webkitAudioContext` 兜底是真的管用。
+
+已知盲区：`audit.mjs` 只查"横向溢出"，查不出"文字被 `overflow:hidden` 裁掉"这种截断。这是下一轮要补的检测项。
+
 ## UI 系统
 
 - `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色；末尾含 `(prefers-reduced-motion:reduce)` 降级块（动画归零、彩纸隐藏、呼吸动画停）；`:root` 首行声明 `color-scheme:light`，构建器同时补 `<meta name="color-scheme" content="light">`，专挡 Android Chrome 的「强制深色」把这套极浅蓝页面整页反色
