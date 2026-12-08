@@ -712,6 +712,22 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ===== 陪练猫 =====
+   内容不满一屏时，用猫 + 一句话吃掉剩余空白。
+   .coach 的 flex:1 负责吸收空间，align-items:center 让猫落在空白区中间。
+   页面只需：<div class="coach"><img src="猫"><div class="cb">一句话</div></div> */
+.coach{flex:1;min-height:104px;display:flex;align-items:center;gap:11px;padding-bottom:var(--sp-3)}
+.coach > img{width:96px;height:96px;flex:none;object-fit:contain}
+.coach .cb{flex:1;min-width:0;background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--r-lg);border-bottom-left-radius:var(--r-xs);padding:12px 14px;
+  font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+
+@media (max-width:360px){
+  .coach > img{width:76px;height:76px}
+  .coach{gap:9px}
+  .coach .cb{padding:10px 12px;font-size:var(--fs-xs)}
+}
 </style>
 <style>
   #screen{display:flex;flex-direction:column;flex:1}
@@ -1939,6 +1955,20 @@ window.UI = (function () {
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
     confetti();
+    recordStars(o);
+  }
+
+  /* 记星级：大厅/成就页靠它算真实星星数。
+     页面不必自己存，只要走 mountResult 就会写一条 eq_stars_<当前页目录>。 */
+  function recordStars(o) {
+    try {
+      var seg = (location.pathname.split('/').filter(Boolean).slice(-2)[0]) || '';
+      if (!seg || seg === 'games' || seg === 'src') return;
+      var st = Math.max(1, Math.min(3, parseInt(o.stars, 10) || 3));
+      var key = 'eq_stars_' + seg;
+      var prev = parseInt(localStorage.getItem(key), 10) || 0;
+      if (st > prev) localStorage.setItem(key, String(st));
+    } catch (e) {}
   }
 
   /* ---------------- 撒花 ---------------- */
@@ -1962,6 +1992,7 @@ window.UI = (function () {
 
   /* ---------------- 朗读 / toast ---------------- */
   function speak(text) {
+    try { if (localStorage.getItem('eq_tts') === '0') return; } catch (e) {}
     if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN'; u.rate = 0.92;

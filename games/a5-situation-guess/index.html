@@ -712,30 +712,62 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm);
 }
 :where(button,a,input,textarea,select,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* ===== 陪练猫 =====
+   内容不满一屏时，用猫 + 一句话吃掉剩余空白。
+   .coach 的 flex:1 负责吸收空间，align-items:center 让猫落在空白区中间。
+   页面只需：<div class="coach"><img src="猫"><div class="cb">一句话</div></div> */
+.coach{flex:1;min-height:104px;display:flex;align-items:center;gap:11px;padding-bottom:var(--sp-3)}
+.coach > img{width:96px;height:96px;flex:none;object-fit:contain}
+.coach .cb{flex:1;min-width:0;background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--r-lg);border-bottom-left-radius:var(--r-xs);padding:12px 14px;
+  font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+
+@media (max-width:360px){
+  .coach > img{width:76px;height:76px}
+  .coach{gap:9px}
+  .coach .cb{padding:10px 12px;font-size:var(--fs-xs)}
+}
 </style>
 <style>
   /* 页面只写排布；卡片、按钮、选项、反馈条全部走母版 */
-  .story{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px 12px;margin:12px 0 4px}
-  .line{display:block;font-size:17px;line-height:1.7;color:var(--ink);border-radius:var(--r-sm);
-    padding:8px 10px;border:2px solid transparent;transition:background .15s,border-color .15s}
-  .line .idx{display:block;font-size:14px;font-weight:900;color:var(--ink-3);letter-spacing:.5px}
+  .story{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
+    border-radius:var(--r-lg);padding:16px 14px 14px;margin:12px 0 6px;box-shadow:var(--sh-1)}
+  .story .who{position:absolute;right:12px;top:-14px;width:64px;height:64px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--surface-2);object-fit:cover;object-position:50% 18%;
+    box-shadow:var(--sh-1)}
+  .story .cap{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--brand-tint);border-radius:var(--r-pill);padding:4px 11px;margin-bottom:8px}
+  .line{display:block;font-size:18px;line-height:1.7;color:var(--ink);border-radius:var(--r-sm);
+    padding:9px 11px;border:2px solid transparent;transition:background .15s,border-color .15s}
+  .line .idx{display:block;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px}
   .line.tap{cursor:pointer}
   .line.tap:active{background:var(--surface-2)}
   .line.sel{background:var(--c-blue-t);border-color:var(--c-blue)}
   .line.ev{background:var(--c-green-t);border-color:var(--c-green)}
-  .askline{display:flex;align-items:center;gap:8px;margin:16px 0 10px}
-  .askline h2{margin:0;font-size:var(--fs-body);font-weight:900;letter-spacing:-.2px}
+  .askline{display:flex;align-items:center;gap:8px;margin:14px 0 12px}
+  .askline h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.3px}
   .askline .lv{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
     background:var(--brand-tint);border-radius:var(--r-pill);padding:4px 10px}
-  .opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #opts>button{justify-content:center;font-size:var(--fs-body);font-weight:900;min-height:56px}
+  .opts2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #opts>button{justify-content:center;font-size:19px;font-weight:900;min-height:78px}
   #opts .bad{border-color:var(--c-red);border-bottom-color:var(--c-red-d);animation:shake .3s ease-in-out}
   .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
     border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
   #screen{display:flex;flex-direction:column;flex:1}
-  .tail{margin-top:auto;display:flex;justify-content:center;padding:12px 0 6px}
-  .tail img{width:136px;animation:bob 3.8s ease-in-out infinite}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;
+    overflow-y:auto;padding-top:8px;padding-bottom:10px}
+  .tail{margin-top:auto;display:flex;align-items:center;gap:12px;padding:10px 2px 4px}
+  .story.focus{padding:22px 18px}
+  .midwrap.step2{justify-content:safe center;padding-top:10px}
+  .step2tip{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);margin:10px 2px 0;line-height:1.5}
+  .story.focus .cap{align-self:flex-start}
+  .story.focus .line{font-size:20px;padding:14px 16px}
+  .tail img{width:104px;flex:none;animation:bob 3.8s ease-in-out infinite}
+  .tail span{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.5}
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
+    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+  .bottomact .main{width:100%}
 </style>
 </head>
 <body data-brand="a" data-ui="v2" data-need="cat-pose-think,cat-pose-cheer">
@@ -1918,6 +1950,20 @@ window.UI = (function () {
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
     confetti();
+    recordStars(o);
+  }
+
+  /* 记星级：大厅/成就页靠它算真实星星数。
+     页面不必自己存，只要走 mountResult 就会写一条 eq_stars_<当前页目录>。 */
+  function recordStars(o) {
+    try {
+      var seg = (location.pathname.split('/').filter(Boolean).slice(-2)[0]) || '';
+      if (!seg || seg === 'games' || seg === 'src') return;
+      var st = Math.max(1, Math.min(3, parseInt(o.stars, 10) || 3));
+      var key = 'eq_stars_' + seg;
+      var prev = parseInt(localStorage.getItem(key), 10) || 0;
+      if (st > prev) localStorage.setItem(key, String(st));
+    } catch (e) {}
   }
 
   /* ---------------- 撒花 ---------------- */
@@ -1941,6 +1987,7 @@ window.UI = (function () {
 
   /* ---------------- 朗读 / toast ---------------- */
   function speak(text) {
+    try { if (localStorage.getItem('eq_tts') === '0') return; } catch (e) {}
     if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN'; u.rate = 0.92;
@@ -2069,10 +2116,14 @@ function renderCard(){
   state.cur = c; state.stage = 'emotion'; state.picked = ''; state.sel = -1;
   setBar();
   screen.innerHTML =
-    '<div class="story" id="story"></div>' +
+    '<div class="midwrap">' +
+    '<div class="story" id="story"><img class="who" src="' + UI.asset('cat-pose-think') + '" alt="">' +
+      '<span class="cap">情境 ' + (state.idx + 1) + '</span><div id="lines"></div></div>' +
     '<div class="askline"><h2>他此刻更可能是哪种心情？</h2><span class="lv">' + c.level + ' 句</span></div>' +
     '<div class="opts2" id="opts"></div>' +
-    '<div class="tail" id="tail"><img src="' + UI.pose('think') + '" alt=""></div>';
+    '</div>' +
+    '<div class="tail" id="tail"><img src="' + UI.pose('think') + '" alt="">' +
+      '<span>想一想：他说话的内容、脸上的表情、手上的动作，哪一句最像？</span></div>';
   renderStory(false);
   document.getElementById('opts').innerHTML = c.words.map(function(w, i){
     return '<button class="opt" data-i="' + i + '">' + w + '</button>';
@@ -2085,7 +2136,7 @@ function renderCard(){
 
 function renderStory(tappable, keepSel){
   const c = state.cur;
-  document.getElementById('story').innerHTML = c.lines.map(function(l, i){
+  document.getElementById('lines').innerHTML = c.lines.map(function(l, i){
     const cls = 'line' + (tappable ? ' tap' : '') + (keepSel && state.sel === i ? ' sel' : '');
     return '<div class="' + cls + '" data-i="' + i + '"><span class="idx">第 ' + (i + 1) + ' 句</span>' + l + '</div>';
   }).join('');
@@ -2113,17 +2164,29 @@ function pickEmotion(i){
     UI.toast('这个也有可能，再看看文字里的细节', 'gentle');
     return;
   }
-  state.picked = word; state.stage = 'evidence';
+  state.picked = word;
   SFX.play('correct');
+  if (c.lines.length < 2) { finishRound(false); return; }
+  state.stage = 'evidence';
+  const who = document.querySelector('.story .who');
+  if (who) who.src = UI.asset('cat-pose-cheer');
   Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function(el){
     el.disabled = true;
     if (+el.dataset.i === i) el.classList.add('on');
   });
   renderStory(true);
-  const tail = document.getElementById('tail'); if (tail) tail.style.display = 'none';
-  document.getElementById('opts').insertAdjacentHTML('afterend',
-    '<div class="sticky" style="position:sticky"><button class="btn" id="confirmBtn">就是这句，确认线索</button>' +
-    '<button class="btn btn--ghost" id="skipBtn" style="margin-top:10px">先跳过，直接看答案</button></div>');
+  document.querySelector('.story').classList.add('focus');
+  document.querySelector('.midwrap').classList.add('step2');
+  document.getElementById('opts').style.display = 'none';
+  const askH = document.querySelector('.askline h2');
+  if (askH) askH.textContent = '哪一句让你这样猜？点一下它';
+  const askBox = document.querySelector('.askline');
+  if (askBox) askBox.insertAdjacentHTML('afterend', '<p class="step2tip">点一下那句话；也可以跳过，直接看答案。</p>');
+  const tail = document.getElementById('tail');
+  if (tail) tail.style.display = 'none';
+  screen.insertAdjacentHTML('beforeend',
+    '<div class="bottomact" id="actbar"><button class="btn btn--primary main" id="confirmBtn">就是这句，确认线索</button>' +
+    '<button class="btn btn--ghost main" id="skipBtn" style="margin-top:10px">先跳过，直接看答案</button></div>');
   document.getElementById('confirmBtn').onclick = checkEvidence;
   document.getElementById('skipBtn').onclick = function(){ finishRound(false); };
 }
@@ -2143,6 +2206,7 @@ function checkEvidence(){
 /* ===== 反馈 ===== */
 function finishRound(withEvidence){
   state.stage = 'feedback';
+  const ab = document.getElementById('actbar'); if (ab) ab.remove();
   const c = state.cur;
   const add = withEvidence ? 2 : 1;
   state.stars += add;
@@ -2175,7 +2239,7 @@ function endGame(){
     stars: stars,
     title: '猜心任务完成',
     sub: '你读了 ' + CONFIG.cards.length + ' 段情境，攒了 ' + state.stars + ' 颗星。同一句话，可能有不止一种心情。',
-    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'book', text: CONFIG.cards.length + ' 个情境' }],
+    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'sparkle', text: CONFIG.cards.length + ' 个情境' }],
     nextText: '再猜一次',
     retryText: '回大厅',
     onNext: function(){ state.idx = 0; state.stars = 0; track('start', { cards: CONFIG.cards.length }); renderCard(); },
