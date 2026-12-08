@@ -54,7 +54,7 @@
   /* ---- 情景 ---- */
   .sit{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
     padding:13px 15px;margin-bottom:10px}
-  .sit .sl{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d);margin-bottom:4px}
+  .sit .sl{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-ink);margin-bottom:4px}
   .sit .sx{font-size:19px;font-weight:900;color:var(--ink);line-height:1.42}
 
   .picktip{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);font-weight:900;
@@ -354,7 +354,7 @@ function showReason(){
       return '<button class="rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
     }).join('') + '</div>' +
     '<div class="tipcard">同一张卡，每个人觉得有用的地方可能不一样，选你心里认同的那句。</div>' +
-    '<div class="tipcard" style="background:var(--c-yellow-t);color:var(--c-yellow-d)">' + esc(CONFIG.line) + '</div>' +
+    '<div class="tipcard" style="background:var(--c-yellow-t);color:var(--c-yellow-ink)">' + esc(CONFIG.line) + '</div>' +
     '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('.rbtn'), function(b){
     b.onclick = function(){

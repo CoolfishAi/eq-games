@@ -49,9 +49,9 @@
 
   .qcard{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
     border-radius:var(--r-lg);padding:18px 15px 15px;margin-bottom:9px}
-  .qcard .qt{position:absolute;left:12px;top:2px;font-size:40px;font-weight:900;color:var(--c-yellow-d);opacity:.5;line-height:1}
+  .qcard .qt{position:absolute;left:12px;top:2px;font-size:40px;font-weight:900;color:var(--c-yellow-ink);opacity:.5;line-height:1}
   .qcard .qtext{position:relative;font-size:20px;font-weight:900;color:var(--ink);line-height:1.5;padding-left:22px}
-  .qfollow{font-size:14px;font-weight:800;color:var(--c-yellow-d);line-height:1.5;margin-top:6px;padding-left:22px}
+  .qfollow{font-size:14px;font-weight:800;color:var(--c-yellow-ink);line-height:1.5;margin-top:6px;padding-left:22px}
 
   .ansbox{width:100%;min-height:180px;border-radius:var(--r-md);border:2px solid var(--line);
     padding:11px 13px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
@@ -89,7 +89,7 @@
   .giftcard{position:relative;background:var(--c-yellow-t);border:3px dashed var(--c-yellow);
     border-radius:var(--r-xl);padding:30px 20px 32px;text-align:center;margin-bottom:12px}
   .giftcard img.gf{width:60px;flex:none;margin-bottom:4px}
-  .gto{font-size:15px;font-weight:900;color:var(--c-yellow-d);letter-spacing:1px}
+  .gto{font-size:15px;font-weight:900;color:var(--c-yellow-ink);letter-spacing:1px}
   .giftcard .gmem{font-size:16px;font-weight:800;color:var(--ink);line-height:1.7;margin:10px 0;
     position:relative;padding:0 6px}
   .giftcard .gline{height:2px;background:var(--c-yellow);opacity:.5;margin:12px auto;width:56%}
@@ -283,7 +283,7 @@ function renderAlbum(){
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="makeBtn">做一张感谢卡</button>' +
-      '<button class="side" id="home">返回大厅</button>' +
+      '<button class="side" id="home">回大厅</button>' +
     '</div>';
 
   Array.prototype.forEach.call(document.querySelectorAll('.cell'), function(b){

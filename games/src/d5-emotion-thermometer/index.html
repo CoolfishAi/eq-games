@@ -21,7 +21,7 @@
   .zrow em{display:block;font-style:normal;font-size:14px;font-weight:800;opacity:.85;margin-top:1px}
   .zb{background:var(--c-blue-t);color:var(--c-blue-d)}
   .zg{background:var(--c-green-t);color:var(--c-green-d)}
-  .zy{background:var(--c-yellow-t);color:var(--c-yellow-d)}
+  .zy{background:var(--c-yellow-t);color:var(--c-yellow-ink)}
   .zr{background:var(--c-red-t);color:var(--c-red-d)}
   .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
@@ -486,7 +486,7 @@ function endGame(){
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="againBtn">再量一次</button>' +
-      '<button class="side" id="home">返回大厅</button>' +
+      '<button class="side" id="home">回大厅</button>' +
     '</div>';
   $('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
   $('home').onclick = function(){ location.href = '../index.html'; };

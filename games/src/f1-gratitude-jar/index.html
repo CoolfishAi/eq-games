@@ -21,7 +21,7 @@
     font-size:14px;display:grid;place-items:center;margin-top:1px}
   .recent{background:var(--c-yellow-t);border:2px dashed var(--c-yellow);border-radius:var(--r-md);
     padding:11px 13px;margin-top:10px}
-  .recent .rt{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d);margin-bottom:6px}
+  .recent .rt{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-ink);margin-bottom:6px}
   .recent .ri{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;padding:3px 0;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .recent.empty .ri{white-space:normal;color:var(--ink-2)}
@@ -71,13 +71,13 @@
   .notepaper.dragging{opacity:.9;transform:scale(1.02);pointer-events:none;z-index:9;position:relative}
   .notepaper .grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:30px;height:52px;
     display:grid;place-items:center;border-radius:var(--r-xs);background:var(--surface);border:2px solid var(--c-yellow);
-    color:var(--c-yellow-d);touch-action:none;cursor:grab}
+    color:var(--c-yellow-ink);touch-action:none;cursor:grab}
   .notepaper .grip::before{content:"";width:14px;height:14px;
     background:linear-gradient(180deg,currentColor 0 3px,transparent 3px 5.5px,currentColor 5.5px 8.5px,transparent 8.5px 11px,currentColor 11px 14px)}
   .notepaper .ptxt{font-size:15px;font-weight:800;line-height:1.55;color:var(--ink)}
   .notepaper .ptxt.ph{color:var(--ink-3);font-weight:700}
   .cntbadge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:900;
-    color:var(--c-yellow-d);background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    color:var(--c-yellow-ink);background:var(--c-yellow-t);border:2px solid var(--c-yellow);
     border-radius:var(--r-pill);padding:4px 12px}
   .cntbadge svg{width:14px;height:14px}
 
