@@ -250,6 +250,41 @@ function checkFile({ key, file }) {
   }
   report(key, 'shape-drift', drift.length === 0,
     drift.length ? `非令牌 ${drift.length} 处: ${drift.slice(0, 6).join(',')}` : '圆角/阴影均走令牌', true);
+
+  /* G. 延时回调判空：setTimeout/setInterval 里重新 $() 取元素，切屏后会拿到 null */
+  const timerBad = [];
+  {
+    const sLines = src.split('\n');
+    for (let i = 0; i < sLines.length; i++) {
+      if (!/set(Timeout|Interval)\s*\(/.test(sLines[i])) continue;
+      let depth = 0, started = false;
+      const body = [];
+      for (let j = i; j < Math.min(i + 24, sLines.length); j++) {
+        for (const ch of sLines[j]) { if (ch === '{') { depth++; started = true; } else if (ch === '}') depth--; }
+        if (j > i) body.push(sLines[j]);
+        if (started && depth <= 0) break;
+      }
+      const risky = body.filter(l => /\$\(['"][^'"]+['"]\)\s*\.(style|classList|textContent|innerHTML|disabled|value)/.test(l));
+      const guarded = body.some(l => /if\s*\(\s*!/.test(l));
+      if (risky.length && !guarded) timerBad.push(`L${i + 1}`);
+    }
+  }
+  report(key, 'timer-guard', timerBad.length === 0,
+    timerBad.length ? `延时回调未判空: ${timerBad.slice(0, 6).join(' ')}` : '延时回调均判空', true);
+
+  /* H. data-need 覆盖：用到的猫图未声明时会静默回落到 calm，表情显示错也不报错 */
+  const needM = src.match(/data-need="([^"]*)"/);
+  if (needM) {
+    const decl = new Set(needM[1].split(',').map(s => s.trim()).filter(Boolean)
+      .map(t => (t.includes('-') ? t : 'cat-' + t)));
+    const used = new Set();
+    for (const mm of src.matchAll(/(?:UI\.)?(?:mascot|avatar)\(\s*['"]([a-z_]+)['"]/g)) used.add('cat-' + mm[1]);
+    for (const mm of src.matchAll(/(?:UI\.)?pose\(\s*['"]([a-z_]+)['"]/g)) used.add('cat-pose-' + mm[1]);
+    for (const mm of src.matchAll(/\bemo\s*:\s*['"]([a-z_]+)['"]/g)) used.add('cat-' + mm[1]);
+    const miss = [...used].filter(u => !decl.has(u));
+    report(key, 'need-cover', miss.length === 0,
+      miss.length ? `data-need 缺 ${miss.length}: ${miss.slice(0, 6).join(' ')}` : `${used.size} 项全覆盖`);
+  }
 }
 
 /* ---------- manifest ---------- */
@@ -278,14 +313,14 @@ let failed = 0, warned = 0;
 const ORDER = [
   'js-syntax', 'zero-dep', 'telemetry', 'emoji', 'deprecated-class', 'hard-color',
   'min-font', 'no-master', 'design', 'tap-target', 'icons',
-  'sys-class', 'stage', 'asset-manifest', 'asset-budget', 'token-only', 'shape-drift'
+  'sys-class', 'stage', 'asset-manifest', 'asset-budget', 'token-only', 'shape-drift', 'timer-guard', 'need-cover'
 ];
 const LABEL = {
   'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零',
   'deprecated-class': '废弃类名', 'hard-color': '硬编码色', 'min-font': '字号下限',
   'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖',
   'sys-class': '系统类归属', 'stage': '运行时接入', 'asset-manifest': '素材清单',
-  'asset-budget': '体积预算', 'token-only': '色值令牌化', 'shape-drift': '形状令牌化'
+  'asset-budget': '体积预算', 'token-only': '色值令牌化', 'shape-drift': '形状令牌化', 'timer-guard': '延时回调判空', 'need-cover': '猫图覆盖'
 };
 
 for (const name of ORDER) {
@@ -305,3 +340,4 @@ for (const name of ORDER) {
 
 console.log(`\n共 ${files.length} 个页面，失败 ${failed} 项${warned ? `，告警 ${warned} 项` : ''}${STRICT ? '' : '（soft 模式）'}`);
 process.exit(failed ? 1 : 0);
+
