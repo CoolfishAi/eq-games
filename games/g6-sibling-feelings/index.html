@@ -2044,9 +2044,24 @@ window.UI = (function () {
     recordStars(o);
   }
 
+  /* 连续天数：只在结算时写。
+     今天第一次结算 → 昨天结算过就 +1，否则从 1 重新起算；今天我算过了就不再动。 */
+  function recordStreak() {
+    try {
+      var today = new Date().toDateString();
+      var d = null;
+      try { d = JSON.parse(localStorage.getItem('eq_streak') || 'null'); } catch (e) { d = null; }
+      if (d && d.date === today) return;
+      var yest = new Date(Date.now() - 86400000).toDateString();
+      var n = (d && d.date === yest) ? (parseInt(d.n, 10) || 1) + 1 : 1;
+      localStorage.setItem('eq_streak', JSON.stringify({ date: today, n: n }));
+    } catch (e) {}
+  }
+
   /* 记星级：大厅/成就页靠它算真实星星数。
      页面不必自己存，只要走 mountResult 就会写一条 eq_stars_<当前页目录>。 */
   function recordStars(o) {
+    recordStreak();
     try {
       var seg = (location.pathname.split('/').filter(Boolean).slice(-2)[0]) || '';
       if (!seg || seg === 'games' || seg === 'src') return;
