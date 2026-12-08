@@ -9,10 +9,11 @@ node tools/sync.mjs                  # 全量构建（改母版后必须跑）
 node tools/sync.mjs a1-emotion-match # 单页构建（连带重建大厅）
 node tools/check.mjs                 # 质量门，默认 strict
 node tools/audit.mjs                 # 320/390 窄屏审计
+node tools/a11y.mjs                  # 键盘可达性体检（伪可点元素 / 焦点异常）
 node tools/report.mjs --md           # 体积报表 → 产物体积报表.md
 ```
 
-当前状态：`check` 51 页 0 失败，`audit` 51 页 × 两档 0 问题，`sync --verify` 往返 0 不一致。
+当前状态：`check` 51 页 0 失败，`audit` 51 页 × 两档 0 问题，`a11y` 51 页 0 键盘不可达，`sync --verify` 往返 0 不一致。
 
 ## 目录
 
@@ -37,7 +38,7 @@ design-samples/   早期方向样稿，已归档
 | --- | --- | --- |
 | 关卡地图 | tabbar「闯关」 | 已开启的章节画完整地图，未开启的折叠成一条虚线预告条 |
 | 成就 | tabbar「成就」 | 通关数 / 星星 / 连续天数 + 七枚章节徽章 |
-| 家长 | tabbar「家长」 | 按玩得最多的章节给两条在家做法 |
+| 家长 | tabbar「家长」 | 按**完成关数最多**的章节给两条在家做法。所以文案写「练得最多的是」而不是「最近在练」——本机只存通关与星星，没有时间戳，说不了"最近" |
 | 设置 | HUD 齿轮 | 音效、朗读、清空进度（点两次才执行） |
 
 切视图靠隐藏 `mapOnly`（intro / nav / board / cta）实现，`backToMap()` 统一还原。
@@ -60,7 +61,7 @@ design-samples/   早期方向样稿，已归档
 
 ## 质量门
 
-`check.mjs` 十七项检查，除体积预算外任一不过即失败：
+`check.mjs` 十九项检查。四项是 soft（`asset-budget`、`token-only`、`shape-drift`、`timer-guard`），只告警不阻断；其余任一不过即失败：
 
 | 项 | 抓什么 |
 | --- | --- |
@@ -81,6 +82,8 @@ design-samples/   早期方向样稿，已归档
 | `asset-budget` | 单页体积（**只告警不失败**） |
 | `token-only` | 裸 px 圆角、非 `var(--sh-*)` 的阴影 |
 | `shape-drift` | 圆角取值偏离令牌梯度 |
+| `timer-guard` | 延时回调里重新 `$()` 取已销毁的元素必须判空（抓真机走查那批切屏崩溃） |
+| `need-cover` | `data-need` 声明的表情必须覆盖页面里 `mascot()` 实际用到的，否则静默回落成 `calm` |
 
 直接跑是 strict，`--soft` 把失败降级为告警（只用于调试），`--src` 校验源码，`--quiet` 只输出结论。
 
@@ -94,9 +97,9 @@ design-samples/   早期方向样稿，已归档
 
 `report.mjs` 统计每页产物实际字节、素材占用、占预算比，`--md` 写出 `产物体积报表.md`。
 
-当前：51 页共 12434.6KB，均值 243.8KB，最大 `e1-peace-table` 379.6KB，最小 `d2-breathing-bottle` 167.5KB，素材库 51 项 512.5KB，超预算 0 个。
+当前：51 页共 13551.8KB，均值 265.7KB，最大 `e1-peace-table` 385.3KB，最小 `a5-situation-guess` 186.2KB，素材库 51 项 513.5KB，超预算 0 个。
 
-预算定在 420KB：单页要能在地铁弱网下打开，而最大的页面已经用掉 90%，再紧就没有改动余地。
+预算定在 420KB：单页要能在地铁弱网下打开，而最大的页面已经用掉 92%，再紧就没有改动余地。
 
 ## 窄屏审计
 
@@ -106,10 +109,20 @@ Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路
 
 越界检测会跳过祖先带 `overflow-x: auto/scroll` 的元素，否则横向滑动列表（大厅章节行、呼吸页的胶囊）全是误报。
 
+## 键盘可达性体检
+
+`a11y.mjs` 跑 51 页查两类问题：**伪可点元素**（`cursor:pointer` 或绑了 `onclick`，却不是 `button`/`a`/`input`，也没有 `tabindex` 或 `role="button"` —— 鼠标能点、键盘永远够不着）和**焦点异常**（Tab 到的元素不可见、跑出视口、被压住、没有焦点环）。`--shot` 出图到 `tools/a11y-shots/`。
+
+判据故意只认 `cursor:pointer` 和 `onclick`，不认 `data-i`：很多纯展示行也带 `data-i`，用它判断会一片误报。
+
+弹层（`UI.sheet` / `UI.stage`）已经声明 `role="dialog"` + `aria-modal="true"`，所以真的实现了模态行为：打开时焦点进关闭按钮，Esc 关闭，关闭后焦点归还触发按钮。
+
+写页面时的规矩：**凡是能点的地方就用 `<button>`**，原生按钮的 Tab 与 Enter/Space 浏览器全包了。确实要用 `div` / `span` 的（句子线索、槽位这类），必须补 `role="button" tabindex="0"` + 自己处理 Enter/Space——只加 `tabindex` 的话能聚焦但按 Enter 没反应，比不能聚焦更让人迷惑。
+
 ## UI 系统
 
-- `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色
-- `components.css` — HUD、章节卡、关卡节点、选项卡、反馈条、结算页、底部弹窗、Toast；末尾含 `@media (max-width:360px)` 窄屏收紧块
+- `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色；末尾含 `(prefers-reduced-motion:reduce)` 降级块（动画归零、彩纸隐藏、呼吸动画停）
+- `components.css` — HUD、章节卡、关卡节点、选项卡、反馈条、结算页、底部弹窗、Toast；末尾三个 `@media`：`(min-width:600px)` 宽屏光晕、`(orientation:landscape) and (max-height:520px)` 横屏引导层、`(max-width:360px)` 窄屏收紧
 - `ui.js` — 舞台运行时：`UI.stage/screen/feedback/result/mountResult/confetti/speak/toast/progress/hearts/sheet/...`，以及素材取用 `UI.pose/avatar/asset/icon`
 
 取素材时注意返回类型不一样：`UI.pose('stand')`、`UI.asset(key)`、`UI.mascot(emo)` 返回的是 **data URI 字符串**，`UI.avatar(emo)`、`UI.img(src)`、`UI.icon(name)` 返回的是**标签字符串**。往 `innerHTML` 里塞 URI 会变成一坨文本节点把页面撑爆，要写成 `UI.img(UI.pose('stand'))`。
