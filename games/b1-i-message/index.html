@@ -1886,6 +1886,25 @@ window.UI = (function () {
   }
 
   /* ---------------- 关卡预告（半屏 sheet） ---------------- */
+  /* ---------------- 弹层：Esc 关闭 + 焦点进入/归还 ----------------
+     role="dialog" aria-modal="true" 声称了模态行为，就得真的给：打开时焦点进弹层，
+     Esc 能关，关掉把焦点还给触发它的那个按钮。 */
+  var _prevFocus = null;
+  function _onSheetEsc(e) { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } }
+  function _bindSheetA11y() {
+    try { _prevFocus = document.activeElement; } catch (e) { _prevFocus = null; }
+    document.addEventListener('keydown', _onSheetEsc);
+    var x = document.getElementById('eqSheetX');
+    if (x) {
+      x.onclick = closeSheet;
+      setTimeout(function () { try { x.focus(); } catch (e) { } }, 40);
+    }
+  }
+  function _unbindSheetA11y() {
+    document.removeEventListener('keydown', _onSheetEsc);
+    if (_prevFocus && _prevFocus.focus) { try { _prevFocus.focus(); } catch (e) { } }
+    _prevFocus = null;
+  }
   function stage(o) {
     o = o || {};
     var mask = document.getElementById('eq-sheet');
@@ -1904,11 +1923,11 @@ window.UI = (function () {
       '<button class="btn" id="eqStageGo">' + (o.cta || '开始') + '</button>' +
       '</div>';
     requestAnimationFrame(function () { mask.classList.add('show'); });
-    var x = document.getElementById('eqSheetX');
-    if (x) x.onclick = closeSheet;
+    _bindSheetA11y();
     var go = document.getElementById('eqStageGo');
     if (go) go.onclick = function () {
       mask.classList.remove('show');
+      _unbindSheetA11y();
       if (o.onStart) setTimeout(o.onStart, 180); else setTimeout(function () { mask.innerHTML = ''; }, 320);
     };
     return mask;
@@ -1916,6 +1935,7 @@ window.UI = (function () {
   function closeSheet() {
     var m = document.getElementById('eq-sheet');
     if (m) { m.classList.remove('show'); setTimeout(function () { m.innerHTML = ''; }, 320); }
+    _unbindSheetA11y();
   }
   /* 通用半屏弹层：内容自己拼，外壳与动画走这里 */
   function sheet(html) {
@@ -1931,8 +1951,7 @@ window.UI = (function () {
       html + '</div>';
     mask.onclick = function (e) { if (e.target === mask) closeSheet(); };
     requestAnimationFrame(function () { mask.classList.add('show'); });
-    var x = document.getElementById('eqSheetX');
-    if (x) x.onclick = closeSheet;
+    _bindSheetA11y();
     return mask;
   }
 
@@ -2189,9 +2208,12 @@ function renderLevel(){
 function paintSlots(){
   const lv = level();
   const host = document.getElementById('slots');
+  /* 重绘会销毁节点，先把焦点记在哪个槽上，画完挪回去——否则键盘放完一块就丢焦点 */
+  const keep = host.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
   host.innerHTML = lv.slots.map(function(s, i){
     const b = state.placed[i] ? blockById(state.placed[i]) : null;
-    return '<div class="slot' + (b ? ' filled' : '') + (state.selected && !b ? ' now' : '') + '" data-i="' + i + '">' +
+    return '<div class="slot' + (b ? ' filled' : '') + (state.selected && !b ? ' now' : '') + '" data-i="' + i + '"' +
+      ' role="button" tabindex="0" aria-label="' + s.label + (b ? '，已放入：' + b.text + '，按回车取出' : '，按回车放入选中的句子块') + '">' +
       '<span class="k">' + s.label + '</span>' +
       '<span class="v">' + (b ? b.text : '点一个句子块放进来') + '</span></div>';
   }).join('');
@@ -2213,7 +2235,14 @@ function paintSlots(){
         UI.toast('先在下面点一个句子块', 'gentle');
       }
     };
+    el.onkeydown = function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    };
   });
+  if (keep !== null) {
+    const t = host.querySelector('.slot[data-i="' + keep + '"]');
+    if (t) t.focus();
+  }
 }
 
 function paintPool(){

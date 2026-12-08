@@ -1956,6 +1956,25 @@ window.UI = (function () {
   }
 
   /* ---------------- 关卡预告（半屏 sheet） ---------------- */
+  /* ---------------- 弹层：Esc 关闭 + 焦点进入/归还 ----------------
+     role="dialog" aria-modal="true" 声称了模态行为，就得真的给：打开时焦点进弹层，
+     Esc 能关，关掉把焦点还给触发它的那个按钮。 */
+  var _prevFocus = null;
+  function _onSheetEsc(e) { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } }
+  function _bindSheetA11y() {
+    try { _prevFocus = document.activeElement; } catch (e) { _prevFocus = null; }
+    document.addEventListener('keydown', _onSheetEsc);
+    var x = document.getElementById('eqSheetX');
+    if (x) {
+      x.onclick = closeSheet;
+      setTimeout(function () { try { x.focus(); } catch (e) { } }, 40);
+    }
+  }
+  function _unbindSheetA11y() {
+    document.removeEventListener('keydown', _onSheetEsc);
+    if (_prevFocus && _prevFocus.focus) { try { _prevFocus.focus(); } catch (e) { } }
+    _prevFocus = null;
+  }
   function stage(o) {
     o = o || {};
     var mask = document.getElementById('eq-sheet');
@@ -1974,11 +1993,11 @@ window.UI = (function () {
       '<button class="btn" id="eqStageGo">' + (o.cta || '开始') + '</button>' +
       '</div>';
     requestAnimationFrame(function () { mask.classList.add('show'); });
-    var x = document.getElementById('eqSheetX');
-    if (x) x.onclick = closeSheet;
+    _bindSheetA11y();
     var go = document.getElementById('eqStageGo');
     if (go) go.onclick = function () {
       mask.classList.remove('show');
+      _unbindSheetA11y();
       if (o.onStart) setTimeout(o.onStart, 180); else setTimeout(function () { mask.innerHTML = ''; }, 320);
     };
     return mask;
@@ -1986,6 +2005,7 @@ window.UI = (function () {
   function closeSheet() {
     var m = document.getElementById('eq-sheet');
     if (m) { m.classList.remove('show'); setTimeout(function () { m.innerHTML = ''; }, 320); }
+    _unbindSheetA11y();
   }
   /* 通用半屏弹层：内容自己拼，外壳与动画走这里 */
   function sheet(html) {
@@ -2001,8 +2021,7 @@ window.UI = (function () {
       html + '</div>';
     mask.onclick = function (e) { if (e.target === mask) closeSheet(); };
     requestAnimationFrame(function () { mask.classList.add('show'); });
-    var x = document.getElementById('eqSheetX');
-    if (x) x.onclick = closeSheet;
+    _bindSheetA11y();
     return mask;
   }
 
