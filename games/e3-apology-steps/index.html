@@ -631,7 +631,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 .g-f{--brand:#FF9600;--brand-deep:#A85E00;--brand-soft:#FFD79B;--brand-tint:#FFF0DC}
 .g-g{--brand:#2FA36B;--brand-deep:#166534;--brand-soft:#A7E8C4;--brand-tint:#E8F7EF}
 .toast{
-  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+  position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
   transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:99;
   background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r-pill);
   font-size:var(--fs-sm);font-weight:900;max-width:88vw;text-align:center;
@@ -2169,7 +2169,7 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
   if (show){
     document.getElementById('ptext').textContent = txt || '';
     document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
