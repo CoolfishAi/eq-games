@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>长辈记忆收藏馆</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
 
   /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .intro{display:flex;flex-direction:column;flex:1;min-height:0}
+  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center;
+    min-height:0;overflow-y:auto}
   .intro h2{font-size:27px;font-weight:900;letter-spacing:-.5px;margin:6px 0 8px;text-align:center}
   .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
   .herowrap{position:relative;height:196px;display:flex;justify-content:center;align-items:flex-end;
@@ -99,13 +100,14 @@
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:safe center;min-height:0;
+    overflow-y:auto}
 </style>
 </head>
-<body data-brand="f" data-ui="v2" data-need="cat-touched,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-wave,prop-house,prop-gift,prop-note,prop-frame">
+<body data-brand="f" data-ui="v2" data-need="cat-touched,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-wave,prop-house,prop-gift,prop-note,prop-frame,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar" id="barwrap"><i id="bar"></i></div>
     <span class="tag14" id="ptext"></span>
@@ -146,11 +148,12 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
-  if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
-  }
+  phead.style.display = 'flex';
+  document.getElementById('ptext').textContent = show ? (txt || '') : '';
+  document.getElementById('ptext').style.visibility = show ? 'visible' : 'hidden';
+  const bw = document.getElementById('barwrap');
+  bw.innerHTML = show ? UI.progress(pct || 0, 1) : '';
+  bw.style.visibility = show ? 'visible' : 'hidden';
 }
 const TOTAL = 9;
 function filledCount(){ return state.memories.filter(function(m){ return m.a; }).length; }
@@ -340,6 +343,7 @@ function renderGift(mem, msg){
   track('answer', { action:'make_card', chapter: mem.chapter });
   track('end', { action:'make_card', filled: filledCount() });
   SFX.play('celebrate');
+  UI.confetti();
   head(true, '感谢卡', 1);
   screen.innerHTML =
     '<div class="midwrap">' +

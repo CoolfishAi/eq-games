@@ -6,20 +6,23 @@
 <title>安慰话术实验室</title>
 <style>
   /* 只写排布；卡片/选项/气泡/输入框走母版 */
-  #screen{display:flex;flex-direction:column;flex:1;gap:0}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;gap:0}
   .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
     border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
 
   .scene{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);
-    border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);padding:14px;margin:12px 0 0}
-  .scene .av{width:56px;height:56px;flex:none;border-radius:var(--r-pill);overflow:hidden;background:var(--surface-2)}
-  .scene .av img{width:100%;height:100%;object-fit:cover}
+    border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);padding:14px;margin:8px 0 0;box-shadow:var(--sh-1)}
+  .scene .av{width:66px;height:66px;flex:none;border-radius:var(--r-pill);overflow:hidden;background:var(--brand-tint);
+    border:3px solid var(--surface-2)}
+  .scene .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
   .scene .who{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin-bottom:4px}
-  .scene .txt{font-size:16px;line-height:1.65;color:var(--ink)}
+  .scene .txt{font-size:16px;line-height:1.65;color:var(--ink);font-weight:700}
 
   .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
-  #opts{display:flex;flex-direction:column;gap:10px}
-  #opts>button{justify-content:flex-start;text-align:left;min-height:58px;padding:10px 14px;font-size:16px;line-height:1.45}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  #opts{display:flex;flex-direction:column;gap:12px}
+  #opts>button{justify-content:flex-start;align-items:center;text-align:left;min-height:72px;padding:10px 14px;
+    font-size:16px;font-weight:800;line-height:1.45}
   .tp{flex:none;font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:3px 9px;margin-right:10px;
     background:var(--surface-2);color:var(--ink-3);border:2px solid var(--line)}
   #opts>button[data-t="共情"] .tp{background:var(--c-green-t);color:var(--c-green-d);border-color:var(--c-green)}
@@ -27,31 +30,33 @@
   #opts>button[data-t="转移"] .tp{background:var(--c-yellow-t);color:var(--c-yellow-d);border-color:var(--c-yellow)}
   #opts>button[data-t="否定"] .tp{background:var(--c-red-t);color:var(--c-red-d);border-color:var(--c-red)}
 
-  .chat{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
-  .chat .b{max-width:82%;font-size:15px;line-height:1.55;padding:10px 13px;border-radius:var(--r-md);font-weight:700}
+  /* 揭示屏 */
+  .reveal{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-bottom:6px}
+  .chat{display:flex;flex-direction:column;gap:8px;margin:14px 2px 0}
+  .chat .b{max-width:84%;font-size:15px;line-height:1.55;padding:11px 14px;border-radius:var(--r-md);font-weight:700}
   .chat .them{align-self:flex-start;background:var(--surface);border:2px solid var(--line);
     border-bottom-left-radius:var(--r-xs);color:var(--ink)}
   .chat .me{align-self:flex-end;background:var(--brand);color:var(--ink-inv);border-bottom-right-radius:var(--r-xs)}
+  .chat .lbl{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);align-self:flex-start;margin:0 0 -4px 4px;background:none}
+  .chat .lbl.r{align-self:flex-end;margin:0 4px -4px 0}
 
-  .tipcard{margin:12px 0 0;border-radius:var(--r-md);padding:12px 14px;font-size:14px;line-height:1.6;font-weight:800}
+  .tipcard{margin:14px 0 0;border-radius:var(--r-md);padding:12px 14px;font-size:14px;line-height:1.6;font-weight:800}
   .tipcard.good{background:var(--c-green-t);color:var(--c-green-d)}
   .tipcard.soft{background:var(--c-yellow-t);color:var(--c-yellow-d)}
-  .tipcard b{display:block;margin-bottom:3px}
+  .tipcard b{display:block;margin-bottom:3px;font-size:15px}
 
-  .saylab{margin:14px 0 0}
+  .saylab{margin:16px 0 0;padding-top:14px;border-top:2px dashed var(--line-d)}
   .saylab .lb{font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);margin-bottom:8px}
   .sayrow{display:flex;gap:8px}
-  .sayrow textarea{flex:1;min-height:48px;max-height:96px;resize:none;padding:12px 14px;border-radius:var(--r-md);
+  .sayrow textarea{flex:1;min-height:52px;max-height:96px;resize:none;padding:12px 14px;border-radius:var(--r-md);
     font-size:15px;font-weight:700;line-height:1.45}
-  .sayrow button{flex:none;width:auto;padding:0 16px;min-height:48px;border-radius:var(--r-md);font-size:15px}
-  .foot{margin-top:auto;padding:14px 0 8px}
-  .tail{margin-top:auto;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px}
-  .tail img{width:150px;animation:bob 3.8s ease-in-out infinite}
-  .tail i{display:block;width:112px;height:14px;margin-top:-6px;border-radius:50%;
-    background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
+  .sayrow button{flex:none;width:auto;padding:0 16px;min-height:52px;border-radius:var(--r-md);font-size:15px}
+  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:12px 0 8px;
+    background:linear-gradient(180deg,rgba(243,251,255,0) 0%,rgba(243,251,255,.92) 40%,rgba(243,251,255,.97))}
+  .bottomact>button{width:100%}
 </style>
 </head>
-<body data-brand="c" data-ui="v2" data-need="cat-sad,cat-happy,cat-calm,cat-pose-think">
+<body data-brand="c" data-ui="v2" data-need="cat-sad,cat-happy,cat-calm,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head">
@@ -128,6 +133,7 @@ function renderScene(){
   state.cur = sc; state.answered = false;
   setBar();
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="scene"><div class="av"><img src="' + UI.mascot('sad') + '" alt=""></div>' +
       '<div><div class="who">' + sc.who + '</div><div class="txt">' + sc.text + '</div></div>' +
     '</div>' +
@@ -136,7 +142,7 @@ function renderScene(){
       return '<button class="opt" data-i="' + i + '" data-t="' + o.type + '">' +
         '<span class="tp">' + o.type + '</span><span>' + o.t + '</span></button>';
     }).join('') + '</div>' +
-    '<div class="tail"><img src="' + UI.pose('think') + '" alt=""><i></i></div>';
+    '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ choose(+b.dataset.i); };
   });
@@ -160,13 +166,16 @@ function choose(i){
 function renderReveal(o, good){
   const sc = state.cur;
   const last = state.idx === CONFIG.scenes.length - 1;
+  const nickname = sc.who.split('·').pop().trim();
   screen.innerHTML =
-    '<div class="scene"><div class="av"><img src="' + UI.mascot(good ? 'happy' : 'calm') + '" alt=""></div>' +
+    '<div class="reveal">' +
+    '<div class="scene"><div class="av"><img src="' + UI.mascot('sad') + '" alt=""></div>' +
       '<div><div class="who">' + sc.who + '</div><div class="txt">' + sc.text + '</div></div>' +
     '</div>' +
     '<div class="chat">' +
-      '<div class="b them">' + sc.text.split('。')[0] + '。</div>' +
+      '<span class="lbl r">你</span>' +
       '<div class="b me">' + o.t + '</div>' +
+      '<span class="lbl">' + nickname + '</span>' +
       '<div class="b them">' + o.r + '</div>' +
     '</div>' +
     '<div class="tipcard ' + (good ? 'good' : 'soft') + '">' +
@@ -177,7 +186,9 @@ function renderReveal(o, good){
       '<button class="chip" id="sayBtn">说这句</button></div>' +
       '<div class="chat" id="extra"></div>' +
     '</div>' +
-    '<div class="foot"><button class="btn" id="nextBtn">' + (last ? '看看我的练习记录' : '下一个场景') + '</button></div>';
+    '</div>' +
+    '<div class="bottomact"><button class="btn btn--primary" id="nextBtn">' +
+      (last ? '看看我的练习记录' : '下一个场景') + '</button></div>';
 
   document.getElementById('sayBtn').onclick = function(){
     const box = document.getElementById('myWords');
@@ -200,7 +211,8 @@ function renderReveal(o, good){
     state.idx++;
     if (state.idx >= CONFIG.scenes.length) endGame(); else renderScene();
   };
-  screen.scrollTop = 0;
+  const rv = document.querySelector('.reveal');
+  if (rv) rv.scrollTop = 0;
 }
 
 function endGame(){
@@ -224,6 +236,7 @@ function endGame(){
     onRetry: function(){ location.href = '../index.html'; }
   });
   SFX.play('celebrate');
+  UI.confetti();
 }
 
 track('start', { scenes: CONFIG.scenes.length });

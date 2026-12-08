@@ -6,7 +6,10 @@
 <title>身体的小主人</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -27,10 +30,15 @@
   .trust input{width:100%;min-height:48px}
   .cardrule{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
   .parentnote{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -52,7 +60,7 @@
       </div>
       <div class="hint">这里没有吓人的画面，只有保护自己的办法。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">学三条守则</button>
+      <button class="btn btn--primary" id="start">学三条守则</button>
     </div>
   </section>
 
@@ -64,6 +72,7 @@
     <div class="wrap">
       <div class="rules" id="rules"></div>
       <div id="stage"></div>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">你的身体，你说了算。</div></div>
       <div class="saybox" id="fb"></div>
       <button class="btn btn--primary" id="next" style="display:none">下一步</button>
     </div>
@@ -75,7 +84,7 @@
       <div class="qtitle">写下你的信任名单</div>
       <div class="hint">遇到不舒服的事，可以找这些人帮忙。写 3 到 5 个。</div>
       <div class="trust" id="trust"></div>
-      <button class="btn btn--primary" id="makeCard" style="margin-top:auto">生成我的守则卡</button>
+      <button class="btn btn--primary" id="makeCard">生成我的守则卡</button>
     </div>
   </section>
 
@@ -85,7 +94,7 @@
       <div class="card cardrule" id="card"></div>
       <div class="parentnote" id="parentNote"></div>
       <button class="btn" id="readCard">读给我听</button>
-      <div class="wrap" id="resultHost"></div>
+      <div id="resultHost"></div>
     </div>
   </section>
 </div>
@@ -135,6 +144,7 @@ function bars(){
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
+$('coachImg').src = UI.mascot('calm');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -201,7 +211,9 @@ $('makeCard').onclick=function(){
   $('readCard').style.display='';
   /* 不在生成时自动朗读：公共场合自动播放敏感内容会让孩子尴尬，改为主动点击"读给我听" */
   SFX.play('celebrate');
-  UI.mountResult($('resultHost'),{
+  show('s3');
+  UI.confetti();
+    UI.mountResult($('resultHost'),{
     stars:3, title:'你是身体的小主人',
     sub:'说“不”不是不礼貌。你有权保护自己。',
     gains:[{icon:'lock',text:'3 条守则'},{icon:'heart',text:'信任名单'}],

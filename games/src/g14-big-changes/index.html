@@ -6,7 +6,10 @@
 <title>变化适应营</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -25,10 +28,15 @@
   .memory{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
   .parentnote{background:var(--brand-tint);border-radius:var(--r-md);padding:var(--sp-3);
     font-size:var(--fs-xs);font-weight:800;line-height:1.7;color:var(--ink-2)}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -50,7 +58,7 @@
       </div>
       <div class="hint">每个主题都可以跳过，不想做的那一步可以不填。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+      <button class="btn btn--primary" id="start">开始</button>
     </div>
   </section>
 
@@ -59,7 +67,8 @@
     <div class="wrap">
       <div class="hint">最近，你的生活里有什么变化？</div>
       <div class="topics" id="topics"></div>
-      <button class="btn btn--ghost" id="skipPet" style="display:none">跳过宠物这一题</button>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">变化来了，心里乱一点是正常的。</div></div>
+      <button class="btn btn--ghost" id="skipPet" style="display:none;max-width:240px;margin:0 auto;min-height:48px;font-size:var(--fs-sm)">不想聊这个，跳过</button>
     </div>
   </section>
 
@@ -81,7 +90,7 @@
     <div class="wrap">
       <div class="card memory" id="memory"></div>
       <div class="parentnote" id="parentNote"></div>
-      <div class="wrap" id="resultHost"></div>
+      <div id="resultHost"></div>
     </div>
   </section>
 </div>
@@ -93,7 +102,7 @@ track('start');
 
 const CONFIG = {
   topics:[
-    { key:'move', title:'搬家或转学', icon:'backpack',
+    { key:'move', title:'搬家或转学', icon:'map',
       steps:[
         { title:'留住三件旧事', hint:'写下来或画下来都可以。', ph:'我最舍不得的是…', type:'write' },
         { title:'在新地方发现三件事', hint:'不用马上喜欢，先看见就好。', ph:'我发现这里…', type:'write' },
@@ -109,7 +118,7 @@ const CONFIG = {
         { title:'现在的感觉', hint:'想哭也可以。', type:'feel',
           feels:['很想念','有点难过','空空的','说不清'] }
       ]},
-    { key:'school', title:'换老师或换座位', icon:'books',
+    { key:'school', title:'换老师或换座位', icon:'user',
       steps:[
         { title:'写出你的担心', hint:'写出来，心里会松一点。', ph:'我担心…', type:'write' },
         { title:'找一个新好处', hint:'慢慢找，找不到也可以空着。', ph:'也许这里…', type:'write' },
@@ -127,6 +136,7 @@ function T(){ return CONFIG.topics[state.t]; }
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
+$('coachImg').src = UI.pose('sad');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); topics(); };
 
 function topics(){
@@ -189,10 +199,12 @@ $('next').onclick=function(){
       '<div class="hint">'+ (state.feel?'你现在的感觉：'+state.feel+'。':'') +
       '心里装着旧的，手里也慢慢牵起新的。不用急。</div>';
     SFX.play('celebrate');
+    show('s3');
+    UI.confetti();
     UI.mountResult($('resultHost'),{
       stars:3, title:'走过了这一程',
       sub:'难过没关系。你已经在往前走了。',
-      gains:[{icon:'heart',text:'留住的记忆'},{icon:'change',text:'慢慢适应'}],
+      gains:[{icon:'heart',text:'留住的记忆'},{icon:'refresh',text:'慢慢适应'}],
       nextText:'换一个变化看看', retryText:'回到大厅',
       onNext:function(){ state.t=(state.t+1)%3; state.s=0; state.answers=[]; state.feel=null; show('s1'); topics(); },
       onRetry:function(){ location.href='../index.html'; }

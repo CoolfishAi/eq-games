@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>想法变变变</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
-  body[data-v="cmp"] #screen{justify-content:center}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
+  .midwrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;padding-bottom:4px}
+  .midwrap.mid{justify-content:center}
 
   /* ---- 设置页 ---- */
-  .setup{display:flex;flex-direction:column;flex:1}
-  .setup h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
-  .setup .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:6px}
-  .setcat{display:flex;justify-content:center;margin:4px 0 10px}
-  .setcat img{width:132px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
-  .seclab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 8px}
+  .setup{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding-bottom:6px}
+  .setup h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
+  .setup .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:4px}
+  .setcat{display:flex;justify-content:center;margin:2px 0 6px}
+  .setcat img{width:104px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
+  .seclab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:12px 0 8px}
   .pickrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .pickrow.two{grid-template-columns:1fr 1fr}
   .pickb{min-height:56px;font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
@@ -28,16 +29,19 @@
   /* ---- 事件页 ---- */
   .evcard{background:linear-gradient(165deg,var(--c-blue-t) 0%,var(--surface) 80%);
     border:2px solid var(--c-blue);border-bottom:7px solid var(--c-blue-d);border-radius:var(--r-xl);
-    padding:20px;margin:10px 0 0;text-align:center}
+    padding:18px 18px 16px;margin:6px 0 0;text-align:center;box-shadow:var(--sh-1)}
   .evcard .lab{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--ink-inv);
     background:var(--c-blue);border-radius:var(--r-pill);padding:4px 12px;margin-bottom:10px}
   .evcard .txt{font-size:21px;font-weight:900;line-height:1.5;letter-spacing:-.2px}
-  .askline{font-size:var(--fs-h2);font-weight:900;margin:18px 0 10px}
+  .askline{font-size:var(--fs-h2);font-weight:900;margin:16px 0 8px;text-align:center}
+  .subtip{display:flex;align-items:center;justify-content:center;gap:7px;font-size:var(--fs-xs);font-weight:800;
+    color:var(--ink-3);margin:10px 0 12px;text-align:center;line-height:1.5}
+  .subtip svg{width:16px;height:16px;flex:none;opacity:.75}
   #emos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #emos>button{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:64px;padding:0 12px;
+  #emos>button{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:72px;padding:0 12px;
     font-size:16px;font-weight:900;background:var(--surface);border:2px solid var(--line);
     border-bottom:5px solid var(--line-d);border-radius:var(--r-md);color:var(--ink);font-family:inherit}
-  #emos>button img{width:40px;aspect-ratio:1;border-radius:50%;flex:none}
+  #emos>button img{width:46px;aspect-ratio:1;border-radius:50%;flex:none;object-fit:cover;object-position:50% 18%}
   #emos>button.on{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
 
   /* ---- 想法页 ---- */
@@ -58,20 +62,22 @@
     border-radius:var(--r-md);padding:10px 8px;font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
   .minicard svg{width:22px;height:22px;color:var(--brand-deep)}
   .minicard:active{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep)}
+  .minicard.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep)}
   #ideaText{width:100%;min-height:96px;border:2px dashed var(--line-d);border-radius:var(--r-md);
     padding:12px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
     background:var(--surface);resize:none;outline:none;line-height:1.5}
   #ideaText:focus{border-style:solid;border-color:var(--c-blue)}
 
   /* ---- 温度对比 ---- */
-  .thermos{display:flex;justify-content:space-around;gap:14px;margin:16px 0 6px}
+  .thermos{display:flex;justify-content:space-around;gap:14px;margin:8px 0 4px}
   .thermo{flex:1;text-align:center}
-  .tube{width:54px;height:210px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);
+  .tube{width:48px;height:150px;margin:0 auto;background:var(--surface-2);border:3px solid var(--surface);
     border-radius:var(--r-pill);box-shadow:inset 0 2px 6px rgba(74,59,51,.1);position:relative;overflow:hidden}
   .tube i{position:absolute;bottom:0;left:0;width:100%;height:50%;transition:height .6s ease;
     background:linear-gradient(0deg,var(--c-red),var(--c-yellow))}
   .tube.cool i{background:linear-gradient(0deg,var(--c-blue),var(--c-green))}
-  .thermo b{display:block;font-size:26px;font-weight:900;margin-top:8px;color:var(--brand-deep)}
+  .thermo b{display:block;font-size:24px;font-weight:900;margin-top:6px;color:var(--brand-deep)}
   .thermo span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
   #tempSlider{width:100%;height:48px;accent-color:var(--c-blue);margin:6px 0 0}
   .cmpnote{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5;min-height:44px;text-align:center}
@@ -86,10 +92,6 @@
   .hintrow{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2)}
   .hintrow .hi{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-blue-t);color:var(--c-blue-d);display:grid;place-items:center}
   .hintrow .hi svg{width:17px;height:17px}
-  .fbcat{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding:14px 0 6px}
-  .fbcat img{width:88px;flex:none;filter:drop-shadow(0 8px 10px rgba(74,59,51,.14))}
-  .fbubble{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45}
   .ideaquote{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
     padding:10px 12px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.5;margin:10px 0 12px}
   #tempSlider{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:6px 0 0}
@@ -103,7 +105,7 @@
   .bottomact button{width:100%}
 </style>
 </head>
-<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-wronged,cat-fear,cat-calm,cat-pose-think,cat-pose-point,cat-happy">
+<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-wronged,cat-fear,cat-calm,cat-pose-think,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -134,7 +136,7 @@ const CONFIG = {
     { icon:'sparkle', name:'换角度', prompt:'站到对方那边看一眼？' },
     { icon:'user', name:'换当事人', prompt:'如果是别人遇到，我会怎么说？' },
     { icon:'bulb', name:'换目的', prompt:'他真正想做的是什么？' },
-    { icon:'book', name:'换信息', prompt:'是不是还有我不知道的事？' },
+    { icon:'sparkle', name:'换信息', prompt:'是不是还有我不知道的事？' },
     { icon:'heart', name:'换自己', prompt:'我当时的心情会影响看法吗？' },
     { icon:'refresh', name:'换下次', prompt:'下次可以怎么做？' }
   ],
@@ -185,11 +187,14 @@ const state = { grade:1, mode:'single', ev:null, emo:null, firstTemp:6, idea:'',
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';
+  document.getElementById('bar').parentNode.style.visibility = show ? 'visible' : 'hidden';
+  document.getElementById('ptext').style.visibility = show ? 'visible' : 'hidden';
   if (show){
     document.getElementById('ptext').textContent = txt || '';
     document.getElementById('bar').style.width = (pct * 100) + '%';
   }
+  else document.getElementById('bar').style.width = '0%';
 }
 function pickEvent(){
   const pool = CONFIG.events.filter(function(e){ return e.age === state.grade; });
@@ -199,7 +204,6 @@ function pickEvent(){
 /* ---------- 设置页 ---------- */
 function renderSetup(){
   head(false);
-  document.body.dataset.v = '';
   screen.innerHTML =
     '<div class="setup">' +
       '<h2>想法变变变</h2>' +
@@ -218,7 +222,7 @@ function renderSetup(){
       '</div>' +
       '<div class="setnote">' + CONFIG.parentTip + '</div>' +
       '<div class="howto">' +
-        '<div class="hintrow"><span class="hi">' + UI.icon('book') + '</span><span>先看一件小事，选第一感觉。</span></div>' +
+        '<div class="hintrow"><span class="hi">' + UI.icon('sparkle') + '</span><span>先看一件小事，选第一感觉。</span></div>' +
         '<div class="hintrow"><span class="hi">' + UI.icon('bulb') + '</span><span>再点一句别的可能，或自己写。</span></div>' +
         '<div class="hintrow"><span class="hi">' + UI.icon('clock') + '</span><span>最后比一比：心情温度降了吗？</span></div>' +
       '</div>' +
@@ -243,15 +247,14 @@ function renderEvent(){
   state.ev = pickEvent(); state.emo = null; state.duoMode = false;
   head(true, '第 1 步 · 选感觉', .2);
   screen.innerHTML =
+    '<div class="midwrap mid">' +
     '<div class="evcard"><span class="lab">这件事发生了</span><div class="txt">' + esc(state.ev.text) + '</div></div>' +
     '<div class="askline">你的第一感觉是什么？</div>' +
+    '<div class="subtip">' + UI.icon('bulb') + '第一感觉没有对错，选最接近的那个就行</div>' +
     '<div id="emos">' + CONFIG.emotions.map(function(e){
       return '<button data-k="' + e.key + '"><img src="' + UI.asset(e.face) + '" alt="">' + e.name + '</button>';
     }).join('') + '</div>' +
-    '<div class="bottomact"><div style="display:flex;gap:10px;align-items:center;padding:0 4px">' +
-      '<img src="' + UI.pose('point') + '" style="width:76px;flex:none" alt="">' +
-      '<span class="tag14" style="font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45">' +
-      '第一感觉没有对错，选最接近的那个就行。</span></div></div>';
+    '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('#emos>button'), function(b){
     b.onclick = function(){
       state.emo = CONFIG.emotions.filter(function(e){ return e.key === b.dataset.k; })[0];
@@ -269,6 +272,7 @@ function renderEvent(){
 function renderIdea(){
   head(true, '第 2 步 · 变想法', .5);
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="miniev">' + esc(state.ev.text) + '</div>' +
     '<div class="feel"><img src="' + UI.asset(state.emo.face) + '" alt="">第一感觉：' + state.emo.name + ' · ' + state.firstTemp + ' 度</div>' +
     '<div class="askline">还有别的可能吗？</div>' +
@@ -280,8 +284,8 @@ function renderIdea(){
       return '<button class="minicard" data-card="' + i + '">' + UI.icon(c.icon) + c.name + '</button>';
     }).join('') + '</div>' +
     '<textarea id="ideaText" placeholder="我还可以这样想……"></textarea>' +
-    '<div class="fbcat"><img src="' + UI.pose('think') + '" alt="">' +
-      '<div class="fbubble">想不出来也没关系，先点上面一句，再改几个字就成你的了。</div></div>' +
+    '<div class="subtip">' + UI.icon('sparkle') + '想不出来也没关系，先点上面一句，再改几个字</div>' +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary" id="ideaBtn">变好了，看看心情</button></div>';
   const ta = document.getElementById('ideaText');
   ta.value = state.idea || '';
@@ -301,8 +305,9 @@ function renderIdea(){
       ta.value = ta.value.trim() ? ta.value.trim() + ' ' + c.prompt : c.prompt;
       state.idea = ta.value;
       SFX.play('draw');
-      UI.toast(c.name + '：' + c.prompt);
-      UI.speak(c.prompt);
+      Array.prototype.forEach.call(document.querySelectorAll('.minicard'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      UI.speak(c.name + '：' + c.prompt);
     };
   });
   document.getElementById('ideaBtn').onclick = function(){
@@ -319,10 +324,10 @@ function renderIdea(){
 /* ---------- 温度对比 ---------- */
 function renderCompare(){
   head(true, '第 3 步 · 看温度', .75);
-  document.body.dataset.v = 'cmp';
   const rankOn = state.grade === 3 && !state.duoMode;
   screen.innerHTML =
-    '<div class="askline" style="margin-top:6px">两种想法，两种心情温度</div>' +
+    '<div class="midwrap">' +
+    '<div class="askline" style="margin-top:4px">两种想法，两种心情温度</div>' +
     '<div class="thermos">' +
       '<div class="thermo"><div class="tube"><i id="fillA"></i></div><b id="valA">' + state.firstTemp + '</b><span>第一种想法</span></div>' +
       '<div class="thermo"><div class="tube cool"><i id="fillB"></i></div><b id="valB">6</b><span>新的想法</span></div>' +
@@ -332,14 +337,13 @@ function renderCompare(){
     '<div class="seclab14">拖动滑块：新想法下，你现在是多少度？</div>' +
     '<input type="range" min="0" max="10" value="6" id="tempSlider">' +
     '<div class="scaleline"><span>0 · 平静</span><span>5 · 有点起伏</span><span>10 · 很强烈</span></div>' +
-    '<div class="fbcat"><img src="' + UI.pose('think') + '" alt="">' +
-      '<div class="fbubble">温度没有标准答案，你觉得几度就是几度。</div></div>' +
     (rankOn ?
       '<div class="seclab14">高年级小挑战：哪一句最有可能？从高到低点一点</div>' +
       '<div id="rankList">' + [state.idea].concat(state.ev.alts).map(function(t, i){
         return '<button class="rankitem" data-r="' + i + '">' + t + '</button>';
       }).join('') + '</div>' +
       '<div class="rtip" id="rankTip">已排 0 / 3</div>' : '') +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary" id="cont">看看结果</button></div>';
 
   const sl = document.getElementById('tempSlider');
@@ -418,6 +422,7 @@ function finish(){
     onRetry: function(){ location.href = '../index.html'; }
   });
   SFX.play('celebrate');
+  UI.confetti();
 }
 
 /* ---------- 双人互出 ---------- */
@@ -425,9 +430,12 @@ function renderDuoPrompt(){
   head(true, '第 ' + (state.round + 1) + ' / 2 轮', state.round / 2);
   const who = state.round === 0 ? '家长' : '孩子';
   screen.innerHTML =
-    '<div class="askline" style="margin-top:6px">' + who + '出题</div>' +
-    '<div class="miniev">谁？在哪里？发生了什么？当时怎么想？一句话就够。</div>' +
-    '<textarea id="duoEvent" style="min-height:120px;margin-top:12px" placeholder="例如：好朋友今天没跟我打招呼……"></textarea>' +
+    '<div class="midwrap mid">' +
+    '<div class="setcat"><img src="' + UI.pose('think') + '" alt=""></div>' +
+    '<div class="askline" style="margin-top:4px">' + who + '出题</div>' +
+    '<div class="subtip">' + UI.icon('bulb') + '谁？在哪里？发生了什么？一句话就够</div>' +
+    '<textarea id="duoEvent" style="min-height:180px" placeholder="例如：好朋友今天没跟我打招呼……"></textarea>' +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary" id="duoOk">出题完成，换对方写</button></div>';
   document.getElementById('duoOk').onclick = function(){
     const v = document.getElementById('duoEvent').value.trim();
@@ -443,10 +451,13 @@ function renderDuoIdea(who){
   head(true, '第 ' + (state.round + 1) + ' / 2 轮', state.round / 2 + .25);
   const other = who === '家长' ? '孩子' : '家长';
   screen.innerHTML =
-    '<div class="askline" style="margin-top:6px">' + other + '来编一个新想法</div>' +
-    '<div class="miniev" style="margin-top:4px">' + esc(state.duo[state.round].event) + '</div>' +
-    '<div class="seclab14">可以换时间、换地点、换角度</div>' +
-    '<textarea id="duoIdea" style="min-height:120px" placeholder="我还可以这样想……"></textarea>' +
+    '<div class="midwrap mid">' +
+    '<div class="setcat"><img src="' + UI.pose('think') + '" alt=""></div>' +
+    '<div class="askline" style="margin-top:4px">' + other + '来编一个新想法</div>' +
+    '<div class="miniev" style="margin-top:6px">' + esc(state.duo[state.round].event) + '</div>' +
+    '<div class="subtip">可以换时间、换地点、换角度</div>' +
+    '<textarea id="duoIdea" style="min-height:160px" placeholder="我还可以这样想……"></textarea>' +
+    '</div>' +
     '<div class="bottomact"><button class="btn btn--primary" id="duoIdeaOk">写好了，看心情</button></div>';
   document.getElementById('duoIdeaOk').onclick = function(){
     const v = document.getElementById('duoIdea').value.trim();
@@ -488,6 +499,7 @@ function duoResult(){
     onRetry: function(){ location.href = '../index.html'; }
   });
   SFX.play('celebrate');
+  UI.confetti();
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');

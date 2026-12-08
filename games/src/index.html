@@ -10,14 +10,70 @@
   .chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
   .chip-row::-webkit-scrollbar{display:none}
   .chip-row>*{flex:none}
+  /* 右侧渐隐，提示还能往右滑 */
+  .chip-row{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,#000 88%,transparent)}
   .intro{padding:2px 0 4px}
   .intro p{margin:0 0 8px;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.65;font-weight:800}
   .intro .lockline{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);color:var(--ink-3);font-weight:800}
   .intro .lockline svg{width:15px;height:15px;flex:none}
   #cta{width:100%}
+  #cta[hidden]{display:none}
+  /* 未解锁章节只留一张预告条，不再画一整屏灰锁 */
+  .locked-teaser{display:flex;align-items:center;gap:11px;padding:14px 15px;
+    border-radius:var(--r-lg);background:var(--surface-2);border:2px dashed var(--line-d);
+    color:var(--ink-3);font-size:var(--fs-sm);font-weight:800;line-height:1.45}
+  .locked-teaser svg{width:22px;height:22px;flex:none}
+  .locked-teaser span{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .locked-teaser b{font-weight:900;color:var(--ink-2)}
+  .locked-teaser em{font-style:normal;font-size:var(--fs-xs);color:var(--ink-3);font-weight:800}
+  .band-locked{opacity:.72}
+
+  /* ===== 成就页 ===== */
+  .ach-wrap{display:flex;flex-direction:column;gap:16px;padding:4px 0 8px}
+  .ach-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ach-nums > div{display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:14px 6px;border-radius:var(--r-lg);background:var(--surface);
+    border:2px solid var(--line);border-bottom:4px solid var(--line-d)}
+  .ach-nums b{font-size:var(--fs-h1);font-weight:900;color:var(--ink-1);line-height:1.1}
+  .ach-nums span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .ach-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ach-badge{display:flex;align-items:center;gap:11px;padding:12px 13px;
+    border-radius:var(--r-lg);background:var(--surface);border:2px solid var(--line);
+    border-bottom:4px solid var(--line-d)}
+  .ach-badge .em{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);color:var(--ink-3)}
+  .ach-badge .em svg{width:22px;height:22px}
+  .ach-badge.is-on .em{color:var(--ink-inv)}
+  .ach-badge .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .ach-badge .tx b{font-size:var(--fs-sm);font-weight:900;color:var(--ink-1)}
+  .ach-badge .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .ach-badge.is-off{opacity:.6}
+  .ach-tip{display:flex;align-items:center;gap:11px;padding:14px 15px;border-radius:var(--r-lg);
+    background:var(--brand-tint);border:2px solid var(--brand-soft);
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
+  .ach-tip img{width:56px;height:56px;flex:none;object-fit:contain}
+  .ach-tip > svg{width:28px;height:28px;flex:none;color:var(--ink-3)}
+
+  /* ===== 设置页 ===== */
+  .set-group{display:flex;flex-direction:column;gap:10px}
+  .set-group > h3{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);padding-left:4px}
+  .set-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:11px 14px;
+    border-radius:var(--r-lg);background:var(--surface);border:2px solid var(--line);
+    border-bottom:4px solid var(--line-d);text-align:left;width:100%}
+  .set-row .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+  .set-row .tx b{font-size:var(--fs-body);font-weight:900;color:var(--ink-1)}
+  .set-row .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.4}
+  .set-row .sw{width:56px;height:32px;flex:none;border-radius:var(--r-pill);background:var(--line-d);
+    position:relative;transition:background .18s ease}
+  .set-row .sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;
+    border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s ease}
+  .set-row[aria-pressed="true"] .sw{background:var(--c-green)}
+  .set-row[aria-pressed="true"] .sw::after{transform:translateX(24px)}
+  .set-danger .tx b{color:var(--c-red)}
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="happy,excited,surprise,calm,proud,touched">
+<body data-brand="a" data-ui="v2" data-need="happy,excited,surprise,calm,proud,touched,cat-pose-cheer">
 
 <div class="app">
 
@@ -33,6 +89,8 @@
   </nav>
 
   <div id="board"></div>
+
+  <div id="achView" hidden></div>
 
   <div class="sticky">
     <button class="btn btn--blue" id="cta">继续闯关</button>
@@ -155,11 +213,23 @@ function streak(){
   } catch(e){}
   return 1;
 }
+/* 星级：母版 mountResult 每关会写 eq_stars_<目录>；老进度没有记录时保底 1 星 */
+function starsOf(dir){
+  try { const v = parseInt(localStorage.getItem('eq_stars_' + dir), 10); return isNaN(v) ? 0 : v; } catch(e){ return 0; }
+}
+function totalStars(){
+  return FLAT.reduce((s, it) => {
+    let v = starsOf(it.dir);
+    if (!v && isDone(it.id)) v = 1;
+    return s + v;
+  }, 0);
+}
+
 document.getElementById('hud').innerHTML = UI.hud({
   streak: streak(),
-  stars: doneCount * 30,
+  stars: totalStars(),
   extra: '<span class="pill pill--char">' + UI.avatar('happy') + '小猫</span>',
-  onSettings: 'UI.toast("设置还没做好，先玩一关吧")'
+  onSettings: 'showSettings()'
 });
 
 document.getElementById('lockline').innerHTML =
@@ -185,6 +255,20 @@ GAMES.forEach((grp, gi) => {
   const band = document.createElement('section');
   band.className = 'chapter-band';
   band.id = 'ch-' + grp.g;
+
+  /* 章节是否已开启：本组有任何一关被打通，或当前关就在本组 */
+  const unlocked = live.some(it => it.id === currentId || isDone(it.id));
+  if (!unlocked) {
+    band.classList.add('band-locked');
+    const teaser = document.createElement('div');
+    teaser.className = 'locked-teaser';
+    teaser.innerHTML = UI.icon('lock') +
+      '<span><b>第 ' + (gi + 1) + ' 章 · ' + grp.title + '</b>' +
+      '<em>完成第 ' + gi + ' 章后打开</em></span>';
+    band.appendChild(teaser);
+    board.appendChild(band);
+    return;
+  }
 
   /* 章节卡 */
   const ch = document.createElement('div');
@@ -277,11 +361,195 @@ function openNode(it, st){
 
 /* ===== 底部 CTA ===== */
 const cur = FLAT.find(it => it.id === currentId) || FLAT[0];
-document.getElementById('cta').textContent = doneCount ? '继续第 ' + cur.no + ' 关' : '从第一关开始';
+document.getElementById('cta').textContent = (doneCount ? '继续 ' : '开始 ') + cur.no;
 document.getElementById('cta').onclick = function(){
   if (nowEl) { nowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   setTimeout(function(){ openNode(cur, isDone(cur.id) ? 'done' : 'now'); }, 260);
 };
+
+/* ===== 成就页 ===== */
+const achView = document.getElementById('achView');
+const mapOnly = [document.querySelector('.intro'), document.getElementById('nav'), board, document.getElementById('cta')];
+
+function showAchieve(){
+  mapOnly.forEach(el => { if (el) el.hidden = true; });
+  achView.hidden = false;
+
+  const stars = totalStars();
+  const doneN = FLAT.filter(it => isDone(it.id)).length;
+
+  /* 三个数字 */
+  let h = '<div class="ach-wrap">' +
+    '<div class="ach-nums">' +
+      '<div><b>' + doneN + '</b><span>通关 / ' + FLAT.length + '</span></div>' +
+      '<div><b>' + stars + '</b><span>星星</span></div>' +
+      '<div><b>' + streak() + '</b><span>连续天数</span></div>' +
+    '</div>';
+
+  /* 章节徽章 */
+  h += '<div class="ach-badges">';
+  GAMES.forEach((grp, gi) => {
+    const live = liveItems(grp);
+    const d = live.filter(it => isDone(it.id)).length;
+    const full = d === live.length;
+    const on = d > 0;
+    h += '<div class="ach-badge ' + (full ? 'is-on' : (on ? '' : 'is-off')) + ' g-' + grp.brand + '">' +
+      '<span class="em" style="' + (full ? 'background:var(--group-' + grp.brand + ')' : '') + '">' + UI.icon(full ? 'trophy' : 'star') + '</span>' +
+      '<span class="tx"><b>' + grp.title + '</b><span>' + d + ' / ' + live.length + ' 关</span></span>' +
+    '</div>';
+  });
+  h += '</div>';
+
+  /* 下一步提示 */
+  const nextIt = FLAT.find(it => !isDone(it.id));
+  h += '<div class="ach-tip">' + UI.img(UI.mascot(doneN ? 'proud' : 'happy'), '', '') +
+    '<span>' + (nextIt ? '还有 ' + (FLAT.length - doneN) + ' 关没走过，下一关是 ' + nextIt.no + '。' :
+      '全部 51 关都走完了，可以挑喜欢的再玩一次。') + '</span></div>';
+
+  h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
+
+  achView.innerHTML = h;
+  document.getElementById('achBack').onclick = backToMap;
+  window.scrollTo({ top: 0 });
+}
+
+/* ===== 家长页 ===== */
+const PARENT_TIPS = {
+  A: ['他说「我很生气」时，先别急着讲道理，接一句「是因为……吗」，把原因猜出来给他听。',
+      '每天睡前问一句「今天哪件事让你有点不舒服」，不用追问细节。'],
+  B: ['孩子说「我不高兴」，帮他把话说完整：「我生气，是因为他先拿了我的东西」。',
+      '你示范一次「我句式」：我看到……我感觉……我希望……'],
+  C: ['看完动画问「你觉得他为什么哭」，再补一句「如果是你呢」。',
+      '他抢着下结论时，轻轻问「有没有别的可能」。'],
+  D: ['他要发火时，带他一起吸气 4 秒、呼气 6 秒，做三轮。',
+      '事后复盘：「刚才你停下来那一下，很不容易。」'],
+  E: ['兄弟姐妹抢东西，先各说一遍要什么，再一起想第三种办法。',
+      '道歉时教他说清楚「我做了什么」和「下次怎么做」。'],
+  F: ['家务别说「帮妈妈做」，说「这是我们家的事」。',
+      '让老人讲讲他小时候的事，孩子会记很久。'],
+  G: ['变化来的时候，先承认「这确实很难」，别急着说「没事的」。',
+      '答应孩子的事做不到，认真说清楚原因，再约一个新时间。']
+};
+
+function showParent(){
+  mapOnly.forEach(el => { if (el) el.hidden = true; });
+  achView.hidden = false;
+
+  const doneN = FLAT.filter(it => isDone(it.id)).length;
+  /* 玩得最多的那一章，用来挑建议 */
+  let best = null, bestD = 0;
+  GAMES.forEach((grp, gi) => {
+    const d = liveItems(grp).filter(it => isDone(it.id)).length;
+    if (d > bestD) { bestD = d; best = { g: grp.g, gi: gi + 1, title: grp.title }; }
+  });
+  const tips = (best && PARENT_TIPS[best.g]) || PARENT_TIPS.A;
+
+  let h = '<div class="ach-wrap">' +
+    '<div class="ach-tip">' + UI.img(UI.mascot('calm'), '', '') +
+      '<span>' + (doneN ? '孩子已经走过 ' + doneN + ' 关，最近在练「' + best.title + '」。' :
+        '还没开始也别急，从第 1 章「认识情绪」开始最顺。') + '</span></div>';
+
+  h += '<div class="ach-badges" style="grid-template-columns:1fr">';
+  h += '<div class="ach-badge" style="align-items:flex-start;padding:15px 16px">' +
+    '<span class="em" style="background:var(--brand-tint);color:var(--brand-deep)">' + UI.icon('bulb') + '</span>' +
+    '<span class="tx"><b>在家可以这样接</b><span style="line-height:1.6">' + tips[0] + '</span></span></div>';
+  h += '<div class="ach-badge" style="align-items:flex-start;padding:15px 16px">' +
+    '<span class="em" style="background:var(--brand-tint);color:var(--brand-deep)">' + UI.icon('heart') + '</span>' +
+    '<span class="tx"><b>再说一句</b><span style="line-height:1.6">' + tips[1] + '</span></span></div>';
+  h += '</div>';
+
+  h += '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
+    UI.icon('lock') + '<span>所有记录只存在这台设备上，不上传、不联网、不需要账号。</span></div>';
+
+  h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
+
+  achView.innerHTML = h;
+  document.getElementById('achBack').onclick = backToMap;
+  window.scrollTo({ top: 0 });
+}
+
+function backToMap(){
+  SFX.play('click');
+  achView.hidden = true;
+  mapOnly.forEach(el => { if (el) el.hidden = false; });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===== 设置页 ===== */
+function ttsOn(){
+  try { return localStorage.getItem('eq_tts') !== '0'; } catch(e){ return true; }
+}
+function showSettings(){
+  mapOnly.forEach(el => { if (el) el.hidden = true; });
+  achView.hidden = false;
+
+  const sound = SFX.isOn();
+  const tts = ttsOn();
+
+  let h = '<div class="ach-wrap">' +
+    '<div class="set-group"><h3>声音</h3>' +
+      '<button class="set-row" id="setSound" aria-pressed="' + (sound ? 'true' : 'false') + '">' +
+        '<span class="tx"><b>游戏音效</b><span>点击、答对、过关的提示音</span></span><span class="sw"></span></button>' +
+      '<button class="set-row" id="setTts" aria-pressed="' + (tts ? 'true' : 'false') + '">' +
+        '<span class="tx"><b>朗读题目</b><span>用系统语音把题干念出来，孩子不认字也能玩</span></span><span class="sw"></span></button>' +
+    '</div>' +
+    '<div class="set-group"><h3>进度</h3>' +
+      '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
+        UI.icon('map') + '<span>已通关 ' + FLAT.filter(it => isDone(it.id)).length + ' / ' + FLAT.length +
+        ' 关。清空后全部回到未开始，不能撤销。</span></div>' +
+      '<button class="set-row set-danger" id="setClear">' +
+        '<span class="tx"><b id="clearLabel">清空全部进度</b><span>通关记录和星星都会一起清掉</span></span></button>' +
+    '</div>' +
+    '<div class="set-group"><h3>关于</h3>' +
+      '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
+        UI.icon('lock') + '<span>所有数据只存在这台设备上，不上传、不联网、不需要账号。卸载浏览器数据就没了。</span></div>' +
+    '</div>' +
+    '<button class="btn btn--ghost" id="setBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
+
+  achView.innerHTML = h;
+
+  document.getElementById('setSound').onclick = function(){
+    const on = SFX.toggle();
+    try { localStorage.setItem('eq_sound', JSON.stringify(on)); } catch(e){}
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) SFX.play('click');
+  };
+
+  document.getElementById('setTts').onclick = function(){
+    const on = this.getAttribute('aria-pressed') !== 'true';
+    try { localStorage.setItem('eq_tts', on ? '1' : '0'); } catch(e){}
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    SFX.play('click');
+  };
+
+  /* 清空进度：点两次才执行 */
+  let armed = false;
+  document.getElementById('setClear').onclick = function(){
+    const label = document.getElementById('clearLabel');
+    if (!armed) {
+      armed = true;
+      label.textContent = '再点一次，确认清空';
+      SFX.play('gentle');
+      setTimeout(() => { armed = false; label.textContent = '清空全部进度'; }, 4000);
+      return;
+    }
+    const kill = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.indexOf('eq_') === 0) && k !== 'eq_sound' && k !== 'eq_tts') kill.push(k);
+      }
+      kill.forEach(k => localStorage.removeItem(k));
+    } catch(e){}
+    armed = false;
+    SFX.play('correct');
+    UI.toast('进度已清空');
+    setTimeout(() => location.reload(), 700);
+  };
+
+  document.getElementById('setBack').onclick = backToMap;
+  window.scrollTo({ top: 0 });
+}
 
 /* ===== Tab 栏 ===== */
 const tabs = [
@@ -292,24 +560,15 @@ const tabs = [
 tabs.forEach(([id, ic, tx]) => {
   document.getElementById(id).innerHTML = UI.icon(ic) + tx;
 });
-document.getElementById('tabMap').onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+document.getElementById('tabMap').onclick = e => {
+  e.preventDefault();
+  backToMap();
+};
 document.getElementById('tabStar').onclick = e => {
-  e.preventDefault(); SFX.play('click');
-  const rows = GAMES.map(g => {
-    const live = liveItems(g);
-    const d = live.filter(it => isDone(it.id)).length;
-    return '<div class="opt" style="justify-content:space-between"><span>' + g.g + ' · ' + g.title +
-      '</span><b style="color:var(--brand-deep)">' + d + ' / ' + live.length + '</b></div>';
-  }).join('');
-  UI.sheet('<h2>我的进度</h2><p>完成 ' + doneCount + ' / ' + FLAT.length + ' 关，攒了 ' + (doneCount * 30) + ' 颗星星。</p><div class="opts">' + rows + '</div>' +
-    '<button class="btn" style="margin-top:16px" onclick="UI.closeSheet()">知道了</button>');
+  e.preventDefault(); SFX.play('click'); showAchieve();
 };
 document.getElementById('tabParent').onclick = e => {
-  e.preventDefault(); SFX.play('click');
-  UI.sheet('<h2>给家长</h2><p>每个游戏开头都有一句引导语，是给大人看的：先听孩子怎么说，再决定要不要补充。</p>' +
-    '<div class="parent">不评判、不追问“为什么”，把孩子的原话重复一遍，他就更愿意往下说。</div>' +
-    '<p style="margin-top:14px">所有记录只保存在这台设备上，不上传、不联网、不需要账号。</p>' +
-    '<button class="btn" style="margin-top:8px" onclick="UI.closeSheet()">知道了</button>');
+  e.preventDefault(); SFX.play('click'); showParent();
 };
 
 /* ===== 芯片高亮跟随滚动 ===== */

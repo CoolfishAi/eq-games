@@ -6,31 +6,43 @@
 <title>心理理论故事接龙</title>
 <style>
   /* 只写排布，卡片/选项/按钮/反馈条走母版 */
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
   .story{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:16px 14px 14px;margin:12px 0 0}
+    border-radius:var(--r-lg);padding:16px 15px 14px;margin:26px 0 0;box-shadow:var(--sh-1)}
   .story .storytag{position:absolute;top:-13px;left:14px;background:var(--brand);color:var(--ink-inv);
     font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:4px 12px}
-  .story p{margin:0 0 8px;font-size:17px;line-height:1.75;color:var(--ink)}
+  .story p{margin:0 0 10px;font-size:17px;line-height:1.72;color:var(--ink);font-weight:700}
   .story p:last-child{margin-bottom:0}
-  .q{margin:18px 0 10px;font-size:var(--fs-h2);font-weight:900;line-height:1.35;letter-spacing:-.3px}
-  .mid{display:flex;flex-direction:column}
-  #opts{display:flex;flex-direction:column;gap:10px}
-  .hintline{display:flex;align-items:center;gap:8px;margin:16px 0 0;color:var(--ink-3);
+
+  .q{margin:18px 0 8px;font-size:var(--fs-h2);font-weight:900;line-height:1.35;letter-spacing:-.3px}
+  .leadline{display:flex;align-items:center;gap:7px;margin:0 0 10px;color:var(--ink-3);
     font-size:var(--fs-sm);font-weight:800;line-height:1.4}
-  .hintline svg{width:16px;height:16px;flex:none;color:var(--c-yellow)}
-  #opts>button{justify-content:flex-start;text-align:left;font-size:var(--fs-body);font-weight:800;min-height:60px;line-height:1.45;padding:12px 16px}
-  #opts>button .no{opacity:.45}
-  .tail{margin-top:auto;display:flex;flex-direction:column;align-items:center;padding:10px 0 26px}
-  .tail img{width:142px;animation:bob 3.8s ease-in-out infinite}
-  #screen.fb-on .tail{opacity:0;transition:opacity .18s linear}
-  .tail i{display:block;width:110px;height:14px;margin-top:-6px;border-radius:50%;
-    background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
+  .leadline svg{width:17px;height:17px;flex:none;color:var(--c-yellow)}
+
+  #opts{display:flex;flex-direction:column;gap:10px}
+  #opts>button{justify-content:flex-start;text-align:left;font-size:17px;font-weight:800;min-height:66px;
+    line-height:1.45;padding:12px 16px;gap:12px}
+  #opts .idx{flex:none;width:28px;height:28px;border-radius:50%;background:var(--surface-2);
+    color:var(--ink-3);font-size:var(--fs-xs);font-weight:900;font-style:normal;
+    display:flex;align-items:center;justify-content:center}
+  #opts>button.ok .idx{background:var(--c-green-d);color:var(--ink-inv)}
+  #opts>button.no{background:var(--c-red-t);border-color:var(--c-red);border-bottom-color:var(--c-red-d);
+    color:var(--c-red-d);animation:shake .32s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  .story .who{position:absolute;right:14px;top:-56px;width:56px;height:56px;border-radius:50%;
+    object-fit:cover;object-position:50% 18%;background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-2)}
+
+  .tail{display:flex;justify-content:center;padding:10px 0 6px}
+  .tail span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
   .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
     border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
-  #screen{display:flex;flex-direction:column;flex:1}
 </style>
 </head>
-<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-cheer">
+<body data-brand="c" data-ui="v2" data-need="cat-calm,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head">
@@ -121,17 +133,17 @@ function renderStep(){
   screen.classList.remove('fb-on');
   setBar();
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="story"><span class="storytag">' + st.title + '</span>' +
+      '<img class="who" src="' + UI.mascot('calm') + '" alt="">' +
       st.lines.map(function(l){ return '<p>' + l + '</p>'; }).join('') +
     '</div>' +
-    '<div class="mid">' +
     '<h1 class="q">' + step.q + '</h1>' +
+    '<div class="leadline">' + UI.icon('bulb') + '<span>想想：他此刻知道什么？不知道什么？</span></div>' +
     '<div id="opts">' + step.options.map(function(o, i){
-      return '<button class="opt" data-i="' + i + '">' + o + '</button>';
+      return '<button class="opt" data-i="' + i + '"><i class="idx">' + 'ABC'[i] + '</i><span>' + o + '</span></button>';
     }).join('') + '</div>' +
-    '</div>' +
-    '<div class="hintline">' + UI.icon('bulb') + '<span>想想：他此刻知道什么？不知道什么？</span></div>' +
-    '<div class="tail"><img src="' + UI.pose('think') + '" alt=""><i></i></div>';
+    '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('#opts>button'), function(b){
     b.onclick = function(){ choose(+b.dataset.i); };
   });
@@ -194,13 +206,14 @@ function endGame(){
     stars: stars,
     title: '接龙完成',
     sub: '你走完了 ' + CONFIG.stories.length + ' 个故事。每个人知道的、看到的、记得的都不一样。',
-    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'book', text: CONFIG.stories.length + ' 个故事' }],
+    gains: [{ icon: 'star', text: state.stars + ' 颗星' }, { icon: 'sparkle', text: CONFIG.stories.length + ' 个故事' }],
     nextText: '再玩一次',
     retryText: '回大厅',
     onNext: function(){ state.s = 0; state.step = 0; state.stars = 0; renderStep(); },
     onRetry: function(){ location.href = '../index.html'; }
   });
   SFX.play('celebrate');
+  UI.confetti();
 }
 
 track('start', { stories: CONFIG.stories.length });

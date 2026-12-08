@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>双赢实验室</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
+  .midwrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;
+    justify-content:flex-start;padding-bottom:4px}
 
   /* ---- 开场 ---- */
   .intro{display:flex;flex-direction:column;flex:1}
@@ -50,8 +52,8 @@
     background:var(--brand);color:var(--ink-inv);font-size:14px;display:grid;place-items:center}
 
   .opts3{display:flex;flex-direction:column;gap:10px}
-  .obtn{width:100%;text-align:left;padding:16px 14px;border-radius:var(--r-md);font-family:inherit;
-    font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--surface);
+  .obtn{width:100%;text-align:left;padding:15px 14px;min-height:64px;border-radius:var(--r-md);font-family:inherit;
+    font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);display:flex;gap:10px;align-items:flex-start}
   .obtn .oi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);
     font-size:14px;font-weight:900;display:grid;place-items:center;margin-top:1px}
@@ -103,7 +105,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="e" data-ui="v2" data-need="cat-pose-think,cat-proud,cat-happy,cat-calm,prop-scale,prop-bulb">
+<body data-brand="e" data-ui="v2" data-need="cat-pose-think,cat-proud,cat-calm,cat-shy,cat-pose-stand,prop-scale,prop-bulb,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -177,7 +179,9 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';
+  document.getElementById('barwrap').style.visibility = show ? 'visible' : 'hidden';
+  document.getElementById('ptext').style.visibility = show ? 'visible' : 'hidden';
   if (show){
     document.getElementById('ptext').textContent = txt || '';
     document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
@@ -222,6 +226,7 @@ function renderStep(){
   const total = CONFIG.scenes.length * 3;
   head(true, '情境 ' + (state.sIdx + 1) + ' / ' + CONFIG.scenes.length, (state.sIdx * 3 + state.step) / total);
   screen.innerHTML =
+    '<div class="midwrap">' +
     '<div class="stp3">' + CONFIG.stepNames.map(function(n, i){
       const cls = i === state.step ? 'stp now' : (i < state.step ? 'stp done' : 'stp');
       return '<div class="' + cls + '"><i>' + (i < state.step ? '✓' : (i + 1)) + '</i>' + n + '</div>';
@@ -241,6 +246,7 @@ function renderStep(){
     '<div class="kbtip"><b>分清楚两件事：</b>立场是「我要什么」，需要是「我为什么想要」。先说出需要，才找得到第三种做法。</div>' +
     '<div class="starrule">' + UI.icon('star') + '一次答对 2 星，试错后答对 1 星</div>' +
     '<div id="fbSlot"></div>' +
+    '</div>' +
     '<div class="bottomact"><button class="side" id="skipBtn">先跳过这一题</button></div>';
 
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
@@ -248,7 +254,13 @@ function renderStep(){
   });
   document.getElementById('skipBtn').onclick = function(){
     SFX.play('click');
-    advance();
+    UI.feedback({
+      kind: 'soft',
+      title: '要跳过这一题吗？',
+      sub: '跳过也能继续，只是这一题不算星。回头可以再练。',
+      cta: '跳过这题',
+      onAction: function(){ advance(); }
+    });
   };
 }
 
@@ -300,10 +312,11 @@ function endGame(){
   track('end', { scenes: CONFIG.scenes.length, stars: state.stars });
   try { localStorage.setItem('eq_e2', JSON.stringify(window.__telemetry)); } catch(e){}
   SFX.play('celebrate');
+  UI.confetti();
   head(false);
   const maxStars = CONFIG.scenes.length * 3 * 2;
   screen.innerHTML =
-    '<div style="display:flex;flex-direction:column;flex:1">' +
+    '<div class="midwrap">' +
       '<div style="display:flex;flex-direction:column;padding-top:8px">' +
         '<div style="text-align:center"><img src="' + UI.asset('cat-proud') + '" alt="" style="width:120px"></div>' +
         '<div class="formula">' +
@@ -320,6 +333,7 @@ function endGame(){
         return '<div class="revrow"><span class="rn">' + (i + 1) + '</span>' + esc(sc.title) +
           '<span class="rs">' + UI.icon('star') + (state.perScene[i] || 0) + ' 星</span></div>';
       }).join('') + '</div>' +
+      '</div>' +
       '<div class="bottomact">' +
         '<button class="btn btn--primary main" id="againBtn">再练一次</button>' +
         '<button class="side" id="homeBtn">返回大厅</button>' +

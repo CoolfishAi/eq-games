@@ -6,7 +6,10 @@
 <title>承认错误的勇气</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -32,13 +35,18 @@
   .dilemmas > button{min-height:76px;text-align:left;font-weight:800;padding:var(--sp-3)}
   .whybox{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
     font-size:var(--fs-sm);font-weight:800;line-height:1.7}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad,shy">
 
 <div class="app" id="app">
 
@@ -57,7 +65,7 @@
       </div>
       <div class="hint">害怕被骂是很正常的感受，不会有人因为你说了实话就生气。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">开始练习</button>
+      <button class="btn btn--primary" id="start">开始练习</button>
     </div>
   </section>
 
@@ -78,6 +86,7 @@
         <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
       </div>
       <div class="saybox" id="fb"></div>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">说实话，需要一点勇气。</div></div>
       <button class="btn btn--primary" id="next" style="display:none">下一件事</button>
     </div>
   </section>
@@ -146,6 +155,7 @@ function A(){ return CONFIG.accidents[state.idx]; }
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
+$('coachImg').src = UI.mascot('shy');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -240,10 +250,12 @@ $('toEnd').onclick=function(){
   if(state.d<CONFIG.helpVsReport.length-1){ state.d++; renderDilemma(); }
   else{
     SFX.play('celebrate');
+    show('s3');
+    UI.confetti();
     UI.mountResult($('resultHost'),{
       stars:3, title:'说出来，事情就变小了',
       sub:'求助是让事情变好，不是让别人难堪。你分得清了。',
-      gains:[{icon:'check',text:'承认四步'},{icon:'talk',text:'求助的分辨'}],
+      gains:[{icon:'check',text:'承认四步'},{icon:'sparkle',text:'求助的分辨'}],
       nextText:'再练一遍', retryText:'回到大厅',
       onNext:function(){ state.idx=0; state.d=0; show('s1'); render(); },
       onRetry:function(){ location.href='../index.html'; }

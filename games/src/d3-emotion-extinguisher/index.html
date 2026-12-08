@@ -12,9 +12,9 @@
   .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
   .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
   .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 2px}
-  .herowrap img.cat{width:116px;flex:none}
-  .herowrap img.prop{width:80px;flex:none;margin-left:-4px;margin-bottom:6px}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:8px 0 4px}
+  .herowrap img.cat{width:152px;flex:none}
+  .herowrap img.prop{width:96px;flex:none;margin-left:-6px;margin-bottom:10px}
   .excard{display:flex;gap:7px;align-items:center;background:var(--c-blue-t);border:2px solid var(--c-blue);
     border-radius:var(--r-md);padding:10px 12px;margin-top:9px;font-size:14px;font-weight:800;
     color:var(--c-blue-d);line-height:1.45}
@@ -37,13 +37,14 @@
 
   /* ---- 火焰 ---- */
   .firebox{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;
-    margin:2px 0 6px;height:118px}
-  .flame{width:76px;flex:none;transform-origin:bottom center;animation:flick .8s ease-in-out infinite alternate;
+    margin:4px 0 10px;height:162px}
+  .firebox img.catf{width:124px;height:124px;flex:none;object-fit:contain;margin-right:-10px;margin-bottom:0}
+  .flame{width:96px;flex:none;transform-origin:bottom center;animation:flick .8s ease-in-out infinite alternate;
     transition:opacity .8s,transform .8s}
   .flame.soft{animation-duration:1.6s}
   .flame.out{opacity:0;transform:scale(.3) translateY(16px);animation:none}
   @keyframes flick{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.06) rotate(3deg)}}
-  .ext{width:74px;flex:none;margin-left:-14px;transform:rotate(-14deg);transition:transform .5s}
+  .ext{width:94px;flex:none;margin-left:-18px;transform:rotate(-14deg);transition:transform .5s}
   .ext.spray{transform:rotate(-32deg) translateY(-3px)}
   .drops{position:absolute;inset:0;overflow:hidden;pointer-events:none}
   .drop{position:absolute;top:-14px;width:10px;height:15px;border-radius:50%;
@@ -52,12 +53,12 @@
 
   /* ---- 情景 ---- */
   .sit{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
-    padding:12px 14px;margin-bottom:8px}
-  .sit .sl{font-size:14px;font-weight:900;color:var(--c-yellow-d);margin-bottom:3px}
-  .sit .sx{font-size:17px;font-weight:900;color:var(--ink);line-height:1.4}
+    padding:13px 15px;margin-bottom:10px}
+  .sit .sl{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-d);margin-bottom:4px}
+  .sit .sx{font-size:19px;font-weight:900;color:var(--ink);line-height:1.42}
 
-  .picktip{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900;
-    color:var(--ink-2);margin:10px 0 7px}
+  .picktip{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);font-weight:900;
+    color:var(--ink-2);margin:6px 0 9px}
   .picktip b{color:var(--c-blue-d)}
 
   /* ---- 卡堆 ---- */
@@ -68,11 +69,13 @@
     border-radius:50%;background:var(--surface-2);place-items:center;color:var(--ink-2)}
   .cic svg{width:20px;height:20px}
   .deck.cols1 .cic{display:grid}
-  .cbtn{position:relative;min-height:84px;border-radius:var(--r-md);padding:11px 12px;font-family:inherit;font-size:16px;
+  .cbtn{position:relative;min-height:70px;border-radius:var(--r-md);padding:12px 14px 12px 20px;font-family:inherit;font-size:18px;
     font-weight:900;text-align:left;line-height:1.3;background:var(--surface);
     border:2px solid var(--line);border-bottom:5px solid var(--line-d);color:var(--ink)}
-  .cbtn.self{border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
-  .cbtn.adult{border-color:var(--c-orange);border-bottom-color:var(--c-orange-d);color:var(--c-orange-d)}
+  .cbtn::before{content:'';position:absolute;left:5px;top:9px;bottom:9px;width:6px;border-radius:var(--r-pill);background:var(--line-d)}
+  .cbtn.self::before{background:var(--c-green)}
+  .cbtn.adult::before{background:var(--c-orange)}
+  .cbtn.on::before{background:var(--brand)}
   .cbtn.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);box-shadow:var(--sh-2)}
   .cbtn.on::after{content:'✓';position:absolute;top:5px;right:7px;width:18px;height:18px;line-height:18px;
     text-align:center;border-radius:50%;background:var(--brand);color:var(--ink-inv);font-size:14px;font-weight:900}
@@ -86,19 +89,22 @@
 
   /* ---- 为什么 ---- */
   .whycard{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);
-    border-left:7px solid var(--c-green);border-radius:var(--r-md);padding:12px 13px;margin:4px 0 14px}
-  .whycard img{width:62px;height:62px;flex:none;border-radius:50%;background:var(--c-green-t);object-fit:contain;padding:4px}
-  .whycard .wn{font-size:19px;font-weight:900;color:var(--ink);line-height:1.3}
-  .whycard .wt{font-size:14px;font-weight:800;color:var(--ink-3);margin-top:2px}
+    border-left:7px solid var(--c-green);border-radius:0 var(--r-md) var(--r-md) 0;padding:13px 14px;margin:4px 0 14px}
+  .whycard img{width:74px;height:74px;flex:none;border-radius:50%;background:var(--c-green-t);object-fit:contain;padding:5px}
+  .whycard .wn{font-size:21px;font-weight:900;color:var(--ink);line-height:1.3}
+  .whycard .wt{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:3px}
+  .whyq{font-size:24px;font-weight:900;color:var(--ink);text-align:center;margin:14px 0 6px;letter-spacing:-.3px}
+  .whys{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);text-align:center;margin-bottom:16px}
   .tipcard{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:12px;
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .chiprow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
-  .chiprow span{background:var(--surface);border:2px solid var(--c-green);color:var(--c-green-d);
-    border-radius:var(--r-pill);padding:6px 12px;font-size:14px;font-weight:900}
-  .rbtn{width:100%;text-align:left;padding:15px 14px;border-radius:var(--r-md);font-family:inherit;
-    font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
-  .rhint{font-size:14px;font-weight:800;color:var(--ink-3);margin:0 0 9px}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .chiprow span{background:var(--surface);border:2px solid var(--c-green);border-bottom-width:4px;color:var(--c-green-d);
+    border-radius:var(--r-pill);padding:9px 16px;font-size:var(--fs-sm);font-weight:900}
+  .rbtn{width:100%;text-align:left;padding:16px 15px;border-radius:var(--r-md);font-family:inherit;
+    font-size:17px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:10px}
+  .rbtn:active{transform:translateY(2px);border-bottom-width:3px}
+  .rhint{font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);margin:0 0 10px}
 
   /* ---- 方案卡 ---- */
   .plan{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
@@ -108,8 +114,8 @@
   .prow:first-of-type{border-top:0}
   .prow .pn{width:22px;height:22px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
     font-size:14px;font-weight:900;display:grid;place-items:center;flex:none;margin-top:1px}
-  .prow b{display:block;font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px}
-  .prow span{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .prow b{display:block;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:3px}
+  .prow span{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
@@ -118,7 +124,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,cat-pose-stand,cat-pose-think,prop-card,prop-flame,prop-extinguisher,prop-house">
+<body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-point,prop-card,prop-flame,prop-extinguisher,prop-house,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -268,6 +274,7 @@ function renderIntro(){
 
 function fireBlock(){
   return '<div class="firebox" id="firebox">' +
+    '<img class="catf" src="' + UI.asset('cat-angry') + '" alt="">' +
     '<img class="flame" id="flame" src="' + UI.asset('prop-flame') + '" alt="">' +
     '<img class="ext" id="ext" src="' + UI.asset('prop-extinguisher') + '" alt="">' +
     '<div class="drops" id="drops"></div>' +
@@ -286,7 +293,7 @@ function showDeck(){
     '<div class="picktip"><span>挑 <b>2 张</b>灭火卡</span><b id="pickTip">已选 0 / 2</b></div>' +
     '<div class="deck' + (pool().length <= 5 ? ' cols1' : '') + '" id="deck">' + pool().map(function(c){
       return '<button class="cbtn ' + c.type + '" data-id="' + c.id + '">' + esc(c.name) +
-        '<small>' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + '</small>' +
+        (c.type === 'adult' ? '<small>需要大人帮忙</small>' : '') +
         '<span class="cic">' + UI.icon(CARD_PIC[c.id] || 'star') + '</span></button>';
     }).join('') + '</div>' +
     '<div class="legend"><span><i class="g"></i>自己就能用</span><span><i class="b"></i>需要大人帮忙</span></div>' +
@@ -337,7 +344,7 @@ function showReason(){
   screen.innerHTML =
     '<div class="midwrap">' +
     '<div style="display:flex;justify-content:center;margin-bottom:2px">' +
-      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:124px;flex:none">' +
+      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:150px;flex:none">' +
     '</div>' +
     '<div class="whycard"><img src="' + UI.asset('prop-' + (c.id === 'parent' ? 'house' : 'card')) + '" alt="">' +
       '<div><div class="wn">' + esc(c.name) + '</div>' +
@@ -367,10 +374,15 @@ function showOrder(){
   const a = cardById(state.selected[0]), b = cardById(state.selected[1]);
   head(true, '排个顺序', 0.75);
   screen.innerHTML =
+    '<div class="midwrap">' +
+    '<div style="display:flex;justify-content:center;margin-bottom:6px">' +
+      '<img src="' + UI.asset('cat-pose-point') + '" alt="" style="width:132px;flex:none">' +
+    '</div>' +
     '<div class="whyq">哪一张先做？</div>' +
     '<div class="whys">高年级小挑战：两张卡的先后，怎么舒服怎么来</div>' +
     '<button class="rbtn" data-first="0">先「' + esc(a.name) + '」，再「' + esc(b.name) + '」</button>' +
-    '<button class="rbtn" data-first="1">先「' + esc(b.name) + '」，再「' + esc(a.name) + '」</button>';
+    '<button class="rbtn" data-first="1">先「' + esc(b.name) + '」，再「' + esc(a.name) + '」</button>' +
+    '</div>';
   Array.prototype.forEach.call(document.querySelectorAll('[data-first]'), function(btn){
     btn.onclick = function(){
       const f = Number(btn.dataset.first);
@@ -387,26 +399,29 @@ function showOrder(){
 /* ---------- ④ 熄灭 ---------- */
 function showExtinguish(){
   const sc = currentSituation();
+  var _tt = document.getElementById('eq-toast');
+  if (_tt) _tt.classList.remove('show');
   head(true, '灭火中', 0.9);
   screen.innerHTML =
     '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">' +
       fireBlock() +
-      '<div style="font-size:22px;font-weight:900;color:var(--ink);margin-top:6px" id="fireText">你找到了 ' + state.selected.length + ' 个办法</div>' +
+      '<div style="font-size:24px;font-weight:900;color:var(--ink);margin-top:10px;text-align:center" id="fireText">你找到了 ' + state.selected.length + ' 个办法</div>' +
       '<div style="font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-top:6px">呼——怒火被浇灭啦</div>' +
       '<div class="chiprow">' + state.selected.map(function(id){
         return '<span>' + esc(cardById(id).name) + '</span>';
       }).join('') + '</div>' +
     '</div>';
   setTimeout(function(){
-    const fire = $('flame'), ext = $('ext'), drops = $('drops');
+    const fire = $('flame'), ext = $('ext'), drops = $('drops'), catf = document.querySelector('.firebox .catf');
     if (ext) ext.classList.add('spray');
     if (fire) fire.classList.add('out');
+    if (catf){ catf.src = UI.asset('cat-calm'); catf.style.animation = 'none'; }
     if (drops){
-      for (let i = 0; i < 9; i++){
+      for (let i = 0; i < 9; i++) {
         const d = document.createElement('span');
         d.className = 'drop';
-        d.style.left = (10 + i * 9) + '%';
-        d.style.animationDelay = (i * 0.07) + 's';
+        d.style.left = (50 + i * 2.8) + '%';
+        d.style.animationDelay = (i * 0.13) + 's';
         drops.appendChild(d);
       }
     }
@@ -414,8 +429,9 @@ function showExtinguish(){
     if (t) t.textContent = '火小了，心里也松了一点';
     UI.speak('火小了，心里也松了一点');
     SFX.play('celebrate');
+    UI.confetti();
     track('feedback', { kind:'fire-out', scenario: sc.id });
-    setTimeout(showPlan, 1600);
+    setTimeout(showPlan, 1800);
   }, 420);
 }
 
@@ -427,7 +443,7 @@ function showPlan(){
   head(true, '我的方案卡', 1);
   screen.innerHTML =
     '<div class="midwrap">' +
-    '<div style="text-align:center;margin:2px 0 8px"><img src="' + UI.asset('cat-happy') + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t)"></div>' +
+    '<div style="text-align:center;margin:2px 0 10px"><img src="' + UI.asset('cat-happy') + '" alt="" style="width:134px;height:134px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t);border:3px solid var(--surface)"></div>' +
     '<div class="plan">' +
       '<div class="ph">情景：' + esc(sc.text) + '</div>' +
       plan.cards.map(function(c, i){

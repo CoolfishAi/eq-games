@@ -6,7 +6,10 @@
 <title>身体活力释放</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -14,11 +17,21 @@
   .lead .av{width:172px;aspect-ratio:1;flex:none}
   .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
   .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
-  .moods > button{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-weight:900;font-size:var(--fs-xs)}
-  .moods > button img{width:48px;height:48px}
+  .moods > button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;font-size:var(--fs-xs)}
+  .moods > button img{width:62px;height:62px}
+  /* 四个心情各给一层浅底，靠色先分一半，图再分另一半 */
+  .moods > button[data-key="angry"]{background:var(--c-red-t)}
+  .moods > button[data-key="excited"]{background:var(--c-yellow-t)}
+  .moods > button[data-key="fuss"]{background:var(--c-purple-t)}
+  .moods > button[data-key="tired"]{background:var(--c-blue-t)}
+  .moods > button[data-key].on{background:var(--brand);border-color:var(--brand-deep)}
+  @media (max-width:360px){ .moods > button img{width:52px;height:52px} .moods > button{min-height:84px} }
   .movelist{display:flex;flex-direction:column;gap:var(--sp-2)}
   .movelist > button{min-height:64px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
-  .movelist > button .mi{width:52px;height:52px;flex:none;display:grid;place-items:center}
+  .movelist > button .mi{width:52px;height:52px;flex:none;display:grid;place-items:center;
+    border-radius:50%;background:var(--brand-tint);border:2px solid var(--brand-soft);
+    font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
+  .movelist > button.on .mi{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
   .movelist > button .mi svg{width:48px;height:48px}
   .stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
   .bigicon{width:170px;height:170px;border-radius:50%;background:var(--brand-tint);border:6px solid var(--brand-soft);
@@ -31,13 +44,18 @@
     display:grid;place-items:center;transform:scale(.7);font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
   .breathe-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
   .restline{display:flex;gap:var(--sp-2);align-items:center;justify-content:center;padding:var(--sp-3);flex-wrap:wrap}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,excited,angry,disappointed,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
 
 <div class="app" id="app">
 
@@ -54,9 +72,9 @@
         <div class="bubble bubble--flat">先说现在的心情，再做 2 到 3 组动作，最后一定要收在“月亮静躺”。</div>
         <div class="bubble bubble--flat">每个动作都可以跳过。不想动也没关系。</div>
       </div>
-      <div class="hint">不用摄像头，不用体感。跟着图标和数字做就好。</div>
+      <div class="hint">不用摄像头，不用体感。跟着数字和动作名做就好。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">动一动</button>
+      <button class="btn btn--primary" id="start">动一动</button>
     </div>
   </section>
 
@@ -65,8 +83,9 @@
     <div class="wrap">
       <div class="hint">你现在的心情是？</div>
       <div class="moods" id="moods"></div>
-      <div class="hint">为你挑了几个动作，点一个开始。</div>
+      <div class="hint">选一个心情，我帮你挑几个动作。</div>
       <div class="movelist" id="movelist"></div>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">先看看，自己现在是什么心情。</div></div>
     </div>
   </section>
 
@@ -82,7 +101,7 @@
         <div class="hint" id="moveDesc"></div>
         <div class="count" id="cnt">0</div>
       </div>
-      <button class="btn btn--ghost" id="skipMove">跳过这个动作</button>
+      <button class="btn btn--ghost" id="skipMove" style="max-width:240px;margin:0 auto;min-height:48px;font-size:var(--fs-sm)">跳过这个动作</button>
     </div>
   </section>
 
@@ -94,7 +113,7 @@
         <div class="breathe-circle" id="bcircle">吸气</div>
         <div class="hint">做完三次，心里就松下来了。</div>
       </div>
-      <button class="btn btn--primary" id="done" style="margin-top:auto">做完了</button>
+      <button class="btn btn--primary" id="done">做完了</button>
     </div>
   </section>
 
@@ -123,7 +142,7 @@ const CONFIG = {
     cool_down:{ name:'甩甩手', icon:'water_drink', sec:15, desc:'把手腕放松，轻轻甩一甩。' },
     walk:{ name:'慢慢走一走', icon:'walk', sec:20, desc:'在原地慢慢走，感受脚踩在地上。' },
     breathe:{ name:'呼呼深呼吸', icon:'breathe', sec:15, desc:'慢慢吸气，再慢慢呼出来。' },
-    rest:{ name:'伸个懒腰坐下', icon:'rest', sec:15, desc:'伸个懒腰，然后轻轻坐下。' }
+    rest:{ name:'伸个懒腰坐下', icon:'clock', sec:15, desc:'伸个懒腰，然后轻轻坐下。' }
   }
 };
 const state={ mood:0, queue:[], now:0, timer:null };
@@ -133,11 +152,12 @@ function show(id){ ['s0','s1','s2','s3','s4'].forEach(function(k){ $(k).classLis
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close'); $('q4').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
+$('coachImg').src = UI.mascot('excited');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); moods(); };
 
 function moods(){
   $('moods').innerHTML=CONFIG.moods.map(function(m,i){
-    return '<button class="opt" data-i="'+i+'"><img src="'+UI.mascot(m.emo)+'" alt="">'+m.label+'</button>';
+    return '<button class="opt" data-key="'+m.key+'" data-i="'+i+'"><img src="'+UI.mascot(m.emo)+'" alt="">'+m.label+'</button>';
   }).join('');
   Array.prototype.forEach.call($('moods').querySelectorAll('button'),function(b){
     b.onclick=function(){ state.mood=parseInt(b.getAttribute('data-i'),10); SFX.play('tap'); moves(); };
@@ -147,7 +167,7 @@ function moves(){
   var m=CONFIG.moods[state.mood];
   $('movelist').innerHTML=m.moves.map(function(k,i){
     var mv=CONFIG.moves[k];
-    return '<button class="opt" data-i="'+i+'"><span class="mi">'+UI.icon(mv.icon)+'</span>'+mv.name+'</button>';
+    return '<button class="opt" data-i="'+i+'"><span class="mi">'+(i+1)+'</span>'+mv.name+'</button>';
   }).join('');
   Array.prototype.forEach.call($('movelist').querySelectorAll('button'),function(b){
     b.onclick=function(){
@@ -170,7 +190,9 @@ function doMove(){
   SFX.play('tick');
   clearInterval(state.timer);
   state.timer=setInterval(function(){
-    n--; $('cnt').textContent=Math.max(0,n);
+    var el=$('cnt');
+    if(!el){ clearInterval(state.timer); return; }   /* 切走了就别再往下发动作 */
+    n--; el.textContent=Math.max(0,n);
     if(n<=0){ clearInterval(state.timer); SFX.play('tap');
       state.now++; doMove(); }
   },1000);
@@ -198,10 +220,12 @@ function breathe(){
 }
 $('done').onclick=function(){
   SFX.play('celebrate');
-  UI.mountResult($('resultHost'),{
+  show('s4');
+  UI.confetti();
+    UI.mountResult($('resultHost'),{
     stars:3, title:'动过了，心里松开了',
     sub:'身体动一动，心里也会跟着松开。',
-    gains:[{icon:'star',text:'活力释放'},{icon:'rest',text:'收在静躺'}],
+    gains:[{icon:'star',text:'活力释放'},{icon:'clock',text:'收在静躺'}],
     nextText:'再动一次', retryText:'回到大厅',
     onNext:function(){ show('s1'); moves(); },
     onRetry:function(){ location.href='../index.html'; }

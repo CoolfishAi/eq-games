@@ -29,43 +29,46 @@
     border-radius:var(--r-md);padding:9px 12px;margin-top:10px;font-size:14px;font-weight:900;color:var(--c-green-d)}
 
   /* ---- 镜面 ---- */
-  .mirror{position:relative;width:100%;aspect-ratio:5/4;border-radius:var(--r-xl);overflow:hidden;
-    background:linear-gradient(160deg,var(--c-blue-d),var(--c-blue));margin-bottom:10px;
-    display:flex;align-items:center;justify-content:center}
-  .mirror video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-  .glass{position:relative;width:212px;height:212px;border-radius:50%;background:var(--surface);
+  .mirror{position:relative;width:100%;height:330px;border-radius:var(--r-xl);overflow:hidden;
+    background:linear-gradient(165deg,var(--bg-a) 0%,var(--c-blue-t) 100%);
+    border:3px solid var(--surface);box-shadow:var(--sh-2);margin-bottom:12px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:46px 0 12px}
+  .mirror::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(120deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 34%)}
+  .mirror video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:1}
+  .glass{position:relative;width:236px;height:236px;border-radius:50%;background:var(--surface);
     display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-3)}
-  .glass img{width:186px;height:186px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+  .glass img{width:206px;height:206px;border-radius:50%;object-fit:cover;object-position:50% 20%}
   .glass.pop{animation:pop .45s}
   @keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-  .mirror .badge{position:absolute;left:11px;top:11px;background:rgba(255,255,255,.92);
-    color:var(--c-blue-d);font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:4px 11px}
+  .mirror .badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--c-blue-t);border:2px solid var(--c-blue);
+    color:var(--c-blue-d);font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:5px 12px}
 
   /* ---- 示范 ---- */
   .demo{display:flex;align-items:center;gap:11px;background:var(--surface);border:2px solid var(--line);
-    border-radius:var(--r-lg);padding:11px 13px;margin-bottom:10px}
-  .demo img{width:58px;height:58px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
+    border-bottom:5px solid var(--line-d);border-radius:var(--r-lg);padding:11px 13px;margin-bottom:12px}
+  .demo img{width:60px;height:60px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
     background:var(--brand-tint)}
-  .demo .dn{font-size:19px;font-weight:900;color:var(--ink);line-height:1.2}
-  .demo .dc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-top:2px}
+  .demo .dn{font-size:20px;font-weight:900;color:var(--ink);line-height:1.2}
+  .demo .dc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.45;margin-top:3px}
 
   /* ---- 自评 ---- */
-  .askline{font-size:15px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 8px}
-  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .chk{padding:12px 4px;border-radius:var(--r-md);font-family:inherit;font-size:14px;font-weight:900;
+  .askline{font-size:16px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 10px}
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .chk{min-height:76px;padding:12px 4px;border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:900;
     color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
-  .chk svg{width:20px;height:20px}
-  .chk.on{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
-  .chk.on svg{color:var(--c-green-d)}
-  .chk:disabled{opacity:.5}
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+  .chk svg{width:24px;height:24px}
+  .chk.on{background:var(--c-green);border-color:var(--c-green-d);border-bottom-color:var(--c-green-d);color:var(--ink-inv)}
+  .chk.on svg{color:var(--ink-inv)}
+  .chk:disabled{opacity:.45}
   .chk.on:disabled{opacity:1}
 
-  .fbcard{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);
-    padding:12px 14px;margin-top:10px}
+  .fbcard{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-lg);
+    padding:12px 14px;margin-top:12px}
   .fbcard .fh{display:flex;align-items:center;gap:7px;margin-bottom:5px}
   .fbcard .sth{font-size:17px;font-weight:900;color:var(--c-yellow-d);letter-spacing:2px}
-  .fbcard .fx{font-size:14px;font-weight:800;color:var(--c-blue-d);line-height:1.5}
+  .fbcard .fx{font-size:15px;font-weight:800;color:var(--c-green-d);line-height:1.5}
 
   /* ---- 结算 ---- */
   .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 4px}
@@ -82,7 +85,7 @@
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:4px 0}
 </style>
 </head>
 <body data-brand="a" data-ui="v2" data-need="cat-happy,cat-angry,cat-sad,cat-fear,cat-surprise,cat-shy,cat-calm,cat-proud,cat-pose-cheer">
@@ -279,6 +282,7 @@ function endGame(){
     '</div>';
   $('againBtn').onclick = function(){ SFX.play('click'); startGame(false); };
   $('home').onclick = function(){ location.href = '../index.html'; };
+  UI.confetti();
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');

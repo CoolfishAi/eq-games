@@ -6,7 +6,10 @@
 <title>幼小衔接第一课</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -19,7 +22,8 @@
   .missions > span.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
   .missions > span svg{width:20px;height:20px}
   .card-mission{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .cards > button:last-child:nth-child(odd){grid-column:1/-1}
   .cards > button{min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
   .ordercards{display:flex;flex-direction:column;gap:var(--sp-2)}
   .ordercards > button{min-height:56px;text-align:left;display:flex;align-items:center;gap:var(--sp-2)}
@@ -60,7 +64,7 @@
       </div>
       <div class="hint">随时可以跳过任何一关。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">去上第一课</button>
+      <button class="btn btn--primary" id="start">去上第一课</button>
     </div>
   </section>
 
@@ -102,7 +106,7 @@ const CONFIG = {
       type:'order',
       items:['先上厕所','再去喝水','准备下节课的书','剩下时间再去玩'],
       whisper:'先照顾身体，再准备学习，剩下的时间才是玩的。' },
-    { key:'bag', name:'整理书包', icon:'backpack',
+    { key:'bag', name:'整理书包', icon:'map',
       title:'明天要用的，今天放进去',
       story:'明天有语文、数学和体育课。看看哪些东西该进书包。',
       type:'multi',
@@ -116,7 +120,7 @@ const CONFIG = {
       options:['眼睛看老师，手放好','接着画自己的画','和同桌说话'],
       good:'眼睛看老师，手放好',
       whisper:'听的时候身体安静下来，话就更容易听进去。' },
-    { key:'need', name:'敢说出需要', icon:'talk',
+    { key:'need', name:'敢说出需要', icon:'sound',
       title:'不舒服时，敢举手告诉老师',
       story:'上课时你想上厕所，或者身体不舒服，可是怕打断老师。',
       type:'puzzle',
@@ -231,10 +235,11 @@ function next(){
   if(state.idx<CONFIG.skills.length-1){ state.idx++; render(); }
   else{
     SFX.play('celebrate');
+    show('s2');
     UI.mountResult($('resultHost'),{
       stars:3, title:'五枚勋章集齐！',
       sub:'你已经准备好了。上小学是一件可以慢慢习惯的事。',
-      gains:[{icon:'medal',text:'5 个小秘密'},{icon:'backpack',text:'整理书包'}],
+      gains:[{icon:'trophy',text:'5 个小秘密'},{icon:'map',text:'整理书包'}],
       nextText:'再练一遍', retryText:'回到大厅',
       onNext:function(){ state.idx=0; state.lit=0; render(); },
       onRetry:function(){ location.href='../index.html'; }

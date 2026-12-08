@@ -7,14 +7,16 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
-  #screen{display:flex;flex-direction:column;flex:1}
-  .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
+  .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right;
+    max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:safe center;
+    min-height:0;overflow-y:auto;padding-bottom:4px}
 
   /* ---- 开场 ---- */
   .intro{display:flex;flex-direction:column;flex:1}
@@ -73,7 +75,10 @@
   .castbar .cb.me{color:var(--brand-deep);background:var(--brand-tint);border-color:var(--brand-soft)}
 
   .scenebox{position:relative;background:var(--c-blue-t);border:2px solid var(--c-blue);
-    border-radius:var(--r-lg);padding:17px 17px;margin-bottom:15px}
+    border-radius:var(--r-lg);padding:13px 15px;margin-bottom:13px}
+  .scenebox .sbrow{display:flex;gap:11px;align-items:flex-start}
+  .scenebox .ncat{width:74px;flex:none;margin:-4px 0 -6px -4px}
+  .scenebox .sbx{flex:1;min-width:0}
   .scenebox .lab{display:inline-block;font-size:14px;font-weight:900;color:var(--c-blue-d);
     background:var(--surface);border-radius:var(--r-pill);padding:2px 9px;margin-bottom:7px}
   .scenebox .sx{font-size:17px;font-weight:800;color:var(--ink);line-height:1.6}
@@ -130,10 +135,10 @@
   .wlab{font-size:14px;font-weight:900;color:var(--ink-3);margin:12px 0 6px}
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="cat-pose-wave,cat-pose-stand,cat-happy">
+<body data-brand="a" data-ui="v2" data-need="cat-pose-wave,cat-pose-stand,cat-happy,cat-pose-cheer">
 <div class="app">
   <div class="play-head" id="phead">
-    <a class="close" href="../index.html" aria-label="返回大厅">×</a>
+    <a class="close" id="quit" href="../index.html" aria-label="返回大厅"></a>
     <div class="pbar" id="barwrap"></div>
     <span class="tag14" id="ptext"></span>
   </div>
@@ -213,10 +218,13 @@ let state = { phase:'rule', scriptIdx:0, role:'a', pass:1, beat:0 };
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function head(show, txt, pct){
-  phead.style.display = show ? 'flex' : 'none';
+  phead.style.display = 'flex';
+  $('barwrap').style.visibility = show ? 'visible' : 'hidden';
+  $('ptext').style.visibility = show ? 'visible' : 'hidden';
   if (show){
     $('ptext').textContent = txt || '';
     $('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    $('barwrap').style.opacity = pct ? '1' : '0';
   }
 }
 
@@ -301,8 +309,10 @@ function renderBeat(){
         }).join('') + '</span>' +
         '<span class="pass">' + (state.pass === 1 ? '第一遍' : '互换后') + '</span>' +
       '</div>' +
-      '<div class="scenebox"><span class="lab">场景</span>' +
-        '<div class="sx">' + esc(beat.scene) + '</div></div>' +
+      '<div class="scenebox"><div class="sbrow">' +
+        '<img class="ncat" src="' + UI.pose('stand') + '" alt="">' +
+        '<div class="sbx"><span class="lab">旁白</span>' +
+        '<div class="sx">' + esc(beat.scene) + '</div></div></div></div>' +
       '<div class="castbar">' +
         '<span class="cb me">' + UI.icon('user') + '你 · ' + esc(s.chars[state.role]) + '</span>' +
         '<span class="cb">对方 · ' + esc(s.chars[partner]) + '</span>' +
@@ -379,12 +389,13 @@ function endGame(){
   track('end', { script: s.key, passes: 2 });
   localStorage.setItem('eq_b3', JSON.stringify(window.__telemetry));
   SFX.play('celebrate');
-  head(true, '两个角色，都没说出口的话', 1);
+  UI.confetti();
+  head(true, '没说出口的话', 1);
 
   screen.innerHTML =
     '<div class="midwrap">' +
       '<div class="beatbar" style="justify-content:center;margin-bottom:4px">' +
-        '<img src="' + UI.asset('cat-happy') + '" alt="" style="width:68px;height:68px;flex:none;' +
+        '<img src="' + UI.asset('cat-happy') + '" alt="" style="width:84px;height:84px;flex:none;' +
         'border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--brand-tint)">' +
       '</div>' +
       '<div class="lead" style="margin-bottom:4px">你演过两边，现在看看他们心里各自在想什么。</div>' +
@@ -424,6 +435,7 @@ function endGame(){
   $('againBtn').onclick = function(){ SFX.play('click'); showRule(); };
 }
 
+document.getElementById('quit').innerHTML = UI.icon('close');
 showRule();
 </script>
 </body>

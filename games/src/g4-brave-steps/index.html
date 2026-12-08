@@ -6,7 +6,10 @@
 <title>焦虑安抚小站</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -16,9 +19,12 @@
   .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
   .themes > button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-weight:900}
   .themes > button img{width:48px;height:48px}
-  .scale{display:flex;gap:var(--sp-1);justify-content:center}
-  .scale > button{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-xs);font-weight:900}
-  .scale > button b{font-size:var(--fs-h2);line-height:1}
+  .scale{display:flex;flex-direction:column;gap:8px}
+  .scale > button{flex:none;min-height:56px;justify-content:flex-start;gap:12px;padding:0 14px;
+    font-size:var(--fs-sm);text-align:left}
+  .scale b{width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;font-size:var(--fs-sm);color:var(--ink-3)}
+  .scale .on b{background:var(--brand-deep);color:var(--ink-inv)}
   .card-steps{display:flex;flex-direction:column;gap:var(--sp-2)}
   .step-item{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);border:2px solid var(--line);
     border-radius:var(--r-md);background:var(--surface)}
@@ -62,7 +68,7 @@
       </div>
       <div class="hint">可以随时退出，也可以只做一步。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">开始</button>
+      <button class="btn btn--primary" id="start">开始</button>
     </div>
   </section>
 
@@ -74,7 +80,7 @@
       <div class="hint">下面这个数字只是现在的感觉，没有好坏。</div>
       <div class="scale" id="scale"></div>
       <div class="qtitle" id="scaleBack"></div>
-      <button class="btn btn--primary" id="toSteps" style="margin-top:auto">看看勇气阶梯</button>
+      <button class="btn btn--primary" id="toSteps">看看勇气阶梯</button>
     </div>
   </section>
 
@@ -105,7 +111,7 @@
         <div class="col"><div class="num" id="afterN">–</div><div class="lab">现在</div></div>
       </div>
       <div class="hint" id="compareHint"></div>
-      <div class="wrap" id="resultHost"></div>
+      <div id="resultHost"></div>
       <button class="btn" id="again">再练一个主题</button>
     </div>
   </section>
@@ -225,8 +231,10 @@ function doBreathe(){
         c.classList.remove('in'); c.classList.add('out');
         var t4=setTimeout(function(){
           c.className='breath-circle'; c.textContent='做完了';
-          $('breathHint').textContent='你陪着自己做完了一次呼吸。';
-          $('remeasure').style.display='';
+          var bh=$('breathHint'), rm=$('remeasure');
+          if(!bh||!rm) return;          /* 呼吸途中已切走，不再回写 */
+          bh.textContent='你陪着自己做完了一次呼吸。';
+          rm.style.display='';
         },6000);
       },4000);
     },6000);

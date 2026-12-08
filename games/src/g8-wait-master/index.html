@@ -6,7 +6,10 @@
 <title>等待与自控大师</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
@@ -30,10 +33,15 @@
   .waitring b{font-size:var(--fs-num-lg);font-weight:900;color:var(--brand-deep);animation:spin 2s linear infinite reverse}
   @keyframes spin{to{transform:rotate(360deg)}}
   .countline{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -55,7 +63,7 @@
       </div>
       <div class="hint">还有一次 30 秒的真实等待练习，不想等也可以跳过。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">开始练等待</button>
+      <button class="btn btn--primary" id="start">开始练等待</button>
     </div>
   </section>
 
@@ -70,6 +78,7 @@
       <div class="cards" id="opts"></div>
       <div class="ordercards" id="stop3" style="display:none"></div>
       <div class="saybox" id="fb"></div>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">等一等，也是一种本事。</div></div>
       <button class="btn btn--primary" id="next" style="display:none">收进背包</button>
     </div>
   </section>
@@ -90,7 +99,7 @@
     <div class="wrap">
       <div class="hint">我的策略背包</div>
       <div class="bag" id="bag"></div>
-      <div class="wrap" id="resultHost"></div>
+      <div id="resultHost"></div>
     </div>
   </section>
 </div>
@@ -130,6 +139,7 @@ function S(){ return CONFIG.scenes[state.idx]; }
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
+$('coachImg').src = UI.mascot('calm');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
 
 function render(){
@@ -195,7 +205,7 @@ function resetWait(){
 $('waitStart').onclick=function(){
   SFX.play('tap'); var n=30; $('waitN').textContent=n; $('waitStart').disabled=true;
   var timer=setInterval(function(){
-    n--; $('waitN').textContent=Math.max(0,n);
+    n--; var wn=$('waitN'); if(!wn){ clearInterval(timer); return; } wn.textContent=Math.max(0,n);
     if(n%10===0 && n>0) SFX.play('tick');
     if(n<=0){
       clearInterval(timer); state.waited=true;
@@ -211,10 +221,11 @@ function finish(){
   show('s3');
   $('bag').innerHTML=state.bag.map(function(t){ return '<span>'+UI.icon('check')+t+'</span>'; }).join('');
   SFX.play('celebrate');
-  UI.mountResult($('resultHost'),{
+  UI.confetti();
+    UI.mountResult($('resultHost'),{
     stars:3, title:'策略背包装满啦',
     sub:'等待和停下，都有办法。你已经收好了'+state.bag.length+'种。',
-    gains:[{icon:'wait',text:state.bag.length+' 种策略'},{icon:'heart',text:'自己选的办法'}],
+    gains:[{icon:'clock',text:state.bag.length+' 种策略'},{icon:'heart',text:'自己选的办法'}],
     nextText:'再练一遍', retryText:'回到大厅',
     onNext:function(){ state.idx=0; state.bag=[]; show('s1'); render(); },
     onRetry:function(){ location.href='../index.html'; }

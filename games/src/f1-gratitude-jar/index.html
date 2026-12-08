@@ -51,23 +51,23 @@
   .tbtn.on{color:var(--brand-deep);border-color:var(--brand);background:var(--brand-tint)}
 
   /* ---- 写纸条 ---- */
-  .segrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .seg{min-height:50px;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
+  .segrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .seg{min-height:46px;font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
     background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);border-radius:var(--r-md)}
   .seg.on{color:var(--brand-deep);border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint)}
   .ppick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-  .ppick button{padding:12px 12px;border-radius:var(--r-pill);font-family:inherit;font-size:14px;
+  .ppick button{padding:10px 11px;border-radius:var(--r-pill);font-family:inherit;font-size:14px;
     font-weight:900;color:var(--ink-2);background:var(--surface);border:2px solid var(--line)}
   .ppick button.on{color:var(--brand-deep);border-color:var(--brand);background:var(--brand-tint)}
-  .fld{width:100%;min-height:50px;border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-md);padding:0 12px;font-family:inherit;font-size:15px;font-weight:700;
+  .fld{width:100%;min-height:54px;border:2px solid var(--line);border-bottom:5px solid var(--line-d);
+    border-radius:var(--r-md);padding:0 13px;font-family:inherit;font-size:16px;font-weight:700;
     color:var(--ink);background:var(--surface);outline:none;margin-bottom:8px}
   .fld:focus{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
   textarea.fld{min-height:88px;padding:12px;resize:none;line-height:1.5}
 
   .notepaper{position:relative;background:linear-gradient(160deg,var(--c-yellow-t) 0%,var(--surface) 90%);
-    border:2px dashed var(--c-yellow);border-radius:var(--r-md);padding:14px 14px 14px 46px;
-    min-height:88px;display:flex;align-items:center;gap:10px;margin:6px 0;user-select:none}
+    border:2px dashed var(--c-yellow);border-radius:var(--r-md);padding:14px 14px 14px 48px;
+    min-height:96px;display:flex;align-items:center;gap:10px;margin:4px 0 8px;user-select:none}
   .notepaper.dragging{opacity:.9;transform:scale(1.02);pointer-events:none;z-index:9;position:relative}
   .notepaper .grip{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:30px;height:52px;
     display:grid;place-items:center;border-radius:var(--r-xs);background:var(--surface);border:2px solid var(--c-yellow);
@@ -82,10 +82,12 @@
   .cntbadge svg{width:14px;height:14px}
 
   .jarbox{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:10px 12px 14px;text-align:center;margin-top:12px}
-  .jarbox canvas{width:100%;max-width:232px;height:auto;display:block;margin:0 auto}
-  .jarhint{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:2px 0 10px}
-  .jarhint b{color:var(--brand-deep);font-size:16px}
+    border-radius:var(--r-lg);padding:10px 14px;margin-top:auto;display:flex;align-items:center;
+    gap:12px;text-align:left}
+  .jarbox canvas{width:84px;height:auto;flex:none;display:block}
+  .jarinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .jarhint{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:0;line-height:1.4}
+  .jarhint b{color:var(--brand-deep);font-size:17px}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
@@ -289,8 +291,10 @@ function renderWrite(){
     '</div>' +
     '<div class="jarbox" id="jarWrap" data-dropzone>' +
       '<canvas id="jar" width="' + CONFIG.jar.width + '" height="' + CONFIG.jar.height + '"></canvas>' +
-      '<div class="jarhint">罐子里已有 <b>' + state.notes.length + '</b> 张纸条</div>' +
-      '<span class="cntbadge">' + UI.icon('star') + '今天我写了 ' + mine + ' / ' + CONFIG.dailyMax + ' 张</span>' +
+      '<div class="jarinfo">' +
+        '<div class="jarhint">罐子里已有 <b>' + state.notes.length + '</b> 张纸条</div>' +
+        '<span class="cntbadge">' + UI.icon('star') + '今天 ' + mine + ' / ' + CONFIG.dailyMax + ' 张</span>' +
+      '</div>' +
     '</div>' +
     '<div class="bottomact">' +
       '<button class="btn btn--primary main" id="putBtn">放进感恩罐</button>' +
@@ -442,8 +446,6 @@ function drawJar(){
       const x = 95 + ((i * 47) % 140), y = H - 60 - ((t * 22 + i * 31) % 140);
       drawHeart(ctx, x, y, 20, 'rgba(255,122,156,' + (0.45 + 0.4 * Math.sin(t + i)) + ')');
     }
-    ctx.fillStyle = 'rgba(138,138,160,1)'; ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(n ? '罐子亮起来了' : '等第一张纸条…', W / 2, H - 12);
   }
   noteRaf = requestAnimationFrame(drawJar);
 }

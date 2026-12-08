@@ -32,44 +32,45 @@
     font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
 
   /* ---- 五步条 ---- */
-  .steps5{display:flex;align-items:flex-start;margin:0 0 12px}
+  .steps5{display:flex;align-items:flex-start;margin:2px 0 14px}
   .s5{flex:1;text-align:center;position:relative;min-width:0}
-  .s5 .n{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
-    font-size:15px;font-weight:900;color:var(--ink-3);background:var(--surface-2);
+  .s5 .n{width:38px;height:38px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+    font-size:16px;font-weight:900;color:var(--ink-3);background:var(--surface-2);
     border:2px solid var(--line-d);transition:.25s}
-  .s5 .n svg{width:17px;height:17px}
+  .s5 .n svg{width:19px;height:19px}
   .s5 em{font-style:normal;display:block;font-size:14px;font-weight:800;color:var(--ink-3);
-    margin-top:4px;line-height:1.2;padding:0 1px}
+    margin-top:5px;line-height:1.2;padding:0 1px}
   .s5.done .n{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
   .s5.done em{color:var(--c-green-d)}
   .s5.now .n{background:var(--c-blue);border-color:var(--c-blue-d);color:var(--ink-inv);transform:scale(1.12)}
   .s5.now em{color:var(--c-blue-d);font-weight:900}
-  .s5 .ln{display:block;position:absolute;top:17px;left:calc(50% + 17px);width:calc(100% - 34px);height:4px;
+  .s5 .ln{display:block;position:absolute;top:19px;left:calc(50% + 19px);width:calc(100% - 38px);height:4px;
     background:var(--line-d);border-radius:var(--r-pill);z-index:0}
   .s5 .n{position:relative;z-index:1}
   .s5.done .ln{background:var(--c-green)}
   .s5 .ln.last{display:none}
 
   /* ---- 步骤主体 ---- */
-  .sitbar{display:flex;gap:9px;align-items:center;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
-    border-radius:var(--r-md);padding:9px 12px;margin-bottom:10px}
-  .sitbar .sc{width:46px;height:46px;flex:none;border-radius:50%;background:var(--surface);object-fit:cover;object-position:50% 20%}
-  .sitbar .sx{font-size:15px;font-weight:900;color:var(--ink);line-height:1.4}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .steptip{display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);border-radius:var(--r-md);
-    padding:10px 12px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .steptip img{width:26px;flex:none;margin-top:1px}
-  .sh{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.3px;margin:0 0 3px}
-  .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-bottom:10px}
-  .obtn{width:100%;text-align:left;padding:14px;border-radius:var(--r-md);font-family:inherit;
-    font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:9px}
+  .sitbar{display:flex;gap:10px;align-items:center;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
+    border-radius:var(--r-md);padding:10px 13px;margin-bottom:12px}
+  .sitbar .sc{width:58px;height:58px;flex:none;border-radius:50%;background:var(--surface);object-fit:cover;object-position:50% 20%}
+  .sitbar .sx{font-size:16px;font-weight:900;color:var(--ink);line-height:1.42}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;
+    overflow-y:auto;padding-top:6px;padding-bottom:10px}
+  .steptip{display:flex;gap:9px;align-items:flex-start;background:var(--surface-2);border-radius:var(--r-md);
+    padding:12px 14px;margin-top:12px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .steptip img{width:30px;flex:none;margin-top:1px}
+  .sh{font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.3px;margin:0 0 4px}
+  .sd{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:12px}
+  .obtn{width:100%;text-align:left;padding:16px 15px;border-radius:var(--r-md);font-family:inherit;
+    font-size:17px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
+    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:10px}
   .obtn.pick{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
-  .moods{display:grid;grid-template-columns:1fr;gap:8px}
-  .mood{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r-md);font-family:inherit;
-    font-size:17px;font-weight:900;color:var(--ink);background:var(--surface);text-align:left;
+  .moods{display:grid;grid-template-columns:1fr;gap:9px}
+  .mood{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:var(--r-md);font-family:inherit;
+    font-size:19px;font-weight:900;color:var(--ink);background:var(--surface);text-align:left;
     border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
-  .mood img{width:52px;height:52px;flex:none;border-radius:50%;background:var(--surface-2);
+  .mood img{width:64px;height:64px;flex:none;border-radius:50%;background:var(--surface-2);
     object-fit:cover;object-position:50% 20%}
   .mood.pick{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
   .obtn.shake{animation:shake .4s}
@@ -91,7 +92,7 @@
   .trow:first-of-type{border-top:0}
   .trow .tk{flex:none;font-size:14px;font-weight:900;color:var(--c-green-d);background:var(--c-green-t);
     border-radius:var(--r-pill);padding:2px 8px;margin-top:1px}
-  .trow .tv{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5}
+  .trow .tv{font-size:var(--fs-sm);font-weight:700;color:var(--ink);line-height:1.55}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
     background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
@@ -314,8 +315,8 @@ function renderGame(){
   if (state.step > 0) extra = '<button class="backstep" id="undo">回到上一步</button>';
 
   screen.innerHTML =
-    '<div class="midwrap">' +
     boardHTML() +
+    '<div class="midwrap">' +
     '<div class="sitbar"><img class="sc" src="' + UI.asset(POSE_BY_STEP[step.key]) + '" alt="">' +
       '<div class="sx">' + esc(sit.title) + '</div></div>' +
     '<div id="body">' + body + '</div>' +
@@ -368,6 +369,7 @@ function submit(res){
   track('feedback', { step: state.step, ok:true });
   const last = state.step >= CONFIG.steps.length - 1;
   SFX.play(last ? 'correct' : 'click');
+  if (last) UI.confetti();
   state.stack.push({ step: state.step, answers: state.answers.slice() });
   state.answers[state.step] = res.v;
   state.step++;
@@ -385,10 +387,10 @@ function finish(){
   head(true, '和平条约', 1);
   const labels = ['我的情绪', '我的感受', '对方的感受', '共同办法', '和好行动'];
   screen.innerHTML =
-    '<div style="text-align:center;margin:2px 0 8px">' +
-      '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t)">' +
+    '<div style="text-align:center;margin:2px 0 10px">' +
+      '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-green-t);border:3px solid var(--surface)">' +
     '</div>' +
-    '<div style="text-align:center;font-size:22px;font-weight:900;color:var(--ink);margin-bottom:10px">五步棋走完啦</div>' +
+    '<div style="text-align:center;font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin-bottom:12px">五步棋走完啦</div>' +
     '<div class="treaty">' +
       '<div class="th"><img src="' + UI.asset('prop-note') + '" alt="">和平条约 · ' + esc(sit.title) + '</div>' +
       state.answers.map(function(a, i){

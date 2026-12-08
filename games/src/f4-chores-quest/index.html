@@ -63,13 +63,17 @@
     background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);border-radius:var(--r-md)}
   .seg.on{color:var(--brand-deep);border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint)}
 
-  .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .job{background:var(--surface-2);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:9px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
-  .job .jn{font-size:14px;font-weight:900;line-height:1.35;color:var(--ink)}
+  .jgrid{display:grid;grid-template-columns:1fr;gap:8px}
+  .job{background:var(--surface);border:2px solid var(--line);border-bottom:4px solid var(--line-d);
+    border-radius:var(--r-md);padding:12px 12px 12px 14px;display:grid;grid-template-columns:1fr auto;
+    align-items:center;gap:4px 10px}
+  .job .jn{font-size:16px;font-weight:900;line-height:1.35;color:var(--ink)}
   .job .jwarn{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--c-yellow-d)}
-  .job .jadd{padding:11px 12px;border:2px dashed var(--line-d);border-radius:var(--r-sm);
-    background:var(--surface);color:var(--c-blue-d);font-family:inherit;font-size:14px;font-weight:900}
+  .job .jadd{padding:10px 16px;border:2px solid var(--c-blue);border-bottom-width:4px;border-radius:var(--r-pill);
+    background:var(--c-blue-t);color:var(--c-blue-d);font-family:inherit;font-size:15px;font-weight:900}
+  .job .jadd:active{transform:translateY(2px);border-bottom-width:2px}
+  .job.got{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d)}
+  .job.got .jadd{background:var(--surface);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--c-green-d)}
 
   .picked{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
   .picked button{padding:9px 12px;border-radius:var(--r-pill);font-family:inherit;font-size:14px;
@@ -263,10 +267,12 @@ function renderPlan(){
     : '';
 
   const list = CONFIG.grades[state.tab].tasks.map(function(t){
-    return '<div class="job">' +
+    const claimed = state.assignments.some(function(a){ return a.taskId === t.n && a.grade === state.tab; });
+    return '<div class="job' + (claimed ? ' got' : '') + '">' +
       '<div class="jn">' + esc(t.n) + '</div>' +
       (t.safe ? '<div class="jwarn">需家长陪同</div>' : '') +
-      '<button class="jadd" data-task="' + esc(t.n) + '">认领</button>' +
+      '<button class="jadd" data-task="' + esc(t.n) + '"' + (claimed ? ' disabled' : '') + '>' +
+        (claimed ? '已认领' : '认领') + '</button>' +
     '</div>';
   }).join('');
 

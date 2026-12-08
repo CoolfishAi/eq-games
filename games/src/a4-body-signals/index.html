@@ -28,56 +28,66 @@
   .pnote b{color:var(--ink);font-weight:900}
 
   /* ---- 场景 ---- */
-  .shead{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .scene{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+  .sbody{flex:none;display:flex;flex-direction:column;justify-content:center;padding:4px 0 2px}
+  .shead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
   .scat{flex:none;font-size:14px;font-weight:900;color:var(--c-blue-d);background:var(--c-blue-t);
-    border-radius:var(--r-pill);padding:5px 10px}
-  .sttl{font-size:16px;font-weight:900;line-height:1.3;color:var(--ink);flex:1}
+    border-radius:var(--r-pill);padding:5px 11px}
+  .sttl{font-size:17px;font-weight:900;line-height:1.3;color:var(--ink);flex:1}
 
-  .bodystage{position:relative;width:100%;max-width:262px;margin:0 auto;aspect-ratio:1/1;
-    background:radial-gradient(58% 52% at 50% 44%,var(--tone,transparent),transparent 74%)}
+  .bodystage{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1/1;
+    background:radial-gradient(58% 52% at 50% 44%,var(--tone,transparent),transparent 74%);
+    transition:max-width .35s var(--ease-pop)}
+  .scene.asking .bodystage{max-width:196px}
   .bodystage img{width:100%;display:block;pointer-events:none;user-select:none}
-  .hot{position:absolute;width:46px;height:46px;padding:0;transform:translate(-50%,-50%);
+  .hot{position:absolute;width:52px;height:52px;padding:0;transform:translate(-50%,-50%);
     background:transparent;border:0;cursor:pointer;display:grid;place-items:center}
-  .hot span{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);
-    border:2px dashed var(--c-red);display:grid;place-items:center;animation:pulse 1.6s infinite}
-  .hot span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-red)}
-  .hot i{display:none;font-style:normal;font-size:14px;font-weight:900;color:var(--ink-inv)}
-  .hot.found span{border:2px solid var(--c-green-d);background:var(--c-green);animation:none}
+  .hot span{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.42);
+    border:2px dashed rgba(255,255,255,.95);display:grid;place-items:center;animation:pulse 2s infinite}
+  .hot span::after{content:"";width:9px;height:9px;border-radius:50%;background:rgba(58,74,96,.5)}
+  .hot i{display:none;font-style:normal;font-size:16px;font-weight:900;color:var(--ink-inv)}
+  .hot.found span{border:2px solid var(--ink-inv);background:var(--c-green);animation:none}
   .hot.found span::after{display:none}
   .hot.found i{display:block}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
   .pin{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:900;color:var(--c-green-d);
     background:var(--surface);border:2px solid var(--c-green);border-radius:var(--r-pill);
-    padding:2px 9px;pointer-events:none;white-space:nowrap}
+    padding:3px 10px;pointer-events:none;white-space:nowrap;box-shadow:var(--sh-1);animation:pop .3s var(--ease-pop)}
+  @keyframes pop{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 
-  .clues{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-  .clues.compact .clue.empty,.clues.compact .hintline{display:none}
+  .clues{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .clues.compact{gap:6px}
+  .clues.compact .ctxt{display:none}
+  .clues.compact .clue{padding:8px 11px;align-items:center}
+  .clues.compact .clue b{margin-bottom:0}
   .cnhead{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900;
-    color:var(--ink-3);margin:2px 0 1px}
-  .cnhead b{color:var(--c-blue-d)}
-  .clue{display:flex;gap:9px;align-items:flex-start;background:var(--surface);
+    color:var(--ink-3);margin:0 0 2px}
+  .cnhead b{color:var(--c-blue-d);font-size:15px}
+  .cluehint{font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);text-align:center;padding:10px 8px;
+    background:var(--surface-2);border-radius:var(--r-md);line-height:1.5}
+  .coachtip{display:flex;align-items:center;gap:10px;padding:10px 2px 0}
+  .coachtip img{width:92px;flex:none;margin:-6px 0 -10px -4px}
+  .coachtip p{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.55;margin:0}
+  .clue{display:flex;gap:10px;align-items:flex-start;background:var(--surface);
     border:2px solid var(--line);border-left:5px solid var(--c-blue);border-radius:var(--r-md);
-    padding:9px 12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .clue.empty{border-style:dashed;border-left:5px dashed var(--line-d);background:transparent;
-    color:var(--ink-3);align-items:center;font-weight:700}
-  .clue .n{width:22px;height:22px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
-    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none;margin-top:1px}
-  .clue.empty .n{background:var(--line-d);color:var(--ink-inv)}
-  .clue b{display:block;font-size:15px;color:var(--ink);font-weight:900;margin-bottom:1px}
-  .hintline{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;padding:6px 0 2px}
+    padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
+  .clue .n{width:24px;height:24px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
+    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none}
+  .clue b{display:block;font-size:15px;color:var(--ink);font-weight:900;margin-bottom:2px}
+  .clue .ctxt{display:block}
 
-  .askbox{margin-top:12px}
-  .askttl{font-size:var(--fs-sm);font-weight:900;color:var(--ink);margin-bottom:8px}
-  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .mbtn{padding:14px 8px;border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:900;
+  .askbox{margin-top:14px}
+  .askttl{font-size:var(--fs-body);font-weight:900;color:var(--ink);margin-bottom:10px;line-height:1.4}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mbtn{min-height:58px;padding:12px 8px;border-radius:var(--r-md);font-family:inherit;font-size:17px;font-weight:900;
     color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
-  .mbtn.hit{color:var(--c-green-d);background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d)}
+  .mbtn.hit{color:var(--ink-inv);background:var(--c-green);border-color:var(--c-green-d);border-bottom-color:var(--c-green-d)}
   .mbtn.no{opacity:.4}
-  .mbtn.unsure{grid-column:1/-1;color:var(--ink-3);font-size:14px}
+  .mbtn.unsure{grid-column:1/-1;color:var(--ink-3);font-size:15px;min-height:48px;border-bottom-width:4px}
 
   .fbcard{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-md);
-    padding:12px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:10px}
-  .fbcard b{display:block;font-size:15px;font-weight:900;color:var(--c-green-d);margin-bottom:3px}
+    padding:13px 14px;font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.6;margin-top:12px}
+  .fbcard b{display:block;font-size:16px;font-weight:900;color:var(--c-green-d);margin-bottom:4px}
   .fbcard.soft{background:var(--c-yellow-t);border-color:var(--c-yellow)}
   .fbcard.soft b{color:var(--c-yellow-d)}
 
@@ -88,7 +98,7 @@
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="cat-pose-stand,cat-pose-think,cat-proud,cat-calm">
+<body data-brand="a" data-ui="v2" data-need="cat-pose-stand,cat-pose-think,cat-proud,cat-calm,cat-pose-cheer">
 
 <div class="app">
   <div class="play-head" id="phead" style="display:none">
@@ -214,16 +224,20 @@ function renderScene(){
   state.found = {}; state.clues = 0; state.answered = false; state.cur = sc;
   head(true, '第 ' + (state.idx + 1) + ' / ' + CONFIG.scenarios.length + ' 个情境', state.idx / CONFIG.scenarios.length);
   screen.innerHTML =
-    '<div class="shead"><span class="scat">' + esc(sc.tag) + '</span>' +
-      '<div class="sttl">' + esc(sc.title) + '</div></div>' +
-    '<div class="bodystage" id="stage" style="--tone:' + sc.tone + '">' +
-      '<img src="' + UI.asset('cat-pose-stand') + '" alt="">' +
-      sc.spots.map(function(sp, i){
-        return '<button class="hot" data-i="' + i + '" style="left:' + (sp.x * 100) + '%;top:' + (sp.y * 100) + '%" aria-label="身体线索 ' + (i + 1) + '"><span><i>' + (i + 1) + '</i></span></button>';
-      }).join('') +
+    '<div class="scene">' +
+      '<div class="shead"><span class="scat">' + esc(sc.tag) + '</span>' +
+        '<div class="sttl">' + esc(sc.title) + '</div></div>' +
+      '<div class="sbody">' +
+        '<div class="bodystage" id="stage" style="--tone:' + sc.tone + '">' +
+          '<img src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+          sc.spots.map(function(sp, i){
+            return '<button class="hot" data-i="' + i + '" style="left:' + (sp.x * 100) + '%;top:' + (sp.y * 100) + '%" aria-label="身体线索 ' + (i + 1) + '"><span><i>' + (i + 1) + '</i></span></button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="clues" id="clueList"></div>' +
+      '<div id="askSlot"></div>' +
     '</div>' +
-    '<div class="clues" id="clueList"></div>' +
-    '<div id="askSlot"></div>' +
     '<div class="bottomact" id="footArea"></div>';
   Array.prototype.forEach.call(document.querySelectorAll('.hot'), function(el){
     el.onclick = function(){ findSpot(Number(el.dataset.i)); };
@@ -245,7 +259,7 @@ function renderFoot(){
       if (state.idx >= CONFIG.scenarios.length) endGame(); else renderScene();
     };
   } else {
-    foot.innerHTML = '<button class="side" id="skipBtn">先跳过这个情境</button>';
+    foot.innerHTML = '<button class="btn btn--ghost main" id="skipBtn">先跳过这个情境</button>';
     document.getElementById('skipBtn').onclick = function(){
       SFX.play('click');
       state.idx++;
@@ -269,7 +283,9 @@ function findSpot(i){
   track('answer', { scene: state.idx + 1, spot: sp.label, clues: state.clues });
   SFX.play('tap');
   const el = document.querySelector('.hot[data-i="' + i + '"]');
-  if (el) el.classList.add('found');
+  if (el){
+    el.classList.add('found');
+  }
   renderClues();
   if (state.clues === CONFIG.minClues) renderAsk();
 }
@@ -278,14 +294,17 @@ function renderClues(){
   const sc = state.cur;
   const found = Object.keys(state.found).length;
   let h = '<div class="cnhead"><span>侦探笔记</span><b>已找到 ' + found + ' / ' + sc.spots.length + '</b></div>';
-  sc.spots.forEach(function(sp, i){
-    if (state.found[i]){
-      h += '<div class="clue"><span class="n">' + (i + 1) + '</span><div><b>' + esc(sp.label) + '</b>' + esc(sp.clue) + '</div></div>';
-    } else {
-      h += '<div class="clue empty"><span class="n">' + (i + 1) + '</span><div>还没发现，点一点身体上的圆圈</div></div>';
-    }
-  });
-  h += '<div class="hintline">线索不是越多越好，找够 2 个就能猜心情</div>';
+  if (!found){
+    h += '<div class="cluehint">点猫身上的白圈，看看身体在说什么</div>' +
+      '<div class="coachtip"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+      '<p>先看脸和手：哪里绷着、哪里在动？从上往下，一处处点。</p></div>';
+  } else {
+    sc.spots.forEach(function(sp, i){
+      if (state.found[i]){
+        h += '<div class="clue"><span class="n">' + (i + 1) + '</span><div><b>' + esc(sp.label) + '</b><span class="ctxt">' + esc(sp.clue) + '</span></div></div>';
+      }
+    });
+  }
   $('clueList').innerHTML = h;
 }
 
@@ -293,6 +312,8 @@ function renderAsk(){
   const sc = state.cur;
   const cl = $('clueList');
   if (cl) cl.classList.add('compact');
+  const sceneEl = document.querySelector('.scene');
+  if (sceneEl) sceneEl.classList.add('asking');
   $('askSlot').innerHTML =
     '<div class="askbox">' +
       '<div class="askttl">线索够了。你此刻更可能是哪种心情？</div>' +

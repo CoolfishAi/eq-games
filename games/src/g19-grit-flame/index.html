@@ -6,22 +6,28 @@
 <title>坚持小火苗</title>
 <style>
   .sc{display:none}.sc.on{display:flex}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0}
+  #app{height:100vh;min-height:0;overflow:hidden}
+  @supports (height:100dvh){#app{height:100dvh}}
+  #app > .sc{min-height:0}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
   .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
   .lead .av{width:172px;aspect-ratio:1;flex:none}
   .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .meter{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+  .meter{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
     border-radius:var(--r-pill);background:var(--brand-tint);border:2px solid var(--brand-soft)}
-  .meter .lab{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);white-space:nowrap}
-  .meter .cells{display:flex;gap:var(--sp-1);flex:1;justify-content:flex-end}
-  .meter .cells i{width:18px;height:18px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line)}
+  .meter .lab{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);white-space:nowrap;flex:none}
+  .meter .cells{display:flex;gap:5px;flex:1;min-width:0;justify-content:flex-end}
+  .meter .cells i{width:14px;height:14px;flex:0 0 auto;border-radius:50%;background:var(--surface-2);border:2px solid var(--line)}
   .meter .cells i.on{background:var(--brand);border-color:var(--brand-deep)}
   .quests{display:flex;flex-direction:column;gap:var(--sp-2)}
   .quests > button{min-height:82px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
-  .quests > button .qi{width:52px;height:52px;flex:none;display:grid;place-items:center}
+  .quests > button .qi{width:52px;height:52px;flex:none;display:grid;place-items:center;
+    border-radius:50%;background:var(--brand-tint);border:2px solid var(--brand-soft);
+    font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
+  .quests > button.on .qi{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
   .quests > button .qi svg{width:48px;height:48px}
   .ladder{display:flex;flex-direction:column;gap:var(--sp-2)}
   .ladder .rung{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
@@ -40,7 +46,7 @@
   .path{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);flex-wrap:wrap;justify-content:center}
   .path .p{padding:7px 12px;border-radius:var(--r-pill);background:var(--brand-tint);
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep)}
-  .saybox{margin-top:auto;padding:var(--sp-3)}
+  .saybox{padding:var(--sp-3)}
   .float{animation:fl 2.6s var(--ease-soft) infinite}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .dim{opacity:.55}
@@ -55,6 +61,11 @@
     .quests > button .qi svg{width:40px;aspect-ratio:1}
   }
   .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
+.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
+  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
+  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
+    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
@@ -70,14 +81,13 @@
         <div class="txt"><h2>坚持小火苗</h2>
           <p>为什么玩：大任务拆成小步，就不那么吓人了。休息和求助，也都算坚持。</p></div>
       </div>
-      <div class="meter"><span class="lab">小火苗能量</span><span class="cells" id="meter"></span></div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
         <div class="bubble bubble--flat">三件大任务，每件拆成 5 小步。走到第 3 步，会有一个“想放弃时刻”。</div>
         <div class="bubble bubble--flat">那时候你可以<span style="color:var(--brand-deep)">歇一会儿、只差一点、或请人帮一步</span>。怎么选都对。</div>
       </div>
-      <div class="hint">能量条只会往上加。中断也不会扣分，下次还能接着来。</div>
+      <div class="hint">每走一步，火苗就亮一格。中断也不扣分，下次还能接着来。</div>
       </div>
-      <button class="btn btn--primary" id="start" style="margin-top:auto">点亮小火苗</button>
+      <button class="btn btn--primary" id="start">点亮小火苗</button>
     </div>
   </section>
 
@@ -86,6 +96,7 @@
     <div class="wrap">
       <div class="meter"><span class="lab">小火苗能量</span><span class="cells" id="meter1"></span></div>
       <div class="quests" id="quests"></div>
+      <div class="coach"><img id="coachImg" alt=""><div class="cb">小火苗，也是一点点烧起来的。</div></div>
     </div>
   </section>
 
@@ -120,7 +131,7 @@
     <div class="play-head"><a class="close" id="q4" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
       <div class="path" id="path"></div>
-      <div class="wrap" id="resultHost"></div>
+      <div id="resultHost"></div>
     </div>
   </section>
 </div>
@@ -147,8 +158,9 @@ function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2','s3','s4'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function Q(){ return CONFIG.quests[state.q]; }
 function meter(host){
+  var el=$(host); if(!el) return;          /* 封面已不放能量条，这里容错 */
   var h=''; for(var i=0;i<12;i++) h+='<i class="'+(i<state.energy?'on':'')+'"></i>';
-  $(host).innerHTML=h;
+  el.innerHTML=h;
 }
 function addEnergy(){ state.energy=Math.min(12,state.energy+1); meter('meter'); meter('meter1');
   SFX.play('star'); if(window.buzz) buzz(HAP.star); }
@@ -156,13 +168,14 @@ function addEnergy(){ state.energy=Math.min(12,state.energy+1); meter('meter'); 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
 $('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close'); $('q4').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand')); meter('meter');
+$('coachImg').src = UI.pose('cheer');
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); quests(); };
 
 function quests(){
   meter('meter1');
   $('quests').innerHTML=CONFIG.quests.map(function(q,i){
     var got=state.done.indexOf(i)>=0;
-    return '<button class="opt '+(got?'on':'')+'" data-i="'+i+'"><span class="qi">'+UI.icon(q.icon)+'</span>'+
+    return '<button class="opt '+(got?'on':'')+'" data-i="'+i+'"><span class="qi">'+(got?'✓':(i+1))+'</span>'+
       '<span>'+q.name+(got?'<br><span class="muted">已完成</span>':'')+'</span></button>';
   }).join('');
   Array.prototype.forEach.call($('quests').querySelectorAll('button'),function(b){
@@ -213,8 +226,8 @@ function renderPause(){
 function doRest(){
   var n=10; $('rest').style.display=''; $('restN').textContent=n;
   var t=setInterval(function(){
-    n--; $('restN').textContent=Math.max(0,n);
-    if(n<=0){ clearInterval(t); SFX.play('gentle'); $('resume').style.display=''; }
+    n--; var rn=$('restN'); if(!rn){ clearInterval(t); return; } rn.textContent=Math.max(0,n);
+    if(n<=0){ clearInterval(t); SFX.play('gentle'); var rs=$('resume'); if(rs) rs.style.display=''; }
   },1000);
 }
 $('resume').onclick=function(){ SFX.play('tap'); show('s2'); renderSteps(); };
@@ -229,10 +242,12 @@ function finishQuest(){
   SFX.play('celebrate');
   $('path').innerHTML='<span class="p">从不会</span><span>→</span><span class="p">一点一点</span><span>→</span>'+
     '<span class="p">做到了！</span>';
-  UI.mountResult($('resultHost'),{
+  show('s4');
+  UI.confetti();
+    UI.mountResult($('resultHost'),{
     stars:3, title:'小火苗烧得旺旺的',
     sub:'一步一步来，就是坚持。',
-    gains:[{icon:'rocket',text:Q().name},{icon:'heart',text:'休息和求助都算数'}],
+    gains:[{icon:'flame',text:Q().name},{icon:'heart',text:'休息和求助都算数'}],
     nextText:'再挑一件事', retryText:'回到大厅',
     onNext:function(){ show('s1'); quests(); },
     onRetry:function(){ location.href='../index.html'; }
