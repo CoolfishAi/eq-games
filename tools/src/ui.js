@@ -344,10 +344,31 @@ window.UI = (function () {
     return e;
   }
 
+  /* ---------------- 封面朗读 ----------------
+     g 族 11 页的 .lead 是「头像 + 标题 + 为什么玩」的纵向块，结构一致；
+     其余页的 .lead 只是一个说明段落（<p>），不能动。
+     只处理「不是 <p>、且含 <h2>」的封面块，挂一个「听一听」读整块文字。 */
+  function coverNarrate() {
+    var lead = document.querySelector('.lead');
+    if (!lead || lead.tagName === 'P' || lead.querySelector('.speak')) return;
+    var h = lead.querySelector('h2');
+    if (!h) return;
+    var text = (lead.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text.length < 4) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'speak';
+    b.setAttribute('aria-label', '朗读这一页的说明');
+    b.innerHTML = icon('sound') + '听一听';
+    b.onclick = function () { speak(text); if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} } };
+    lead.appendChild(b);
+  }
+
   /* 挂载时补齐精灵 */
   if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sprite);
-    else sprite();
+    var ready = function () { sprite(); coverNarrate(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else ready();
   }
 
   return {

@@ -64,11 +64,11 @@ body{padding:0}
     <span class="lab">分组色</span>
     <button class="chip" data-b="a">A 认识情绪</button>
     <button class="chip" data-b="b">B 表达沟通</button>
-    <button class="chip" data-b="c">C 同理心</button>
+    <button class="chip" data-b="c">C 换位思考</button>
     <button class="chip" data-b="d">D 调节冷静</button>
     <button class="chip" data-b="e">E 冲突合作</button>
-    <button class="chip" data-b="f">F 家庭场景</button>
-    <button class="chip" data-b="g">G 社交自我</button>
+    <button class="chip" data-b="f">F 家里一起练</button>
+    <button class="chip" data-b="g">G 社交与成长</button>
   </div>
 
   <!-- ============ 01 色板 ============ -->
@@ -351,9 +351,9 @@ document.getElementById('swatches').innerHTML = CANDY.map(([n,hex,use])=>
    <div class="meta">--${n}<em>${hex} · ${use}</em></div></div>`).join('');
 
 const BRANDS = [['a','#FF6FA5','#C0396E','认识情绪'],['b','#FFC800','#9A6B00','表达沟通'],
-  ['c','#14C4B0','#0A7469','同理心'],['d','#1CB0F6','#0B6E9E','调节冷静'],
-  ['e','#A45CF5','#6A2BB0','冲突合作'],['f','#FF9600','#A85E00','家庭场景'],
-  ['g','#2FA36B','#166534','社交自我']];
+  ['c','#14C4B0','#0A7469','换位思考'],['d','#1CB0F6','#0B6E9E','调节冷静'],
+  ['e','#A45CF5','#6A2BB0','冲突合作'],['f','#FF9600','#A85E00','家里一起练'],
+  ['g','#2FA36B','#166534','社交与成长']];
 document.getElementById('brandsw').innerHTML = BRANDS.map(([g,face,deep,name])=>
   `<div class="sw"><div class="bar" style="background:linear-gradient(90deg,${face} 60%,${deep} 60%)"></div>
    <div class="meta">${g} 组 · ${name}<em>${face} / ${deep}</em></div></div>`).join('');
