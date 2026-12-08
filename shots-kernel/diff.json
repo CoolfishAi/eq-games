@@ -1,0 +1,32 @@
+[
+ {
+  "page": "lobby",
+  "pct": "21.13",
+  "maxd": 255
+ },
+ {
+  "page": "d2-breathing-bottle",
+  "pct": "28.11",
+  "maxd": 255
+ },
+ {
+  "page": "b1-i-message",
+  "pct": "15.42",
+  "maxd": 254
+ },
+ {
+  "page": "g5-school-ready",
+  "pct": "22.28",
+  "maxd": 255
+ },
+ {
+  "page": "e1-peace-table",
+  "pct": "24.66",
+  "maxd": 254
+ },
+ {
+  "page": "g16-energy-dance",
+  "pct": "22.52",
+  "maxd": 255
+ }
+]
