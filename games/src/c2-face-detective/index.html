@@ -18,9 +18,12 @@
   .case .no{position:absolute;top:-13px;right:14px;background:var(--surface);border:2px solid var(--line);
     color:var(--ink-3);font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);padding:3px 11px;letter-spacing:1px}
   .facewrap{display:flex;justify-content:center;padding:10px 0 6px}
-  .frame{width:238px;height:238px;border-radius:50%;background:var(--bg-a);overflow:hidden;
+  .frame{position:relative;width:238px;height:238px;border-radius:50%;background:var(--bg-a);overflow:hidden;
     display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--surface-2)}
-  .frame svg{width:230px;height:230px}
+  .frame .catface{width:100%;height:100%;object-fit:contain}
+  /* 部位圈：12 张猫脸构图一致，一套坐标通用 */
+  .frame .mark{position:absolute;border:3px dashed var(--c-blue);border-radius:50%;
+    transform:translate(-50%,-50%);pointer-events:none;opacity:.95}
   .case .note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-xs);
     font-weight:800;color:var(--ink-3);margin-top:6px}
   .case .note b{color:var(--brand-deep);font-weight:900}
@@ -47,7 +50,7 @@
     border-bottom-left-radius:var(--r-xs);padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
 </style>
 </head>
-<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-point,cat-pose-cheer">
+<body data-brand="c" data-ui="v2" data-need="cat-pose-think,cat-pose-point,cat-pose-cheer,happy,sad,angry,fear,surprise,wronged,shy,disappointed,proud,calm,excited,touched">
 
 <div class="app">
   <div class="play-head">
@@ -64,127 +67,47 @@ window.__telemetry = { gameId: 'c2', version: 1, events: [] };
 function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
-/* ===== 全部参数集中在此（全部为程序化手绘，无真人照片） ===== */
+/* ===== 全部参数集中在此 =====
+   12 张脸全部是猫（项目设定：猫是唯一角色），文案按实际表情写 */
 const CONFIG = {
   faces: [
-    { level:'基础', mood:'开心', options:['开心','生气','难过','害怕'], cue:'嘴巴', cueWhy:'嘴角明显上扬、脸颊鼓起，是最直观的开心信号。',
-      face:{ brow:'up', eye:'narrow', mouth:'bigsmile', blush:true }, tip:'开心时，脸部的「向上」最明显：眉毛、嘴角都会往上。' },
-    { level:'基础', mood:'难过', options:['难过','开心','生气','惊讶'], cue:'眼睛', cueWhy:'眼角下垂、眼里有水光，比嘴巴更早泄露难过。',
-      face:{ brow:'inner-up', eye:'teary', mouth:'down', tears:true }, tip:'难过时，眉毛内侧会往上提，形成「八字眉」，这是很多人忽略的信号。' },
-    { level:'基础', mood:'生气', options:['生气','害怕','开心','疲惫'], cue:'眉毛', cueWhy:'眉毛向下压、眉间收紧，是生气最典型的信号。',
-      face:{ brow:'down', eye:'open', mouth:'tight' }, tip:'生气时，眉毛向内向下压，嘴唇会抿紧，身体也可能紧绷。' },
-    { level:'基础', mood:'害怕', options:['害怕','惊讶','生气','害羞'], cue:'眼睛', cueWhy:'眼睛睁得很大、瞳孔缩紧，是害怕时在「快速扫描危险」。',
-      face:{ brow:'up', eye:'wide', mouth:'open', sweat:true }, tip:'害怕和惊讶都会瞪大眼睛；害怕还会伴随出汗、身体后缩。' },
-    { level:'微妙', mood:'尴尬', options:['尴尬','开心','生气','平静'], cue:'嘴巴', cueWhy:'嘴角一边抬起、笑得不太自然，是典型的「社交性微笑」。',
-      face:{ brow:'worried', eye:'side', mouth:'smirk', blush:true }, tip:'尴尬时常出现「不对称的笑」和躲开的眼神，嘴在笑，眼没笑。' },
-    { level:'微妙', mood:'委屈', options:['委屈','生气','疲惫','开心'], cue:'眉毛', cueWhy:'眉毛内侧上提、嘴角向下压，是想哭又忍住的组合。',
-      face:{ brow:'inner-up', eye:'teary', mouth:'small', tears:true }, tip:'委屈和难过很像，但委屈常带着「我明明没有错」的紧绷。' },
-    { level:'微妙', mood:'嫉妒', options:['嫉妒','开心','害怕','惊讶'], cue:'眼睛', cueWhy:'眼神斜向一边、嘴角平直，是「在意但不想表现」的信号。',
-      face:{ brow:'down', eye:'side', mouth:'flat' }, tip:'嫉妒不一定凶，很多时候只是眼睛忍不住往那边瞟。' },
-    { level:'微妙', mood:'期待', options:['期待','惊讶','害怕','疲惫'], cue:'眼睛', cueWhy:'眼睛睁大且发亮、嘴角微微上提，是「等着好事发生」的样子。',
-      face:{ brow:'up', eye:'wide', mouth:'smile' }, tip:'期待时眼睛会亮，身体会往前倾。和害怕的区别是：嘴角是向上的。' },
-    { level:'混合', mood:'疲惫', options:['疲惫','生气','开心','害怕'], cue:'眼睛', cueWhy:'眼皮下垂、眼下发青，是身体在说「我需要休息」。',
-      face:{ brow:'flat', eye:'half', mouth:'flat', bags:true }, tip:'疲惫时，脸会「往下掉」：眼皮、嘴角、肩膀都往下。' },
-    { level:'混合', mood:'惊讶', options:['惊讶','开心','生气','难过'], cue:'嘴巴', cueWhy:'嘴巴张成圆形、眉毛抬高，是「没想到」的第一反应。',
-      face:{ brow:'up', eye:'wide', mouth:'open' }, tip:'惊讶只持续很短；如果很久还这样，可能是害怕或震惊。' },
-    { level:'混合', mood:'害羞', options:['害羞','骄傲','生气','疲惫'], cue:'脸颊', cueWhy:'脸颊泛红、眼神躲开，是害羞最明显的外在线索。',
-      face:{ brow:'up', eye:'down', mouth:'small', blush:true }, tip:'害羞时脸会红、眼神会躲，嘴角却常常忍不住往上。' },
-    { level:'混合', mood:'厌恶', options:['厌恶','开心','害怕','惊讶'], cue:'嘴巴', cueWhy:'上唇抬起、鼻子皱起，是「想把它推开」的表情。',
-      face:{ brow:'down', eye:'narrow', mouth:'smirk' }, tip:'厌恶是「拒绝」的表情，鼻子皱起比嘴巴更能说明问题。' }
+    { level:'基础', mood:'开心', img:'happy', options:['开心','生气','难过','害怕'], cue:'嘴巴', cueWhy:'嘴角往上扬，还露出一点舌头，是最好认的开心信号。',
+      tip:'开心时整张脸都在「往上」：眉眼弯、嘴角翘。' },
+    { level:'基础', mood:'难过', img:'sad', options:['难过','开心','生气','惊讶'], cue:'眼睛', cueWhy:'眼泪顺着脸颊往下流，眼角也垂下来了，这比嘴巴更早说明问题。',
+      tip:'难过时眉毛内侧会往上提、挤成八字，这是很多人会漏看的信号。' },
+    { level:'基础', mood:'生气', img:'angry', options:['生气','害怕','开心','疲惫'], cue:'眉毛', cueWhy:'两道眉毛往里压成斜线，眼睛也跟着眯起来。',
+      tip:'生气时眉毛向内向下压，嘴唇抿紧，身体也可能绷着。' },
+    { level:'基础', mood:'害怕', img:'fear', options:['害怕','惊讶','生气','害羞'], cue:'眉毛', cueWhy:'眉头往中间提起来、挤成一团，眼睛同时瞪圆，是准备躲的样子。',
+      tip:'害怕和惊讶都会瞪大眼睛；害怕的眉头还会往里提，身体往后缩。' },
+    { level:'微妙', mood:'惊讶', img:'surprise', options:['惊讶','开心','生气','难过'], cue:'嘴巴', cueWhy:'嘴张成一个小小的圆，眼睛也跟着睁大了。',
+      tip:'惊讶只持续很短；如果很久还这样，多半是害怕或者震惊。' },
+    { level:'微妙', mood:'委屈', img:'wronged', options:['委屈','生气','疲惫','开心'], cue:'眉毛', cueWhy:'眉毛内侧往上提成了八字，眼泪在眼睛里打转，嘴角还往下压。',
+      tip:'委屈和难过很像，区别是委屈常带着「我明明没有错」的那股绷劲。' },
+    { level:'微妙', mood:'害羞', img:'shy', options:['害羞','骄傲','生气','疲惫'], cue:'脸颊', cueWhy:'脸颊红红的，眼神往旁边躲，不太敢直看。',
+      tip:'害羞时脸会红、眼神会跑，可嘴角常常忍不住往上。' },
+    { level:'微妙', mood:'失望', img:'disappointed', options:['失望','开心','害怕','惊讶'], cue:'嘴巴', cueWhy:'嘴角整个往下掉，眼皮也垂着，像泄了气。',
+      tip:'失望是「期待落空」的样子，肩膀和眼皮会一起往下。' },
+    { level:'混合', mood:'骄傲', img:'proud', options:['骄傲','害羞','生气','害怕'], cue:'脸颊', cueWhy:'眼睛笑成两道弯，下巴微微抬起来，脸颊撑得鼓鼓的。',
+      tip:'骄傲是「我做成了」的样子，胸口打开、下巴抬高。' },
+    { level:'混合', mood:'平静', img:'calm', options:['平静','开心','生气','失望'], cue:'眼睛', cueWhy:'眼睛轻轻闭着，脸上没有一处绷紧。',
+      tip:'平静不是没有情绪，是身体松下来了，呼吸也慢。' },
+    { level:'混合', mood:'兴奋', img:'excited', options:['兴奋','惊讶','害怕','难过'], cue:'眼睛', cueWhy:'眼里的光像小星星一样亮，嘴也张得大大的。',
+      tip:'兴奋时眼睛会发亮、话变多、身体想动起来。' },
+    { level:'混合', mood:'感动', img:'touched', options:['感动','生气','失望','惊讶'], cue:'眼睛', cueWhy:'眼睛里有水光，可嘴角是往上扬的——又像哭又像笑。',
+      tip:'感动的眼泪和难过的眼泪不一样，它常常和笑一起出现。' }
   ],
   cues:['眉毛','眼睛','嘴巴','脸颊']
 };
 
-/* ===== 表情 SVG ===== */
-function faceSVG(f, mark){
-  const ink='#3B2D26', skin='#F8D2AE', shade='#E7B78C', hair='#41302A', lip='#C4574D', white='#FFFFFF', blue='#8FB6D9';
-  let s = '';
-
-  /* 脖子与衣领 */
-  s += '<path d="M96 186 q24 18 48 0 l0 34 q-24 14 -48 0 z" fill="'+shade+'"/>';
-  s += '<path d="M96 186 q24 18 48 0 l0 8 q-24 16 -48 0 z" fill="#000" opacity=".07"/>';
-
-  /* 耳朵 */
-  s += '<ellipse cx="41" cy="130" rx="11" ry="15" fill="'+shade+'"/>';
-  s += '<ellipse cx="199" cy="130" rx="11" ry="15" fill="'+shade+'"/>';
-
-  /* 脸型（上宽下窄） */
-  s += '<path d="M120 32 C172 32 200 70 200 122 C200 172 166 208 120 208 C74 208 40 172 40 122 C40 70 68 32 120 32 Z" fill="'+skin+'"/>';
-
-  /* 头发：刘海 + 两侧鬓角 */
-  s += '<path d="M120 24 C176 24 206 62 206 112 C199 84 180 66 152 61 C136 76 104 76 88 61 C60 66 41 84 34 112 C34 62 64 24 120 24 Z" fill="'+hair+'"/>';
-
-  /* 眉毛 */
-  if (f.brow==='up') s += '<path d="M72 88 q18 -13 36 -5 M132 83 q18 -8 36 5" stroke="'+ink+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
-  else if (f.brow==='down') s += '<path d="M72 78 L110 94 M130 94 L168 78" stroke="'+ink+'" stroke-width="8" stroke-linecap="round"/>';
-  else if (f.brow==='inner-up') s += '<path d="M72 94 q18 -18 36 4 M132 98 q18 -22 36 -4" stroke="'+ink+'" stroke-width="6" stroke-linecap="round" fill="none"/>';
-  else if (f.brow==='worried') s += '<path d="M72 90 q18 -8 36 2 M132 92 q18 -10 36 -2" stroke="'+ink+'" stroke-width="6" stroke-linecap="round" fill="none"/>';
-  else s += '<path d="M72 88 q18 -4 36 0 M132 88 q18 -4 36 0" stroke="'+ink+'" stroke-width="6" stroke-linecap="round" fill="none"/>';
-
-  /* 眼睛 */
-  if (f.eye==='wide'){
-    s += '<ellipse cx="94" cy="116" rx="17" ry="19" fill="'+white+'"/><ellipse cx="146" cy="116" rx="17" ry="19" fill="'+white+'"/>';
-    s += '<circle cx="94" cy="117" r="10" fill="'+ink+'"/><circle cx="146" cy="117" r="10" fill="'+ink+'"/>';
-    s += '<circle cx="90" cy="112" r="3.4" fill="'+white+'"/><circle cx="142" cy="112" r="3.4" fill="'+white+'"/>';
-  } else if (f.eye==='narrow'){
-    s += '<path d="M76 116 q18 -15 36 0 M132 116 q18 -15 36 0" stroke="'+ink+'" stroke-width="6.5" fill="none" stroke-linecap="round"/>';
-  } else if (f.eye==='half'){
-    s += '<path d="M76 112 q18 14 36 0 M132 112 q18 14 36 0" stroke="'+ink+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-    s += '<circle cx="94" cy="120" r="5" fill="'+ink+'"/><circle cx="146" cy="120" r="5" fill="'+ink+'"/>';
-  } else if (f.eye==='side'){
-    s += '<ellipse cx="94" cy="116" rx="13" ry="14" fill="'+white+'"/><ellipse cx="146" cy="116" rx="13" ry="14" fill="'+white+'"/>';
-    s += '<circle cx="100" cy="117" r="8" fill="'+ink+'"/><circle cx="152" cy="117" r="8" fill="'+ink+'"/>';
-    s += '<circle cx="97" cy="114" r="2.8" fill="'+white+'"/><circle cx="149" cy="114" r="2.8" fill="'+white+'"/>';
-  } else if (f.eye==='down'){
-    s += '<path d="M78 114 q16 12 32 2 M132 116 q16 -10 32 -2" stroke="'+ink+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  } else if (f.eye==='teary'){
-    s += '<ellipse cx="94" cy="116" rx="14" ry="15" fill="'+white+'"/>';
-    s += '<circle cx="94" cy="117" r="9.5" fill="'+ink+'"/><circle cx="91" cy="113" r="3" fill="'+white+'"/>';
-    s += '<path d="M78 128 q16 8 32 0 M132 128 q16 8 32 0" stroke="'+blue+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
-    s += '<ellipse cx="146" cy="116" rx="13" ry="10" fill="'+white+'" opacity=".9"/>';
-    s += '<path d="M134 118 q12 8 24 0" stroke="'+ink+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  } else {
-    s += '<ellipse cx="94" cy="116" rx="14" ry="15" fill="'+white+'"/><ellipse cx="146" cy="116" rx="14" ry="15" fill="'+white+'"/>';
-    s += '<circle cx="94" cy="117" r="9" fill="'+ink+'"/><circle cx="146" cy="117" r="9" fill="'+ink+'"/>';
-    s += '<circle cx="91" cy="113" r="3" fill="'+white+'"/><circle cx="143" cy="113" r="3" fill="'+white+'"/>';
-  }
-  /* 上眼皮线（仅睁眼型） */
-  if (f.eye!=='narrow' && f.eye!=='half' && f.eye!=='down') s += '<path d="M76 108 q18 -8 36 -2 M132 106 q18 -6 36 2" stroke="'+ink+'" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>';
-
-  if (f.tears){
-    s += '<path d="M84 130 q5 16 0 26" stroke="'+blue+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
-    s += '<path d="M158 132 q4 13 0 21" stroke="'+blue+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  }
-
-  /* 鼻子 */
-  s += '<path d="M114 138 q6 6 12 0" stroke="'+shade+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
-
-  /* 嘴巴 */
-  if (f.mouth==='bigsmile'){
-    s += '<path d="M92 156 q28 30 56 0 q-4 30 -28 30 q-24 0 -28 -30 z" fill="'+lip+'"/>';
-    s += '<path d="M104 178 q16 12 32 0 q-4 10 -16 10 q-12 0 -16 -10 z" fill="#F0879A" opacity=".75"/>';
-    s += '<path d="M92 156 q28 6 56 0" stroke="'+white+'" stroke-width="5" fill="none" stroke-linecap="round" opacity=".95"/>';
-  }
-  else if (f.mouth==='smile') s += '<path d="M100 158 q20 18 40 0" stroke="'+lip+'" stroke-width="6.5" fill="none" stroke-linecap="round"/>';
-  else if (f.mouth==='flat') s += '<path d="M100 162 h40" stroke="'+lip+'" stroke-width="6" stroke-linecap="round"/>';
-  else if (f.mouth==='down') s += '<path d="M100 170 q20 -18 40 0" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  else if (f.mouth==='small') s += '<ellipse cx="120" cy="164" rx="9" ry="11" fill="'+lip+'"/>';
-  else if (f.mouth==='open') s += '<ellipse cx="120" cy="167" rx="15" ry="20" fill="'+lip+'"/><ellipse cx="120" cy="178" rx="10" ry="8" fill="#F0879A" opacity=".7"/>';
-  else if (f.mouth==='tight') s += '<path d="M96 164 q24 -7 48 0" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  else if (f.mouth==='smirk') s += '<path d="M98 165 q26 9 46 -8" stroke="'+lip+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
-
-  if (f.blush){
-    s += '<ellipse cx="70" cy="140" rx="15" ry="10" fill="#FF8E99" opacity=".38"/>';
-    s += '<ellipse cx="170" cy="140" rx="15" ry="10" fill="#FF8E99" opacity=".38"/>';
-  }
-  if (f.sweat) s += '<path d="M204 88 q8 14 0 19 q-8 -5 0 -19" fill="'+blue+'"/>';
-  if (f.bags) s += '<path d="M80 130 q13 9 26 3 M134 133 q13 7 26 -3" stroke="#B08D6E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>';
-
-  if (mark){
-    const box = { '眉毛':[120,84,70,26], '眼睛':[120,116,78,30], '嘴巴':[120,164,44,28], '脸颊':[120,140,84,24] }[mark];
-    if (box) s += '<ellipse cx="'+box[0]+'" cy="'+box[1]+'" rx="'+box[2]+'" ry="'+box[3]+'" fill="none" stroke="#2F9BEE" stroke-width="4.5" stroke-dasharray="11 8" opacity=".92"/>';
-  }
-  return '<svg viewBox="0 0 240 240" role="img" aria-label="卡通表情">' + s + '</svg>';
+/* ===== 表情图 + 部位圈 =====
+   12 张猫脸构图一致（正脸居中），因此部位圈只写一套百分比坐标：
+   [top, left, width, height]，相对 .frame 的 238×238 方框 */
+const MARK = { '眉毛':[25,50,56,12], '眼睛':[36,50,62,15], '嘴巴':[56,50,34,14], '脸颊':[48,50,76,13] };
+function facePic(key, mark){
+  var m = '';
+  var b = MARK[mark];
+  if (b) m = '<i class="mark" style="top:' + b[0] + '%;left:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%"></i>';
+  return '<img class="catface" src="' + UI.mascot(key) + '" alt="猫的表情" draggable="false">' + m;
 }
 
 const screen = document.getElementById('screen');
@@ -204,7 +127,7 @@ function renderFace(){
   screen.innerHTML =
     '<div class="midwrap">' +
     '<div class="case"><span class="lv">' + f.level + '</span><span class="no">C-' + pad(state.idx + 1) + '</span>' +
-      '<div class="facewrap"><div class="frame">' + faceSVG(f.face) + '</div></div>' +
+      '<div class="facewrap"><div class="frame">' + facePic(f.img) + '</div></div>' +
       '<div class="note">观察：<b>眉毛 · 眼睛 · 嘴巴 · 脸颊</b></div>' +
     '</div>' +
     '<div class="askline">这个表情更像什么心情？</div>' +
@@ -242,7 +165,7 @@ function guess(i){
   screen.innerHTML =
     '<div class="midwrap">' +
     '<div class="case"><span class="lv">' + f.level + ' · ' + f.mood + '</span><span class="no">C-' + pad(state.idx + 1) + '</span>' +
-      '<div class="facewrap" id="facewrap"><div class="frame">' + faceSVG(f.face) + '</div></div>' +
+      '<div class="facewrap" id="facewrap"><div class="frame">' + facePic(f.img) + '</div></div>' +
       '<div class="note">你说对了：这是<b>' + f.mood + '</b></div>' +
     '</div>' +
     '<div class="askline">你是从哪里看出来的？</div>' +
@@ -268,7 +191,7 @@ function cue(c){
   track('feedback', { face: state.idx + 1, cue: c, ok: ok });
   SFX.play(ok ? 'correct' : 'star');
   const fw = document.querySelector('#facewrap .frame');
-  if (fw) fw.innerHTML = faceSVG(f.face, f.cue);
+  if (fw) fw.innerHTML = facePic(f.img, f.cue);
   Array.prototype.forEach.call(document.querySelectorAll('#cues>button'), function(el){
     el.disabled = true;
     if (el.dataset.c === f.cue) el.classList.add('ok'); else el.classList.add('dim');
