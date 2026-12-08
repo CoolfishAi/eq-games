@@ -1,10 +1,1328 @@
 [
  {
   "engine": "webkit",
-  "fatal": "browserType.launch: Executable doesn't exist at C:\\Users\\C5\\AppData\\Local\\ms-playwright\\webkit-2215\\Playwright.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks l"
+  "dir": "lobby",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a1-emotion-match",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a2-emotion-words",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a3-mood-quadrant",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a4-body-signals",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a5-situation-guess",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "a6-emotion-mirror",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "b1-i-message",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "b2-emotion-weather",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "b3-story-theater",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "b4-five-panel-comic",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "b5-voice-theater",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c1-perspective",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c2-face-detective",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c3-active-listening",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c4-kindness-box",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c5-tom-story",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "c6-comfort-lab",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "d1-turtle-technique",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "d2-breathing-bottle",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "d3-emotion-extinguisher",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "d4-reframe",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "d5-emotion-thermometer",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "e1-peace-table",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "e2-win-win-lab",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "e3-apology-steps",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "e4-tower-challenge",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "f1-gratitude-jar",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "f2-family-meeting",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "f3-grandparent-memory",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "f4-chores-quest",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g1-friend-quest",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g2-try-again",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g3-me-yesterday",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g4-brave-steps",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g5-school-ready",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g6-sibling-feelings",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g7-friend-detector",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g8-wait-master",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g9-choice-forecast",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g10-say-truth",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g11-grandparent-love",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g12-class-duty",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g13-newyear-visits",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g14-big-changes",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g15-body-owner",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g16-energy-dance",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g17-good-sport",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g18-promise-keeper",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g19-grit-flame",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "webkit",
+  "dir": "g20-stop-and-say",
+  "api": {
+   "tts": false,
+   "ac": false,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
  },
  {
   "engine": "firefox",
-  "fatal": "browserType.launch: Executable doesn't exist at C:\\Users\\C5\\AppData\\Local\\ms-playwright\\firefox-1495\\firefox\\firefox.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ L"
+  "dir": "lobby",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a1-emotion-match",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a2-emotion-words",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a3-mood-quadrant",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a4-body-signals",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a5-situation-guess",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "a6-emotion-mirror",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "b1-i-message",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "b2-emotion-weather",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "b3-story-theater",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "b4-five-panel-comic",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "b5-voice-theater",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c1-perspective",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c2-face-detective",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c3-active-listening",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c4-kindness-box",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c5-tom-story",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "c6-comfort-lab",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "d1-turtle-technique",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "d2-breathing-bottle",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "d3-emotion-extinguisher",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "d4-reframe",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "d5-emotion-thermometer",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "e1-peace-table",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "e2-win-win-lab",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "e3-apology-steps",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "e4-tower-challenge",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "f1-gratitude-jar",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "f2-family-meeting",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "f3-grandparent-memory",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "f4-chores-quest",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g1-friend-quest",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g2-try-again",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g3-me-yesterday",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g4-brave-steps",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g5-school-ready",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g6-sibling-feelings",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g7-friend-detector",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g8-wait-master",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g9-choice-forecast",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g10-say-truth",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g11-grandparent-love",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g12-class-duty",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g13-newyear-visits",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g14-big-changes",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g15-body-owner",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g16-energy-dance",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g17-good-sport",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g18-promise-keeper",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g19-grit-flame",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
+ },
+ {
+  "engine": "firefox",
+  "dir": "g20-stop-and-say",
+  "api": {
+   "tts": true,
+   "ac": true,
+   "ls": true,
+   "v2": "v2",
+   "ovf": 0,
+   "scheme": "light"
+  },
+  "errs": []
  }
 ]
