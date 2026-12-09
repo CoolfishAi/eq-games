@@ -1,0 +1,308 @@
+{
+  "cat-happy": {
+    "file": "cat-happy.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10200
+  },
+  "cat-sad": {
+    "file": "cat-sad.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10600
+  },
+  "cat-angry": {
+    "file": "cat-angry.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10510
+  },
+  "cat-surprise": {
+    "file": "cat-surprise.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10334
+  },
+  "cat-fear": {
+    "file": "cat-fear.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10828
+  },
+  "cat-wronged": {
+    "file": "cat-wronged.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 11348
+  },
+  "cat-proud": {
+    "file": "cat-proud.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10000
+  },
+  "cat-shy": {
+    "file": "cat-shy.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10660
+  },
+  "cat-calm": {
+    "file": "cat-calm.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10346
+  },
+  "cat-excited": {
+    "file": "cat-excited.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 11138
+  },
+  "cat-disappointed": {
+    "file": "cat-disappointed.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 9912
+  },
+  "cat-touched": {
+    "file": "cat-touched.webp",
+    "w": 240,
+    "h": 240,
+    "bytes": 10598
+  },
+  "cat-pose-stand": {
+    "file": "cat-pose-stand.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 22406
+  },
+  "cat-pose-wave": {
+    "file": "cat-pose-wave.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 23426
+  },
+  "cat-pose-think": {
+    "file": "cat-pose-think.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 21152
+  },
+  "cat-pose-point": {
+    "file": "cat-pose-point.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 23486
+  },
+  "cat-pose-cheer": {
+    "file": "cat-pose-cheer.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 22598
+  },
+  "cat-pose-sad": {
+    "file": "cat-pose-sad.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 22048
+  },
+  "cat-pose-stomp": {
+    "file": "cat-pose-stomp.webp",
+    "w": 480,
+    "h": 480,
+    "bytes": 24154
+  },
+  "prop-bulb": {
+    "file": "prop-bulb.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5830
+  },
+  "prop-star": {
+    "file": "prop-star.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7132
+  },
+  "prop-flame": {
+    "file": "prop-flame.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6448
+  },
+  "prop-trophy": {
+    "file": "prop-trophy.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 8550
+  },
+  "prop-sun": {
+    "file": "prop-sun.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 8244
+  },
+  "prop-rain": {
+    "file": "prop-rain.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 10046
+  },
+  "prop-bolt": {
+    "file": "prop-bolt.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6164
+  },
+  "prop-cloud": {
+    "file": "prop-cloud.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5634
+  },
+  "prop-extinguisher": {
+    "file": "prop-extinguisher.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7866
+  },
+  "prop-bottle": {
+    "file": "prop-bottle.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5944
+  },
+  "prop-shell": {
+    "file": "prop-shell.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6814
+  },
+  "prop-thermometer": {
+    "file": "prop-thermometer.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6622
+  },
+  "prop-jar": {
+    "file": "prop-jar.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 10402
+  },
+  "prop-note": {
+    "file": "prop-note.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5474
+  },
+  "prop-blocks": {
+    "file": "prop-blocks.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6286
+  },
+  "prop-scale": {
+    "file": "prop-scale.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 11452
+  },
+  "prop-ear": {
+    "file": "prop-ear.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5228
+  },
+  "prop-glasses": {
+    "file": "prop-glasses.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6174
+  },
+  "prop-heart": {
+    "file": "prop-heart.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5908
+  },
+  "prop-balloons": {
+    "file": "prop-balloons.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6580
+  },
+  "prop-gift": {
+    "file": "prop-gift.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 8596
+  },
+  "prop-table": {
+    "file": "prop-table.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 8698
+  },
+  "prop-card": {
+    "file": "prop-card.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6582
+  },
+  "prop-mic": {
+    "file": "prop-mic.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5086
+  },
+  "prop-house": {
+    "file": "prop-house.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 9080
+  },
+  "prop-calendar": {
+    "file": "prop-calendar.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7802
+  },
+  "prop-frame": {
+    "file": "prop-frame.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7668
+  },
+  "prop-mop": {
+    "file": "prop-mop.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 9058
+  },
+  "prop-rainbow": {
+    "file": "prop-rainbow-v2.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7892
+  },
+  "prop-snow": {
+    "file": "prop-snow-v2.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 8402
+  },
+  "prop-fog": {
+    "file": "prop-fog-v2.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7558
+  },
+  "prop-wind": {
+    "file": "prop-wind.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 9788
+  }
+}

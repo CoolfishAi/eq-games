@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心情小乐园 · UI 设计图册</title>
+<style>
+  :root{
+    --bg-a:#F3FBFF; --bg-b:#E4F3FF; --surface:#FFFFFF; --surface-2:#F2F6FA;
+    --line:#E3E9F0; --line-d:#CFD9E4;
+    --ink:#2B3A4A; --ink-2:#5B6B7C; --ink-3:#8C9AA8;
+    --green:#58CC02; --blue:#1CB0F6; --yellow:#FFC800; --purple:#CE82FF;
+    --pink:#FF6FA5; --red:#FF4B4B; --orange:#FF9600;
+    --r-md:18px; --r-lg:24px; --r-pill:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,var(--bg-a),var(--bg-b));
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:30;background:rgba(243,251,255,.92);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line)}
+  nav .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  nav .brand{font-weight:900;font-size:17px;margin-right:12px}
+  nav a{font-size:14px;font-weight:800;color:var(--ink-2);text-decoration:none;padding:8px 14px;border-radius:var(--r-pill);background:var(--surface-2)}
+  nav a:hover{color:var(--ink);background:#fff}
+  /* head */
+  header.hero{padding:44px 0 8px}
+  header.hero h1{font-size:34px;font-weight:900;letter-spacing:-1px}
+  header.hero p{margin:10px 0 0;color:var(--ink-2);max-width:680px;font-size:15px}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .meta-row .tag{font-size:13px;font-weight:800;color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:6px 12px}
+  /* sections */
+  section{margin-top:56px;scroll-margin-top:76px}
+  section>h2{font-size:22px;font-weight:900;letter-spacing:-.3px}
+  section>h2 span{font-size:13px;font-weight:800;color:var(--ink-3);margin-left:8px}
+  section>p.desc{margin:6px 0 18px;color:var(--ink-3);font-size:14px;max-width:720px}
+  .panel{background:#fff;border:2px solid var(--line);border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);padding:22px}
+  /* swatches */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .sw{border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#fff}
+  .sw .bar{height:54px}
+  .sw .meta{padding:8px 10px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
+  .sw .meta em{display:block;font-style:normal;color:var(--ink-3);font-weight:700}
+  .sub{font-size:15px;font-weight:900;color:var(--ink-2);margin:18px 0 12px}
+  /* type */
+  .typescale p{display:flex;align-items:baseline;gap:14px;margin:0 0 10px;flex-wrap:wrap}
+  .typescale span.k{font-size:12px;color:var(--ink-3);font-weight:800;min-width:96px}
+  /* kit shots */
+  .kit-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  .kit-shot{background:#fff;border:2px solid var(--line);border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);overflow:hidden}
+  .kit-shot img{display:block;width:100%;height:auto}
+  .kit-shot .cap{padding:12px 16px;font-size:13px;font-weight:800;color:var(--ink-2);border-top:2px solid var(--line)}
+  /* gallery */
+  .group{margin-top:30px}
+  .group>h3{font-size:16px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+  .card{background:#fff;border:2px solid var(--line);border-bottom:6px solid var(--line-d);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .12s}
+  .card:hover{transform:translateY(-3px)}
+  .card img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;background:var(--bg-a)}
+  .card .info{padding:10px 12px 12px}
+  .card .title{font-size:14px;font-weight:900;line-height:1.4}
+  .card .id{font-size:11px;font-weight:700;color:var(--ink-3);margin-top:2px;word-break:break-all}
+  /* tokens list */
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rules>div{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;background:#F8FBFE;border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+  .rules>div b{flex:0 0 150px;font-size:12px;font-weight:900;color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+  @media (max-width:760px){.rules{grid-template-columns:1fr}}
+  footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--line);color:var(--ink-3);font-size:13px}
+  footer a{color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">心情小乐园 · UI 图册</span>
+    <a href="#tokens">设计令牌</a>
+    <a href="#kit">组件套件</a>
+    <a href="#gallery">页面图鉴</a>
+    <a href="#refs">素材与源码</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <h1>UI 设计系统 · 糖果闯关 v2</h1>
+  <p>面向 6–12 岁儿童的情商小游戏合集，51 个页面（大厅 + 50 款游戏）共用同一套令牌与组件母版。主按钮恒为糖果绿，七组分组色只做页面染色；反馈只有「对」与「再试试」，不设惩罚式反馈。</p>
+  <div class="meta-row">
+    <span class="tag">51 个页面首屏</span>
+    <span class="tag">7 个能力分组</span>
+    <span class="tag">390×844 @2x 截图</span>
+    <span class="tag">零外部依赖静态页</span>
+  </div>
+</header>
+
+<!-- ============ 令牌 ============ -->
+<section id="tokens">
+  <h2>01 色彩令牌<span>七糖果色 + 七组品牌色</span></h2>
+  <p class="desc">主 CTA 恒为糖果绿；分组色只染章节卡、进度、标题，不染主按钮。</p>
+  <div class="panel">
+    <div class="sub">糖果功能色</div>
+    <div class="swatches" id="candy"></div>
+    <div class="sub">分组品牌色（face / deep）</div>
+    <div class="swatches" id="brands"></div>
+  </div>
+
+  <h2 style="margin-top:34px">02 字号阶梯<span>正文不低于 14px</span></h2>
+  <p class="desc">6–12 岁移动端阅读层级；装饰性大数字需标注装饰用途。</p>
+  <div class="panel typescale">
+    <p><span class="span k">display 28</span><b style="font-size:28px;font-weight:900;letter-spacing:-.6px">过关啦！</b></p>
+    <p><span class="k">h1 25</span><b style="font-size:25px;font-weight:900">哪两张是同一张脸？</b></p>
+    <p><span class="k">h2 21</span><b style="font-size:21px;font-weight:900">认识情绪</b></p>
+    <p><span class="k">body 17</span><span style="font-size:17px">翻开两张卡，是同一种心情就配对成功。</span></p>
+    <p><span class="k">sm 15</span><span style="font-size:15px;color:var(--ink-2)">家长引导语：和孩子聊聊他什么时候会有这种心情。</span></p>
+    <p><span class="k">xs 14</span><span style="font-size:14px;color:var(--ink-3)">已完成 2 / 6 · 6-8 岁</span></p>
+  </div>
+
+  <h2 style="margin-top:34px">03 间距 / 圆角 / 触区<span>令牌化，禁止散装</span></h2>
+  <div class="panel rules">
+    <div><b>间距阶梯</b>4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 px</div>
+    <div><b>圆角阶梯</b>8 · 12 · 18 · 24 · 28 · 胶囊 999</div>
+    <div><b>最小触区</b>48px；按钮舒适触区 56px</div>
+    <div><b>内容宽度</b>430px 居中，左右边距 16px</div>
+    <div><b>按钮硬底边</b>box-shadow 5px 深色，按下沉 3px</div>
+    <div><b>动效</b>90 / 220 / 380 / 700ms，回弹 ease-pop</div>
+  </div>
+</section>
+
+<!-- ============ 套件截图 ============ -->
+<section id="kit">
+  <h2>04 组件套件<span>母版实机分段截图</span></h2>
+  <p class="desc">左侧为组件在真机宽度下的样子，右侧为用法与纪律；完整可交互套件见 <code>../tools/kit/index.html</code>。</p>
+  <div class="kit-grid" id="kitGrid"></div>
+</section>
+
+<!-- ============ 页面图鉴 ============ -->
+<section id="gallery">
+  <h2>05 页面图鉴<span>大厅 + 50 款游戏首屏</span></h2>
+  <p class="desc">每张卡片为 390×844 视口首屏截图；点击可打开原图。</p>
+  <div id="groups"></div>
+</section>
+
+<!-- ============ 素材源码 ============ -->
+<section id="refs">
+  <h2>06 素材与源码副本</h2>
+  <div class="panel rules">
+    <div><b>tokens/</b>tokens-candy.css · components.css · 旧版 v1 令牌副本</div>
+    <div><b>assets/</b>12 表情 + 7 姿势 + 35 道具透明底 webp + manifest.json</div>
+    <div><b>screenshots/</b>51 张页面截图 + manifest.json 清单</div>
+    <div><b>shoot.mjs</b>批量截图脚本：<code>node design/shoot.mjs</code></div>
+  </div>
+</section>
+
+<footer>
+  心情小乐园 eq-games · UI 设计系统 v2 糖果闯关 · 本图册为静态归档，截图生成于当前产物版本。
+</footer>
+
+</div>
+
+<script>
+const CANDY = [
+  ['c-green','#58CC02','#46A302','主 CTA / 正确'],
+  ['c-blue','#1CB0F6','#1490C9','推进 / 当前'],
+  ['c-yellow','#FFC800','#DEA600','星星 / 奖励'],
+  ['c-purple','#CE82FF','#A65FD6','装饰'],
+  ['c-pink','#FF6FA5','#E05086','A 组 / 温柔'],
+  ['c-red','#FF4B4B','#DC3A3A','生命值'],
+  ['c-orange','#FF9600','#D97C00','连续天数'],
+  ['c-yellow-ink','#8A6A00','#8A6A00','黄系文字 · 4.7:1']
+];
+const BRANDS = [
+  ['a','#FF6FA5','#C0396E','认识情绪'],['b','#FFC800','#9A6B00','表达沟通'],
+  ['c','#14C4B0','#0A7469','换位思考'],['d','#1CB0F6','#0B6E9E','调节冷静'],
+  ['e','#A45CF5','#6A2BB0','冲突合作'],['f','#FF9600','#A85E00','家里一起练'],
+  ['g','#2FA36B','#166534','社交与成长']
+];
+document.getElementById('candy').innerHTML = CANDY.map(([n,face,deep,use])=>
+  `<div class="sw"><div class="bar" style="background:${face}"></div>
+   <div class="meta">--${n}<em>${face} · ${use}</em></div></div>`).join('');
+document.getElementById('brands').innerHTML = BRANDS.map(([g,face,deep,name])=>
+  `<div class="sw"><div class="bar" style="background:linear-gradient(90deg,${face} 60%,${deep} 60%)"></div>
+   <div class="meta">${g} 组 · ${name}<em>${face} / ${deep}</em></div></div>`).join('');
+
+const KIT = [
+  ['kit-color.png','色板：七糖果色 + 七组品牌色'],
+  ['kit-type.png','字号阶梯'],
+  ['kit-btn.png','按钮体系：主 / 蓝 / 次 / 禁用 / 并排'],
+  ['kit-map.png','大厅三件套：HUD · 章节卡 · 关卡地图'],
+  ['kit-play.png','游戏页：进度 · 题干 · 卡牌四态 · 陪练猫'],
+  ['kit-fb.png','反馈与结算：两种语气反馈条 + 星级结算'],
+  ['kit-sheet.png','半屏弹层 · 选项 / 胶囊 / 输入框'],
+  ['kit-assets.png','素材墙：表情 · 姿势 · 道具'],
+  ['kit-rules.png','十九条自动校验纪律']
+];
+document.getElementById('kitGrid').innerHTML = KIT.map(([src,cap])=>
+  `<div class="kit-shot"><img src="kit/${src}" alt="${cap}" loading="lazy"><div class="cap">${cap}</div></div>`).join('');
+
+const MANIFEST = [
+  {id:'lobby',title:'大厅 · 关卡地图',group:'大厅',shot:'lobby.png'},
+  {id:'a1-emotion-match',title:'情绪脸谱翻翻乐',group:'A · 认识情绪',shot:'a1-emotion-match.png'},
+  {id:'a2-emotion-words',title:'情绪星球词汇收集',group:'A · 认识情绪',shot:'a2-emotion-words.png'},
+  {id:'a3-mood-quadrant',title:'心情象限仪',group:'A · 认识情绪',shot:'a3-mood-quadrant.png'},
+  {id:'a4-body-signals',title:'身体信号侦探',group:'A · 认识情绪',shot:'a4-body-signals.png'},
+  {id:'a5-situation-guess',title:'情境猜心机',group:'A · 认识情绪',shot:'a5-situation-guess.png'},
+  {id:'a6-emotion-mirror',title:'情绪魔法镜',group:'A · 认识情绪',shot:'a6-emotion-mirror.png'},
+  {id:'b1-i-message',title:'我信息广播站',group:'B · 表达沟通',shot:'b1-i-message.png'},
+  {id:'b2-emotion-weather',title:'情绪天气预报',group:'B · 表达沟通',shot:'b2-emotion-weather.png'},
+  {id:'b3-story-theater',title:'绘本小剧场',group:'B · 表达沟通',shot:'b3-story-theater.png'},
+  {id:'b4-five-panel-comic',title:'五格情绪漫画',group:'B · 表达沟通',shot:'b4-five-panel-comic.png'},
+  {id:'b5-voice-theater',title:'声音情绪剧场',group:'B · 表达沟通',shot:'b5-voice-theater.png'},
+  {id:'c1-perspective',title:'换位眼镜',group:'C · 换位思考',shot:'c1-perspective.png'},
+  {id:'c2-face-detective',title:'表情竞猜小侦探',group:'C · 换位思考',shot:'c2-face-detective.png'},
+  {id:'c3-active-listening',title:'三只耳朵倾听局',group:'C · 换位思考',shot:'c3-active-listening.png'},
+  {id:'c4-kindness-box',title:'善意任务盲盒',group:'C · 换位思考',shot:'c4-kindness-box.png'},
+  {id:'c5-tom-story',title:'心理理论故事接龙',group:'C · 换位思考',shot:'c5-tom-story.png'},
+  {id:'c6-comfort-lab',title:'安慰话术实验室',group:'C · 换位思考',shot:'c6-comfort-lab.png'},
+  {id:'d1-turtle-technique',title:'乌龟缩壳大挑战',group:'D · 调节冷静',shot:'d1-turtle-technique.png'},
+  {id:'d2-breathing-bottle',title:'呼吸魔法瓶',group:'D · 调节冷静',shot:'d2-breathing-bottle.png'},
+  {id:'d3-emotion-extinguisher',title:'情绪灭火器',group:'D · 调节冷静',shot:'d3-emotion-extinguisher.png'},
+  {id:'d4-reframe',title:'想法变变变',group:'D · 调节冷静',shot:'d4-reframe.png'},
+  {id:'d5-emotion-thermometer',title:'情绪温度计',group:'D · 调节冷静',shot:'d5-emotion-thermometer.png'},
+  {id:'e1-peace-table',title:'和平桌五步棋',group:'E · 冲突合作',shot:'e1-peace-table.png'},
+  {id:'e2-win-win-lab',title:'双赢实验室',group:'E · 冲突合作',shot:'e2-win-win-lab.png'},
+  {id:'e3-apology-steps',title:'道歉四步闯关',group:'E · 冲突合作',shot:'e3-apology-steps.png'},
+  {id:'e4-tower-challenge',title:'合作搭塔挑战',group:'E · 冲突合作',shot:'e4-tower-challenge.png'},
+  {id:'f1-gratitude-jar',title:'感恩罐家庭版',group:'F · 家里一起练',shot:'f1-gratitude-jar.png'},
+  {id:'f2-family-meeting',title:'家庭会议小主持人',group:'F · 家里一起练',shot:'f2-family-meeting.png'},
+  {id:'f3-grandparent-memory',title:'长辈记忆收藏馆',group:'F · 家里一起练',shot:'f3-grandparent-memory.png'},
+  {id:'f4-chores-quest',title:'家务合作闯关',group:'F · 家里一起练',shot:'f4-chores-quest.png'},
+  {id:'g1-friend-quest',title:'交朋友闯关站',group:'G · 社交与成长',shot:'g1-friend-quest.png'},
+  {id:'g10-say-truth',title:'承认错误的勇气',group:'G · 社交与成长',shot:'g10-say-truth.png'},
+  {id:'g11-grandparent-love',title:'隔代的爱',group:'G · 社交与成长',shot:'g11-grandparent-love.png'},
+  {id:'g12-class-duty',title:'值日生与班干部',group:'G · 社交与成长',shot:'g12-class-duty.png'},
+  {id:'g13-newyear-visits',title:'春节走亲戚大冒险',group:'G · 社交与成长',shot:'g13-newyear-visits.png'},
+  {id:'g14-big-changes',title:'变化适应营',group:'G · 社交与成长',shot:'g14-big-changes.png'},
+  {id:'g15-body-owner',title:'身体的小主人',group:'G · 社交与成长',shot:'g15-body-owner.png'},
+  {id:'g16-energy-dance',title:'身体活力释放',group:'G · 社交与成长',shot:'g16-energy-dance.png'},
+  {id:'g17-good-sport',title:'输得起训练营',group:'G · 社交与成长',shot:'g17-good-sport.png'},
+  {id:'g18-promise-keeper',title:'承诺小管家',group:'G · 社交与成长',shot:'g18-promise-keeper.png'},
+  {id:'g19-grit-flame',title:'坚持小火苗',group:'G · 社交与成长',shot:'g19-grit-flame.png'},
+  {id:'g2-try-again',title:'失败也没关系',group:'G · 社交与成长',shot:'g2-try-again.png'},
+  {id:'g20-stop-and-say',title:'停一下好好说',group:'G · 社交与成长',shot:'g20-stop-and-say.png'},
+  {id:'g3-me-yesterday',title:'我只跟自己比',group:'G · 社交与成长',shot:'g3-me-yesterday.png'},
+  {id:'g4-brave-steps',title:'焦虑安抚小站',group:'G · 社交与成长',shot:'g4-brave-steps.png'},
+  {id:'g5-school-ready',title:'幼小衔接第一课',group:'G · 社交与成长',shot:'g5-school-ready.png'},
+  {id:'g6-sibling-feelings',title:'手足嫉妒变形记',group:'G · 社交与成长',shot:'g6-sibling-feelings.png'},
+  {id:'g7-friend-detector',title:'真朋友探测器',group:'G · 社交与成长',shot:'g7-friend-detector.png'},
+  {id:'g8-wait-master',title:'等待与自控大师',group:'G · 社交与成长',shot:'g8-wait-master.png'},
+  {id:'g9-choice-forecast',title:'后果预演机',group:'G · 社交与成长',shot:'g9-choice-forecast.png'}
+];
+const GROUP_COLOR = {'大厅':'#8C9AA8','A · 认识情绪':'#FF6FA5','B · 表达沟通':'#FFC800','C · 换位思考':'#14C4B0','D · 调节冷静':'#1CB0F6','E · 冲突合作':'#A45CF5','F · 家里一起练':'#FF9600','G · 社交与成长':'#2FA36B'};
+const ORDER = ['大厅','A · 认识情绪','B · 表达沟通','C · 换位思考','D · 调节冷静','E · 冲突合作','F · 家里一起练','G · 社交与成长'];
+const groupsEl = document.getElementById('groups');
+ORDER.forEach(g=>{
+  const items = MANIFEST.filter(m=>m.group===g);
+  if(!items.length) return;
+  const div = document.createElement('div');
+  div.className = 'group';
+  div.innerHTML = `<h3><span class="dot" style="background:${GROUP_COLOR[g]}"></span>${g} <span style="color:var(--ink-3);font-weight:800;font-size:13px">${items.length}</span></h3>
+    <div class="grid">${items.map(m=>
+      `<a class="card" href="screenshots/${m.shot}" target="_blank">
+        <img src="screenshots/${m.shot}" alt="${m.title}" loading="lazy">
+        <div class="info"><div class="title">${m.title}</div><div class="id">${m.id}</div></div>
+      </a>`).join('')}</div>`;
+  groupsEl.appendChild(div);
+});
+</script>
+</body>
+</html>

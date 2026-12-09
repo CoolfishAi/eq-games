@@ -1,0 +1,308 @@
+[
+  {
+    "id": "lobby",
+    "title": "大厅 · 关卡地图",
+    "group": "大厅",
+    "shot": "lobby.png"
+  },
+  {
+    "id": "a1-emotion-match",
+    "title": "情绪脸谱翻翻乐",
+    "group": "A · 认识情绪",
+    "shot": "a1-emotion-match.png"
+  },
+  {
+    "id": "a2-emotion-words",
+    "title": "情绪星球词汇收集",
+    "group": "A · 认识情绪",
+    "shot": "a2-emotion-words.png"
+  },
+  {
+    "id": "a3-mood-quadrant",
+    "title": "心情象限仪",
+    "group": "A · 认识情绪",
+    "shot": "a3-mood-quadrant.png"
+  },
+  {
+    "id": "a4-body-signals",
+    "title": "身体信号侦探",
+    "group": "A · 认识情绪",
+    "shot": "a4-body-signals.png"
+  },
+  {
+    "id": "a5-situation-guess",
+    "title": "情境猜心机",
+    "group": "A · 认识情绪",
+    "shot": "a5-situation-guess.png"
+  },
+  {
+    "id": "a6-emotion-mirror",
+    "title": "情绪魔法镜",
+    "group": "A · 认识情绪",
+    "shot": "a6-emotion-mirror.png"
+  },
+  {
+    "id": "b1-i-message",
+    "title": "我信息广播站",
+    "group": "B · 表达沟通",
+    "shot": "b1-i-message.png"
+  },
+  {
+    "id": "b2-emotion-weather",
+    "title": "情绪天气预报",
+    "group": "B · 表达沟通",
+    "shot": "b2-emotion-weather.png"
+  },
+  {
+    "id": "b3-story-theater",
+    "title": "绘本小剧场",
+    "group": "B · 表达沟通",
+    "shot": "b3-story-theater.png"
+  },
+  {
+    "id": "b4-five-panel-comic",
+    "title": "五格情绪漫画",
+    "group": "B · 表达沟通",
+    "shot": "b4-five-panel-comic.png"
+  },
+  {
+    "id": "b5-voice-theater",
+    "title": "声音情绪剧场",
+    "group": "B · 表达沟通",
+    "shot": "b5-voice-theater.png"
+  },
+  {
+    "id": "c1-perspective",
+    "title": "换位眼镜",
+    "group": "C · 换位思考",
+    "shot": "c1-perspective.png"
+  },
+  {
+    "id": "c2-face-detective",
+    "title": "表情竞猜小侦探",
+    "group": "C · 换位思考",
+    "shot": "c2-face-detective.png"
+  },
+  {
+    "id": "c3-active-listening",
+    "title": "三只耳朵倾听局",
+    "group": "C · 换位思考",
+    "shot": "c3-active-listening.png"
+  },
+  {
+    "id": "c4-kindness-box",
+    "title": "善意任务盲盒",
+    "group": "C · 换位思考",
+    "shot": "c4-kindness-box.png"
+  },
+  {
+    "id": "c5-tom-story",
+    "title": "心理理论故事接龙",
+    "group": "C · 换位思考",
+    "shot": "c5-tom-story.png"
+  },
+  {
+    "id": "c6-comfort-lab",
+    "title": "安慰话术实验室",
+    "group": "C · 换位思考",
+    "shot": "c6-comfort-lab.png"
+  },
+  {
+    "id": "d1-turtle-technique",
+    "title": "乌龟缩壳大挑战",
+    "group": "D · 调节冷静",
+    "shot": "d1-turtle-technique.png"
+  },
+  {
+    "id": "d2-breathing-bottle",
+    "title": "呼吸魔法瓶",
+    "group": "D · 调节冷静",
+    "shot": "d2-breathing-bottle.png"
+  },
+  {
+    "id": "d3-emotion-extinguisher",
+    "title": "情绪灭火器",
+    "group": "D · 调节冷静",
+    "shot": "d3-emotion-extinguisher.png"
+  },
+  {
+    "id": "d4-reframe",
+    "title": "想法变变变",
+    "group": "D · 调节冷静",
+    "shot": "d4-reframe.png"
+  },
+  {
+    "id": "d5-emotion-thermometer",
+    "title": "情绪温度计",
+    "group": "D · 调节冷静",
+    "shot": "d5-emotion-thermometer.png"
+  },
+  {
+    "id": "e1-peace-table",
+    "title": "和平桌五步棋",
+    "group": "E · 冲突合作",
+    "shot": "e1-peace-table.png"
+  },
+  {
+    "id": "e2-win-win-lab",
+    "title": "双赢实验室",
+    "group": "E · 冲突合作",
+    "shot": "e2-win-win-lab.png"
+  },
+  {
+    "id": "e3-apology-steps",
+    "title": "道歉四步闯关",
+    "group": "E · 冲突合作",
+    "shot": "e3-apology-steps.png"
+  },
+  {
+    "id": "e4-tower-challenge",
+    "title": "合作搭塔挑战",
+    "group": "E · 冲突合作",
+    "shot": "e4-tower-challenge.png"
+  },
+  {
+    "id": "f1-gratitude-jar",
+    "title": "感恩罐家庭版",
+    "group": "F · 家里一起练",
+    "shot": "f1-gratitude-jar.png"
+  },
+  {
+    "id": "f2-family-meeting",
+    "title": "家庭会议小主持人",
+    "group": "F · 家里一起练",
+    "shot": "f2-family-meeting.png"
+  },
+  {
+    "id": "f3-grandparent-memory",
+    "title": "长辈记忆收藏馆",
+    "group": "F · 家里一起练",
+    "shot": "f3-grandparent-memory.png"
+  },
+  {
+    "id": "f4-chores-quest",
+    "title": "家务合作闯关",
+    "group": "F · 家里一起练",
+    "shot": "f4-chores-quest.png"
+  },
+  {
+    "id": "g1-friend-quest",
+    "title": "交朋友闯关站",
+    "group": "G · 社交与成长",
+    "shot": "g1-friend-quest.png"
+  },
+  {
+    "id": "g10-say-truth",
+    "title": "承认错误的勇气",
+    "group": "G · 社交与成长",
+    "shot": "g10-say-truth.png"
+  },
+  {
+    "id": "g11-grandparent-love",
+    "title": "隔代的爱",
+    "group": "G · 社交与成长",
+    "shot": "g11-grandparent-love.png"
+  },
+  {
+    "id": "g12-class-duty",
+    "title": "值日生与班干部",
+    "group": "G · 社交与成长",
+    "shot": "g12-class-duty.png"
+  },
+  {
+    "id": "g13-newyear-visits",
+    "title": "春节走亲戚大冒险",
+    "group": "G · 社交与成长",
+    "shot": "g13-newyear-visits.png"
+  },
+  {
+    "id": "g14-big-changes",
+    "title": "变化适应营",
+    "group": "G · 社交与成长",
+    "shot": "g14-big-changes.png"
+  },
+  {
+    "id": "g15-body-owner",
+    "title": "身体的小主人",
+    "group": "G · 社交与成长",
+    "shot": "g15-body-owner.png"
+  },
+  {
+    "id": "g16-energy-dance",
+    "title": "身体活力释放",
+    "group": "G · 社交与成长",
+    "shot": "g16-energy-dance.png"
+  },
+  {
+    "id": "g17-good-sport",
+    "title": "输得起训练营",
+    "group": "G · 社交与成长",
+    "shot": "g17-good-sport.png"
+  },
+  {
+    "id": "g18-promise-keeper",
+    "title": "承诺小管家",
+    "group": "G · 社交与成长",
+    "shot": "g18-promise-keeper.png"
+  },
+  {
+    "id": "g19-grit-flame",
+    "title": "坚持小火苗",
+    "group": "G · 社交与成长",
+    "shot": "g19-grit-flame.png"
+  },
+  {
+    "id": "g2-try-again",
+    "title": "失败也没关系",
+    "group": "G · 社交与成长",
+    "shot": "g2-try-again.png"
+  },
+  {
+    "id": "g20-stop-and-say",
+    "title": "停一下好好说",
+    "group": "G · 社交与成长",
+    "shot": "g20-stop-and-say.png"
+  },
+  {
+    "id": "g3-me-yesterday",
+    "title": "我只跟自己比",
+    "group": "G · 社交与成长",
+    "shot": "g3-me-yesterday.png"
+  },
+  {
+    "id": "g4-brave-steps",
+    "title": "焦虑安抚小站",
+    "group": "G · 社交与成长",
+    "shot": "g4-brave-steps.png"
+  },
+  {
+    "id": "g5-school-ready",
+    "title": "幼小衔接第一课",
+    "group": "G · 社交与成长",
+    "shot": "g5-school-ready.png"
+  },
+  {
+    "id": "g6-sibling-feelings",
+    "title": "手足嫉妒变形记",
+    "group": "G · 社交与成长",
+    "shot": "g6-sibling-feelings.png"
+  },
+  {
+    "id": "g7-friend-detector",
+    "title": "真朋友探测器",
+    "group": "G · 社交与成长",
+    "shot": "g7-friend-detector.png"
+  },
+  {
+    "id": "g8-wait-master",
+    "title": "等待与自控大师",
+    "group": "G · 社交与成长",
+    "shot": "g8-wait-master.png"
+  },
+  {
+    "id": "g9-choice-forecast",
+    "title": "后果预演机",
+    "group": "G · 社交与成长",
+    "shot": "g9-choice-forecast.png"
+  }
+]
