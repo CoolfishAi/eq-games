@@ -3,7 +3,7 @@
     "system": "candy-v2",
     "source": "tools/src/components.css",
     "generatedBy": "design/export-components.mjs",
-    "note": "派生快照；真源为 CSS，改组件后重跑本脚本刷新。基础类 / 变体 / 状态为启发式归类，原始选择器见规则表。"
+    "note": "派生快照；真源为 CSS，改组件后重跑本脚本刷新。基础类 / 变体 / 状态为启发式归类，原始选择器请回查 components.css。"
   },
   "sections": [
     {
@@ -62,177 +62,8 @@
   },
   "components": [
     {
-      "base": "actions",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
-    },
-    {
       "base": "app",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "gutter",
-        "safe-t",
-        "wrap-max"
-      ],
-      "rules": 1
-    },
-    {
-      "base": "cb",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "fs-sm",
-        "fs-xs",
-        "ink-2",
-        "line",
-        "r-lg",
-        "r-xs",
-        "sh-1",
-        "surface"
-      ],
-      "rules": 2
-    },
-    {
-      "base": "em",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 2
-    },
-    {
-      "base": "goal",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "brand-tint",
-        "fs-sm",
-        "ink",
-        "r-md"
-      ],
-      "rules": 3
-    },
-    {
-      "base": "icon-btn",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [
-        "active"
-      ],
-      "tokens": [
-        "dur-1",
-        "ink-3",
-        "line",
-        "line-d",
-        "surface"
-      ],
-      "rules": 5
-    },
-    {
-      "base": "lb",
-      "section": "00",
-      "variants": [],
-      "states": [
-        "done",
-        "now"
-      ],
-      "pseudo": [],
-      "tokens": [
-        "c-blue-d",
-        "c-green-d",
-        "ink-3"
-      ],
-      "rules": 3
-    },
-    {
-      "base": "mascot",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "ease-pop"
-      ],
-      "rules": 1
-    },
-    {
-      "base": "meta",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [
-        "last-child"
-      ],
-      "tokens": [
-        "fs-xs",
-        "ink-3"
-      ],
-      "rules": 3
-    },
-    {
-      "base": "road",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
-    },
-    {
-      "base": "row",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
-    },
-    {
-      "base": "sound-slot",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
-    },
-    {
-      "base": "sub",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "fs-sm",
-        "ink-3"
-      ],
-      "rules": 1
-    },
-    {
-      "base": "txt",
-      "section": "00",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
-    },
-    {
-      "base": "wrap",
-      "section": "00",
+      "section": "01",
       "variants": [],
       "states": [],
       "pseudo": [],
@@ -282,47 +113,6 @@
       "rules": 2
     },
     {
-      "base": "btn",
-      "section": "01",
-      "variants": [
-        "btn--blue",
-        "btn--ghost",
-        "btn--plain",
-        "btn--primary",
-        "btn--warm"
-      ],
-      "states": [
-        "ghost",
-        "is-press"
-      ],
-      "pseudo": [
-        "active",
-        "disabled",
-        "hover"
-      ],
-      "tokens": [
-        "btn",
-        "btn-d",
-        "c-blue",
-        "c-blue-d",
-        "c-green",
-        "c-green-d",
-        "c-orange",
-        "c-orange-d",
-        "dur-1",
-        "dur-2",
-        "ink-2",
-        "line",
-        "line-d",
-        "on-brand",
-        "r-md",
-        "sp-4",
-        "surface",
-        "surface-2"
-      ],
-      "rules": 16
-    },
-    {
       "base": "center",
       "section": "01",
       "variants": [],
@@ -368,6 +158,15 @@
       "rules": 2
     },
     {
+      "base": "sound-slot",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
       "base": "top",
       "section": "01",
       "variants": [],
@@ -394,6 +193,60 @@
       "rules": 3
     },
     {
+      "base": "wrap",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "gutter",
+        "safe-t",
+        "wrap-max"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "btn",
+      "section": "02",
+      "variants": [
+        "btn--blue",
+        "btn--ghost",
+        "btn--plain",
+        "btn--primary",
+        "btn--warm"
+      ],
+      "states": [
+        "ghost",
+        "is-press"
+      ],
+      "pseudo": [
+        "active",
+        "disabled",
+        "hover"
+      ],
+      "tokens": [
+        "btn",
+        "btn-d",
+        "c-blue",
+        "c-blue-d",
+        "c-green",
+        "c-green-d",
+        "c-orange",
+        "c-orange-d",
+        "dur-1",
+        "dur-2",
+        "ink-2",
+        "line",
+        "line-d",
+        "on-brand",
+        "r-md",
+        "sp-4",
+        "surface",
+        "surface-2"
+      ],
+      "rules": 16
+    },
+    {
       "base": "btn-row",
       "section": "02",
       "variants": [],
@@ -406,7 +259,7 @@
     },
     {
       "base": "hud",
-      "section": "02",
+      "section": "03",
       "variants": [],
       "states": [],
       "pseudo": [
@@ -422,23 +275,21 @@
       "rules": 7
     },
     {
-      "base": "chapter",
+      "base": "icon-btn",
       "section": "03",
       "variants": [],
       "states": [],
       "pseudo": [
-        "last-child"
+        "active"
       ],
       "tokens": [
-        "brand-deep",
-        "brand-tint",
-        "fs-xs",
+        "dur-1",
         "ink-3",
         "line",
         "line-d",
-        "r-lg"
+        "surface"
       ],
-      "rules": 9
+      "rules": 5
     },
     {
       "base": "pill",
@@ -476,14 +327,36 @@
       "rules": 4
     },
     {
-      "base": "map",
+      "base": "chapter",
       "section": "04",
       "variants": [],
       "states": [],
       "pseudo": [
-        "before"
+        "last-child"
       ],
-      "tokens": [],
+      "tokens": [
+        "brand-deep",
+        "brand-tint",
+        "fs-xs",
+        "ink-3",
+        "line",
+        "line-d",
+        "r-lg"
+      ],
+      "rules": 9
+    },
+    {
+      "base": "meta",
+      "section": "04",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "last-child"
+      ],
+      "tokens": [
+        "fs-xs",
+        "ink-3"
+      ],
       "rules": 3
     },
     {
@@ -501,6 +374,15 @@
         "r-pill"
       ],
       "rules": 3
+    },
+    {
+      "base": "txt",
+      "section": "04",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
     },
     {
       "base": "bubble",
@@ -525,6 +407,60 @@
         "surface"
       ],
       "rules": 6
+    },
+    {
+      "base": "card",
+      "section": "05",
+      "variants": [
+        "card--art",
+        "card--tap"
+      ],
+      "states": [],
+      "pseudo": [
+        "active",
+        "has",
+        "hover",
+        "last-child"
+      ],
+      "tokens": [
+        "dur-2",
+        "ease-out",
+        "fs-body",
+        "lh-body",
+        "line",
+        "r-lg",
+        "sp-3",
+        "sp-4",
+        "surface"
+      ],
+      "rules": 8
+    },
+    {
+      "base": "lb",
+      "section": "05",
+      "variants": [],
+      "states": [
+        "done",
+        "now"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-blue-d",
+        "c-green-d",
+        "ink-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "map",
+      "section": "05",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "before"
+      ],
+      "tokens": [],
+      "rules": 3
     },
     {
       "base": "node",
@@ -555,13 +491,22 @@
       "rules": 10
     },
     {
-      "base": "play-head",
+      "base": "road",
       "section": "05",
       "variants": [],
       "states": [],
       "pseudo": [],
       "tokens": [],
       "rules": 1
+    },
+    {
+      "base": "art",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 4
     },
     {
       "base": "ask",
@@ -585,22 +530,6 @@
       "pseudo": [],
       "tokens": [],
       "rules": 3
-    },
-    {
-      "base": "feedback",
-      "section": "06",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "c-green",
-        "c-green-d",
-        "ease-pop",
-        "fs-xs",
-        "gutter",
-        "wrap-max"
-      ],
-      "rules": 12
     },
     {
       "base": "grid",
@@ -644,6 +573,15 @@
       "rules": 3
     },
     {
+      "base": "play-head",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
       "base": "speak",
       "section": "06",
       "variants": [],
@@ -665,6 +603,18 @@
       "pseudo": [],
       "tokens": [
         "bg-a"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "sub",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "ink-3"
       ],
       "rules": 1
     },
@@ -713,6 +663,31 @@
       "rules": 8
     },
     {
+      "base": "em",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 2
+    },
+    {
+      "base": "feedback",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green",
+        "c-green-d",
+        "ease-pop",
+        "fs-xs",
+        "gutter",
+        "wrap-max"
+      ],
+      "rules": 12
+    },
+    {
       "base": "good",
       "section": "07",
       "variants": [],
@@ -725,19 +700,13 @@
       "rules": 2
     },
     {
-      "base": "result",
+      "base": "row",
       "section": "07",
       "variants": [],
       "states": [],
       "pseudo": [],
-      "tokens": [
-        "c-green-d",
-        "ease-pop",
-        "fs-display",
-        "fs-sm",
-        "ink-2"
-      ],
-      "rules": 5
+      "tokens": [],
+      "rules": 1
     },
     {
       "base": "show",
@@ -758,6 +727,15 @@
       "rules": 2
     },
     {
+      "base": "actions",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
       "base": "confetti",
       "section": "08",
       "variants": [],
@@ -765,6 +743,32 @@
       "pseudo": [],
       "tokens": [],
       "rules": 2
+    },
+    {
+      "base": "mascot",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "ease-pop"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "result",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green-d",
+        "ease-pop",
+        "fs-display",
+        "fs-sm",
+        "ink-2"
+      ],
+      "rules": 5
     },
     {
       "base": "score",
@@ -780,18 +784,6 @@
         "line-d",
         "r-pill",
         "surface"
-      ],
-      "rules": 3
-    },
-    {
-      "base": "sheet-mask",
-      "section": "08",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [
-        "dur-2",
-        "ease-out"
       ],
       "rules": 3
     },
@@ -812,31 +804,18 @@
       "rules": 6
     },
     {
-      "base": "card",
+      "base": "goal",
       "section": "09",
-      "variants": [
-        "card--art",
-        "card--tap"
-      ],
+      "variants": [],
       "states": [],
-      "pseudo": [
-        "active",
-        "has",
-        "hover",
-        "last-child"
-      ],
+      "pseudo": [],
       "tokens": [
-        "dur-2",
-        "ease-out",
-        "fs-body",
-        "lh-body",
-        "line",
-        "r-lg",
-        "sp-3",
-        "sp-4",
-        "surface"
+        "brand-tint",
+        "fs-sm",
+        "ink",
+        "r-md"
       ],
-      "rules": 8
+      "rules": 3
     },
     {
       "base": "sheet",
@@ -857,6 +836,18 @@
         "wrap-max"
       ],
       "rules": 8
+    },
+    {
+      "base": "sheet-mask",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "dur-2",
+        "ease-out"
+      ],
+      "rules": 3
     },
     {
       "base": "bar",
@@ -956,15 +947,6 @@
         "sp-3"
       ],
       "rules": 2
-    },
-    {
-      "base": "g-a",
-      "section": "10",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 1
     },
     {
       "base": "group-nav",
@@ -1151,15 +1133,6 @@
       "rules": 1
     },
     {
-      "base": "art",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "pseudo": [],
-      "tokens": [],
-      "rules": 4
-    },
-    {
       "base": "art-big",
       "section": "11",
       "variants": [],
@@ -1284,6 +1257,15 @@
       "rules": 1
     },
     {
+      "base": "g-a",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
       "base": "g-b",
       "section": "11",
       "variants": [],
@@ -1404,6 +1386,24 @@
         "ease-out"
       ],
       "rules": 1
+    },
+    {
+      "base": "cb",
+      "section": "12",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "r-lg",
+        "r-xs",
+        "sh-1",
+        "surface"
+      ],
+      "rules": 2
     },
     {
       "base": "coach",

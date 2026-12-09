@@ -213,6 +213,10 @@
 
 > 系统类只在 `tokens/components.css` 定义；页面 `<style>` 重定义同名类会被校验拦下。截图见 `kit/kit-*.png`。
 
+### 7.0 机器可读组件清单（`tokens/components.json`）
+
+`tokens/components.json` 由 `design/export-components.mjs` 从 `components.css` 解析派生，供复刻到其他端直接取用：按母版 12 个分组（`01 布局 … 12 动效`）归组，每个基础组件记录 `base`（基础类）、`section`（分组号）、`variants`（`--xxx` 变体）、`states`（链式状态修饰，如 `.sel / .ok / .now`）、`pseudo`（`:active / :hover / :disabled` 等伪类）、`tokens`（引用到的令牌）与 `rules`（命中规则数）。该文件是派生快照，**真源仍是 CSS**；改组件后重跑 `node design/export-components.mjs` 刷新，脚本会回读比对——JSON 内任一类名在母版 CSS 中查不到即报错退出，重跑结果幂等。
+
 ### 7.1 布局与顶部条
 
 - `.app / .wrap`：最大宽度 430px 居中，纵向 flex，底部留出安全区。
@@ -227,6 +231,7 @@
 | --- | --- |
 | `.btn` | 唯一主 CTA，高 56px，字号 18/900，糖果绿 + 5px 绿硬底边 |
 | `.btn--blue` | 流程推进 / 次要 CTA，蓝色 |
+| `.btn--primary` | 主品牌色按钮（少用，仅「确认 / 开始」这类） |
 | `.btn--ghost / .btn--plain` | 次按钮，白底描边，灰硬底边 |
 | `.btn--warm` | 暖橙语义按钮 |
 | `[disabled]` | 灰底 `#E6ECF2`、灰字 `#A9B6C4`、禁点 |
@@ -375,7 +380,7 @@
 
 **副本保真度**：`tokens/` 内 3 份 CSS + 3 份母版 JS（`ui.js` 舞台运行时、`art-core.js` SVG 插画库、`sfx.js` 合成音效）与 `tools/src/` 真源逐字节一致（SHA1）；`assets/` 54 张 webp 与 `tools/assets/` 逐字节一致，素材 `manifest.json` 哈希相同。
 
-**文档与母版一致性**：本文档列出的色值、字号、间距、圆角、阴影、动效时长与缓动令牌与 `tokens-candy.css` 逐项一致；7.1–7.12 收录的 94 个组件类名在 `components.css` 中均能查到；8 个关键帧（`bob/jump/starIn/pop/shake/viewIn/bounce/fall`）均在母版定义；8.1 的 20 枚图标名在 `ui.js` 精灵中齐全。无废弃类名、拼写漂移或缺失资源。
+**文档与母版一致性**：本文档列出的色值、字号、间距、圆角、阴影、动效时长与缓动令牌与 `tokens-candy.css` 逐项一致；组件清单派生自 `tokens/components.json`（96 个基础组件、114 个类名、12 个分组），其中类名在 `components.css` 中均能查到，脚本回读校验通过；8 个关键帧（`bob/jump/starIn/pop/shake/viewIn/bounce/fall`）均在母版定义；8.1 的 20 枚图标名在 `ui.js` 精灵中齐全。无废弃类名、拼写漂移或缺失资源。
 
 ---
 
@@ -423,10 +428,11 @@ design/
 ├── shoot-blocked.mjs          输入/选择型关卡解锁补拍脚本（复跑：node design/shoot-blocked.mjs）
 ├── shoot-result.mjs           结算组件状态补拍脚本（复跑：node design/shoot-result.mjs）
 ├── export-tokens.mjs           派生 tokens.json（复跑：node design/export-tokens.mjs，回读校验一致）
+├── export-components.mjs       派生 components.json（复跑：node design/export-components.mjs，回读校验一致）
 ├── screenshots/               51 张封面 + 45 张玩法态 390×844 @2x 截图 + manifest.json / manifest-play.json
 ├── kit/                       套件页整页 + 组件分段 + 结算星级/朗读状态样例截图
 ├── assets/                    12 表情 + 7 姿势 + 35 道具 webp + manifest.json
-└── tokens/                    母版只读副本 + tokens.json（机器可读派生快照）：tokens-candy.css / components.css / 旧版 v1 / ui.js / art-core.js / sfx.js
+└── tokens/                    母版只读副本 + 两份机器可读派生快照 tokens.json / components.json：tokens-candy.css / components.css / 旧版 v1 / ui.js / art-core.js / sfx.js
 ```
 
 ### 复跑截图
@@ -439,6 +445,7 @@ node design/shoot-play.mjs a2-...     # 仅指定页面
 node design/shoot-blocked.mjs         # 解锁输入/选择型关卡并补拍其玩法态
 node design/shoot-result.mjs          # 渲染结算组件各星级/朗读状态并补拍
 node design/export-tokens.mjs         # 从母版 CSS 派生 tokens.json 并回读校验
+node design/export-components.mjs     # 从母版 CSS 派生 components.json 并回读校验
 ```
 
 > 脚本按候选路径动态加载 `playwright-core`；找不到时设环境变量 `EQ_PW` 指向其 `index.js`（`truncate.mjs` 需指向目录），`EQ_CHROME` 指定打包 Chromium 可执行文件。

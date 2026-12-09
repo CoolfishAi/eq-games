@@ -43,8 +43,7 @@ function sectionAt(index) {
 function parseSelector(sel) {
   const classes = [...sel.matchAll(/\.([a-zA-Z0-9_-]+)/g)].map((m) => m[1]);
   const pseudo = [...sel.matchAll(/:([a-z-]+)/g)].map((m) => m[1]);
-  const nested = /\s/.test(sel.trim()); // 后代组合子
-  return { classes: [...new Set(classes)], pseudo: [...new Set(pseudo)], nested };
+  return { classes: [...new Set(classes)], pseudo: [...new Set(pseudo)] };
 }
 
 /* —— 2. 逐条规则解析（在原始文本上跑，r.index 用于定位分组；类名只取规则切片） —— */
@@ -59,10 +58,14 @@ while ((r = ruleRe.exec(css))) {
   const parsed = selectors.map(parseSelector);
   const classes = [...new Set(parsed.flatMap((p) => p.classes))];
   const pseudo = [...new Set(parsed.flatMap((p) => p.pseudo))];
-  const hasSimple = parsed.some((p) => !p.nested); // 简单选择器才能定主类归属
   const tokens = [...new Set([...body.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((m) => m[1]))];
-  const sec = sectionAt(r.index);
-  rules.push({ section: sec.id, hasSimple, classes, pseudo, tokens: tokens.sort() });
+  /* 定位到选择器里第一个真类名的位置：先在剥注释后的选择器里取类名，再回原始切片定位，
+     避免头部注释散文里的 .css / .mjs 被误当成起点，也避免捕获组起点把前一段横幅吞进来 */
+  const firstClass = selectorClean.match(/\.[a-zA-Z0-9_-]+/);
+  const rawAt = firstClass ? selectorRaw.indexOf(firstClass[0]) : -1;
+  const ruleIdx = r.index + (rawAt === -1 ? 0 : rawAt);
+  const sec = sectionAt(ruleIdx);
+  rules.push({ section: sec.id, classes, pseudo, tokens: tokens.sort() });
 }
 
 /* —— 3. 按基础类聚合 —— */
@@ -75,8 +78,8 @@ for (const rule of rules) {
   const allBases = [...new Set([...baseClasses, ...variantBases])];
   for (const base of allBases) {
     const entry = (byBase[base] ||= { base, section: null, variants: new Set(), states: new Set(), pseudo: new Set(), tokens: new Set(), rules: 0 });
-    /* 分组只取首次出现的简单选择器位置；后代引用不覆盖 */
-    if (!entry.section && rule.hasSimple) entry.section = rule.section;
+    /* 分组取首次出现位置；后续引用不覆盖 */
+    if (!entry.section) entry.section = rule.section;
     for (const v of variantClasses) if (v.startsWith(base + '--')) entry.variants.add(v);
     for (const s of stateClasses) entry.states.add(s);
     for (const p of rule.pseudo) entry.pseudo.add(p);
@@ -106,7 +109,7 @@ const out = {
     system: 'candy-v2',
     source: 'tools/src/components.css',
     generatedBy: 'design/export-components.mjs',
-    note: '派生快照；真源为 CSS，改组件后重跑本脚本刷新。基础类 / 变体 / 状态为启发式归类，原始选择器见规则表。',
+    note: '派生快照；真源为 CSS，改组件后重跑本脚本刷新。基础类 / 变体 / 状态为启发式归类，原始选择器请回查 components.css。',
   },
   sections: Object.entries(secNames).map(([id, name]) => ({ id, name })).sort((a, b) => a.id.localeCompare(b.id)),
   summary: {

@@ -25,7 +25,7 @@ games/src/        唯一真源，51 个 index.html
 tools/src/        母版三件：tokens-candy.css / components.css / ui.js
 tools/assets/     51 项 webp + manifest.json
 tools/*.mjs       构建、校验、审计、报表
-design/           UI 设计系统归档：图册 index.html + UI设计系统.md + 页面/玩法态截图、素材与令牌副本、截图脚本
+design/           UI 设计系统归档：图册 index.html + UI设计系统.md + 页面/玩法态截图、素材与令牌副本、机读 tokens.json/components.json 及派生/截图脚本
 design-samples/   早期方向样稿，已归档
 ```
 
