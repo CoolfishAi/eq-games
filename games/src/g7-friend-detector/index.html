@@ -215,7 +215,7 @@ function finish(){
   UI.confetti();
     UI.mountResult($('resultHost'),{
     stars:3, title:'你是聪明的观察员',
-    sub:'遇到伤害敢说；看见伤害，知道先去找大人帮忙。',
+    sub:'遇到伤害敢说；看见伤害，先去找大人，也可以陪同学一起走开。',
     gains:[{icon:'lock',text:'10 条线索'},{icon:'sparkle',text:'求助三句话'}],
     nextText:'再观察一次', retryText:'回大厅',
     onNext:function(){ state.idx=0; state.seen=0; state.seenP=0; show('s1'); render(); },
