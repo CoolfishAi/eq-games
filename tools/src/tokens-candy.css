@@ -12,6 +12,11 @@
   /* 只用浅色：挡住 Android Chrome「强制深色」对本套糖果配色的自动反色 */
   color-scheme:light;
 
+  /* 刘海屏顶部安全区。声明了 viewport-fit=cover 后页面会铺到状态栏底下，
+     这里把顶部内边距让出来，否则全屏运行（加到主屏）时标题条被刘海压住。
+     做成变量是为了能被测试脚本覆盖成确定值来验算。 */
+  --safe-t:env(safe-area-inset-top,0px);
+
   /* —— 中性面：冷白天空 —— */
   --bg-a:#F3FBFF;
   --bg-b:#E4F3FF;
