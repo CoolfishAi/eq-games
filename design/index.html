@@ -61,6 +61,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
   .card{background:#fff;border:2px solid var(--line);border-bottom:6px solid var(--line-d);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .12s}
   .card:hover{transform:translateY(-3px)}
+  .card .cover{display:block}
   .card img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;background:var(--bg-a)}
   .card .info{padding:10px 12px 12px}
   .card .title{font-size:14px;font-weight:900;line-height:1.4}
@@ -70,7 +71,9 @@
   .rules>div{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;background:#F8FBFE;border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
   .rules>div b{flex:0 0 150px;font-size:12px;font-weight:900;color:var(--ink);font-family:ui-monospace,Menlo,monospace}
   @media (max-width:760px){.rules{grid-template-columns:1fr}}
-  footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--line);color:var(--ink-3);font-size:13px}
+  .chip-play{display:inline-flex;margin-top:6px;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#3E7A00;background:#E8F8DC;border:1px solid #A8E86A;border-radius:999px;padding:3px 10px;text-decoration:none}
+.chip-na{display:inline-flex;margin-top:6px;font-size:11px;font-weight:800;color:#8C9AA8;background:#F2F6FA;border-radius:999px;padding:3px 10px}
+footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--line);color:var(--ink-3);font-size:13px}
   footer a{color:var(--blue);text-decoration:none}
 </style>
 </head>
@@ -142,7 +145,7 @@
 <!-- ============ 页面图鉴 ============ -->
 <section id="gallery">
   <h2>05 页面图鉴<span>大厅 + 50 款游戏首屏</span></h2>
-  <p class="desc">每张卡片为 390×844 视口首屏截图；点击可打开原图。</p>
+  <p class="desc">每张卡片为 390×844 视口截图；封面为首屏，绿色「玩法态」徽章进入点击主 CTA 后的交互视图（45 张）。「首屏即玩法」指打开就是玩法棋盘，封面图即代表；输入/选择型关卡已用最小交互解锁后补拍。</p>
   <div id="groups"></div>
 </section>
 
@@ -150,10 +153,10 @@
 <section id="refs">
   <h2>06 素材与源码副本</h2>
   <div class="panel rules">
-    <div><b>tokens/</b>tokens-candy.css · components.css · 旧版 v1 令牌副本</div>
+    <div><b>tokens/</b>母版只读副本 + tokens.json 派生快照：tokens-candy.css · components.css · 旧版 v1 · ui.js · art-core.js · sfx.js（与 tools/src 逐字节一致）</div>
     <div><b>assets/</b>12 表情 + 7 姿势 + 35 道具透明底 webp + manifest.json</div>
-    <div><b>screenshots/</b>51 张页面截图 + manifest.json 清单</div>
-    <div><b>shoot.mjs</b>批量截图脚本：<code>node design/shoot.mjs</code></div>
+    <div><b>screenshots/</b>51 张封面首屏 + 45 张玩法态截图 + manifest.json / manifest-play.json 清单</div>
+    <div><b>截图脚本</b>shoot.mjs · shoot-play.mjs · shoot-blocked.mjs · shoot-result.mjs</div>
   </div>
 </section>
 
@@ -193,7 +196,10 @@ const KIT = [
   ['kit-btn.png','按钮体系：主 / 蓝 / 次 / 禁用 / 并排'],
   ['kit-map.png','大厅三件套：HUD · 章节卡 · 关卡地图'],
   ['kit-play.png','游戏页：进度 · 题干 · 卡牌四态 · 陪练猫'],
-  ['kit-fb.png','反馈与结算：两种语气反馈条 + 星级结算'],
+  ['kit-fb.png','反馈与结算：两种语气反馈条 + 三星结算'],
+  ['kit-result-2star.png','结算 · 二星（一颗灰星）+ 奖励条'],
+  ['kit-result-1star.png','结算 · 一星（两颗灰星）+ 奖励条'],
+  ['kit-result-speak.png','结算 · 三星 +「读给我听」朗读按钮'],
   ['kit-sheet.png','半屏弹层 · 选项 / 胶囊 / 输入框'],
   ['kit-assets.png','素材墙：表情 · 姿势 · 道具'],
   ['kit-rules.png','十九条自动校验纪律']
@@ -254,6 +260,158 @@ const MANIFEST = [
   {id:'g8-wait-master',title:'等待与自控大师',group:'G · 社交与成长',shot:'g8-wait-master.png'},
   {id:'g9-choice-forecast',title:'后果预演机',group:'G · 社交与成长',shot:'g9-choice-forecast.png'}
 ];
+const PLAY = {
+  "a1-emotion-match": {
+    "d": 1
+  },
+  "a2-emotion-words": {
+    "p": "a2-emotion-words-play.png"
+  },
+  "a3-mood-quadrant": {
+    "p": "a3-mood-quadrant-play.png"
+  },
+  "a4-body-signals": {
+    "p": "a4-body-signals-play.png"
+  },
+  "a5-situation-guess": {
+    "d": 1
+  },
+  "a6-emotion-mirror": {
+    "p": "a6-emotion-mirror-play.png"
+  },
+  "b1-i-message": {
+    "p": "b1-i-message-play.png"
+  },
+  "b2-emotion-weather": {
+    "p": "b2-emotion-weather-play.png"
+  },
+  "b3-story-theater": {
+    "p": "b3-story-theater-play.png"
+  },
+  "b4-five-panel-comic": {
+    "p": "b4-five-panel-comic-play.png"
+  },
+  "b5-voice-theater": {
+    "p": "b5-voice-theater-play.png"
+  },
+  "c1-perspective": {
+    "p": "c1-perspective-play.png"
+  },
+  "c2-face-detective": {
+    "d": 1
+  },
+  "c3-active-listening": {
+    "p": "c3-active-listening-play.png"
+  },
+  "c4-kindness-box": {
+    "p": "c4-kindness-box-play.png"
+  },
+  "c5-tom-story": {
+    "d": 1
+  },
+  "c6-comfort-lab": {
+    "d": 1
+  },
+  "d1-turtle-technique": {
+    "p": "d1-turtle-technique-play.png"
+  },
+  "d2-breathing-bottle": {
+    "p": "d2-breathing-bottle-play.png"
+  },
+  "d3-emotion-extinguisher": {
+    "p": "d3-emotion-extinguisher-play.png"
+  },
+  "d4-reframe": {
+    "p": "d4-reframe-play.png"
+  },
+  "d5-emotion-thermometer": {
+    "p": "d5-emotion-thermometer-play.png"
+  },
+  "e1-peace-table": {
+    "p": "e1-peace-table-play.png"
+  },
+  "e2-win-win-lab": {
+    "p": "e2-win-win-lab-play.png"
+  },
+  "e3-apology-steps": {
+    "p": "e3-apology-steps-play.png"
+  },
+  "e4-tower-challenge": {
+    "p": "e4-tower-challenge-play.png"
+  },
+  "f1-gratitude-jar": {
+    "p": "f1-gratitude-jar-play.png"
+  },
+  "f2-family-meeting": {
+    "p": "f2-family-meeting-play.png"
+  },
+  "f3-grandparent-memory": {
+    "p": "f3-grandparent-memory-play.png"
+  },
+  "f4-chores-quest": {
+    "p": "f4-chores-quest-play.png"
+  },
+  "g1-friend-quest": {
+    "p": "g1-friend-quest-play.png"
+  },
+  "g10-say-truth": {
+    "p": "g10-say-truth-play.png"
+  },
+  "g11-grandparent-love": {
+    "p": "g11-grandparent-love-play.png"
+  },
+  "g12-class-duty": {
+    "p": "g12-class-duty-play.png"
+  },
+  "g13-newyear-visits": {
+    "p": "g13-newyear-visits-play.png"
+  },
+  "g14-big-changes": {
+    "p": "g14-big-changes-play.png"
+  },
+  "g15-body-owner": {
+    "p": "g15-body-owner-play.png"
+  },
+  "g16-energy-dance": {
+    "p": "g16-energy-dance-play.png"
+  },
+  "g17-good-sport": {
+    "p": "g17-good-sport-play.png"
+  },
+  "g18-promise-keeper": {
+    "p": "g18-promise-keeper-play.png"
+  },
+  "g19-grit-flame": {
+    "p": "g19-grit-flame-play.png"
+  },
+  "g2-try-again": {
+    "p": "g2-try-again-play.png"
+  },
+  "g20-stop-and-say": {
+    "p": "g20-stop-and-say-play.png"
+  },
+  "g3-me-yesterday": {
+    "p": "g3-me-yesterday-play.png"
+  },
+  "g4-brave-steps": {
+    "p": "g4-brave-steps-play.png"
+  },
+  "g5-school-ready": {
+    "p": "g5-school-ready-play.png"
+  },
+  "g6-sibling-feelings": {
+    "p": "g6-sibling-feelings-play.png"
+  },
+  "g7-friend-detector": {
+    "p": "g7-friend-detector-play.png"
+  },
+  "g8-wait-master": {
+    "p": "g8-wait-master-play.png"
+  },
+  "g9-choice-forecast": {
+    "p": "g9-choice-forecast-play.png"
+  }
+};
 const GROUP_COLOR = {'大厅':'#8C9AA8','A · 认识情绪':'#FF6FA5','B · 表达沟通':'#FFC800','C · 换位思考':'#14C4B0','D · 调节冷静':'#1CB0F6','E · 冲突合作':'#A45CF5','F · 家里一起练':'#FF9600','G · 社交与成长':'#2FA36B'};
 const ORDER = ['大厅','A · 认识情绪','B · 表达沟通','C · 换位思考','D · 调节冷静','E · 冲突合作','F · 家里一起练','G · 社交与成长'];
 const groupsEl = document.getElementById('groups');
@@ -264,10 +422,11 @@ ORDER.forEach(g=>{
   div.className = 'group';
   div.innerHTML = `<h3><span class="dot" style="background:${GROUP_COLOR[g]}"></span>${g} <span style="color:var(--ink-3);font-weight:800;font-size:13px">${items.length}</span></h3>
     <div class="grid">${items.map(m=>
-      `<a class="card" href="screenshots/${m.shot}" target="_blank">
-        <img src="screenshots/${m.shot}" alt="${m.title}" loading="lazy">
-        <div class="info"><div class="title">${m.title}</div><div class="id">${m.id}</div></div>
-      </a>`).join('')}</div>`;
+      `<div class="card">
+        <a class="cover" href="screenshots/${m.shot}" target="_blank"><img src="screenshots/${m.shot}" alt="${m.title}" loading="lazy"></a>
+        <div class="info"><div class="title">${m.title}</div><div class="id">${m.id}</div>
+        ${(()=>{const q=PLAY[m.id]; if(q&&q.p) return `<a class="chip-play" href="screenshots/${q.p}" target="_blank">玩法态</a>`; if(q&&q.b) return `<span class="chip-na">待输入</span>`; if(q&&q.d) return `<span class="chip-na">首屏即玩法</span>`; return "";})()}
+        </div></div>`).join('')}</div>`;
   groupsEl.appendChild(div);
 });
 </script>

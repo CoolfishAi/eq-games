@@ -1,0 +1,1016 @@
+[
+  {
+    "id": "a1-emotion-match",
+    "title": "情绪脸谱翻翻乐",
+    "playShot": null,
+    "clicked": false,
+    "advanced": false,
+    "alreadyPlay": true,
+    "duplicate": true,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 10,
+      "afterPlay": 10,
+      "beforeLen": 89,
+      "afterLen": 89
+    }
+  },
+  {
+    "id": "a2-emotion-words",
+    "title": "情绪星球词汇收集",
+    "playShot": "a2-emotion-words-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "进入情绪星球",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 7,
+      "beforeLen": 130,
+      "afterLen": 74
+    }
+  },
+  {
+    "id": "a3-mood-quadrant",
+    "title": "心情象限仪",
+    "playShot": "a3-mood-quadrant-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始定位",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 1,
+      "beforeLen": 218,
+      "afterLen": 131
+    }
+  },
+  {
+    "id": "a4-body-signals",
+    "title": "身体信号侦探",
+    "playShot": "a4-body-signals-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始当侦探",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 170,
+      "afterLen": 97
+    }
+  },
+  {
+    "id": "a5-situation-guess",
+    "title": "情境猜心机",
+    "playShot": null,
+    "clicked": false,
+    "advanced": false,
+    "alreadyPlay": true,
+    "duplicate": true,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 7,
+      "afterPlay": 7,
+      "beforeLen": 107,
+      "afterLen": 107
+    }
+  },
+  {
+    "id": "a6-emotion-mirror",
+    "title": "情绪魔法镜",
+    "playShot": "a6-emotion-mirror-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "不用摄像头，直接玩",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 159,
+      "afterLen": 81
+    }
+  },
+  {
+    "id": "b1-i-message",
+    "title": "我信息广播站",
+    "playShot": "b1-i-message-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "广播我的说法",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": true,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 191,
+      "afterLen": 181,
+      "acted": {
+        "blk": true,
+        "slot": true
+      }
+    },
+    "unlocked": true
+  },
+  {
+    "id": "b2-emotion-weather",
+    "title": "情绪天气预报",
+    "playShot": "b2-emotion-weather-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "完成今天的播报",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": true,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 85,
+      "afterLen": 83,
+      "acted": {
+        "sym": true
+      }
+    },
+    "unlocked": true
+  },
+  {
+    "id": "b3-story-theater",
+    "title": "绘本小剧场",
+    "playShot": "b3-story-theater-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开场",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 284,
+      "afterLen": 160
+    }
+  },
+  {
+    "id": "b4-five-panel-comic",
+    "title": "五格情绪漫画",
+    "playShot": "b4-five-panel-comic-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始画我的漫画",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 2,
+      "beforeLen": 255,
+      "afterLen": 76
+    }
+  },
+  {
+    "id": "b5-voice-theater",
+    "title": "声音情绪剧场",
+    "playShot": "b5-voice-theater-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "进入声音剧场",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 171,
+      "afterLen": 129
+    }
+  },
+  {
+    "id": "c1-perspective",
+    "title": "换位眼镜",
+    "playShot": "c1-perspective-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始戴眼镜",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 160,
+      "afterLen": 151
+    }
+  },
+  {
+    "id": "c2-face-detective",
+    "title": "表情竞猜小侦探",
+    "playShot": null,
+    "clicked": false,
+    "advanced": false,
+    "alreadyPlay": true,
+    "duplicate": true,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 5,
+      "afterPlay": 5,
+      "beforeLen": 87,
+      "afterLen": 87
+    }
+  },
+  {
+    "id": "c3-active-listening",
+    "title": "三只耳朵倾听局",
+    "playShot": "c3-active-listening-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 194,
+      "afterLen": 166
+    }
+  },
+  {
+    "id": "c4-kindness-box",
+    "title": "善意任务盲盒",
+    "playShot": "c4-kindness-box-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "抽一个盲盒",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 105,
+      "afterLen": 84
+    }
+  },
+  {
+    "id": "c5-tom-story",
+    "title": "心理理论故事接龙",
+    "playShot": null,
+    "clicked": false,
+    "advanced": false,
+    "alreadyPlay": true,
+    "duplicate": true,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 5,
+      "afterPlay": 5,
+      "beforeLen": 176,
+      "afterLen": 176
+    }
+  },
+  {
+    "id": "c6-comfort-lab",
+    "title": "安慰话术实验室",
+    "playShot": null,
+    "clicked": false,
+    "advanced": false,
+    "alreadyPlay": true,
+    "duplicate": true,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 6,
+      "afterPlay": 6,
+      "beforeLen": 153,
+      "afterLen": 153
+    }
+  },
+  {
+    "id": "d1-turtle-technique",
+    "title": "乌龟缩壳大挑战",
+    "playShot": "d1-turtle-technique-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始挑战",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 191,
+      "afterLen": 99
+    }
+  },
+  {
+    "id": "d2-breathing-bottle",
+    "title": "呼吸魔法瓶",
+    "playShot": "d2-breathing-bottle-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始呼吸",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 4,
+      "afterPlay": 1,
+      "beforeLen": 121,
+      "afterLen": 27
+    }
+  },
+  {
+    "id": "d3-emotion-extinguisher",
+    "title": "情绪灭火器",
+    "playShot": "d3-emotion-extinguisher-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始灭火",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 185,
+      "afterLen": 115
+    }
+  },
+  {
+    "id": "d4-reframe",
+    "title": "想法变变变",
+    "playShot": "d4-reframe-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始变想法",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 151,
+      "afterLen": 72
+    }
+  },
+  {
+    "id": "d5-emotion-thermometer",
+    "title": "情绪温度计",
+    "playShot": "d5-emotion-thermometer-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始量体温",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 1,
+      "beforeLen": 145,
+      "afterLen": 151
+    }
+  },
+  {
+    "id": "e1-peace-table",
+    "title": "和平桌五步棋",
+    "playShot": "e1-peace-table-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "坐到和平桌边",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 182,
+      "afterLen": 117
+    }
+  },
+  {
+    "id": "e2-win-win-lab",
+    "title": "双赢实验室",
+    "playShot": "e2-win-win-lab-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "进入实验室",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 116,
+      "afterLen": 238
+    }
+  },
+  {
+    "id": "e3-apology-steps",
+    "title": "道歉四步闯关",
+    "playShot": "e3-apology-steps-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始闯关",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 147,
+      "afterLen": 210
+    }
+  },
+  {
+    "id": "e4-tower-challenge",
+    "title": "合作搭塔挑战",
+    "playShot": "e4-tower-challenge-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始搭塔",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 127,
+      "afterLen": 162
+    }
+  },
+  {
+    "id": "f1-gratitude-jar",
+    "title": "感恩罐家庭版",
+    "playShot": "f1-gratitude-jar-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始写纸条",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": true,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 217,
+      "afterLen": 113,
+      "acted": {
+        "me": true,
+        "start": true
+      }
+    },
+    "unlocked": true
+  },
+  {
+    "id": "f2-family-meeting",
+    "title": "家庭会议小主持人",
+    "playShot": "f2-family-meeting-play.png",
+    "clicked": true,
+    "advanced": false,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始主持会议",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 178,
+      "afterLen": 149
+    }
+  },
+  {
+    "id": "f3-grandparent-memory",
+    "title": "长辈记忆收藏馆",
+    "playShot": "f3-grandparent-memory-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始访谈",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 149,
+      "afterLen": 205
+    }
+  },
+  {
+    "id": "f4-chores-quest",
+    "title": "家务合作闯关",
+    "playShot": "f4-chores-quest-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": false,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始周会分工",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 0,
+      "afterPlay": 0,
+      "beforeLen": 160,
+      "afterLen": 255
+    }
+  },
+  {
+    "id": "g1-friend-quest",
+    "title": "交朋友闯关站",
+    "playShot": "g1-friend-quest-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始闯关",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 5,
+      "beforeLen": 121,
+      "afterLen": 134
+    }
+  },
+  {
+    "id": "g10-say-truth",
+    "title": "承认错误的勇气",
+    "playShot": "g10-say-truth-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始练习",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 5,
+      "beforeLen": 151,
+      "afterLen": 81
+    }
+  },
+  {
+    "id": "g11-grandparent-love",
+    "title": "隔代的爱",
+    "playShot": "g11-grandparent-love-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 1,
+      "beforeLen": 124,
+      "afterLen": 55
+    }
+  },
+  {
+    "id": "g12-class-duty",
+    "title": "值日生与班干部",
+    "playShot": "g12-class-duty-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 133,
+      "afterLen": 109
+    }
+  },
+  {
+    "id": "g13-newyear-visits",
+    "title": "春节走亲戚大冒险",
+    "playShot": "g13-newyear-visits-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "去走亲戚",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 5,
+      "beforeLen": 133,
+      "afterLen": 89
+    }
+  },
+  {
+    "id": "g14-big-changes",
+    "title": "变化适应营",
+    "playShot": "g14-big-changes-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 156,
+      "afterLen": 65
+    }
+  },
+  {
+    "id": "g15-body-owner",
+    "title": "身体的小主人",
+    "playShot": "g15-body-owner-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "学四条守则",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 3,
+      "beforeLen": 142,
+      "afterLen": 127
+    }
+  },
+  {
+    "id": "g16-energy-dance",
+    "title": "身体活力释放",
+    "playShot": "g16-energy-dance-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "动一动",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 5,
+      "beforeLen": 133,
+      "afterLen": 49
+    }
+  },
+  {
+    "id": "g17-good-sport",
+    "title": "输得起训练营",
+    "playShot": "g17-good-sport-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始三关",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 143,
+      "afterLen": 77
+    }
+  },
+  {
+    "id": "g18-promise-keeper",
+    "title": "承诺小管家",
+    "playShot": "g18-promise-keeper-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始当小管家",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 127,
+      "afterLen": 117
+    }
+  },
+  {
+    "id": "g19-grit-flame",
+    "title": "坚持小火苗",
+    "playShot": "g19-grit-flame-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "点亮小火苗",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 146,
+      "afterLen": 52
+    }
+  },
+  {
+    "id": "g2-try-again",
+    "title": "失败也没关系",
+    "playShot": "g2-try-again-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始练习",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 7,
+      "beforeLen": 124,
+      "afterLen": 104
+    }
+  },
+  {
+    "id": "g20-stop-and-say",
+    "title": "停一下好好说",
+    "playShot": "g20-stop-and-say-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 3,
+      "beforeLen": 135,
+      "afterLen": 65
+    }
+  },
+  {
+    "id": "g3-me-yesterday",
+    "title": "我只跟自己比",
+    "playShot": "g3-me-yesterday-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 119,
+      "afterLen": 100
+    }
+  },
+  {
+    "id": "g4-brave-steps",
+    "title": "焦虑安抚小站",
+    "playShot": "g4-brave-steps-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 7,
+      "beforeLen": 113,
+      "afterLen": 94
+    }
+  },
+  {
+    "id": "g5-school-ready",
+    "title": "幼小衔接第一课",
+    "playShot": "g5-school-ready-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "去上第一课",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 3,
+      "beforeLen": 118,
+      "afterLen": 94
+    }
+  },
+  {
+    "id": "g6-sibling-feelings",
+    "title": "手足嫉妒变形记",
+    "playShot": "g6-sibling-feelings-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 3,
+      "afterPlay": 5,
+      "beforeLen": 106,
+      "afterLen": 65
+    }
+  },
+  {
+    "id": "g7-friend-detector",
+    "title": "真朋友探测器",
+    "playShot": "g7-friend-detector-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始观察",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 3,
+      "beforeLen": 141,
+      "afterLen": 70
+    }
+  },
+  {
+    "id": "g8-wait-master",
+    "title": "等待与自控大师",
+    "playShot": "g8-wait-master-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "开始练等待",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 5,
+      "beforeLen": 134,
+      "afterLen": 89
+    }
+  },
+  {
+    "id": "g9-choice-forecast",
+    "title": "后果预演机",
+    "playShot": "g9-choice-forecast-play.png",
+    "clicked": true,
+    "advanced": true,
+    "alreadyPlay": true,
+    "duplicate": false,
+    "blocked": false,
+    "resultShown": false,
+    "goText": "启动预演机",
+    "metrics": {
+      "beforeSheet": false,
+      "afterToast": false,
+      "beforePlay": 1,
+      "afterPlay": 4,
+      "beforeLen": 126,
+      "afterLen": 89
+    }
+  }
+]

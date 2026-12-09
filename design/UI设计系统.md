@@ -4,7 +4,7 @@
 > 适用版本：v2「糖果闯关」UI 系统，覆盖全部 51 个页面
 > 受众：6–12 岁儿童，移动端竖屏优先，家长陪同使用
 > 产物形态：零外部依赖、零网络请求、无构建框架的静态单文件页面
-> 配套文件：`screenshots/`（51 张页面首屏）、`kit/`（组件套件截图）、`assets/`（表情/姿势/道具素材）、`tokens/`（令牌与组件源码副本）、`index.html`（可浏览图册）
+> 配套文件：`screenshots/`（51 张页面首屏 + 45 张玩法态截图）、`kit/`（组件与结算状态截图）、`assets/`（表情/姿势/道具素材）、`tokens/`（令牌 CSS + 母版 JS 只读副本）、`index.html`（可浏览图册）
 
 ---
 
@@ -92,6 +92,10 @@
 | G | 社交与成长 | `#2FA36B` | `#166534` | `#A7E8C4` | `#E8F7EF` |
 
 > 分组色通过 `body[data-brand="x"]` 或区块作用域类 `.g-a … .g-g` 注入；大厅色点 `--group-a … --group-g` 与上表同源。
+
+### 2.6 机器可读令牌（`tokens/tokens.json`）
+
+`tokens/tokens.json` 由 `design/export-tokens.mjs` 从 `tokens-candy.css` 解析派生，供复刻到其他端直接取用：按 `neutral / ink / candy / button / semantic / radius / shadow / font / spacing / motion` 分桶，另含七组 `brandGroups`（face/deep/soft/tint）与 `groupDots` 色点。该文件是派生快照，**真源仍是 CSS**；改令牌后重跑 `node design/export-tokens.mjs` 刷新，脚本会回读比对、不一致即报错退出。
 
 ---
 
@@ -268,9 +272,12 @@
 
 - `.result`：纵向居中，可滚动。
 - `.mascot`：欢呼全身像，按高度定尺 200px，跳跃动画 + 投影。
-- `.stars`：三颗黄星逐个弹出，`.dim` 灰星。
-- 标题 display 28 绿深色；说明 15/800；`.score` 胶囊成绩条（星星/连续天数）；`.actions` 纵向双按钮。
+- `.stars`：三颗黄星逐个弹出，`.dim` 灰星。星级 1–3 均可通过，不出现失败态；灰星 `#DCE6EF`。
+- 标题 display 28 绿深色；说明 15/800；`.score` 胶囊成绩条（星星/连续天数/用时）；`.actions` 纵向双按钮（主「继续下一关」+ 次「再玩一次」）。
+- 可选 `.speak`：仅当传入 `speakText` 才出现蓝色「读给我听」朗读按钮，位于成绩条上方。
 - `.confetti`：撒花只落两侧 0–26vw / 74–98vw，不糊角色脸。
+
+**状态样例（`kit/`）**：`kit-fb.png` 三星 + 奖励条完整样例；`kit-result-2star.png` 二星（一颗灰星）；`kit-result-1star.png` 一星（两颗灰星）；`kit-result-speak.png` 三星 + 朗读按钮。结算由 `UI.mountResult(host, { stars, title, sub, gains, speakText, nextText, retryText, onNext, onRetry })` 挂载。
 
 ### 7.9 弹层（半屏 Sheet）
 
@@ -353,11 +360,46 @@
 - 单页产物体积 ≤420KB；埋点五时机齐全，记录仅存本机、不上云。
 - 正文不小于 14px；系统类只在母版定义；图标名必须在精灵内；定时器回调取元素必须判空。
 
+### 9.4 归档基线核验快照
+
+本归档对应当前 `games/` 产物版本，复跑四门质量门均为 0 问题：
+
+| 质量门 | 命令 | 结果 |
+| --- | --- | --- |
+| 静态检查 | `node tools/check.mjs --quiet` | 51 页，失败 0 项 |
+| 横向溢出/运行时错误 | `node tools/audit.mjs` | 320/390 两档，溢出/越界/报错 0 |
+| 无障碍 | `node tools/a11y.mjs` | 键盘不可达/焦点异常 0 |
+| 静默裁字 | `node tools/truncate.mjs` | 裁字 0 页 |
+
+> 浏览器驱动缺失时，`EQ_PW` 指向 playwright-core 目录、`EQ_CHROME` 指向打包 Chromium 可执行文件。
+
+**副本保真度**：`tokens/` 内 3 份 CSS + 3 份母版 JS（`ui.js` 舞台运行时、`art-core.js` SVG 插画库、`sfx.js` 合成音效）与 `tools/src/` 真源逐字节一致（SHA1）；`assets/` 54 张 webp 与 `tools/assets/` 逐字节一致，素材 `manifest.json` 哈希相同。
+
+**文档与母版一致性**：本文档列出的色值、字号、间距、圆角、阴影、动效时长与缓动令牌与 `tokens-candy.css` 逐项一致；7.1–7.12 收录的 94 个组件类名在 `components.css` 中均能查到；8 个关键帧（`bob/jump/starIn/pop/shake/viewIn/bounce/fall`）均在母版定义；8.1 的 20 枚图标名在 `ui.js` 精灵中齐全。无废弃类名、拼写漂移或缺失资源。
+
 ---
 
 ## 十、页面图鉴索引
 
 51 张首屏截图位于 `screenshots/`，套件分段截图位于 `kit/`，可在 `index.html` 图册中按分组浏览。
+
+### 10.1 截图状态说明
+
+每个游戏页存在两种主状态：**封面/设置态**（首屏，半屏预告弹层 + 主 CTA）与**玩法态**（点击主 CTA 后进入的关卡交互视图）。归档按此分别出图，视口统一 390×844 @2x。
+
+| 状态 | 命名 | 数量 | 说明 |
+| --- | --- | --- | --- |
+| 封面首屏 | `<id>.png` | 51（大厅 1 + 游戏 50） | 页面打开后的第一屏 |
+| 玩法态 | `<id>-play.png` | 45 | 点击主 CTA（`#eqStageGo` 或页面主按钮）后进入的第一关交互视图 |
+| 首屏即玩法 | 复用封面图 | 5 | 打开即为玩法棋盘，无独立封面，封面图即代表玩法态 |
+
+**首屏即玩法（5）**：`a1-emotion-match` 情绪脸谱翻翻乐 · `a5-situation-guess` 情境猜心机 · `c2-face-detective` 表情竞猜小侦探 · `c5-tom-story` 心理理论故事接龙 · `c6-comfort-lab` 安慰话术实验室。
+
+**输入/选择型关卡（3）**：`b1-i-message` 我信息广播站 · `b2-emotion-weather` 情绪天气预报 · `f1-gratitude-jar` 感恩罐家庭版。这三关主按钮需先放置句子块 / 选天气符号 / 填称呼，点击直接提交会弹 `.toast` 校验提示；`shoot-blocked.mjs` 用最小交互（放一块、选一项、填称呼）解锁到第一屏交互视图后补拍，未提交最终答案。
+
+> 逐关真实通关后的结算页由 `UI.mountResult` 动态挂载到 `#resultHost`，需玩完关卡才生成，通用脚本不自动通关；母版结算组件的各星级与朗读按钮状态已用模拟数据渲染补拍，样例见 `kit/kit-fb.png`、`kit-result-1star.png`、`kit-result-2star.png`、`kit-result-speak.png`。
+
+清单文件：`screenshots/manifest.json`（封面）、`screenshots/manifest-play.json`（玩法态，含 `clicked / advanced / alreadyPlay / duplicate / blocked / unlocked` 判定与点击前后指标）。
 
 | 分组 | 页面数 | 页面 |
 | --- | --- | --- |
@@ -375,17 +417,28 @@
 ```
 design/
 ├── UI设计系统.md              本文件：完整设计令牌、组件、素材与规范
-├── index.html                 可浏览 UI 图册（令牌 + 套件截图 + 51 页图鉴）
-├── shoot.mjs                  截图脚本（复跑：node design/shoot.mjs）
-├── screenshots/               51 张 390×844 @2x 页面首屏 + manifest.json
-├── kit/                       UI 套件页整页与 9 个组件分段截图
+├── index.html                 可浏览 UI 图册（令牌 + 套件截图 + 51 页图鉴 + 玩法态入口）
+├── shoot.mjs                  封面首屏截图脚本（复跑：node design/shoot.mjs）
+├── shoot-play.mjs             玩法态截图脚本（复跑：node design/shoot-play.mjs）
+├── shoot-blocked.mjs          输入/选择型关卡解锁补拍脚本（复跑：node design/shoot-blocked.mjs）
+├── shoot-result.mjs           结算组件状态补拍脚本（复跑：node design/shoot-result.mjs）
+├── export-tokens.mjs           派生 tokens.json（复跑：node design/export-tokens.mjs，回读校验一致）
+├── screenshots/               51 张封面 + 45 张玩法态 390×844 @2x 截图 + manifest.json / manifest-play.json
+├── kit/                       套件页整页 + 组件分段 + 结算星级/朗读状态样例截图
 ├── assets/                    12 表情 + 7 姿势 + 35 道具 webp + manifest.json
-└── tokens/                    tokens-candy.css / components.css / 旧版 v1 令牌副本
+└── tokens/                    母版只读副本 + tokens.json（机器可读派生快照）：tokens-candy.css / components.css / 旧版 v1 / ui.js / art-core.js / sfx.js
 ```
 
 ### 复跑截图
 
 ```bash
-node design/shoot.mjs                 # 全量：大厅 + 50 游戏 + 套件页
-node design/shoot.mjs lobby a1-...   # 仅指定页面
+node design/shoot.mjs                 # 全量封面：大厅 + 50 游戏 + 套件页
+node design/shoot.mjs lobby a1-...    # 仅指定页面
+node design/shoot-play.mjs            # 全量玩法态：点击主 CTA 后截第二屏
+node design/shoot-play.mjs a2-...     # 仅指定页面
+node design/shoot-blocked.mjs         # 解锁输入/选择型关卡并补拍其玩法态
+node design/shoot-result.mjs          # 渲染结算组件各星级/朗读状态并补拍
+node design/export-tokens.mjs         # 从母版 CSS 派生 tokens.json 并回读校验
 ```
+
+> 脚本按候选路径动态加载 `playwright-core`；找不到时设环境变量 `EQ_PW` 指向其 `index.js`（`truncate.mjs` 需指向目录），`EQ_CHROME` 指定打包 Chromium 可执行文件。

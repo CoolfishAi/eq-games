@@ -1,0 +1,1428 @@
+{
+  "meta": {
+    "system": "candy-v2",
+    "source": "tools/src/components.css",
+    "generatedBy": "design/export-components.mjs",
+    "note": "派生快照；真源为 CSS，改组件后重跑本脚本刷新。基础类 / 变体 / 状态为启发式归类，原始选择器见规则表。"
+  },
+  "sections": [
+    {
+      "id": "01",
+      "name": "布局"
+    },
+    {
+      "id": "02",
+      "name": "按钮"
+    },
+    {
+      "id": "03",
+      "name": "HUD"
+    },
+    {
+      "id": "04",
+      "name": "章节卡"
+    },
+    {
+      "id": "05",
+      "name": "关卡地图"
+    },
+    {
+      "id": "06",
+      "name": "游戏页"
+    },
+    {
+      "id": "07",
+      "name": "反馈条"
+    },
+    {
+      "id": "08",
+      "name": "结算"
+    },
+    {
+      "id": "09",
+      "name": "弹层"
+    },
+    {
+      "id": "10",
+      "name": "表单与选项"
+    },
+    {
+      "id": "11",
+      "name": "杂项"
+    },
+    {
+      "id": "12",
+      "name": "动效"
+    }
+  ],
+  "summary": {
+    "rules": 226,
+    "components": 96,
+    "classes": 114
+  },
+  "components": [
+    {
+      "base": "actions",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "app",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "gutter",
+        "safe-t",
+        "wrap-max"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "art",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 4
+    },
+    {
+      "base": "btn",
+      "section": "00",
+      "variants": [
+        "btn--blue",
+        "btn--ghost",
+        "btn--plain",
+        "btn--primary",
+        "btn--warm"
+      ],
+      "states": [
+        "ghost",
+        "is-press"
+      ],
+      "pseudo": [
+        "active",
+        "disabled",
+        "hover"
+      ],
+      "tokens": [
+        "btn",
+        "btn-d",
+        "c-blue",
+        "c-blue-d",
+        "c-green",
+        "c-green-d",
+        "c-orange",
+        "c-orange-d",
+        "dur-1",
+        "dur-2",
+        "ink-2",
+        "line",
+        "line-d",
+        "on-brand",
+        "r-md",
+        "sp-4",
+        "surface",
+        "surface-2"
+      ],
+      "rules": 16
+    },
+    {
+      "base": "card",
+      "section": "00",
+      "variants": [
+        "card--art",
+        "card--tap"
+      ],
+      "states": [],
+      "pseudo": [
+        "active",
+        "has",
+        "hover",
+        "last-child"
+      ],
+      "tokens": [
+        "dur-2",
+        "ease-out",
+        "fs-body",
+        "lh-body",
+        "line",
+        "r-lg",
+        "sp-3",
+        "sp-4",
+        "surface"
+      ],
+      "rules": 8
+    },
+    {
+      "base": "cb",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "r-lg",
+        "r-xs",
+        "sh-1",
+        "surface"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "chapter",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "last-child"
+      ],
+      "tokens": [
+        "brand-deep",
+        "brand-tint",
+        "fs-xs",
+        "ink-3",
+        "line",
+        "line-d",
+        "r-lg"
+      ],
+      "rules": 9
+    },
+    {
+      "base": "coach",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "r-lg",
+        "r-xs",
+        "sh-1",
+        "sp-3",
+        "surface"
+      ],
+      "rules": 6
+    },
+    {
+      "base": "confetti",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 2
+    },
+    {
+      "base": "em",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 2
+    },
+    {
+      "base": "fb",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand",
+        "brand-deep",
+        "brand-tint",
+        "fs-sm",
+        "ink-2",
+        "lh-body",
+        "r-md",
+        "sp-3"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "feedback",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green",
+        "c-green-d",
+        "ease-pop",
+        "fs-xs",
+        "gutter",
+        "wrap-max"
+      ],
+      "rules": 12
+    },
+    {
+      "base": "g-a",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "goal",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-tint",
+        "fs-sm",
+        "ink",
+        "r-md"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "grid",
+      "section": "00",
+      "variants": [
+        "grid--3",
+        "grid--4",
+        "grid--row"
+      ],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 4
+    },
+    {
+      "base": "group-nav",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "-webkit-scrollbar"
+      ],
+      "tokens": [
+        "sp-1",
+        "sp-2"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "hud",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "active"
+      ],
+      "tokens": [
+        "dur-1",
+        "ink-3",
+        "line",
+        "line-d",
+        "surface"
+      ],
+      "rules": 7
+    },
+    {
+      "base": "icon-btn",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "active"
+      ],
+      "tokens": [
+        "dur-1",
+        "ink-3",
+        "line",
+        "line-d",
+        "surface"
+      ],
+      "rules": 5
+    },
+    {
+      "base": "lb",
+      "section": "00",
+      "variants": [],
+      "states": [
+        "done",
+        "now"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-blue-d",
+        "c-green-d",
+        "ink-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "map",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "before"
+      ],
+      "tokens": [],
+      "rules": 3
+    },
+    {
+      "base": "mascot",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "ease-pop"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "meta",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "last-child"
+      ],
+      "tokens": [
+        "fs-xs",
+        "ink-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "parent",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-soft",
+        "brand-tint",
+        "fs-sm",
+        "ink-2",
+        "lh-body",
+        "r-sm"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "parent-tip",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-soft",
+        "brand-tint",
+        "fs-sm",
+        "ink-2",
+        "lh-body",
+        "r-sm"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "play-head",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "progress",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "after"
+      ],
+      "tokens": [
+        "c-green",
+        "dur-3",
+        "ease-pop",
+        "r-pill"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "result",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green-d",
+        "ease-pop",
+        "fs-display",
+        "fs-sm",
+        "ink-2"
+      ],
+      "rules": 5
+    },
+    {
+      "base": "road",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "row",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "sheet-mask",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "dur-2",
+        "ease-out"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "sound-slot",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "steps",
+      "section": "00",
+      "variants": [],
+      "states": [
+        "done",
+        "on"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-blue",
+        "c-green",
+        "dur-2",
+        "ease-spring",
+        "sp-3"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "sticky",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "bg-a"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "sub",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "ink-3"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "tip",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-soft",
+        "brand-tint",
+        "fs-sm",
+        "ink-2",
+        "lh-body",
+        "r-sm"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "top",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-h2",
+        "ink",
+        "sp-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "topbar",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-h2",
+        "ink",
+        "sp-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "txt",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "wrap",
+      "section": "00",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "gutter",
+        "safe-t",
+        "wrap-max"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "back",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "active"
+      ],
+      "tokens": [
+        "dur-1",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "line-d",
+        "r-pill",
+        "surface"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "back-link",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "active"
+      ],
+      "tokens": [
+        "dur-1",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "line-d",
+        "r-pill",
+        "surface"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "center",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "hint",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "ink-2",
+        "lh-body"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "muted",
+      "section": "01",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-xs",
+        "ink-3"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "screen",
+      "section": "01",
+      "variants": [],
+      "states": [
+        "on"
+      ],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 2
+    },
+    {
+      "base": "btn-row",
+      "section": "02",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "sp-3"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "pill",
+      "section": "03",
+      "variants": [
+        "pill--char",
+        "pill--coin",
+        "pill--flame"
+      ],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-orange",
+        "c-pink-d",
+        "c-yellow-ink",
+        "fs-sm",
+        "fs-xs",
+        "ink",
+        "line",
+        "line-d",
+        "r-pill",
+        "surface"
+      ],
+      "rules": 9
+    },
+    {
+      "base": "avatar",
+      "section": "04",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-tint"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "bubble",
+      "section": "05",
+      "variants": [
+        "bubble--flat"
+      ],
+      "states": [],
+      "pseudo": [
+        "after",
+        "has"
+      ],
+      "tokens": [
+        "brand-deep",
+        "c-blue-d",
+        "fs-sm",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "line-d",
+        "r-md",
+        "surface"
+      ],
+      "rules": 6
+    },
+    {
+      "base": "node",
+      "section": "05",
+      "variants": [],
+      "states": [
+        "done",
+        "lock",
+        "now"
+      ],
+      "pseudo": [
+        "active",
+        "hover",
+        "not"
+      ],
+      "tokens": [
+        "c-blue",
+        "c-blue-d",
+        "c-green",
+        "c-green-d",
+        "ease-pop",
+        "fs-sm",
+        "ink-3",
+        "line",
+        "line-d",
+        "surface"
+      ],
+      "rules": 10
+    },
+    {
+      "base": "ask",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-h1",
+        "fs-sm",
+        "ink",
+        "ink-3"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "close",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 3
+    },
+    {
+      "base": "hearts",
+      "section": "06",
+      "variants": [],
+      "states": [
+        "off"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-red"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "pbar",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "after"
+      ],
+      "tokens": [
+        "c-green",
+        "ease-pop",
+        "r-pill"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "speak",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-blue-d",
+        "c-blue-t",
+        "fs-xs",
+        "r-pill"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "tabbar",
+      "section": "06",
+      "variants": [],
+      "states": [
+        "on"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-blue",
+        "fs-xs",
+        "ink-3",
+        "line",
+        "line-d",
+        "surface"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "tile",
+      "section": "06",
+      "variants": [],
+      "states": [
+        "bad",
+        "ok",
+        "pair",
+        "sel"
+      ],
+      "pseudo": [
+        "active",
+        "hover"
+      ],
+      "tokens": [
+        "c-blue-t",
+        "c-green-d",
+        "c-green-t",
+        "c-red-d",
+        "ease-pop",
+        "line",
+        "line-d",
+        "surface"
+      ],
+      "rules": 8
+    },
+    {
+      "base": "good",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green",
+        "c-green-d"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "show",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 4
+    },
+    {
+      "base": "soft",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 2
+    },
+    {
+      "base": "score",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-yellow",
+        "fs-xs",
+        "ink-2",
+        "line",
+        "line-d",
+        "r-pill",
+        "surface"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "stars",
+      "section": "08",
+      "variants": [],
+      "states": [
+        "dim"
+      ],
+      "pseudo": [
+        "nth-child"
+      ],
+      "tokens": [
+        "c-yellow",
+        "ease-pop"
+      ],
+      "rules": 6
+    },
+    {
+      "base": "sheet",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-tint",
+        "ease-pop",
+        "fs-h2",
+        "fs-sm",
+        "gutter",
+        "ink",
+        "ink-2",
+        "r-md",
+        "surface",
+        "wrap-max"
+      ],
+      "rules": 8
+    },
+    {
+      "base": "bar",
+      "section": "10",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green",
+        "dur-3",
+        "ease-out",
+        "r-pill"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "big-count",
+      "section": "10",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-deep",
+        "fs-num-lg"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "chip",
+      "section": "10",
+      "variants": [],
+      "states": [
+        "on",
+        "sel"
+      ],
+      "pseudo": [
+        "active",
+        "hover"
+      ],
+      "tokens": [
+        "c-blue",
+        "c-blue-d",
+        "c-blue-t",
+        "dur-1",
+        "dur-2",
+        "fs-sm",
+        "ink-2",
+        "line",
+        "line-d",
+        "r-pill",
+        "surface",
+        "tap-min"
+      ],
+      "rules": 5
+    },
+    {
+      "base": "chk",
+      "section": "10",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green",
+        "fs-sm",
+        "ink-2",
+        "tap-min"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "dots",
+      "section": "10",
+      "variants": [],
+      "states": [
+        "on"
+      ],
+      "pseudo": [],
+      "tokens": [
+        "c-blue"
+      ],
+      "rules": 3
+    },
+    {
+      "base": "inp",
+      "section": "10",
+      "variants": [],
+      "states": [
+        "sel"
+      ],
+      "pseudo": [
+        "focus"
+      ],
+      "tokens": [
+        "c-blue",
+        "c-blue-t",
+        "dur-2",
+        "fs-body",
+        "ink",
+        "line",
+        "line-d",
+        "r-md",
+        "surface",
+        "tap-min"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "opt",
+      "section": "10",
+      "variants": [],
+      "states": [
+        "bad",
+        "dim",
+        "no",
+        "ok",
+        "on",
+        "sel"
+      ],
+      "pseudo": [
+        "active",
+        "hover"
+      ],
+      "tokens": [
+        "brand",
+        "brand-deep",
+        "brand-soft",
+        "c-green",
+        "c-green-d",
+        "c-green-t",
+        "c-red",
+        "c-red-d",
+        "c-red-t",
+        "dur-1",
+        "dur-2",
+        "fs-body",
+        "ink",
+        "line",
+        "line-d",
+        "r-md",
+        "surface-2",
+        "tap-min"
+      ],
+      "rules": 7
+    },
+    {
+      "base": "opts",
+      "section": "10",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "sp-3"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "tag",
+      "section": "10",
+      "variants": [
+        "tag--brand"
+      ],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-deep",
+        "brand-tint",
+        "fs-xs",
+        "ink-2",
+        "r-xs",
+        "surface-2"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "topline",
+      "section": "10",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-xs",
+        "ink-2",
+        "sp-3"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "art-big",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-face",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-hero",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-icon",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-person",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-scene",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "art-slot",
+      "section": "11",
+      "variants": [
+        "art-slot--lg"
+      ],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "brand-tint",
+        "sp-2"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "art-thumb",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "empty",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "sp-4",
+        "sp-6"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "empty-art",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "sp-3"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "empty-sub",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-sm",
+        "ink-2",
+        "sp-4"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "empty-title",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "fs-h2"
+      ],
+      "rules": 1
+    },
+    {
+      "base": "g-b",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "g-c",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "g-d",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "g-e",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "g-f",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "g-g",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "hidden",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [],
+      "rules": 1
+    },
+    {
+      "base": "loading",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [
+        "nth-child"
+      ],
+      "tokens": [
+        "c-green"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "stage",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "dur-2",
+        "ease-out",
+        "ease-soft"
+      ],
+      "rules": 2
+    },
+    {
+      "base": "toast",
+      "section": "11",
+      "variants": [
+        "toast--gentle",
+        "toast--ok"
+      ],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "c-green-d",
+        "dur-2",
+        "ease-out",
+        "fs-sm",
+        "ink",
+        "ink-2",
+        "r-pill",
+        "sh-3"
+      ],
+      "rules": 4
+    },
+    {
+      "base": "view-enter",
+      "section": "11",
+      "variants": [],
+      "states": [],
+      "pseudo": [],
+      "tokens": [
+        "dur-3",
+        "ease-out"
+      ],
+      "rules": 1
+    }
+  ]
+}
