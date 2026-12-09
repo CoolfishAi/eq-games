@@ -1,0 +1,20 @@
+[
+ {
+  "scenario": "A-读写抛异常",
+  "pages": 51,
+  "patchConfirmed": 51,
+  "errPages": 0,
+  "probeErr": 0,
+  "blankPages": 0,
+  "details": []
+ },
+ {
+  "scenario": "B-存储整体不可访问",
+  "pages": 51,
+  "patchConfirmed": 51,
+  "errPages": 0,
+  "probeErr": 0,
+  "blankPages": 0,
+  "details": []
+ }
+]

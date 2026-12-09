@@ -1,0 +1,516 @@
+{
+ "no-preference": [
+  {
+   "dir": "lobby",
+   "anims": 3,
+   "diff": 1.72
+  },
+  {
+   "dir": "a1-emotion-match",
+   "anims": 1,
+   "diff": 0.54
+  },
+  {
+   "dir": "a2-emotion-words",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a3-mood-quadrant",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a4-body-signals",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a5-situation-guess",
+   "anims": 1,
+   "diff": 0.56
+  },
+  {
+   "dir": "a6-emotion-mirror",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b1-i-message",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b2-emotion-weather",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b3-story-theater",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b4-five-panel-comic",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b5-voice-theater",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c1-perspective",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c2-face-detective",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c3-active-listening",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c4-kindness-box",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c5-tom-story",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c6-comfort-lab",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d1-turtle-technique",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d2-breathing-bottle",
+   "anims": 2,
+   "diff": 2.21
+  },
+  {
+   "dir": "d3-emotion-extinguisher",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d4-reframe",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d5-emotion-thermometer",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e1-peace-table",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e2-win-win-lab",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e3-apology-steps",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e4-tower-challenge",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f1-gratitude-jar",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f2-family-meeting",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f3-grandparent-memory",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f4-chores-quest",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g1-friend-quest",
+   "anims": 1,
+   "diff": 0.44
+  },
+  {
+   "dir": "g10-say-truth",
+   "anims": 1,
+   "diff": 0.38
+  },
+  {
+   "dir": "g11-grandparent-love",
+   "anims": 1,
+   "diff": 0.45
+  },
+  {
+   "dir": "g12-class-duty",
+   "anims": 1,
+   "diff": 0.46
+  },
+  {
+   "dir": "g13-newyear-visits",
+   "anims": 1,
+   "diff": 0.4
+  },
+  {
+   "dir": "g14-big-changes",
+   "anims": 1,
+   "diff": 0.37
+  },
+  {
+   "dir": "g15-body-owner",
+   "anims": 1,
+   "diff": 0.36
+  },
+  {
+   "dir": "g16-energy-dance",
+   "anims": 1,
+   "diff": 0.45
+  },
+  {
+   "dir": "g17-good-sport",
+   "anims": 1,
+   "diff": 0.46
+  },
+  {
+   "dir": "g18-promise-keeper",
+   "anims": 1,
+   "diff": 0.4
+  },
+  {
+   "dir": "g19-grit-flame",
+   "anims": 1,
+   "diff": 0.41
+  },
+  {
+   "dir": "g2-try-again",
+   "anims": 1,
+   "diff": 0.43
+  },
+  {
+   "dir": "g20-stop-and-say",
+   "anims": 1,
+   "diff": 0.36
+  },
+  {
+   "dir": "g3-me-yesterday",
+   "anims": 1,
+   "diff": 0.43
+  },
+  {
+   "dir": "g4-brave-steps",
+   "anims": 1,
+   "diff": 0.47
+  },
+  {
+   "dir": "g5-school-ready",
+   "anims": 1,
+   "diff": 0.46
+  },
+  {
+   "dir": "g6-sibling-feelings",
+   "anims": 1,
+   "diff": 0.43
+  },
+  {
+   "dir": "g7-friend-detector",
+   "anims": 1,
+   "diff": 0.39
+  },
+  {
+   "dir": "g8-wait-master",
+   "anims": 1,
+   "diff": 0.43
+  },
+  {
+   "dir": "g9-choice-forecast",
+   "anims": 1,
+   "diff": 0.44
+  }
+ ],
+ "reduce": [
+  {
+   "dir": "lobby",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a1-emotion-match",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a2-emotion-words",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a3-mood-quadrant",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a4-body-signals",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a5-situation-guess",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "a6-emotion-mirror",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b1-i-message",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b2-emotion-weather",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b3-story-theater",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b4-five-panel-comic",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "b5-voice-theater",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c1-perspective",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c2-face-detective",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c3-active-listening",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c4-kindness-box",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c5-tom-story",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "c6-comfort-lab",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d1-turtle-technique",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d2-breathing-bottle",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d3-emotion-extinguisher",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d4-reframe",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "d5-emotion-thermometer",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e1-peace-table",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e2-win-win-lab",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e3-apology-steps",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "e4-tower-challenge",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f1-gratitude-jar",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f2-family-meeting",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f3-grandparent-memory",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "f4-chores-quest",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g1-friend-quest",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g10-say-truth",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g11-grandparent-love",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g12-class-duty",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g13-newyear-visits",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g14-big-changes",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g15-body-owner",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g16-energy-dance",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g17-good-sport",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g18-promise-keeper",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g19-grit-flame",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g2-try-again",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g20-stop-and-say",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g3-me-yesterday",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g4-brave-steps",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g5-school-ready",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g6-sibling-feelings",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g7-friend-detector",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g8-wait-master",
+   "anims": 0,
+   "diff": 0
+  },
+  {
+   "dir": "g9-choice-forecast",
+   "anims": 0,
+   "diff": 0
+  }
+ ]
+}

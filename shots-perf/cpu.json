@@ -1,0 +1,308 @@
+[
+ {
+  "dir": "lobby",
+  "tti": 67,
+  "react": 399,
+  "err": 0
+ },
+ {
+  "dir": "a1-emotion-match",
+  "tti": 60,
+  "react": -1,
+  "err": 0
+ },
+ {
+  "dir": "a2-emotion-words",
+  "tti": 142,
+  "react": 129,
+  "err": 0
+ },
+ {
+  "dir": "a3-mood-quadrant",
+  "tti": 197,
+  "react": 92,
+  "err": 0
+ },
+ {
+  "dir": "a4-body-signals",
+  "tti": 151,
+  "react": 143,
+  "err": 0
+ },
+ {
+  "dir": "a5-situation-guess",
+  "tti": 134,
+  "react": 67,
+  "err": 0
+ },
+ {
+  "dir": "a6-emotion-mirror",
+  "tti": 184,
+  "react": 49,
+  "err": 0
+ },
+ {
+  "dir": "b1-i-message",
+  "tti": 138,
+  "react": 40,
+  "err": 0
+ },
+ {
+  "dir": "b2-emotion-weather",
+  "tti": 116,
+  "react": 60,
+  "err": 0
+ },
+ {
+  "dir": "b3-story-theater",
+  "tti": 176,
+  "react": -1,
+  "err": 0
+ },
+ {
+  "dir": "b4-five-panel-comic",
+  "tti": 181,
+  "react": 91,
+  "err": 0
+ },
+ {
+  "dir": "b5-voice-theater",
+  "tti": 173,
+  "react": 85,
+  "err": 0
+ },
+ {
+  "dir": "c1-perspective",
+  "tti": 197,
+  "react": 105,
+  "err": 0
+ },
+ {
+  "dir": "c2-face-detective",
+  "tti": 152,
+  "react": 63,
+  "err": 0
+ },
+ {
+  "dir": "c3-active-listening",
+  "tti": 140,
+  "react": 69,
+  "err": 0
+ },
+ {
+  "dir": "c4-kindness-box",
+  "tti": 102,
+  "react": 61,
+  "err": 0
+ },
+ {
+  "dir": "c5-tom-story",
+  "tti": 181,
+  "react": 502,
+  "err": 0
+ },
+ {
+  "dir": "c6-comfort-lab",
+  "tti": 209,
+  "react": 545,
+  "err": 0
+ },
+ {
+  "dir": "d1-turtle-technique",
+  "tti": 178,
+  "react": 93,
+  "err": 0
+ },
+ {
+  "dir": "d2-breathing-bottle",
+  "tti": 178,
+  "react": 87,
+  "err": 0
+ },
+ {
+  "dir": "d3-emotion-extinguisher",
+  "tti": 144,
+  "react": 79,
+  "err": 0
+ },
+ {
+  "dir": "d4-reframe",
+  "tti": 147,
+  "react": 70,
+  "err": 0
+ },
+ {
+  "dir": "d5-emotion-thermometer",
+  "tti": 122,
+  "react": 105,
+  "err": 0
+ },
+ {
+  "dir": "e1-peace-table",
+  "tti": 146,
+  "react": 105,
+  "err": 0
+ },
+ {
+  "dir": "e2-win-win-lab",
+  "tti": 130,
+  "react": 128,
+  "err": 0
+ },
+ {
+  "dir": "e3-apology-steps",
+  "tti": 116,
+  "react": 105,
+  "err": 0
+ },
+ {
+  "dir": "e4-tower-challenge",
+  "tti": 160,
+  "react": 117,
+  "err": 0
+ },
+ {
+  "dir": "f1-gratitude-jar",
+  "tti": 168,
+  "react": 40,
+  "err": 0
+ },
+ {
+  "dir": "f2-family-meeting",
+  "tti": 142,
+  "react": 63,
+  "err": 0
+ },
+ {
+  "dir": "f3-grandparent-memory",
+  "tti": 177,
+  "react": 79,
+  "err": 0
+ },
+ {
+  "dir": "f4-chores-quest",
+  "tti": 197,
+  "react": 104,
+  "err": 0
+ },
+ {
+  "dir": "g1-friend-quest",
+  "tti": 2,
+  "react": 72,
+  "err": 0
+ },
+ {
+  "dir": "g10-say-truth",
+  "tti": 3,
+  "react": 63,
+  "err": 0
+ },
+ {
+  "dir": "g11-grandparent-love",
+  "tti": 2,
+  "react": 56,
+  "err": 0
+ },
+ {
+  "dir": "g12-class-duty",
+  "tti": 4,
+  "react": 57,
+  "err": 0
+ },
+ {
+  "dir": "g13-newyear-visits",
+  "tti": 2,
+  "react": 56,
+  "err": 0
+ },
+ {
+  "dir": "g14-big-changes",
+  "tti": 3,
+  "react": 59,
+  "err": 0
+ },
+ {
+  "dir": "g15-body-owner",
+  "tti": 57,
+  "react": 63,
+  "err": 0
+ },
+ {
+  "dir": "g16-energy-dance",
+  "tti": 3,
+  "react": 55,
+  "err": 0
+ },
+ {
+  "dir": "g17-good-sport",
+  "tti": 3,
+  "react": 43,
+  "err": 0
+ },
+ {
+  "dir": "g18-promise-keeper",
+  "tti": 3,
+  "react": 70,
+  "err": 0
+ },
+ {
+  "dir": "g19-grit-flame",
+  "tti": 2,
+  "react": 45,
+  "err": 0
+ },
+ {
+  "dir": "g2-try-again",
+  "tti": 2,
+  "react": 70,
+  "err": 0
+ },
+ {
+  "dir": "g20-stop-and-say",
+  "tti": 3,
+  "react": 66,
+  "err": 0
+ },
+ {
+  "dir": "g3-me-yesterday",
+  "tti": 2,
+  "react": 68,
+  "err": 0
+ },
+ {
+  "dir": "g4-brave-steps",
+  "tti": 3,
+  "react": 62,
+  "err": 0
+ },
+ {
+  "dir": "g5-school-ready",
+  "tti": 3,
+  "react": 64,
+  "err": 0
+ },
+ {
+  "dir": "g6-sibling-feelings",
+  "tti": 42,
+  "react": 51,
+  "err": 0
+ },
+ {
+  "dir": "g7-friend-detector",
+  "tti": 3,
+  "react": 55,
+  "err": 0
+ },
+ {
+  "dir": "g8-wait-master",
+  "tti": 2,
+  "react": 58,
+  "err": 0
+ },
+ {
+  "dir": "g9-choice-forecast",
+  "tti": 3,
+  "react": 67,
+  "err": 0
+ }
+]

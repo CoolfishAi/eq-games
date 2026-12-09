@@ -1,0 +1,920 @@
+[
+  {
+    "profile": "Slow4G",
+    "dir": "lobby",
+    "fcp": 728,
+    "dcl": 1469,
+    "load": 1469,
+    "kb": 260,
+    "wall": 1473
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a1-emotion-match",
+    "fcp": 396,
+    "dcl": 1771,
+    "load": 1772,
+    "kb": 321,
+    "wall": 1776
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a2-emotion-words",
+    "fcp": 1448,
+    "dcl": 1409,
+    "load": 1425,
+    "kb": 253,
+    "wall": 1429
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a3-mood-quadrant",
+    "fcp": 1736,
+    "dcl": 1700,
+    "load": 1701,
+    "kb": 307,
+    "wall": 1704
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a4-body-signals",
+    "fcp": 1492,
+    "dcl": 1416,
+    "load": 1416,
+    "kb": 250,
+    "wall": 1419
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a5-situation-guess",
+    "fcp": 1188,
+    "dcl": 1152,
+    "load": 1152,
+    "kb": 189,
+    "wall": 1155
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "a6-emotion-mirror",
+    "fcp": 1588,
+    "dcl": 1519,
+    "load": 1520,
+    "kb": 270,
+    "wall": 1523
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "b1-i-message",
+    "fcp": 1336,
+    "dcl": 1299,
+    "load": 1312,
+    "kb": 230,
+    "wall": 1316
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "b2-emotion-weather",
+    "fcp": 1560,
+    "dcl": 1542,
+    "load": 1543,
+    "kb": 275,
+    "wall": 1546
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "b3-story-theater",
+    "fcp": 1416,
+    "dcl": 1368,
+    "load": 1395,
+    "kb": 241,
+    "wall": 1398
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "b4-five-panel-comic",
+    "fcp": 1200,
+    "dcl": 1186,
+    "load": 1187,
+    "kb": 202,
+    "wall": 1190
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "b5-voice-theater",
+    "fcp": 1412,
+    "dcl": 1338,
+    "load": 1368,
+    "kb": 238,
+    "wall": 1372
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c1-perspective",
+    "fcp": 1524,
+    "dcl": 1482,
+    "load": 1499,
+    "kb": 265,
+    "wall": 1501
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c2-face-detective",
+    "fcp": 2096,
+    "dcl": 2074,
+    "load": 2074,
+    "kb": 384,
+    "wall": 2076
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c3-active-listening",
+    "fcp": 1428,
+    "dcl": 1375,
+    "load": 1375,
+    "kb": 239,
+    "wall": 1378
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c4-kindness-box",
+    "fcp": 404,
+    "dcl": 1399,
+    "load": 1399,
+    "kb": 246,
+    "wall": 1401
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c5-tom-story",
+    "fcp": 1244,
+    "dcl": 1182,
+    "load": 1183,
+    "kb": 200,
+    "wall": 1185
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "c6-comfort-lab",
+    "fcp": 1340,
+    "dcl": 1316,
+    "load": 1316,
+    "kb": 229,
+    "wall": 1320
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "d1-turtle-technique",
+    "fcp": 1972,
+    "dcl": 1924,
+    "load": 1943,
+    "kb": 353,
+    "wall": 1947
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "d2-breathing-bottle",
+    "fcp": 1240,
+    "dcl": 1212,
+    "load": 1213,
+    "kb": 207,
+    "wall": 1215
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "d3-emotion-extinguisher",
+    "fcp": 1960,
+    "dcl": 1920,
+    "load": 1937,
+    "kb": 354,
+    "wall": 1939
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "d4-reframe",
+    "fcp": 1496,
+    "dcl": 1460,
+    "load": 1476,
+    "kb": 260,
+    "wall": 1478
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "d5-emotion-thermometer",
+    "fcp": 1888,
+    "dcl": 1858,
+    "load": 1874,
+    "kb": 344,
+    "wall": 1877
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "e1-peace-table",
+    "fcp": 2124,
+    "dcl": 2103,
+    "load": 2104,
+    "kb": 387,
+    "wall": 2107
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "e2-win-win-lab",
+    "fcp": 1640,
+    "dcl": 1602,
+    "load": 1617,
+    "kb": 287,
+    "wall": 1619
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "e3-apology-steps",
+    "fcp": 1524,
+    "dcl": 1493,
+    "load": 1493,
+    "kb": 267,
+    "wall": 1496
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "e4-tower-challenge",
+    "fcp": 1452,
+    "dcl": 1436,
+    "load": 1437,
+    "kb": 253,
+    "wall": 1439
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "f1-gratitude-jar",
+    "fcp": 1488,
+    "dcl": 1462,
+    "load": 1463,
+    "kb": 257,
+    "wall": 1466
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "f2-family-meeting",
+    "fcp": 1484,
+    "dcl": 1465,
+    "load": 1466,
+    "kb": 258,
+    "wall": 1468
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "f3-grandparent-memory",
+    "fcp": 1924,
+    "dcl": 1779,
+    "load": 1780,
+    "kb": 319,
+    "wall": 1782
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "f4-chores-quest",
+    "fcp": 1636,
+    "dcl": 1615,
+    "load": 1616,
+    "kb": 282,
+    "wall": 1618
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g1-friend-quest",
+    "fcp": 420,
+    "dcl": 1512,
+    "load": 1513,
+    "kb": 274,
+    "wall": 1516
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g10-say-truth",
+    "fcp": 396,
+    "dcl": 1515,
+    "load": 1516,
+    "kb": 273,
+    "wall": 1519
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g11-grandparent-love",
+    "fcp": 396,
+    "dcl": 1499,
+    "load": 1500,
+    "kb": 270,
+    "wall": 1504
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g12-class-duty",
+    "fcp": 404,
+    "dcl": 1438,
+    "load": 1440,
+    "kb": 256,
+    "wall": 1442
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g13-newyear-visits",
+    "fcp": 404,
+    "dcl": 1509,
+    "load": 1510,
+    "kb": 269,
+    "wall": 1512
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g14-big-changes",
+    "fcp": 428,
+    "dcl": 1446,
+    "load": 1447,
+    "kb": 256,
+    "wall": 1451
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g15-body-owner",
+    "fcp": 380,
+    "dcl": 1428,
+    "load": 1429,
+    "kb": 256,
+    "wall": 1432
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g16-energy-dance",
+    "fcp": 384,
+    "dcl": 1645,
+    "load": 1646,
+    "kb": 298,
+    "wall": 1648
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g17-good-sport",
+    "fcp": 400,
+    "dcl": 1450,
+    "load": 1451,
+    "kb": 260,
+    "wall": 1453
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g18-promise-keeper",
+    "fcp": 400,
+    "dcl": 1449,
+    "load": 1451,
+    "kb": 260,
+    "wall": 1454
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g19-grit-flame",
+    "fcp": 416,
+    "dcl": 1447,
+    "load": 1448,
+    "kb": 258,
+    "wall": 1450
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g2-try-again",
+    "fcp": 396,
+    "dcl": 1322,
+    "load": 1323,
+    "kb": 233,
+    "wall": 1326
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g20-stop-and-say",
+    "fcp": 384,
+    "dcl": 1430,
+    "load": 1432,
+    "kb": 258,
+    "wall": 1435
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g3-me-yesterday",
+    "fcp": 396,
+    "dcl": 1320,
+    "load": 1323,
+    "kb": 229,
+    "wall": 1327
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g4-brave-steps",
+    "fcp": 400,
+    "dcl": 1451,
+    "load": 1452,
+    "kb": 258,
+    "wall": 1454
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g5-school-ready",
+    "fcp": 404,
+    "dcl": 1286,
+    "load": 1287,
+    "kb": 228,
+    "wall": 1289
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g6-sibling-feelings",
+    "fcp": 376,
+    "dcl": 1519,
+    "load": 1521,
+    "kb": 271,
+    "wall": 1523
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g7-friend-detector",
+    "fcp": 424,
+    "dcl": 1574,
+    "load": 1576,
+    "kb": 285,
+    "wall": 1577
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g8-wait-master",
+    "fcp": 384,
+    "dcl": 1443,
+    "load": 1444,
+    "kb": 257,
+    "wall": 1446
+  },
+  {
+    "profile": "Slow4G",
+    "dir": "g9-choice-forecast",
+    "fcp": 396,
+    "dcl": 1577,
+    "load": 1578,
+    "kb": 285,
+    "wall": 1582
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "lobby",
+    "fcp": 804,
+    "dcl": 1883,
+    "load": 1883,
+    "kb": 260,
+    "wall": 1885
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a1-emotion-match",
+    "fcp": 804,
+    "dcl": 2186,
+    "load": 2188,
+    "kb": 321,
+    "wall": 2190
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a2-emotion-words",
+    "fcp": 1888,
+    "dcl": 1842,
+    "load": 1859,
+    "kb": 253,
+    "wall": 1862
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a3-mood-quadrant",
+    "fcp": 2152,
+    "dcl": 2100,
+    "load": 2126,
+    "kb": 307,
+    "wall": 2129
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a4-body-signals",
+    "fcp": 1840,
+    "dcl": 1823,
+    "load": 1824,
+    "kb": 250,
+    "wall": 1827
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a5-situation-guess",
+    "fcp": 1560,
+    "dcl": 1534,
+    "load": 1535,
+    "kb": 189,
+    "wall": 1537
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "a6-emotion-mirror",
+    "fcp": 1968,
+    "dcl": 1924,
+    "load": 1955,
+    "kb": 270,
+    "wall": 1957
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "b1-i-message",
+    "fcp": 1760,
+    "dcl": 1725,
+    "load": 1738,
+    "kb": 230,
+    "wall": 1740
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "b2-emotion-weather",
+    "fcp": 1992,
+    "dcl": 1957,
+    "load": 1971,
+    "kb": 275,
+    "wall": 1972
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "b3-story-theater",
+    "fcp": 1840,
+    "dcl": 1809,
+    "load": 1810,
+    "kb": 241,
+    "wall": 1812
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "b4-five-panel-comic",
+    "fcp": 1640,
+    "dcl": 1614,
+    "load": 1615,
+    "kb": 202,
+    "wall": 1617
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "b5-voice-theater",
+    "fcp": 1792,
+    "dcl": 1770,
+    "load": 1770,
+    "kb": 238,
+    "wall": 1773
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c1-perspective",
+    "fcp": 1948,
+    "dcl": 1911,
+    "load": 1929,
+    "kb": 265,
+    "wall": 1932
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c2-face-detective",
+    "fcp": 2520,
+    "dcl": 2495,
+    "load": 2496,
+    "kb": 384,
+    "wall": 2498
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c3-active-listening",
+    "fcp": 1808,
+    "dcl": 1790,
+    "load": 1791,
+    "kb": 239,
+    "wall": 1794
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c4-kindness-box",
+    "fcp": 812,
+    "dcl": 1814,
+    "load": 1815,
+    "kb": 246,
+    "wall": 1817
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c5-tom-story",
+    "fcp": 1644,
+    "dcl": 1616,
+    "load": 1616,
+    "kb": 200,
+    "wall": 1619
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "c6-comfort-lab",
+    "fcp": 1744,
+    "dcl": 1724,
+    "load": 1725,
+    "kb": 229,
+    "wall": 1728
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "d1-turtle-technique",
+    "fcp": 2360,
+    "dcl": 2317,
+    "load": 2337,
+    "kb": 353,
+    "wall": 2340
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "d2-breathing-bottle",
+    "fcp": 1668,
+    "dcl": 1636,
+    "load": 1654,
+    "kb": 207,
+    "wall": 1657
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "d3-emotion-extinguisher",
+    "fcp": 2392,
+    "dcl": 2357,
+    "load": 2376,
+    "kb": 354,
+    "wall": 2380
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "d4-reframe",
+    "fcp": 1904,
+    "dcl": 1874,
+    "load": 1875,
+    "kb": 260,
+    "wall": 1878
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "d5-emotion-thermometer",
+    "fcp": 2332,
+    "dcl": 2289,
+    "load": 2306,
+    "kb": 344,
+    "wall": 2309
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "e1-peace-table",
+    "fcp": 2552,
+    "dcl": 2525,
+    "load": 2525,
+    "kb": 387,
+    "wall": 2528
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "e2-win-win-lab",
+    "fcp": 2044,
+    "dcl": 2028,
+    "load": 2029,
+    "kb": 287,
+    "wall": 2031
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "e3-apology-steps",
+    "fcp": 1980,
+    "dcl": 1933,
+    "load": 1954,
+    "kb": 267,
+    "wall": 1957
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "e4-tower-challenge",
+    "fcp": 1880,
+    "dcl": 1833,
+    "load": 1855,
+    "kb": 253,
+    "wall": 1858
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "f1-gratitude-jar",
+    "fcp": 1896,
+    "dcl": 1857,
+    "load": 1880,
+    "kb": 257,
+    "wall": 1884
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "f2-family-meeting",
+    "fcp": 1908,
+    "dcl": 1867,
+    "load": 1887,
+    "kb": 258,
+    "wall": 1890
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "f3-grandparent-memory",
+    "fcp": 2208,
+    "dcl": 2151,
+    "load": 2180,
+    "kb": 319,
+    "wall": 2182
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "f4-chores-quest",
+    "fcp": 2060,
+    "dcl": 2028,
+    "load": 2029,
+    "kb": 282,
+    "wall": 2032
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g1-friend-quest",
+    "fcp": 812,
+    "dcl": 1944,
+    "load": 1946,
+    "kb": 274,
+    "wall": 1952
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g10-say-truth",
+    "fcp": 820,
+    "dcl": 1924,
+    "load": 1925,
+    "kb": 273,
+    "wall": 1930
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g11-grandparent-love",
+    "fcp": 800,
+    "dcl": 1946,
+    "load": 1957,
+    "kb": 270,
+    "wall": 1964
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g12-class-duty",
+    "fcp": 808,
+    "dcl": 1844,
+    "load": 1845,
+    "kb": 256,
+    "wall": 1846
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g13-newyear-visits",
+    "fcp": 808,
+    "dcl": 1917,
+    "load": 1918,
+    "kb": 269,
+    "wall": 1920
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g14-big-changes",
+    "fcp": 788,
+    "dcl": 1847,
+    "load": 1848,
+    "kb": 256,
+    "wall": 1852
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g15-body-owner",
+    "fcp": 824,
+    "dcl": 1851,
+    "load": 1852,
+    "kb": 256,
+    "wall": 1854
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g16-energy-dance",
+    "fcp": 852,
+    "dcl": 2060,
+    "load": 2060,
+    "kb": 298,
+    "wall": 2063
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g17-good-sport",
+    "fcp": 812,
+    "dcl": 1864,
+    "load": 1865,
+    "kb": 260,
+    "wall": 1866
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g18-promise-keeper",
+    "fcp": 828,
+    "dcl": 1877,
+    "load": 1878,
+    "kb": 260,
+    "wall": 1879
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g19-grit-flame",
+    "fcp": 824,
+    "dcl": 1854,
+    "load": 1854,
+    "kb": 258,
+    "wall": 1857
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g2-try-again",
+    "fcp": 804,
+    "dcl": 1746,
+    "load": 1748,
+    "kb": 233,
+    "wall": 1751
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g20-stop-and-say",
+    "fcp": 824,
+    "dcl": 1870,
+    "load": 1871,
+    "kb": 258,
+    "wall": 1874
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g3-me-yesterday",
+    "fcp": 812,
+    "dcl": 1704,
+    "load": 1706,
+    "kb": 229,
+    "wall": 1707
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g4-brave-steps",
+    "fcp": 804,
+    "dcl": 1854,
+    "load": 1856,
+    "kb": 258,
+    "wall": 1859
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g5-school-ready",
+    "fcp": 820,
+    "dcl": 1721,
+    "load": 1722,
+    "kb": 228,
+    "wall": 1725
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g6-sibling-feelings",
+    "fcp": 804,
+    "dcl": 1916,
+    "load": 1917,
+    "kb": 271,
+    "wall": 1919
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g7-friend-detector",
+    "fcp": 808,
+    "dcl": 1988,
+    "load": 1990,
+    "kb": 285,
+    "wall": 1992
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g8-wait-master",
+    "fcp": 808,
+    "dcl": 1866,
+    "load": 1867,
+    "kb": 257,
+    "wall": 1869
+  },
+  {
+    "profile": "Fast3G",
+    "dir": "g9-choice-forecast",
+    "fcp": 828,
+    "dcl": 1990,
+    "load": 1992,
+    "kb": 285,
+    "wall": 1994
+  }
+]

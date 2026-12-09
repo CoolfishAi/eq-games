@@ -1,0 +1,410 @@
+[
+ {
+  "dir": "lobby",
+  "sel": "BUTTON.btn",
+  "label": "开始 A1",
+  "tapOk": true,
+  "pxDiff": 97.27,
+  "errs": 0
+ },
+ {
+  "dir": "a1-emotion-match",
+  "sel": "DIV.tile",
+  "label": "生气",
+  "tapOk": true,
+  "pxDiff": 7.32,
+  "errs": 0
+ },
+ {
+  "dir": "a2-emotion-words",
+  "sel": "BUTTON.btn",
+  "label": "进入情绪星球",
+  "tapOk": true,
+  "pxDiff": 53.7,
+  "errs": 0
+ },
+ {
+  "dir": "a3-mood-quadrant",
+  "sel": "BUTTON.btn",
+  "label": "开始定位",
+  "tapOk": true,
+  "pxDiff": 58.85,
+  "errs": 0
+ },
+ {
+  "dir": "a4-body-signals",
+  "sel": "BUTTON.btn",
+  "label": "开始当侦探",
+  "tapOk": true,
+  "pxDiff": 45.92,
+  "errs": 0
+ },
+ {
+  "dir": "a5-situation-guess",
+  "sel": "BUTTON.opt",
+  "label": "紧张",
+  "tapOk": true,
+  "pxDiff": 24.75,
+  "errs": 0
+ },
+ {
+  "dir": "a6-emotion-mirror",
+  "sel": "BUTTON.btn",
+  "label": "不用摄像头，直接玩",
+  "tapOk": true,
+  "pxDiff": 47.02,
+  "errs": 0
+ },
+ {
+  "dir": "b1-i-message",
+  "sel": "BUTTON.btn",
+  "label": "广播我的说法",
+  "tapOk": true,
+  "pxDiff": 4.06,
+  "errs": 0
+ },
+ {
+  "dir": "b2-emotion-weather",
+  "sel": "BUTTON.gear",
+  "label": "",
+  "tapOk": true,
+  "pxDiff": 74.73,
+  "errs": 0
+ },
+ {
+  "dir": "b3-story-theater",
+  "sel": "BUTTON.btn",
+  "label": "开场",
+  "tapOk": true,
+  "pxDiff": 54.8,
+  "errs": 0
+ },
+ {
+  "dir": "b4-five-panel-comic",
+  "sel": "BUTTON.btn",
+  "label": "开始画我的漫画",
+  "tapOk": true,
+  "pxDiff": 50.44,
+  "errs": 0
+ },
+ {
+  "dir": "b5-voice-theater",
+  "sel": "BUTTON.btn",
+  "label": "进入声音剧场",
+  "tapOk": true,
+  "pxDiff": 52.96,
+  "errs": 0
+ },
+ {
+  "dir": "c1-perspective",
+  "sel": "BUTTON.btn",
+  "label": "开始戴眼镜",
+  "tapOk": true,
+  "pxDiff": 52.93,
+  "errs": 0
+ },
+ {
+  "dir": "c2-face-detective",
+  "sel": "BUTTON.opt",
+  "label": "开心",
+  "tapOk": true,
+  "pxDiff": 43.67,
+  "errs": 0
+ },
+ {
+  "dir": "c3-active-listening",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 55.07,
+  "errs": 0
+ },
+ {
+  "dir": "c4-kindness-box",
+  "sel": "BUTTON.btn",
+  "label": "抽一个盲盒",
+  "tapOk": true,
+  "pxDiff": 39.88,
+  "errs": 0
+ },
+ {
+  "dir": "c5-tom-story",
+  "sel": "BUTTON.opt",
+  "label": "A「我猜是新玩具！」",
+  "tapOk": true,
+  "pxDiff": 27.9,
+  "errs": 0
+ },
+ {
+  "dir": "c6-comfort-lab",
+  "sel": "BUTTON.opt",
+  "label": "共情这次没考好，你肯定挺",
+  "tapOk": true,
+  "pxDiff": 58.65,
+  "errs": 0
+ },
+ {
+  "dir": "d1-turtle-technique",
+  "sel": "BUTTON.btn",
+  "label": "开始挑战",
+  "tapOk": true,
+  "pxDiff": 60.77,
+  "errs": 0
+ },
+ {
+  "dir": "d2-breathing-bottle",
+  "sel": "BUTTON.btn",
+  "label": "开始呼吸",
+  "tapOk": true,
+  "pxDiff": 49.14,
+  "errs": 0
+ },
+ {
+  "dir": "d3-emotion-extinguisher",
+  "sel": "BUTTON.btn",
+  "label": "开始灭火",
+  "tapOk": true,
+  "pxDiff": 60.65,
+  "errs": 0
+ },
+ {
+  "dir": "d4-reframe",
+  "sel": "BUTTON.btn",
+  "label": "开始变想法",
+  "tapOk": true,
+  "pxDiff": 39.32,
+  "errs": 0
+ },
+ {
+  "dir": "d5-emotion-thermometer",
+  "sel": "BUTTON.btn",
+  "label": "开始量体温",
+  "tapOk": true,
+  "pxDiff": 38.49,
+  "errs": 0
+ },
+ {
+  "dir": "e1-peace-table",
+  "sel": "BUTTON.btn",
+  "label": "坐到和平桌边",
+  "tapOk": true,
+  "pxDiff": 51.47,
+  "errs": 0
+ },
+ {
+  "dir": "e2-win-win-lab",
+  "sel": "BUTTON.btn",
+  "label": "进入实验室",
+  "tapOk": true,
+  "pxDiff": 53.55,
+  "errs": 0
+ },
+ {
+  "dir": "e3-apology-steps",
+  "sel": "BUTTON.btn",
+  "label": "开始闯关",
+  "tapOk": true,
+  "pxDiff": 50.02,
+  "errs": 0
+ },
+ {
+  "dir": "e4-tower-challenge",
+  "sel": "BUTTON.btn",
+  "label": "开始搭塔",
+  "tapOk": true,
+  "pxDiff": 62.09,
+  "errs": 0
+ },
+ {
+  "dir": "f1-gratitude-jar",
+  "sel": "BUTTON.btn",
+  "label": "开始写纸条",
+  "tapOk": true,
+  "pxDiff": 2.64,
+  "errs": 0
+ },
+ {
+  "dir": "f2-family-meeting",
+  "sel": "BUTTON.btn",
+  "label": "开始主持会议",
+  "tapOk": true,
+  "pxDiff": 40.45,
+  "errs": 0
+ },
+ {
+  "dir": "f3-grandparent-memory",
+  "sel": "BUTTON.btn",
+  "label": "开始访谈",
+  "tapOk": true,
+  "pxDiff": 46.4,
+  "errs": 0
+ },
+ {
+  "dir": "f4-chores-quest",
+  "sel": "BUTTON.btn",
+  "label": "开始周会分工",
+  "tapOk": true,
+  "pxDiff": 62.03,
+  "errs": 0
+ },
+ {
+  "dir": "g1-friend-quest",
+  "sel": "BUTTON.btn",
+  "label": "开始闯关",
+  "tapOk": true,
+  "pxDiff": 57.02,
+  "errs": 0
+ },
+ {
+  "dir": "g10-say-truth",
+  "sel": "BUTTON.btn",
+  "label": "开始练习",
+  "tapOk": true,
+  "pxDiff": 47.92,
+  "errs": 0
+ },
+ {
+  "dir": "g11-grandparent-love",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 49.95,
+  "errs": 0
+ },
+ {
+  "dir": "g12-class-duty",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 47.87,
+  "errs": 0
+ },
+ {
+  "dir": "g13-newyear-visits",
+  "sel": "BUTTON.btn",
+  "label": "去走亲戚",
+  "tapOk": true,
+  "pxDiff": 47.16,
+  "errs": 0
+ },
+ {
+  "dir": "g14-big-changes",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 33.42,
+  "errs": 0
+ },
+ {
+  "dir": "g15-body-owner",
+  "sel": "BUTTON.btn",
+  "label": "学三条守则",
+  "tapOk": true,
+  "pxDiff": 38.05,
+  "errs": 0
+ },
+ {
+  "dir": "g16-energy-dance",
+  "sel": "BUTTON.btn",
+  "label": "动一动",
+  "tapOk": true,
+  "pxDiff": 38.25,
+  "errs": 0
+ },
+ {
+  "dir": "g17-good-sport",
+  "sel": "BUTTON.btn",
+  "label": "开始三关",
+  "tapOk": true,
+  "pxDiff": 62.15,
+  "errs": 0
+ },
+ {
+  "dir": "g18-promise-keeper",
+  "sel": "BUTTON.btn",
+  "label": "开始当小管家",
+  "tapOk": true,
+  "pxDiff": 54.13,
+  "errs": 0
+ },
+ {
+  "dir": "g19-grit-flame",
+  "sel": "BUTTON.btn",
+  "label": "点亮小火苗",
+  "tapOk": true,
+  "pxDiff": 40.99,
+  "errs": 0
+ },
+ {
+  "dir": "g2-try-again",
+  "sel": "BUTTON.btn",
+  "label": "开始练习",
+  "tapOk": true,
+  "pxDiff": 53.96,
+  "errs": 0
+ },
+ {
+  "dir": "g20-stop-and-say",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 44.68,
+  "errs": 0
+ },
+ {
+  "dir": "g3-me-yesterday",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 51.17,
+  "errs": 0
+ },
+ {
+  "dir": "g4-brave-steps",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 46.04,
+  "errs": 0
+ },
+ {
+  "dir": "g5-school-ready",
+  "sel": "BUTTON.btn",
+  "label": "去上第一课",
+  "tapOk": true,
+  "pxDiff": 49.13,
+  "errs": 0
+ },
+ {
+  "dir": "g6-sibling-feelings",
+  "sel": "BUTTON.btn",
+  "label": "开始",
+  "tapOk": true,
+  "pxDiff": 48.08,
+  "errs": 0
+ },
+ {
+  "dir": "g7-friend-detector",
+  "sel": "BUTTON.btn",
+  "label": "开始观察",
+  "tapOk": true,
+  "pxDiff": 47.43,
+  "errs": 0
+ },
+ {
+  "dir": "g8-wait-master",
+  "sel": "BUTTON.btn",
+  "label": "开始练等待",
+  "tapOk": true,
+  "pxDiff": 49.92,
+  "errs": 0
+ },
+ {
+  "dir": "g9-choice-forecast",
+  "sel": "BUTTON.btn",
+  "label": "启动预演机",
+  "tapOk": true,
+  "pxDiff": 47.15,
+  "errs": 0
+ }
+]

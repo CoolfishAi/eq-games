@@ -1,0 +1,512 @@
+[
+ {
+  "dir": "lobby",
+  "tag": "DIV.",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a1-emotion-match",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a2-emotion-words",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a3-mood-quadrant",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a4-body-signals",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a5-situation-guess",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "a6-emotion-mirror",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "b1-i-message",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "b2-emotion-weather",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "b3-story-theater",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "b4-five-panel-comic",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "b5-voice-theater",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c1-perspective",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c2-face-detective",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c3-active-listening",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c4-kindness-box",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c5-tom-story",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "c6-comfort-lab",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "d1-turtle-technique",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "d2-breathing-bottle",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "d3-emotion-extinguisher",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "d4-reframe",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "d5-emotion-thermometer",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "e1-peace-table",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "e2-win-win-lab",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "e3-apology-steps",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "e4-tower-challenge",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "f1-gratitude-jar",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "f2-family-meeting",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "f3-grandparent-memory",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "f4-chores-quest",
+  "tag": "DIV.play-head",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g1-friend-quest",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g10-say-truth",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g11-grandparent-love",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g12-class-duty",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g13-newyear-visits",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g14-big-changes",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g15-body-owner",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g16-energy-dance",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g17-good-sport",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g18-promise-keeper",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g19-grit-flame",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g2-try-again",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g20-stop-and-say",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g3-me-yesterday",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g4-brave-steps",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g5-school-ready",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g6-sibling-feelings",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g7-friend-detector",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g8-wait-master",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ },
+ {
+  "dir": "g9-choice-forecast",
+  "tag": "SECTION.screen",
+  "top0": 0,
+  "top1": 44,
+  "delta": 44,
+  "hOverBefore": false,
+  "hOverAfter": false,
+  "errs": 0
+ }
+]
