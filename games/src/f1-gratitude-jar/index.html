@@ -268,7 +268,8 @@ function noteText(){
 }
 function renderWrite(){
   const mine = todayCount(state.me);
-  head(true, '第 ' + (mine + 1) + ' 张 · 今天最多 ' + CONFIG.dailyMax + ' 张', mine / CONFIG.dailyMax);
+  const full = mine >= CONFIG.dailyMax;
+  head(true, full ? '今天的 ' + CONFIG.dailyMax + ' 张已经放满啦' : ('第 ' + (mine + 1) + ' 张 · 今天最多 ' + CONFIG.dailyMax + ' 张'), mine / CONFIG.dailyMax);
   screen.innerHTML =
     '<div class="segrow">' +
       '<button class="seg' + (state.mode === 'normal' ? ' on' : '') + '" data-m="normal">模板填空</button>' +
@@ -297,7 +298,7 @@ function renderWrite(){
       '</div>' +
     '</div>' +
     '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="putBtn">放进感恩罐</button>' +
+      '<button class="btn btn--primary main" id="putBtn"' + (full ? ' disabled' : '') + '>' + (full ? '今天写满啦，明天再来' : '放进感恩罐') + '</button>' +
       '<button class="side" id="openBtn">周末开罐日</button>' +
     '</div>';
   bindWrite();
