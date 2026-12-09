@@ -1,0 +1,66 @@
+{
+  "touch": {
+    "g7-friend-detector": {
+      "changed": true,
+      "errors": [],
+      "targetSize": {
+        "w": 358,
+        "h": 60
+      }
+    },
+    "g14-big-changes": {
+      "changed": true,
+      "errors": [],
+      "targetSize": {
+        "w": 0,
+        "h": 0
+      }
+    },
+    "g15-body-owner": {
+      "changed": true,
+      "errors": [],
+      "targetSize": {
+        "w": 358,
+        "h": 64
+      }
+    }
+  },
+  "degrade": {
+    "A_setItem_throws::g7-friend-detector": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 70,
+      "blank": false
+    },
+    "A_setItem_throws::g14-big-changes": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 65,
+      "blank": false
+    },
+    "A_setItem_throws::g15-body-owner": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 127,
+      "blank": false
+    },
+    "B_getter_throws::g7-friend-detector": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 70,
+      "blank": false
+    },
+    "B_getter_throws::g14-big-changes": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 65,
+      "blank": false
+    },
+    "B_getter_throws::g15-body-owner": {
+      "probe": "threw",
+      "errors": [],
+      "textLen": 127,
+      "blank": false
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "webkit": {
+    "g15": {
+      "barCount": 4,
+      "barOn": 4,
+      "barWidth": "100%",
+      "bubbles": 4,
+      "onS3": true,
+      "ls": "{\"completed\":true,\"n\":0,\"t\":1796802722450}",
+      "errors": [],
+      "overflow": 0
+    },
+    "g14": {
+      "onS3": true,
+      "hasHide": true,
+      "ls": "{\"topic\":\"pet\",\"n\":2,\"t\":1796802726868}",
+      "afterHide": "记忆卡收起来了。写下的东西还在你心里，只是先不显示。",
+      "errors": [],
+      "overflow": 0
+    },
+    "g7": {
+      "clueHead": "为什么是这样？",
+      "btnW": 358,
+      "btnH": 60,
+      "wrap": false,
+      "errors": [],
+      "overflow": 0
+    }
+  },
+  "firefox": {
+    "g15": {
+      "barCount": 4,
+      "barOn": 4,
+      "barWidth": "100%",
+      "bubbles": 4,
+      "onS3": true,
+      "ls": "{\"completed\":true,\"n\":0,\"t\":1796802735803}",
+      "errors": [],
+      "overflow": 0
+    },
+    "g14": {
+      "onS3": true,
+      "hasHide": true,
+      "ls": "{\"topic\":\"pet\",\"n\":2,\"t\":1796802740334}",
+      "afterHide": "记忆卡收起来了。写下的东西还在你心里，只是先不显示。",
+      "errors": [],
+      "overflow": 0
+    },
+    "g7": {
+      "clueHead": "为什么是这样？",
+      "btnW": 358,
+      "btnH": 60,
+      "wrap": false,
+      "errors": [],
+      "overflow": 0
+    }
+  },
+  "chromium": {
+    "g15": {
+      "barCount": 4,
+      "barOn": 4,
+      "barWidth": "100%",
+      "bubbles": 4,
+      "onS3": true,
+      "ls": "{\"completed\":true,\"n\":0,\"t\":1796802748649}",
+      "errors": [],
+      "overflow": 0
+    },
+    "g14": {
+      "onS3": true,
+      "hasHide": true,
+      "ls": "{\"topic\":\"pet\",\"n\":2,\"t\":1796802753081}",
+      "afterHide": "记忆卡收起来了。写下的东西还在你心里，只是先不显示。",
+      "errors": [],
+      "overflow": 0
+    },
+    "g7": {
+      "clueHead": "为什么是这样？",
+      "btnW": 358,
+      "btnH": 60,
+      "wrap": false,
+      "errors": [],
+      "overflow": 0
+    }
+  }
+}
