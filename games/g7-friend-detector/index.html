@@ -786,7 +786,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .card-signal .who{display:flex;gap:var(--sp-2);align-items:center}
   .card-signal .who img{width:52px;height:52px}
   .card-signal .beh{font-size:var(--fs-body);font-weight:900;line-height:1.6}
-  .verdicts{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
+  .verdicts{display:grid;grid-template-columns:1fr;gap:var(--sp-2)}
   .verdicts > button{min-height:60px;font-weight:900}
   .clue{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
     font-size:var(--fs-sm);font-weight:800;line-height:1.7}
@@ -823,7 +823,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
           <p>为什么玩：真朋友让你能做自己。看清一些让人不舒服的行为，才知道怎么保护好自己。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">看一张行为卡，想想：这是让你舒服的相处，还是需要留个心眼的相处？</div>
+        <div class="bubble bubble--flat">看一张行为卡，想想：这样的相处让我舒服，还是让我不舒服？</div>
         <div class="bubble bubble--flat">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
       </div>
       <div class="hint">如果某张卡让你想起不开心的事，可以随时跳过。</div>
@@ -2211,7 +2211,7 @@ const CONFIG = {
     { who:'kid_c', behavior:'我把笔借给他，他用了很久，还给我时说了谢谢。', real:true,
       clue:'借了东西会归还、会道谢——这是舒服的相处。' },
     { who:'kid_a', behavior:'他告诉我“这件事是我们俩的秘密，不许告诉任何人”，可我心里很慌。', real:false,
-      clue:'让你害怕、还要求保密的事，不是好朋友的秘密。要说出来。',
+      clue:'让你害怕、还要求保密的事，不是好朋友的秘密。要说出来。如果对方要你看、摸，或者碰奇怪的地方，要马上告诉大人。',
       act:['心里慌就可以说出来','把这件事告诉信任的大人','这不是打小报告，是保护自己'] },
     { who:'kid_b', behavior:'我被老师批评后，她走过来陪我坐了一会儿，什么也没问。', real:true,
       clue:'不追问、只是陪着，也是一种很珍贵的朋友。' },
@@ -2229,7 +2229,7 @@ const state={ idx:0, seen:0, seenP:0, phase:0, chosen:null, act:null };
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function S(){ return CONFIG.signals[state.idx]; }
-function av(){ return '<img src="'+UI.mascot(S().who==='kid_a'?'calm':'happy')+'" alt="">'; }
+function av(){ return '<img src="'+UI.mascot('calm')+'" alt="">'; }
 
 $('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
 $('leadAv').innerHTML=UI.img(UI.pose('stand'));
@@ -2242,8 +2242,8 @@ function render(){
   $('bar').style.width=Math.round(state.idx/CONFIG.signals.length*100)+'%';
   $('signal').innerHTML='<div class="who">'+av()+'<span class="hint">观察这一张</span></div>'+
     '<div class="beh">'+S().behavior+'</div>';
-  $('verdicts').innerHTML='<button class="opt" data-v="real">舒服的相处</button>'+
-    '<button class="opt" data-v="care">要留个心眼</button>';
+  $('verdicts').innerHTML='<button class="opt" data-v="real">这样的相处让我舒服</button>'+
+    '<button class="opt" data-v="care">这样的相处让我不舒服</button>';
   $('zone').innerHTML=''; $('fb').innerHTML='';
   $('next').style.display='none'; $('skip').style.display='';
   Array.prototype.forEach.call($('verdicts').querySelectorAll('button'),function(b){
@@ -2254,7 +2254,7 @@ function render(){
       b.classList.add('on');
       SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
       /* 不判错：展示线索，引导重新看 */
-      $('zone').innerHTML='<div class="clue">'+S().clue+'</div>';
+      $('zone').innerHTML='<div class="clue"><b style="display:block;font-size:var(--fs-xs);color:var(--c-blue-d);margin-bottom:4px">为什么是这样？</b>'+S().clue+'</div>';
       if(!S().real && S().act){
         $('zone').innerHTML+='<div class="hint" style="font-weight:900;color:var(--brand-deep)">遇时可以这样做：</div><div class="acts" id="actsZ"></div>';
         $('actsZ').innerHTML=UI.shuffle(S().act.slice()).map(function(a){ return '<button class="opt">'+a+'</button>'; }).join('');
@@ -2306,7 +2306,7 @@ function finish(){
   UI.confetti();
     UI.mountResult($('resultHost'),{
     stars:3, title:'你是聪明的观察员',
-    sub:'遇到伤害敢说，看见伤害也愿意帮。',
+    sub:'遇到伤害敢说；看见伤害，知道先去找大人帮忙。',
     gains:[{icon:'lock',text:'10 条线索'},{icon:'sparkle',text:'求助三句话'}],
     nextText:'再观察一次', retryText:'回大厅',
     onNext:function(){ state.idx=0; state.seen=0; state.seenP=0; show('s1'); render(); },

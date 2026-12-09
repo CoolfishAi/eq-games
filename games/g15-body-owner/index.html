@@ -821,12 +821,12 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
           <p>为什么玩：你的身体属于你自己。任何让你不舒服的接触，你都可以说不。</p></div>
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">三条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密。</div>
+        <div class="bubble bubble--flat">四条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密、保护自己的照片和视频。</div>
         <div class="bubble bubble--flat">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
       </div>
       <div class="hint">这里没有吓人的画面，只有保护自己的办法。</div>
       </div>
-      <button class="btn btn--primary" id="start">学三条守则</button>
+      <button class="btn btn--primary" id="start">学四条守则</button>
     </div>
   </section>
 
@@ -2198,7 +2198,7 @@ track('start');
 const CONFIG = {
   rule1:{
     title:'第一条 · 背心裤衩盖住的地方',
-    hint:'这些地方不随便让别人看或碰。医生检查时，也要有信任的大人（比如爸爸妈妈）在旁边。',
+    hint:'背心裤衩盖住的地方，也就是游泳衣盖住的地方，不随便让别人看或碰。医生检查时，也要有信任的大人（比如爸爸妈妈）在旁边。',
     quiz:[
       { t:'游泳衣盖住的地方，别人不能随便看或碰', ok:true, why:'对。这是你的隐私部位。' },
       { t:'熟人就可以随便碰', ok:false, why:'不管认不认识，让你不舒服就是不行的。' }
@@ -2220,14 +2220,23 @@ const CONFIG = {
       { t:'大家准备给你过生日，先不告诉你', ok:true, why:'这是好秘密，说出来之前你会开心。' },
       { t:'有人让你害怕，还说“不许告诉任何人”', ok:false, why:'这是坏秘密。说出来不是告状，是保护自己。' }
     ]
+  },
+  rule4:{
+    title:'第四条 · 照片和视频',
+    hint:'没有经过你同意，别人不能拍你、给你拍照或者拍小视频。拍好的照片发到哪里去，你也有权问。谁拍了你的照片、还让你保密，一定要告诉大人。',
+    quiz:[
+      { t:'有人要给我拍照，我可以先问清楚拍了做什么', ok:true, why:'对。你有权知道照片要去哪儿。' },
+      { t:'别人拍了我的照片，我不能告诉爸爸妈妈', ok:false, why:'可以告诉。谁拍的、发到哪儿，大人应该知道。' }
+    ]
   }
 };
+const RULE_COUNT=4;
 const state={ step:0, q:0, ok:0, names:['','','','',''], rules:[] };
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
-function R(){ return [CONFIG.rule1,CONFIG.rule2,CONFIG.rule3][state.step]; }
+function R(){ return [CONFIG.rule1,CONFIG.rule2,CONFIG.rule3,CONFIG.rule4][state.step]; }
 function bars(){
-  var h=''; for(var i=0;i<3;i++) h+='<i class="'+(i<state.rules.length?'on':'')+'">'+
+  var h=''; for(var i=0;i<RULE_COUNT;i++) h+='<i class="'+(i<state.rules.length?'on':'')+'">'+
     (i<state.rules.length?UI.icon('check'):(i+1))+'</i>';
   $('rules').innerHTML=h;
 }
@@ -2240,7 +2249,7 @@ $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'});
 
 function render(){
   state.q=0; state.ok=0; bars();
-  $('bar').style.width=Math.round(state.step/3*100)+'%';
+  $('bar').style.width=Math.round(state.step/RULE_COUNT*100)+'%';
   $('stage').innerHTML='<div class="qtitle">'+R().title+'</div>'+
     '<div class="hint">'+R().hint+'</div>'+
     '<div class="qtitle">看看这句话对不对</div>'+
@@ -2279,8 +2288,9 @@ $('next').onclick=function(){
   else{
     if(state.rules.indexOf(state.step)<0) state.rules.push(state.step);
     state.step++;
-    if(state.step<3){ render(); }
+    if(state.step<RULE_COUNT){ render(); }
     else{
+      $('bar').style.width='100%'; bars();
       show('s2');
       $('trust').innerHTML=state.names.map(function(n,i){
         return '<input class="inp" id="n'+i+'" maxlength="20" placeholder="第 '+(i+1)+' 位信任的大人" value="'+n.replace(/"/g,'&quot;')+'">';
@@ -2296,9 +2306,11 @@ $('makeCard').onclick=function(){
     '<div class="bubble bubble--flat">背心裤衩盖住的地方，不随便让人看或碰。</div>'+
     '<div class="bubble bubble--flat">不舒服就说不——认识的人也一样。说不不是不礼貌。</div>'+
     '<div class="bubble bubble--flat">让你害怕还要保密的，是坏秘密，要告诉大人。</div>'+
+    '<div class="bubble bubble--flat">没经过你同意，不能拍你；照片发到哪儿，你有权问。</div>'+
     (names.length?'<div class="hint">我的信任名单：'+names.join('、')+'</div>':'<div class="hint">信任名单可以以后再填。</div>');
   $('parentNote').innerHTML='<b>给家长：</b>回家和孩子一起确认这份信任名单，聊聊每个人什么情况下可以帮忙。'+
-    '告诉孩子：任何时候说“不”，都不会让你生气。';
+    '告诉孩子：任何时候说“不”，都不会让你生气。'+
+    '如果孩子说了“不”，对方还是继续，那时候需要你直接出面，不该让孩子一个人扛。';
   $('readCard').style.display='';
   /* 不在生成时自动朗读：公共场合自动播放敏感内容会让孩子尴尬，改为主动点击"读给我听" */
   SFX.play('celebrate');
@@ -2317,7 +2329,7 @@ $('makeCard').onclick=function(){
   track('end',{names:names.length});
 };
 $('readCard').onclick=function(){
-  UI.speak('背心裤衩盖住的地方，不随便让人看或碰。不舒服就说不。让你害怕还要保密的，是坏秘密，要告诉大人。');
+  UI.speak('背心裤衩盖住的地方，不随便让人看或碰。不舒服就说不。让你害怕还要保密的，是坏秘密，要告诉大人。没经过你同意，不能拍你。');
 };
 ['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
 </script>
