@@ -1882,7 +1882,10 @@ window.UI = (function () {
 
   function icon(name, cls) {
     sprite();
-    return '<svg class="' + (cls || '') + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>';
+    /* 默认按字宽给尺寸，并带上 viewBox：这样没写 CSS 尺寸的容器里
+       图标也不会按 SVG 默认的 300x150 撑开（g17 的 chip、g18 的存折
+       都踩过这个坑）。页面/组件里显式写的 width/height 仍然优先。 */
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" width="1em" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>';
   }
 
   /* ---------------- 屏幕切换 ---------------- */
