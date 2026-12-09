@@ -2222,16 +2222,20 @@ const CONFIG = {
 };
 
 /* ===== 审校闸门：敏感主题须专业签署后才上架 =====
- * 待审校的三款只构建、不开放：地图照常画出它们的节点，但渲染为「审校」锁定态
+ * 机制说明（2026-12-09 起数组为空，当前没有锁定页；以下描述的是挂进名单后的行为）：
  * （'lock' + 灰点 + aria-label「专业审校中，暂未开放」+ 点击 toast），
  * 神不空缺、位置可预期；章节进度/成就/章节完成度则一律走 liveItems，按可玩关数算，
  * 所以 G 章会显示 17 / 17（闸门未开）→ 20 / 20（闸门解除）。
  * 注意：曾有一版注释写成"liveItems 过滤、节点与连线都不渲染"，与实现相反——渲染处用的是
  * grp.items（第 307 行），liveItems 只参与统计与解锁判断。已按实际行为改正。
- * 解除方法：专业人士在《G组敏感主题心理专业审校材料清单.md》签署栏按游戏判定后，
- * 把对应 id 从 PENDING_REVIEW 删除（或清空数组），重跑 node tools/sync.mjs 即自动上架。
+ * 解除方法：把对应 id 从 PENDING_REVIEW 删除（或清空数组），重跑 node tools/sync.mjs 即自动上架。
+ *
+ * 2026-12-09：项目负责人自行确认 24 项风险点的工程侧处置全部可接受，G14-1 选用 C 方案
+ * （标题留白、正文直说），并决定放开三页闸门，责任自负。
+ * 本次解除**未经外部心理／教育专业人士审校**，清单第六节签署栏仍为空。
+ * 机制保留：如日后取得专业结论需回退，把 id 填回本数组重跑 sync 即可重新锁定。
  */
-const PENDING_REVIEW = ['g7', 'g14', 'g15'];
+const PENDING_REVIEW = [];
 function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
 function liveItems(grp){ return grp.items.filter(function(it){ return !isReview(it.id); }); }
 
