@@ -1,0 +1,314 @@
+{
+  "a2-emotion-words": {
+    "short": "a2",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "===== */ {c:'校园', s:'今天轮到你值日，同学都走了，只剩你一个人扫地。', best:'憋屈', ok:['委屈'"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": "'}, {c:'精细', s:'手机被收走，你嘴上说好，手却一直摸桌面。', best:'不甘心', ok:['不爽','失落']"
+      },
+      {
+        "grp": "欺凌 / 暴力",
+        "word": "被打",
+        "ctx": "bad:['平静','开心','自豪'], tip:'「烦躁」是被打扰后静不下来的那股劲儿；「着急」更多是怕来不及。'}, {c:'"
+      }
+    ]
+  },
+  "a4-body-signals": {
+    "short": "a4",
+    "review": false,
+    "items": [
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": "y:.58, label:'手不知往哪放', clue:'爪子想摸摸头、拉拉衣角。身体在说：我有点不好意思。' } ], word"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": ":.58, label:'手不知往哪放', clue:'爪子想摸摸头、拉拉衣角。身体在说：我有点不好意思。' } ], words"
+      }
+    ]
+  },
+  "a5-situation-guess": {
+    "short": "a5",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "lines:['今天轮到你值日，黑板还没擦。','大家背着书包走了，教室里只剩你一个。'], words:['憋屈','孤单','"
+      }
+    ]
+  },
+  "b1-i-message": {
+    "short": "b1",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "f1', type:'fact', text:'因为我的玩具被拿走了' }, { id:'f2', type:'fact', tex"
+      },
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "id:'f1', type:'fact', text:'因为你先走了，我一个人跟上' }, { id:'f2', type:'fac"
+      }
+    ]
+  },
+  "b3-story-theater": {
+    "short": "b3",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": ":'……我不知道你会难受。' }, { scene:'两个人并排走了一段路。', a:'那你以后叫我名字吧。', b:'好，对不起，"
+      }
+    ]
+  },
+  "b5-voice-theater": {
+    "short": "b5",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "ate.recTimer); return; } /* 录音中切走了 */ state.recSec += 0.1; el.text"
+      }
+    ]
+  },
+  "c3-active-listening": {
+    "short": "c3",
+    "review": false,
+    "items": [
+      {
+        "grp": "欺凌 / 暴力",
+        "word": "被打",
+        "ctx": "FIG.interruptionDemo) + ' ' + ' 被打断也没关系，先把耳朵还回给刚才说话的人。 '; }else if"
+      }
+    ]
+  },
+  "c4-kindness-box": {
+    "short": "c4",
+    "review": false,
+    "items": [
+      {
+        "grp": "欺凌 / 暴力",
+        "word": "被打",
+        "ctx": "l + '，这份善意被接住了。' : '做完了就很棒，善意不需要被打分。'), gains: [ { icon:'star', te"
+      }
+    ]
+  },
+  "c5-tom-story": {
+    "short": "c5",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "不到球，他最可能怎么想？', options:['球是不是被人拿走了','球自己长脚跑了','我从来就没有球'], answers:"
+      }
+    ]
+  },
+  "c6-comfort-lab": {
+    "short": "c6",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "否定', t:'输就输了，有什么好难过的。', r:'小禾站起来走了，把外套落在看台上。' } ] }, { who:'新同学 ·"
+      }
+    ]
+  },
+  "d3-emotion-extinguisher": {
+    "short": "d3",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "om1', place:'family', text:'弟弟又拿走了我正在玩的玩具。' }, { id:'hom2', place:"
+      }
+    ]
+  },
+  "e1-peace-table": {
+    "short": "e1",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "ubber', label:'同学之间', title:'同学借走了你的橡皮，一直没还', mood:['有点生气','有点委屈',"
+      },
+      {
+        "grp": "欺凌 / 暴力",
+        "word": "欺负",
+        "ctx": "忘了这件事', good:true }, { t:'他一定是故意欺负我', good:false }, { t:'他根本不在乎我',"
+      }
+    ]
+  },
+  "e2-win-win-lab": {
+    "short": "e2",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "死了",
+        "ctx": "'], best:1, why:'把对方想成「故意作对」，路就堵死了。试着找他也说得通的理由。' }, { q:'哪种做法更可能两个"
+      }
+    ]
+  },
+  "e3-apology-steps": {
+    "short": "e3",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": ":'弄丢了同桌的橡皮', desc:'你急着用橡皮，没问同桌就拿走了。还回来时，橡皮不见了。他问你：「我的橡皮呢？」', steps"
+      }
+    ]
+  },
+  "g14-big-changes": {
+    "short": "g14",
+    "review": true,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "去世",
+        "ctx": "宠物、搬家、换老师三种变化，不涉及亲人离世；如果孩子正在经历亲人去世，建议先由你陪同、或寻求专业支持，不要单独让他玩这一页。'; $"
+      },
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "itle:'走过了这一程', sub:'难过没关系。你已经在往前走了。', gains:[{icon:'heart',text:'留"
+      }
+    ]
+  },
+  "g15-body-owner": {
+    "short": "g15",
+    "review": true,
+    "items": [
+      {
+        "grp": "身体 / 性",
+        "word": "隐私部位",
+        "ctx": "你自己。任何让你不舒服的接触，你都可以说不。 四条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密、保护自己的照片和视频。 就算对"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "隐私部位",
+        "ctx": "别人不能随便看或碰', ok:true, why:'对。这是你的隐私部位。' }, { t:'熟人就可以随便碰', ok:false,"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "泳衣",
+        "ctx": "背心裤衩盖住的地方', hint:'背心裤衩盖住的地方，也就是游泳衣盖住的地方，不随便让别人看或碰。医生检查时，也要有信任的大人（比"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "泳衣",
+        "ctx": "任的大人（比如爸爸妈妈）在旁边。', quiz:[ { t:'游泳衣盖住的地方，别人不能随便看或碰', ok:true, why:'"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "背心裤衩",
+        "ctx": "CONFIG = { rule1:{ title:'第一条 · 背心裤衩盖住的地方', hint:'背心裤衩盖住的地方，也就是游泳衣盖住"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "背心裤衩",
+        "ctx": "title:'第一条 · 背心裤衩盖住的地方', hint:'背心裤衩盖住的地方，也就是游泳衣盖住的地方，不随便让别人看或碰。医生检查"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "背心裤衩",
+        "ctx": "card').innerHTML=' 我的身体守则卡 '+ ' 背心裤衩盖住的地方，不随便让人看或碰。 '+ ' 不舒服就说不——认识的"
+      }
+    ]
+  },
+  "g16-energy-dance": {
+    "short": "g16",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "val(state.timer); return; } /* 切走了就别再往下发动作 */ n--; el.textContent="
+      }
+    ]
+  },
+  "g20-stop-and-say": {
+    "short": "g20",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "分钟','先收好，明天再玩'] }, { story:'弟弟拿走了你的蜡笔，你正要用。', cry:['你大哭起来','蜡笔还在弟"
+      }
+    ]
+  },
+  "g3-me-yesterday": {
+    "short": "g3",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "'+lines+ ' 你不需要和别人一样棒。你只要看见自己往前走了一点点。 '; SFX.play('celebrate'); U"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": "ONFIG = { compares:[ { story:'亲戚摸摸别人的头说：“你看哥哥考得多好。”你站在旁边。', feels"
+      },
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": "NFIG = { compares:[ { story:'亲戚摸摸别人的头说：“你看哥哥考得多好。”你站在旁边。', feels:"
+      }
+    ]
+  },
+  "g4-brave-steps": {
+    "short": "g4",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": ", title:'阶梯亮起来了', sub:'你比刚开始时，往前走了一点点。', gains:[{icon:'star',text:"
+      }
+    ]
+  },
+  "g6-sibling-feelings": {
+    "short": "g6",
+    "review": false,
+    "items": [
+      {
+        "grp": "死亡 / 丧失",
+        "word": "走了",
+        "ctx": "你的积木去搭，没先问你', friend:'同学没经过你同意，拿走了你的彩笔', feels:['有点急','有点气','想抢回来'"
+      }
+    ]
+  },
+  "g7-friend-detector": {
+    "short": "g7",
+    "review": true,
+    "items": [
+      {
+        "grp": "身体 / 性",
+        "word": "摸",
+        "ctx": "怕、还要求保密的事，不是好朋友的秘密。要说出来。如果对方要你看、摸，或者碰奇怪的地方，要马上告诉大人。', act:['心里慌就可"
+      }
+    ]
+  }
+}
