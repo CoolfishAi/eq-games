@@ -54,9 +54,10 @@
       </div>
       <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
         <div class="bubble bubble--flat">选一个你正在经历的变化，慢慢走三步。</div>
-        <div class="bubble bubble--flat">这里不会催你说“要开心”。<b style="color:var(--brand-deep)">难过可以一直留着</b>，新朋友也可以慢慢认识。</div>
+        <div class="bubble bubble--flat">这里不会催你说“要开心”。<b style="color:var(--brand-deep)">难过可以慢慢来</b>，不用急着赶走它。</div>
       </div>
       <div class="hint">每个主题都可以跳过，不想做的那一步可以不填。</div>
+      <div class="hint">可以请爸爸妈妈陪着你一起做。</div>
       </div>
       <button class="btn btn--primary" id="start">开始</button>
     </div>
@@ -112,7 +113,7 @@ const CONFIG = {
       ]},
     { key:'pet', title:'宠物或喜欢的东西离开了', icon:'heart',
       steps:[
-        { title:'好好说再见', hint:'想对它说的话，写在下面。', ph:'我想对你说…', type:'write' },
+        { title:'好好说再见', hint:'想对它说的话，写在下面。它不会再回来了，这是最难的地方。', ph:'我想对你说…', type:'write' },
         { title:'做一张记忆卡', hint:'记一件你们之间最开心的事。', ph:'我们最开心的一次…', type:'write' },
         { title:'心里一直留着它', hint:'不用忘记，也不用急着开心。', ph:'我会记得…', type:'write' },
         { title:'现在的感觉', hint:'想哭也可以。', type:'feel',
@@ -193,11 +194,19 @@ $('next').onclick=function(){
   else{
     state.done++;
     $('parentNote').innerHTML='<b>给家长：</b>孩子玩到宠物主题时，可以陪在旁边；他想聊就听，不想说也没关系。'+
-      '这类话题没有标准答案，陪伴本身就是支持。';
+      '这类话题没有标准答案，陪伴本身就是支持。'+
+      '这一页只讲宠物、搬家、换老师三种变化，不涉及亲人离世；如果孩子正在经历亲人去世，建议先由你陪同、或寻求专业支持，不要单独让他玩这一页。';
     $('memory').innerHTML='<div class="qtitle">'+T().title+' · 我的记忆卡</div>'+
+      '<div class="hint">这一页是写给你自己的。不方便给别人看，就先不给。</div>'+
       state.answers.filter(Boolean).map(function(a){ return '<div class="bubble bubble--flat">'+a+'</div>'; }).join('')+
       '<div class="hint">'+ (state.feel?'你现在的感觉：'+state.feel+'。':'') +
-      '心里装着旧的，手里也慢慢牵起新的。不用急。</div>';
+      '心里装着旧的，手里也慢慢牵起新的。不用急。</div>'+
+      '<button class="btn btn--ghost" id="hideMem" style="margin-top:14px;min-height:48px;font-size:var(--fs-sm)">先收起来</button>';
+    var hm=document.getElementById('hideMem');
+    if(hm) hm.onclick=function(){
+      SFX.play('tap'); track('feedback',{stage:'hideMemory'});
+      $('memory').innerHTML='<div class="hint">记忆卡收起来了。写下的东西还在你心里，只是先不显示。</div>';
+    };
     SFX.play('celebrate');
     show('s3');
     UI.confetti();
@@ -209,7 +218,7 @@ $('next').onclick=function(){
       onNext:function(){ state.t=(state.t+1)%3; state.s=0; state.answers=[]; state.feel=null; show('s1'); topics(); },
       onRetry:function(){ location.href='../index.html'; }
     });
-    try{ localStorage.setItem('eq_g14',JSON.stringify({topic:T().key,answers:state.answers,t:Date.now()})); }catch(e){}
+    try{ localStorage.setItem('eq_g14',JSON.stringify({topic:T().key,n:state.answers.filter(Boolean).length,t:Date.now()})); }catch(e){}
     track('end',{topic:T().key,done:state.done});
   }
 };
