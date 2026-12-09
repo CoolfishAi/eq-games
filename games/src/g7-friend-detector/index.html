@@ -26,6 +26,8 @@
     font-size:var(--fs-sm);font-weight:800;line-height:1.7}
   .acts{display:flex;flex-direction:column;gap:var(--sp-2)}
   .acts > button{min-height:56px;text-align:left;font-weight:800}
+  /* 结算 sub 较长，两行时让浏览器均衡断行，避免末行只剩几个字 */
+  #resultHost .result p{text-wrap:balance}
   .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
   .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
     padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
@@ -215,7 +217,7 @@ function finish(){
   UI.confetti();
     UI.mountResult($('resultHost'),{
     stars:3, title:'你是聪明的观察员',
-    sub:'遇到伤害敢说；看见伤害，先去找大人，也可以陪同学一起走开。',
+    sub:'遇到伤害敢说；看见伤害，先找大人，也可以陪同学走开。',
     gains:[{icon:'lock',text:'10 条线索'},{icon:'sparkle',text:'求助三句话'}],
     nextText:'再观察一次', retryText:'回大厅',
     onNext:function(){ state.idx=0; state.seen=0; state.seenP=0; show('s1'); render(); },
