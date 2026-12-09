@@ -2033,6 +2033,9 @@ window.UI = (function () {
     s += '</div>';
     s += '<h1>' + (o.title || '过关啦！') + '</h1>';
     if (o.sub) s += '<p>' + o.sub + '</p>';
+    /* 可选：结算页朗读。只有传了 speakText 的页面才出现这个按钮，
+       其余页面渲染结果与之前完全一致。 */
+    if (o.speakText) s += '<button type="button" class="speak" id="eqSpeak">' + icon('sound') + '读给我听</button>';
     if (o.gains && o.gains.length) {
       s += '<div class="score">';
       for (var j = 0; j < o.gains.length; j++) {
@@ -2054,6 +2057,11 @@ window.UI = (function () {
     var n = document.getElementById('eqNext'), r = document.getElementById('eqRetry');
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
+    var sp = document.getElementById('eqSpeak');
+    if (sp && o.speakText) sp.onclick = function () {
+      speak(o.speakText);
+      if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+    };
     confetti();
     recordStars(o);
   }
@@ -2319,6 +2327,7 @@ $('makeCard').onclick=function(){
     UI.mountResult($('resultHost'),{
     stars:3, title:'你是身体的小主人',
     sub:'说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
+    speakText:'你是身体的小主人。说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
     gains:[{icon:'lock',text:RULE_COUNT+' 条守则'},{icon:'heart',text:'信任名单'}],
     nextText:'再学一遍', retryText:'回大厅',
     onNext:function(){ state.step=0; state.rules=[]; show('s1'); render(); },

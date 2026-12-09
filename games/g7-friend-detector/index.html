@@ -2033,6 +2033,9 @@ window.UI = (function () {
     s += '</div>';
     s += '<h1>' + (o.title || '过关啦！') + '</h1>';
     if (o.sub) s += '<p>' + o.sub + '</p>';
+    /* 可选：结算页朗读。只有传了 speakText 的页面才出现这个按钮，
+       其余页面渲染结果与之前完全一致。 */
+    if (o.speakText) s += '<button type="button" class="speak" id="eqSpeak">' + icon('sound') + '读给我听</button>';
     if (o.gains && o.gains.length) {
       s += '<div class="score">';
       for (var j = 0; j < o.gains.length; j++) {
@@ -2054,6 +2057,11 @@ window.UI = (function () {
     var n = document.getElementById('eqNext'), r = document.getElementById('eqRetry');
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
+    var sp = document.getElementById('eqSpeak');
+    if (sp && o.speakText) sp.onclick = function () {
+      speak(o.speakText);
+      if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+    };
     confetti();
     recordStars(o);
   }
@@ -2309,6 +2317,7 @@ function finish(){
     UI.mountResult($('resultHost'),{
     stars:3, title:'你是聪明的观察员',
     sub:'遇到伤害敢说；看见伤害，先找大人，<br>也可以陪同学走开。',
+    speakText:'你是聪明的观察员。遇到伤害敢说；看见伤害，先找大人，也可以陪同学走开。',
     gains:[{icon:'lock',text:'10 条线索'},{icon:'sparkle',text:'求助三句话'}],
     nextText:'再观察一次', retryText:'回大厅',
     onNext:function(){ state.idx=0; state.seen=0; state.seenP=0; show('s1'); render(); },

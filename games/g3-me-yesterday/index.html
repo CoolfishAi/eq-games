@@ -2048,6 +2048,9 @@ window.UI = (function () {
     s += '</div>';
     s += '<h1>' + (o.title || '过关啦！') + '</h1>';
     if (o.sub) s += '<p>' + o.sub + '</p>';
+    /* 可选：结算页朗读。只有传了 speakText 的页面才出现这个按钮，
+       其余页面渲染结果与之前完全一致。 */
+    if (o.speakText) s += '<button type="button" class="speak" id="eqSpeak">' + icon('sound') + '读给我听</button>';
     if (o.gains && o.gains.length) {
       s += '<div class="score">';
       for (var j = 0; j < o.gains.length; j++) {
@@ -2069,6 +2072,11 @@ window.UI = (function () {
     var n = document.getElementById('eqNext'), r = document.getElementById('eqRetry');
     if (n && o.onNext) n.onclick = o.onNext;
     if (r && o.onRetry) r.onclick = o.onRetry;
+    var sp = document.getElementById('eqSpeak');
+    if (sp && o.speakText) sp.onclick = function () {
+      speak(o.speakText);
+      if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+    };
     confetti();
     recordStars(o);
   }
