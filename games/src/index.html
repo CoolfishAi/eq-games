@@ -123,9 +123,12 @@ const CONFIG = {
 };
 
 /* ===== 审校闸门：敏感主题须专业签署后才上架 =====
- * 待审校的三款只构建、不在大厅开放；节点显示为"审校"锁定态，点击给出说明。
- * 解除方法：专业人士在《G组敏感主题心理专业审校材料清单.md》逐条签署后，
- * 把对应 id 从 PENDING_REVIEW 删除（或清空数组）即自动上架，无需改动其他代码。
+ * 待审校的三款只构建、不在大厅出现（liveItems 过滤，节点与连线都不渲染）。
+ * 页内仍保留「审校锁定态」的渲染分支（'lock' + 锁图标 + toast 文案），
+ * 若要改成"显示锁定节点"，把渲染处的 liveItems(grp) 换回 grp.items 即可，
+ * 但进度、成就、章节完成度必须继续走 liveItems，否则统计会把不可玩关卡算进去。
+ * 解除方法：专业人士在《G组敏感主题心理专业审校材料清单.md》签署栏按游戏判定后，
+ * 把对应 id 从 PENDING_REVIEW 删除（或清空数组），重跑 node tools/sync.mjs 即自动上架。
  */
 const PENDING_REVIEW = ['g7', 'g14', 'g15'];
 function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
@@ -413,7 +416,7 @@ function showAchieve(){
   const nextIt = FLAT.find(it => !isDone(it.id));
   h += '<div class="ach-tip">' + UI.img(UI.mascot(doneN ? 'proud' : 'happy'), '', '') +
     '<span>' + (nextIt ? '还有 ' + (FLAT.length - doneN) + ' 关没走过，下一关是 ' + nextIt.no + '。' :
-      '全部 51 关都走完了，可以挑喜欢的再玩一次。') + '</span></div>';
+      '全部 ' + FLAT.length + ' 关都走完了，可以挑喜欢的再玩一次。') + '</span></div>';
 
   h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
 

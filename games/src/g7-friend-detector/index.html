@@ -201,7 +201,7 @@ function nextCase(){
           $('pslot').innerHTML=CONFIG.help.slice(0,state.seenP).map(function(t){ return '<span>'+t+'</span>'; }).join('');
           if(state.seenP===3){
             SFX.play('correct');
-            $('helpHint').innerHTML='<div class="clue">求助不是打小报告。把不舒服的事说出来，是在保护自己，也是在帮别人。</div>';
+            $('helpHint').innerHTML='<div class="clue">求助不是打小报告。把不舒服的事说出来，是在保护自己，也是在帮别人。<br>用自己的话说也可以，不用一字不差。</div>';
             track('end',{stage:'help'});
             finish();
           }
