@@ -2545,9 +2545,12 @@ function bindPhase(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'), function(b){
     b.onclick = function(){
       SFX.play('tap');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'), function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      $('in').value = b.dataset.topic;
+      /* 点卡片即视为选定：不必再点「确定」，避免孩子点了卡就走、
+         议题没记进纪要（走查时踩到过，纪要显示「未定」）。 */
+      state.data.topic = b.dataset.topic;
+      track('answer', { phase:'topic', text: state.data.topic });
+      renderPhase();
+      UI.toast('议题选好啦','gentle');
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-clear]'), function(b){

@@ -53,8 +53,9 @@ const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
 let r;
 while ((r = ruleRe.exec(css))) {
   const [, selectorRaw, body] = r;
-  if (!selectorRaw.includes('.')) continue; // 跳过关键帧 from/to/percent
-  const selectors = selectorRaw.split(',').map((s) => s.trim()).filter(Boolean);
+  const selectorClean = selectorRaw.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (!selectorClean.includes('.')) continue; // 跳过关键帧 from/to/percent
+  const selectors = selectorClean.split(',').map((s) => s.trim()).filter(Boolean);
   const parsed = selectors.map(parseSelector);
   const classes = [...new Set(parsed.flatMap((p) => p.classes))];
   const pseudo = [...new Set(parsed.flatMap((p) => p.pseudo))];
@@ -118,9 +119,9 @@ const out = {
 
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 
-/* —— 回读校验：JSON 内全部类名必须能在规则切片中查到（不含注释散文） —— */
-const sliceText = rules.map((x) => x.classes.join(' ')).join(' ');
-const cssClasses = new Set([...sliceText.matchAll(/([a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
+/* —— 回读校验：JSON 内全部类名必须能在剥离注释后的 CSS 中查到 —— */
+const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+const cssClasses = new Set([...clean.matchAll(/\.([a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
 const used = new Set(components.flatMap((c) => [c.base, ...c.variants]));
 const missing = [...used].filter((c) => !cssClasses.has(c));
 if (missing.length) {
