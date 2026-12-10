@@ -88,9 +88,20 @@ const g3src = read(G + 'src\\g3-me-yesterday\\index.html');
 if (/var o=opts\[parseInt/.test(g3src) && !/reframe\[parseInt/.test(g3src)) ok('源码 g3 选项按乱序判定');
 else bad('源码 g3 选项按乱序判定', '仍在用 reframe 原下标');
 
-// 14. 全站扫：任何页面都不许「拿 data-i 去索引没打乱的那个数组」
-{
-  const forbidden = ['reframe[parseInt', 'ways[parseInt', 'items[parseInt', 'options[parseInt', 'steps[parseInt', 'parts[parseInt'];
+// 14. sheet 竞态：关闭弹层的延迟清空定时器，在新 sheet 打开前必须作废，不能误清新内容
+if (/_sheetClearTimer/.test(ui) && /clearTimeout\(_sheetClearTimer\)/.test(ui) && /mask\.innerHTML = '<div class="sheet"/.test(ui)) {
+  ok('源码 sheet 重开作废旧清空定时器');
+} else {
+  bad('源码 sheet 重开作废旧清空定时器', 'closeSheet/sheet 未持有定时器句柄或未在重开前 clearTimeout');
+}
+
+// 15. b5 录音定时器：停录与 8 秒上限处都必须 clearInterval，切走守卫不清流
+const b5src = read(G + 'src\\b5-voice-theater\\index.html');
+if (/clearInterval\(state\.recTimer\)/.test(b5src) && /state\.recSec >= 8/.test(b5src) && /getTracks\(\)\.forEach\(function\(t\)\{ t\.stop\(\)/.test(b5src)) ok('源码 b5 录音定时器清理+流释放');
+else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 interval，或未释放录音流');
+
+// 16. 全站扫：任何页面都不许「拿 data-i 去索引没打乱的那个数组」
+{  const forbidden = ['reframe[parseInt', 'ways[parseInt', 'items[parseInt', 'options[parseInt', 'steps[parseInt', 'parts[parseInt'];
   const dirsG = fs.readdirSync(G + 'src', { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
   const hit = [];
   dirsG.forEach(n => {
@@ -144,6 +155,43 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
     if (!over.length && wrapW <= w - 30) ok(`g17 ${tag} 第二关不裁`, 'wrap=' + wrapW);
     else bad(`g17 ${tag} 第二关不裁`, 'wrap=' + wrapW + ' over=' + JSON.stringify(over));
   } catch (e) { bad(`g17 ${tag} 第二关不裁`, e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 A2：g17 第三关「一小局比赛」点对 happy×3 → 结算落盘 eq_g17
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto('file:///' + (G + 'g17-good-sport\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(400);
+    await p.evaluate(() => document.querySelector('#start').click());
+    await p.waitForTimeout(300);
+    // 第一关：拍手达标 → 这一关到这里
+    for (let i = 0; i < 12; i++) {
+      const clap = await p.$('#clapBtn');
+      if (clap && await clap.isVisible().catch(() => false)) { await clap.click(); await p.waitForTimeout(120); }
+      const done = await p.$('#clapDone');
+      if (done && await done.isVisible().catch(() => false)) { await done.click(); await p.waitForTimeout(300); break; }
+    }
+    // 第二关：掷骰直到出现「下一关」
+    for (let i = 0; i < 12; i++) {
+      const next = await p.$('button:has-text("下一关")');
+      if (next && await next.isVisible().catch(() => false)) { await next.click(); await p.waitForTimeout(300); break; }
+      const roll = await p.$('#roll');
+      if (roll && await roll.isVisible().catch(() => false)) { await roll.click(); await p.waitForTimeout(550); }
+    }
+    // 第三关：点对 happy ×3
+    for (let k = 0; k < 3; k++) {
+      await p.evaluate(() => document.querySelector('#skillArea button[data-f="happy"]')?.click());
+      await p.waitForTimeout(200);
+    }
+    const see = await p.$('button:has-text("看看结果")');
+    if (see && await see.isVisible().catch(() => false)) { await see.click(); await p.waitForTimeout(400); }
+    const title = await p.evaluate(() => document.querySelector('#resultHost h1')?.textContent || '');
+    const saved = await p.evaluate(() => { try { return !!localStorage.getItem('eq_g17'); } catch (e) { return false; } });
+    if (/输得起/.test(title) && saved) ok('g17 第三关赢路到结算落盘', title.trim());
+    else bad('g17 第三关赢路到结算落盘', `title=${title} saved=${saved}`);
+  } catch (e) { bad('g17 第三关赢路到结算落盘', e.message.slice(0, 50)); }
   await p.close();
 }
 
