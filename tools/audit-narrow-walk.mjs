@@ -32,6 +32,15 @@ const TARGETS = [
   { dir: 'g11-grandparent-love', eq: 'eq_g11' },
   { dir: 'g13-newyear-visits', eq: 'eq_g13' },
   { dir: 'g20-stop-and-say', eq: 'eq_g20' },
+  /* 扩样：未被窄档覆盖的判题/拼句/排序类代表页 */
+  { dir: 'a1-emotion-match', eq: 'eq_a1' },
+  { dir: 'a3-mood-quadrant', eq: 'eq_a3' },
+  { dir: 'b1-i-message', eq: 'eq_b1' },
+  { dir: 'c1-perspective', eq: 'eq_c1' },
+  { dir: 'd3-emotion-extinguisher', eq: 'eq_d3' },
+  { dir: 'g1-friend-quest', eq: 'eq_g1' },
+  { dir: 'g3-me-yesterday', eq: 'eq_g3' },
+  { dir: 'g10-say-truth', eq: 'eq_g10' },
 ];
 
 const MAIN_IDS = ['nextBtn', 'next', 'okBtn', 'confirmBtn', 'finishBtn', 'finish', 'subBtn', 'fbBtn', 'contBtn', 'cont', 'done', 'readBtn', 'makeBtn', 'saveBtn', 'goBtn', 'nextZ', 'eqFbBtn', 'ideaBtn', 'skipMove', 'resume'];
