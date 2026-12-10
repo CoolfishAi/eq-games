@@ -426,6 +426,97 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   await p.close();
 }
 
+// 用例 J：g7 探测器走完 10 张观察 + 求助三句，结算落盘 eq_g7
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto('file:///' + (G + 'g7-friend-detector\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(350);
+    await p.evaluate(() => document.querySelector('#start').click());
+    await p.waitForTimeout(300);
+    for (let round = 0; round < 50; round++) {
+      const end = await p.evaluate(() => !!document.querySelector('#resultHost .result'));
+      if (end) break;
+      // 反馈弹层确认（仅弹层显示时点）
+      const fbOpen = await p.evaluate(() => !!document.querySelector('.feedback.show'));
+      if (fbOpen) {
+        const fb = await p.$('#eqFbBtn');
+        if (fb && await fb.isVisible().catch(() => false)) { await fb.click(); await p.waitForTimeout(300); continue; }
+      }
+      // 下一张优先，避免重复点已 disabled 的 verdict
+      const next = await p.evaluate(() => {
+        const btn = document.getElementById('next');
+        if (btn && btn.offsetParent !== null) { btn.click(); return true; }
+        return false;
+      });
+      if (next) { await p.waitForTimeout(300); continue; }
+      // s2 求助句按 CONFIG.help 顺序
+      const pool = await p.evaluate(() => {
+        const want = CONFIG.help[state.seenP];
+        const btn = [...document.querySelectorAll('#ppool button')].find(x => x.getAttribute('data-p') === want);
+        if (btn) { btn.click(); return true; }
+        return false;
+      });
+      if (pool) { await p.waitForTimeout(300); continue; }
+      // 坏场景补 act 选项
+      const act = await p.evaluate(() => {
+        const btn = document.querySelector('#actsZ button');
+        if (btn) { btn.click(); return true; }
+        return false;
+      });
+      if (act) { await p.waitForTimeout(300); continue; }
+      // s1 判题 verdict
+      const verdict = await p.evaluate(() => {
+        const btn = document.querySelector('#verdicts button');
+        if (btn) { btn.click(); return true; }
+        return false;
+      });
+      if (verdict) { await p.waitForTimeout(300); continue; }
+      break;
+    }
+    const title = await p.evaluate(() => document.querySelector('#resultHost h1, #resultHost .lt')?.textContent || '');
+    const saved = await p.evaluate(() => { try { return !!localStorage.getItem('eq_g7'); } catch (e) { return false; } });
+    const over = await measureOverflow(p);
+    if (/观察员|聪明/.test(title) && saved && !over.length) ok('g7 探测器到结算落盘', title.trim());
+    else bad('g7 探测器到结算落盘', `title=${title} saved=${saved} over=${JSON.stringify(over)}`);
+  } catch (e) { bad('g7 探测器到结算落盘', e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 K：a2 词汇收集逐卡选 best 词，结算落盘 eq_a2
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto('file:///' + (G + 'a2-emotion-words\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    const start = await p.$('#startBtn');
+    if (start && await start.isVisible().catch(() => false)) { await start.click(); await p.waitForTimeout(280); }
+    for (let round = 0; round < 60; round++) {
+      const end = await p.evaluate(() => !!document.querySelector('#againBtn') || !!document.querySelector('.bigcount'));
+      if (end) break;
+      const fbOpen = await p.evaluate(() => !!document.querySelector('.feedback.show'));
+      if (fbOpen) {
+        const fb = await p.$('.feedback.show #eqFbBtn');
+        if (fb && await fb.isVisible().catch(() => false)) { await fb.click(); await p.waitForTimeout(300); continue; }
+      }
+      const picked = await p.evaluate(() => {
+        const best = (state.list[state.idx] || {}).best;
+        const btn = [...document.querySelectorAll('#words>button')].find(x => x.innerText.trim() === best);
+        if (btn) { btn.click(); return true; }
+        return false;
+      });
+      if (picked) { await p.waitForTimeout(500); continue; }
+      await p.waitForTimeout(150);
+    }
+    const title = await p.evaluate(() => (document.getElementById('screen') || {}).innerText?.slice(0, 30));
+    const saved = await p.evaluate(() => { try { return !!localStorage.getItem('eq_a2'); } catch (e) { return false; } });
+    const over = await measureOverflow(p);
+    if (/星球|收集|图鉴/.test(title) && saved && !over.length) ok('a2 词汇收集到结算落盘', title.trim());
+    else bad('a2 词汇收集到结算落盘', `title=${title} saved=${saved} over=${JSON.stringify(over)}`);
+  } catch (e) { bad('a2 词汇收集到结算落盘', e.message.slice(0, 50)); }
+  await p.close();
+}
+
 await b.close();
 
 const fail = results.filter(r => !r.pass);

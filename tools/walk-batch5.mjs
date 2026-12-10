@@ -13,7 +13,7 @@ const eqKey = process.argv[3];
 if (!dir || !eqKey) { console.error('用法: node walk-batch5.mjs <目录> <eq键>'); process.exit(2); }
 
 const URL = 'file:///' + (ROOT + '\\games\\' + dir + '\\index.html').replace(/\\/g, '/');
-const MAIN_IDS = ['nextBtn', 'next', 'okBtn', 'confirmBtn', 'finishBtn', 'finish', 'subBtn', 'fbBtn', 'contBtn', 'done', 'readBtn', 'makeBtn', 'saveBtn', 'goBtn', 'nextZ', 'eqFbBtn', 'ideaBtn', 'skipMove'];
+const MAIN_IDS = ['nextBtn', 'next', 'okBtn', 'confirmBtn', 'finishBtn', 'finish', 'subBtn', 'fbBtn', 'contBtn', 'cont', 'done', 'readBtn', 'makeBtn', 'saveBtn', 'goBtn', 'nextZ', 'eqFbBtn', 'ideaBtn', 'skipMove', 'resume'];
 
 async function sig(p) { return p.evaluate(() => document.body.innerText.slice(0, 140)); }
 
@@ -60,9 +60,12 @@ async function run(p, errs) {
 
     // 2) 主按钮：逐个 id 探测存在、可见、未禁用
     let mainClicked = false;
+    const fbOpen = await p.evaluate(() => !!document.querySelector('.feedback.show'));
     for (const id of MAIN_IDS) {
       const el = await p.$('#' + id);
       if (!el) continue;
+      // 反馈弹层确认按钮：仅在弹层显示时点
+      if (id === 'eqFbBtn' && !fbOpen) continue;
       if (await el.isVisible().catch(() => false) && !await el.isDisabled().catch(() => true)) {
         await el.click().catch(() => {});
         await p.waitForTimeout(260);
@@ -93,7 +96,10 @@ async function run(p, errs) {
     if (await hasVisible(p, '.line.tap')) { await p.click('.line.tap').catch(() => {}); await p.waitForTimeout(200); continue; }
 
     // 5) 枚举未标 no 的可见选项
-    const opts = await p.$$('.opt, .obtn, .mbtn, .cbtn, .wbtn, #emos>button, .altb, #quests button');
+    let opts = await p.$$('.opt, .obtn, .mbtn, .cbtn, .wbtn, #emos>button, .altb, #quests button');
+    // 暂停/动作/排序等多组容器：优先具体容器内选项
+    const specific = await p.$$('#movelist button, #steps button, #wins button, #choices button');
+    if (specific.length) opts = specific;
     if (opts.length) {
       let progressed = false;
       for (const o of opts) {
@@ -132,6 +138,7 @@ async function run(p, errs) {
 async function main() {
   const b = await chromium.launch({ executablePath: EXE });
   const errs = [];
+  const overall = setTimeout(() => { console.error(`${dir} 整体超时`); b.close().catch(() => {}); process.exit(1); }, 70000);
   // 390
   const p1 = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   p1.on('pageerror', e => errs.push(e.message));
@@ -142,6 +149,7 @@ async function main() {
   if (r1.reachedEnd) await p1.screenshot({ path: SHOT + `\\walk-${dir}-390.png`, fullPage: true }).catch(() => {});
   await p1.close();
   await b.close();
+  clearTimeout(overall);
   process.exit(r1.reachedEnd && r1.saved && r1.errs === 0 && !r1.over.length ? 0 : 1);
 }
 main().catch(e => { console.error(e); process.exit(1); });
