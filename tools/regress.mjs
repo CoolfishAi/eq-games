@@ -176,6 +176,30 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 下标答案合法+选项不重复', prob.join(' ; '));
 }
 
+// 20. 页面/JS 引用的素材必须登记在 manifest：未登记素材会被 sync 静默跳过、页面回落 calm 且不报错
+{
+  const man20 = new Set(Object.keys(JSON.parse(read(ROOT + '\\tools\\assets\\manifest.json'))));
+  const dirs20 = fs.readdirSync(G + 'src', { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+  const dangling = [];
+  let refCount = 0;
+  dirs20.forEach(n => {
+    const t = read(G + 'src\\' + n + '\\index.html');
+    for (const m of t.matchAll(/data-need="([^"]*)"/g)) {
+      m[1].split(',').map(s => s.trim()).filter(Boolean).forEach(k => {
+        if (!k.includes('-')) return; // 无连字符为情绪名，走 cat- 前缀映射
+        refCount++;
+        if (!man20.has(k)) dangling.push(`${n} need -> ${k}`);
+      });
+    }
+    for (const m of t.matchAll(/asset\(['"]([^'"]+)['"]\)/g)) {
+      refCount++;
+      if (!man20.has(m[1])) dangling.push(`${n} asset -> ${m[1]}`);
+    }
+  });
+  if (!dangling.length) ok('源码 引用素材已登记 manifest', refCount + ' 处');
+  else bad('源码 引用素材已登记 manifest', dangling.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
