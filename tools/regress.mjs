@@ -52,6 +52,10 @@ const g4src = read(G + 'src\\g4-brave-steps\\index.html');
 if (/state\.breathed=true/.test(g4src) && /state\.breathed\s*\n?\s*\?/.test(g4src)) ok('源码 g4 徽章按实际');
 else bad('源码 g4 徽章按实际', '缺少 state.breathed 或条件徽章');
 
+// 6b. g4 冗余「再练一次」按钮已删：源码不许再出现 #again 元素或其绑定残留
+if (!/id="again"/.test(g4src) && !/getElementById\(['"]again['"]\)/.test(g4src) && !/\$\(['"]again['"]\)/.test(g4src)) ok('源码 g4 无冗余 again 按钮');
+else bad('源码 g4 无冗余 again 按钮', '仍残留 #again 元素或 again 绑定');
+
 // 7. g10 辨析：情景独立成卡，两颗按钮文案必须不同
 const g10src = read(G + 'src\\g10-say-truth\\index.html');
 if (/id="dilemmaText"/.test(g10src) && /data-h="true">这是在求助</.test(g10src) && /data-h="false">这不是求助</.test(g10src)) ok('源码 g10 辨析两选项不同');
@@ -300,6 +304,51 @@ for (const [w, h, want] of [[390, 844, 358], [320, 700, 288]]) {
     if (uniq.length === 1 && uniq[0] === want) ok(`g4 ${w} 各屏等宽`, 'wrap=' + uniq[0]);
     else bad(`g4 ${w} 各屏等宽`, JSON.stringify(widths));
   } catch (e) { bad(`g4 ${w} 各屏等宽`, e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 L：g4 走到结算，主/次按钮在位可见，冗余 #again 已不存在
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto('file:///' + (G + 'g4-brave-steps\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(250);
+    await p.evaluate(() => document.querySelector('#themes button')?.click());
+    await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('#scale button')?.click());
+    await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('#toSteps')?.click());
+    await p.waitForTimeout(250);
+    for (let i = 0; i < 16; i++) {
+      const atResult = await p.evaluate(() => !!document.querySelector('#resultHost .result'));
+      if (atResult) break;
+      const skip = await p.$('#skipBreathe');
+      if (skip && await skip.isVisible().catch(() => false)) { await skip.click(); await p.waitForTimeout(200); continue; }
+      const rm = await p.$('#remeasure');
+      if (rm && await rm.isVisible().catch(() => false)) { await rm.click(); await p.waitForTimeout(300); continue; }
+      const lit = await p.evaluate(() => {
+        const bb = [...document.querySelectorAll('#fb button')].find(x => /我做到了/.test(x.textContent));
+        if (bb) { bb.click(); return true; } return false;
+      });
+      if (!lit) {
+        const sk = await p.$('#fb button:has-text("今天先到这里")');
+        if (sk) { await sk.click(); await p.waitForTimeout(300); }
+      }
+      await p.waitForTimeout(250);
+    }
+    const r = await p.evaluate(() => {
+      const vis = e => !!e && e.offsetParent !== null;
+      return {
+        next: vis(document.querySelector('#eqNext')),
+        retry: vis(document.querySelector('#eqRetry')),
+        again: !!document.querySelector('#again'),
+      };
+    });
+    if (r.next && r.retry && !r.again) ok('g4 结算双按钮在位、无冗余 again');
+    else bad('g4 结算双按钮在位、无冗余 again', JSON.stringify(r));
+  } catch (e) { bad('g4 结算双按钮在位、无冗余 again', e.message.slice(0, 50)); }
   await p.close();
 }
 
