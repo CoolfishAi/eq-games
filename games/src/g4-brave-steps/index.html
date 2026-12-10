@@ -115,7 +115,6 @@
       </div>
       <div class="hint" id="compareHint"></div>
       <div id="resultHost"></div>
-      <button class="btn" id="again">再练一个主题</button>
     </div>
   </section>
 </div>
@@ -275,10 +274,22 @@ function finish(){
     onNext:function(){ state.theme=(state.theme+1)%2; show('s1'); renderTheme(); },
     onRetry:function(){ location.href='../index.html'; }
   });
+  /* 窄档收紧：运行时 inline 微调，不在 <style> 重定义系统类 */
+  (function(){
+    var host=$('resultHost');
+    var score=host.querySelector('.score');
+    if(score){
+      score.style.marginBottom='12px';
+      Array.prototype.forEach.call(score.children,function(sp){ sp.style.height='36px'; sp.style.padding='0 12px'; });
+    }
+    var stars=host.querySelector('.stars');
+    if(stars) stars.style.margin='12px 0 4px';
+    var sub=host.querySelector('.result p');
+    if(sub) sub.style.marginBottom='12px';
+  })();
   try{ localStorage.setItem('eq_g4',JSON.stringify({theme:T().key,lit:state.lit,t:Date.now()})); }catch(e){}
   track('end',{theme:T().key,lit:state.lit,before:state.before});
 }
-$('again').onclick=function(){ SFX.play('tap'); state.theme=(state.theme+1)%2; show('s1'); renderTheme(); };
 ['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
 </script>
 </body>
