@@ -2388,15 +2388,24 @@ function finish(){
   /* 窄档收紧：运行时 inline 微调，不在 <style> 重定义系统类 */
   (function(){
     var host=$('resultHost');
+    var mascot=host.querySelector('.mascot');
+    if(mascot) mascot.style.height='56px';
+    var stars=host.querySelector('.stars');
+    if(stars){
+      stars.style.margin='4px 0 2px';
+      Array.prototype.forEach.call(stars.children,function(sv){ sv.style.width='20px'; sv.style.height='20px'; });
+    }
+    var h1=host.querySelector('.result h1');
+    if(h1) h1.style.margin='3px 0 2px';
     var score=host.querySelector('.score');
     if(score){
-      score.style.marginBottom='12px';
-      Array.prototype.forEach.call(score.children,function(sp){ sp.style.height='36px'; sp.style.padding='0 12px'; });
+      score.style.marginBottom='6px';
+      Array.prototype.forEach.call(score.children,function(sp){ sp.style.height='24px'; sp.style.padding='0 8px'; });
     }
-    var stars=host.querySelector('.stars');
-    if(stars) stars.style.margin='12px 0 4px';
     var sub=host.querySelector('.result p');
-    if(sub) sub.style.marginBottom='12px';
+    if(sub) sub.style.marginBottom='6px';
+    var acts=host.querySelector('.result .actions');
+    if(acts) acts.style.gap='6px';
   })();
   try{ localStorage.setItem('eq_g4',JSON.stringify({theme:T().key,lit:state.lit,t:Date.now()})); }catch(e){}
   track('end',{theme:T().key,lit:state.lit,before:state.before});
