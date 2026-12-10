@@ -217,6 +217,10 @@
 
 `tokens/components.json` 由 `design/export-components.mjs` 从 `components.css` 解析派生，供复刻到其他端直接取用：按母版 12 个分组（`01 布局 … 12 动效`）归组，每个基础组件记录 `base`（基础类）、`section`（分组号）、`variants`（`--xxx` 变体）、`states`（链式状态修饰，如 `.sel / .ok / .now`）、`pseudo`（`:active / :hover / :disabled` 等伪类）、`tokens`（引用到的令牌）与 `rules`（命中规则数）。该文件是派生快照，**真源仍是 CSS**；改组件后重跑 `node design/export-components.mjs` 刷新，脚本会回读比对——JSON 内任一类名在母版 CSS 中查不到即报错退出，重跑结果幂等。
 
+**令牌—组件对照（`tokens/mapping.json`）**：由 `design/export-mapping.mjs` 关联上述两份清单生成，按组件回填其引用令牌的取值与分桶（`neutral / ink / candy / button / semantic / radius / shadow / font / spacing / motion`）。当前覆盖 96 个组件、60 个被引用令牌，**0 个未命中**；`brand / brand-deep / brand-soft / brand-tint` 为随 `body[data-brand]` 切换的作用域别名，取值见 `brandGroups`。注意 `--btn / --btn-d` 是指向糖果绿的语义别名（值为 `var(--c-green) / var(--c-green-d)`），映射保持引用关系、不二次改写。改令牌或组件后重跑 `node design/export-mapping.mjs` 刷新，已命中取值与 `tokens.json` 不一致即报错退出，重跑幂等。
+
+图册 `index.html` 的「组件·令牌」段（`#atlas`）由 `design/export-atlas.mjs` 把上述数据内联渲染（纯静态页不能 fetch 本地 JSON，故与页面图鉴同口径内联）；`design/export-csv.mjs` 另导出两份跨端复刻用 CSV——`tokens.csv`（桶 / 令牌 / 取值，含品牌组与色点）与 `components-mapping.csv`（分组 / 组件 / 变体 / 状态 / 令牌 / 桶 / 取值），UTF-8 带 BOM，Excel 可直接打开。刷新链路为 `export-tokens → export-components → export-mapping → export-atlas → export-csv`，各步均回读校验、重跑幂等。
+
 ### 7.1 布局与顶部条
 
 - `.app / .wrap`：最大宽度 430px 居中，纵向 flex，底部留出安全区。
@@ -336,11 +340,12 @@
 | --- | --- | --- | --- |
 | 表情头像 `cat-*` | 12 | 240×240 | 开心/难过/生气/惊讶/害怕/委屈/自豪/害羞/平静/兴奋/失望/感动 |
 | 姿势整身 `cat-pose-*` | 7 | 480 全身 | 站/招手/思考/指/欢呼/难过/跺脚 |
-| 道具 `prop-*` | 35 | 200 见方 | 灯泡、星星、火焰、奖杯、晴雨雷云、灭火器、呼吸瓶、龟壳、温度计、感恩罐、纸条、积木、天平、耳朵、眼镜、爱心、气球、盲盒、和平桌、道歉卡、麦克风、房子、日历、相框、拖把等 |
+| 道具 `prop-*` | 32 | 200 见方 | 灯泡、星星、火焰、奖杯、晴雨雷云、灭火器、呼吸瓶、温度计、感恩罐、纸条、积木、天平、耳朵、眼镜、爱心、气球、盲盒、和平桌、道歉卡、麦克风、房子、日历、相框、拖把等 |
 
 - 头像图统一 240×240 透明 webp，卡牌内 `object-fit:contain`，素材自带方形留白，并排时大小一致。
 - 加载时按页面 `data-need` 只内联该页用到的素材子集；未命中素材回落 `calm` 表情。
-- 素材清单：`assets/manifest.json`（键名、文件名、尺寸、体积）。
+- 素材清单：`assets/manifest.json`（键名、文件名、尺寸、体积），共登记 **51 个正式素材**（12 表情 + 7 姿势 + 32 道具）。
+- 备选稿：`prop-fog-v2`、`prop-rainbow-v2`、`prop-snow-v2` 为迭代留存稿，页面 `data-need` 未引用、未列入 manifest，仅供对照，不参与运行时内联。
 
 ---
 
@@ -367,7 +372,7 @@
 
 ### 9.4 归档基线核验快照
 
-本归档对应当前 `games/` 产物版本，复跑四门质量门均为 0 问题：
+本归档对应当前 `games/` 产物版本，2026-12-10 复跑四门质量门均为 0 问题：
 
 | 质量门 | 命令 | 结果 |
 | --- | --- | --- |
@@ -375,12 +380,13 @@
 | 横向溢出/运行时错误 | `node tools/audit.mjs` | 320/390 两档，溢出/越界/报错 0 |
 | 无障碍 | `node tools/a11y.mjs` | 键盘不可达/焦点异常 0 |
 | 静默裁字 | `node tools/truncate.mjs` | 裁字 0 页 |
+| 产物往返校验 | `node tools/sync.mjs --verify` | 51 页重建后与产物逐字节一致，不一致 0 页 |
 
-> 浏览器驱动缺失时，`EQ_PW` 指向 playwright-core 目录、`EQ_CHROME` 指向打包 Chromium 可执行文件。
+> 浏览器驱动：`EQ_CHROME` 指向打包 Chromium 可执行文件；`audit.mjs` / `a11y.mjs` 的 `EQ_PW` 指向 playwright-core 的 `index.js`，`truncate.mjs` 的 `EQ_PW` 指向其目录（脚本自行拼接 `/index.mjs`）。未设时脚本按内置候选路径加载。
 
-**副本保真度**：`tokens/` 内 3 份 CSS + 3 份母版 JS（`ui.js` 舞台运行时、`art-core.js` SVG 插画库、`sfx.js` 合成音效）与 `tools/src/` 真源逐字节一致（SHA1）；`assets/` 54 张 webp 与 `tools/assets/` 逐字节一致，素材 `manifest.json` 哈希相同。
+**副本保真度**：`tokens/` 内 3 份 CSS + 3 份母版 JS（`ui.js` 舞台运行时、`art-core.js` SVG 插画库、`sfx.js` 合成音效）与 `tools/src/` 真源逐字节一致（SHA1）；`assets/` 54 张 webp 与 `tools/assets/` 逐字节一致，素材 `manifest.json` 哈希相同。其中 manifest 登记 51 个正式素材，另 3 个 `*-v2.webp` 为未引用备选稿（见 8.2）；源目录的 `dev-assets.js` 与 `prop-rainbow.webp.tmp` 为开发辅助/临时文件，未纳入归档。
 
-**文档与母版一致性**：本文档列出的色值、字号、间距、圆角、阴影、动效时长与缓动令牌与 `tokens-candy.css` 逐项一致；组件清单派生自 `tokens/components.json`（96 个基础组件、114 个类名、12 个分组），其中类名在 `components.css` 中均能查到，脚本回读校验通过；8 个关键帧（`bob/jump/starIn/pop/shake/viewIn/bounce/fall`）均在母版定义；8.1 的 20 枚图标名在 `ui.js` 精灵中齐全。无废弃类名、拼写漂移或缺失资源。
+**文档与母版一致性**：本文档列出的色值、字号、间距、圆角、阴影、动效时长与缓动令牌与 `tokens-candy.css` 逐项一致；组件清单派生自 `tokens/components.json`（96 个基础组件、114 个基础/变体类名、12 个分组）。按选择器上下文逐类比对，母版 127 个选择器类名（含状态修饰）在 JSON 中全部收录，**无漏收、无多余**，脚本回读校验通过；`mapping.json` 将 96 个组件引用的 60 个令牌全部解析到取值与分桶，**0 个未命中**；8 个关键帧（`bob/jump/starIn/pop/shake/viewIn/bounce/fall`）均在母版定义；8.1 的 20 枚图标名在 `ui.js` 精灵中齐全。无废弃类名、拼写漂移或缺失资源。
 
 ---
 
@@ -429,10 +435,13 @@ design/
 ├── shoot-result.mjs           结算组件状态补拍脚本（复跑：node design/shoot-result.mjs）
 ├── export-tokens.mjs           派生 tokens.json（复跑：node design/export-tokens.mjs，回读校验一致）
 ├── export-components.mjs       派生 components.json（复跑：node design/export-components.mjs，回读校验一致）
+├── export-mapping.mjs          派生 mapping.json 令牌-组件对照（复跑：node design/export-mapping.mjs，回读校验一致）
+├── export-atlas.mjs           把组件-令牌数据内联进 index.html 对照表（复跑：node design/export-atlas.mjs，回读校验一致）
+├── export-csv.mjs             派生 tokens.csv / components-mapping.csv 复刻对照表（复跑：node design/export-csv.mjs，回读校验一致）
 ├── screenshots/               51 张封面 + 45 张玩法态 390×844 @2x 截图 + manifest.json / manifest-play.json
 ├── kit/                       套件页整页 + 组件分段 + 结算星级/朗读状态样例截图
-├── assets/                    12 表情 + 7 姿势 + 35 道具 webp + manifest.json
-└── tokens/                    母版只读副本 + 两份机器可读派生快照 tokens.json / components.json：tokens-candy.css / components.css / 旧版 v1 / ui.js / art-core.js / sfx.js
+├── assets/                    12 表情 + 7 姿势 + 32 正式道具 webp（另 3 个 *-v2 备选稿）+ manifest.json
+└── tokens/                    母版只读副本 + 机读派生快照 tokens.json / components.json / mapping.json 与复刻 CSV tokens.csv / components-mapping.csv：tokens-candy.css / components.css / 旧版 v1 / ui.js / art-core.js / sfx.js
 ```
 
 ### 复跑截图
@@ -446,6 +455,32 @@ node design/shoot-blocked.mjs         # 解锁输入/选择型关卡并补拍其
 node design/shoot-result.mjs          # 渲染结算组件各星级/朗读状态并补拍
 node design/export-tokens.mjs         # 从母版 CSS 派生 tokens.json 并回读校验
 node design/export-components.mjs     # 从母版 CSS 派生 components.json 并回读校验
+node design/export-mapping.mjs         # 关联两份清单派生 mapping.json 令牌-组件对照并回读校验
+node design/export-atlas.mjs           # 把组件-令牌数据内联进 index.html 对照表并回读校验
+node design/export-csv.mjs            # 派生 tokens.csv / components-mapping.csv 复刻对照表并回读校验
 ```
 
 > 脚本按候选路径动态加载 `playwright-core`；找不到时设环境变量 `EQ_PW` 指向其 `index.js`（`truncate.mjs` 需指向目录），`EQ_CHROME` 指定打包 Chromium 可执行文件。
+
+---
+
+## 十一、附录：历轮验收证据目录（只读）
+
+下列目录位于项目根或 `tools/`、**不在 `design/` 归档内**，是历轮开发过程留下的验收截图与审计报告，仅作历史证据留存，**只读不删**；当前 UI 基线以本 `design/` 归档为准。表中除注明可再生产物外，均为历轮留存，不再复跑。
+
+| 目录 | 截图 | 附带报告 / 文件 | 验收主题 |
+| --- | --- | --- | --- |
+| `shots-autoplay/` | 38 | `audit.log` · `report.json` · `run-all.log` | 自动通关流程回放，`fail-*` 为流程中断截图 |
+| `shots-dark/` | 8 | `report.json` | 浅色 / 明暗对照（`*-dark` / `-light`） |
+| `shots-kernel/` | 35 | `diff.json` · `report.json` · `truncate.json` | 内核布局与截断审计（Chromium 实拍） |
+| `shots-perf/` | 0 | `cpu/degrade/motion/requests/safe/touch.json` · `report.json` | 性能与降级指标（纯数据，无截图） |
+| `shots-review/` | 12 | — | 人工复审页面对照截图 |
+| `shots-review16/` | 88 | `packet_text.txt` · `report.json` · `sensitive-scan.json` · `touch-degrade.json` | 第 16 批复审：敏感主题扫描 + 触控降级 |
+| `shots-safe/` | 3 | — | 安全 / 舒缓主题页面截图 |
+| `shots-touch/` | 6 | — | 触区与触控交互验收 |
+| `shots-tts/` | 41 | `cover.json` · `report.json` · `spoken.json` | 朗读（TTS）分步验收 |
+| `review-preview/` | 0 | `g7/g14/g15` 预览 HTML · `index.html` | 复审页面静态预览 |
+| `.ui-baseline/` | 7 | — | 早期 UI 基线对照截图 |
+| `tools/audit-shots/` | 5 | — | 窄屏审计历史出图（可再生产物）：`audit.mjs --shot` 在异常页生成；现存 5 张为 12/7 遗留，当前基线审计 0 异常 |
+
+> 另有 `design-samples/` 为早期方向样稿，已归档；如需复原某一轮验收现场，按上表报告 JSON 中的页面 id 回查对应 `games/<id>/` 产物。
