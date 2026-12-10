@@ -117,6 +117,34 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('全站乱序下标扫描', hit.join(' , '));
 }
 
+// 17. 大厅条目 / src 目录 / 产物目录 / 落盘主键 四方一致：无悬空、无重复、无键漂移
+{
+  const lobby = read(G + 'index.html');
+  const lobbyIds = [...lobby.matchAll(/id:'([a-z0-9]+)'/g)].map(m => m[1]);
+  const lobbyDirs = [...lobby.matchAll(/dir:'([^']+)'/g)].map(m => m[1]);
+  const srcDirs = fs.readdirSync(G + 'src', { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+  const prodDirs = fs.readdirSync(G, { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== 'src').map(d => d.name);
+  const dup = arr => [...new Set(arr.filter((x, i) => arr.indexOf(x) !== i))];
+  const diff = (a, b) => a.filter(x => !b.includes(x));
+  const keyPrefixes = new Set();
+  srcDirs.forEach(n => {
+    const t = read(G + 'src\\' + n + '\\index.html');
+    for (const m of t.matchAll(/setItem\('eq_([a-z0-9_]+)'/g)) keyPrefixes.add(m[1].split('_')[0]);
+  });
+  const problems = [];
+  if (lobbyIds.length !== lobbyDirs.length) problems.push(`大厅 id/dir 条数不等 ${lobbyIds.length}/${lobbyDirs.length}`);
+  if (dup(lobbyIds).length) problems.push('大厅 id 重复: ' + dup(lobbyIds).join(','));
+  if (dup(lobbyDirs).length) problems.push('大厅 dir 重复: ' + dup(lobbyDirs).join(','));
+  if (diff(lobbyDirs, srcDirs).length) problems.push('大厅有/src缺: ' + diff(lobbyDirs, srcDirs).join(','));
+  if (diff(srcDirs, lobbyDirs).length) problems.push('src有/大厅缺: ' + diff(srcDirs, lobbyDirs).join(','));
+  if (diff(lobbyDirs, prodDirs).length) problems.push('大厅有/产物缺: ' + diff(lobbyDirs, prodDirs).join(','));
+  if (diff(prodDirs, lobbyDirs).length) problems.push('产物有/大厅缺: ' + diff(prodDirs, lobbyDirs).join(','));
+  if (diff(lobbyIds, [...keyPrefixes]).length) problems.push('大厅id无落盘键: ' + diff(lobbyIds, [...keyPrefixes]).join(','));
+  if (diff([...keyPrefixes], lobbyIds).length) problems.push('落盘键无大厅id: ' + diff([...keyPrefixes], lobbyIds).join(','));
+  if (!problems.length) ok('四方目录与落盘键一致', `大厅${lobbyIds.length}/src${srcDirs.length}/产物${prodDirs.length}/落盘${keyPrefixes.size}`);
+  else bad('四方目录与落盘键一致', problems.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
