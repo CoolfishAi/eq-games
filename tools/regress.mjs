@@ -156,6 +156,26 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('素材清单 file 磁盘存在', missing.join(' , '));
 }
 
+// 19. 下标型判题：best 必须落在 opts 长度内，同题选项文案不得重复（g10 重复 / g8 越界同类）
+{
+  const dirs19 = fs.readdirSync(G + 'src', { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+  const prob = [];
+  let count = 0;
+  dirs19.forEach(n => {
+    const t = read(G + 'src\\' + n + '\\index.html');
+    for (const m of t.matchAll(/opts:\[([^\]]*)\],\s*best:(\d+)/g)) {
+      count++;
+      const opts = [...m[1].matchAll(/'([^']*)'/g)].map(x => x[1]);
+      const best = parseInt(m[2], 10);
+      const dup = opts.filter((x, i) => opts.indexOf(x) !== i);
+      if (best < 0 || best >= opts.length) prob.push(`${n}: best=${best} 越界(n=${opts.length})`);
+      if (dup.length) prob.push(`${n}: 选项重复 ${dup.join('|')}`);
+    }
+  });
+  if (!prob.length) ok('源码 下标答案合法+选项不重复', count + ' 条');
+  else bad('源码 下标答案合法+选项不重复', prob.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
