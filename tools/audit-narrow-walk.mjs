@@ -50,6 +50,34 @@ const TARGETS = [
   { dir: 'e3-apology-steps', eq: 'eq_e3' },
   { dir: 'g9-choice-forecast', eq: 'eq_g9' },
   { dir: 'g12-class-duty', eq: 'eq_g12' },
+  /* 三轮扩样：开放书写/表单/画布/拼图/剧场等剩余未覆盖页 */
+  { dir: 'b2-emotion-weather', eq: 'eq_b2' },
+  { dir: 'c4-kindness-box', eq: 'eq_c4' },
+  { dir: 'd1-turtle-technique', eq: 'eq_d1' },
+  { dir: 'd4-reframe', eq: 'eq_d4' },
+  { dir: 'e1-peace-table', eq: 'eq_e1' },
+  { dir: 'f4-chores-quest', eq: 'eq_f4' },
+  { dir: 'a6-emotion-mirror', eq: 'eq_a6' },
+  { dir: 'g19-grit-flame', eq: 'eq_g19' },
+  { dir: 'g5-school-ready', eq: 'eq_g5' },
+  { dir: 'b3-story-theater', eq: 'eq_b3' },
+  { dir: 'b4-five-panel-comic', eq: 'eq_b4' },
+  { dir: 'b5-voice-theater', eq: 'eq_b5' },
+  { dir: 'c3-active-listening', eq: 'eq_c3' },
+  { dir: 'f3-grandparent-memory', eq: 'eq_f3' },
+  { dir: 'g14-big-changes', eq: 'eq_g14' },
+  { dir: 'g15-body-owner', eq: 'eq_g15' },
+  { dir: 'f1-gratitude-jar', eq: 'eq_f1' },
+  { dir: 'f2-family-meeting', eq: 'eq_f2' },
+  /* 已有浏览器回归用例，补窄档布局走查 */
+  { dir: 'g17-good-sport', eq: 'eq_g17' },
+  { dir: 'g18-promise-keeper', eq: 'eq_g18' },
+  { dir: 'g16-energy-dance', eq: 'eq_g16' },
+  { dir: 'e4-tower-challenge', eq: 'eq_e4' },
+  { dir: 'd2-breathing-bottle', eq: 'eq_d2' },
+  { dir: 'g8-wait-master', eq: 'eq_g8' },
+  { dir: 'g7-friend-detector', eq: 'eq_g7' },
+  { dir: 'g4-brave-steps', eq: 'eq_g4' },
 ];
 
 const MAIN_IDS = ['nextBtn', 'next', 'okBtn', 'confirmBtn', 'finishBtn', 'finish', 'subBtn', 'fbBtn', 'contBtn', 'cont', 'done', 'readBtn', 'makeBtn', 'saveBtn', 'goBtn', 'nextZ', 'eqFbBtn', 'ideaBtn', 'skipMove', 'resume'];
@@ -75,6 +103,7 @@ async function measure(p) {
     document.querySelectorAll('body *').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width < 4 || r.height < 4) return;
+      if (el.closest('.confetti')) return; // 撒花粒子横向飘出属动画设计，白名单
       if (r.right > vw + 3 && !inScroller(el)) {
         const cls = (el.className || '').toString().trim().split(/\s+/).slice(0, 2).join('.');
         bad.push(`${el.tagName.toLowerCase()}${cls ? '.' + cls : ''} +${Math.round(r.right - vw)}px`);
