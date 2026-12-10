@@ -9,7 +9,7 @@
   #app{height:100vh;min-height:0;overflow:hidden}
   @supports (height:100dvh){#app{height:100dvh}}
   #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
+  .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center;align-self:stretch;max-width:100%}
   .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
   .lead .txt{flex:none;min-width:0}
   .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}

@@ -3,3 +3,4 @@
 .tmp-test/
 games/_*.html
 *.genie
+tools/node_modules/

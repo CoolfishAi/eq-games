@@ -176,6 +176,9 @@ body::before{
   padding:var(--safe-t) var(--gutter) calc(24px + env(safe-area-inset-bottom));
   min-height:100vh;display:flex;flex-direction:column;
 }
+/* .wrap 作为 .screen 的 flex 子项时，margin:0 auto 会把交叉轴自由空间吸成
+   左右外边距，宽度退化成「内容有多宽就多宽」。撑满后才和外层 .play-head 对齐。 */
+.app > .wrap,.screen > .wrap{align-self:stretch;margin-left:0;margin-right:0}
 .screen{display:none;flex:1;flex-direction:column;min-height:100vh}
 .screen.on{display:flex}
 .center{text-align:center}
@@ -2274,6 +2277,11 @@ function resize(){
     particles.push({ seed: Math.random(), r: 2 + Math.random() * 3, dx: (Math.random() - .5) * 90 });
   }
 }
+/* 横竖屏切换后画布缓冲区会与 CSS 尺寸脱节，重算一次并按当前水位重绘 */
+window.addEventListener('resize', function(){
+  if (state.view !== 'play') return;
+  resize(); draw(state.level, performance.now());
+});
 function bottlePath(cx, bw, top, bodyTop, bottom, neck){
   ctx.beginPath();
   ctx.moveTo(cx - neck / 2, top);
@@ -2421,7 +2429,9 @@ function advance(now){
 
 /* ===== 收尾：静静感受 10 秒 ===== */
 function startClosing(){
+  if (state.view === 'closing' || state.ended) return;
   state.view = 'closing';
+  cancelAnimationFrame(state.closeRaf);
   screen.innerHTML =
     '<div class="grow">' +
     '<div class="chapter g-d" style="margin-top:8px">' +
@@ -2465,8 +2475,8 @@ function finish(){
   screen.appendChild(host);
   UI.mountResult(host, {
     stars: 3,
-    title: '你陪瓶子呼吸了 ' + state.breaths + ' 次',
-    sub: '慢慢呼吸几下，身体就会舒服一点。你做到了。',
+    title: state.breaths > 0 ? '你陪瓶子呼吸了 ' + state.breaths + ' 次' : '先停下来，也是一个开始',
+    sub: state.breaths > 0 ? '慢慢呼吸几下，身体就会舒服一点。你做到了。' : '不用数次数，停一下、慢一点，也是在照顾自己。',
     gains: badge
       ? [{ icon: 'trophy', text: '平静大师（连续 ' + days + ' 天）' }]
       : [{ icon: 'flame', text: '连续 ' + days + ' 天' }],

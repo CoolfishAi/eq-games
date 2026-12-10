@@ -176,6 +176,9 @@ body::before{
   padding:var(--safe-t) var(--gutter) calc(24px + env(safe-area-inset-bottom));
   min-height:100vh;display:flex;flex-direction:column;
 }
+/* .wrap 作为 .screen 的 flex 子项时，margin:0 auto 会把交叉轴自由空间吸成
+   左右外边距，宽度退化成「内容有多宽就多宽」。撑满后才和外层 .play-head 对齐。 */
+.app > .wrap,.screen > .wrap{align-self:stretch;margin-left:0;margin-right:0}
 .screen{display:none;flex:1;flex-direction:column;min-height:100vh}
 .screen.on{display:flex}
 .center{text-align:center}

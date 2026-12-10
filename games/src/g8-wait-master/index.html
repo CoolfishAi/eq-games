@@ -97,9 +97,9 @@
   <section class="screen sc" id="s3">
     <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
-      <div class="hint">我的策略背包</div>
-      <div class="bag" id="bag"></div>
       <div id="resultHost"></div>
+      <div class="hint" id="bagHint">我的策略背包</div>
+      <div class="bag" id="bag"></div>
     </div>
   </section>
 </div>
@@ -131,7 +131,7 @@ const CONFIG = {
   ]
 };
 
-const state={ idx:0, picked:[], bag:[], stop:[], waited:false };
+const state={ idx:0, picked:[], bag:[], stop:[], waited:false, ended:false, waitTimer:0, finTimer:0 };
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function S(){ return CONFIG.scenes[state.idx]; }
@@ -147,14 +147,17 @@ function render(){
   $('bar').style.width=Math.round(state.idx/8*100)+'%';
   $('story').innerHTML='<b style="color:var(--brand-deep)">'+(S().screen?'屏幕时间：':'等一等：')+'</b>'+S().story;
   var opts=UI.shuffle(S().ways.slice());
+  $('opts').dataset.locked='';
   $('opts').innerHTML=opts.map(function(w,i){ return '<button class="opt" data-i="'+i+'">'+w.t+'</button>'; }).join('');
   $('opts').style.display='';
   $('stop3').style.display='none';
   $('fb').innerHTML=''; $('next').style.display='none';
   Array.prototype.forEach.call($('opts').querySelectorAll('button'),function(b){
     b.onclick=function(){
-      var w=S().ways[parseInt(b.getAttribute('data-i'),10)];
+      if($('opts').dataset.locked==='1') return;
+      var w=opts[parseInt(b.getAttribute('data-i'),10)];
       if(w.good){
+        $('opts').dataset.locked='1';
         SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
         b.classList.add('on');
         state.picked.push(w.t);
@@ -200,25 +203,39 @@ $('next').onclick=function(){
   else{ show('s2'); resetWait(); }
 };
 function resetWait(){
-  state.waited=false; $('waitN').textContent='30'; $('waitStart').disabled=false;
+  state.waited=false; state.ended=false;
+  if(state.waitTimer){ clearInterval(state.waitTimer); state.waitTimer=0; }
+  if(state.finTimer){ clearTimeout(state.finTimer); state.finTimer=0; }
+  $('waitN').textContent='30'; $('waitStart').disabled=false;
 }
 $('waitStart').onclick=function(){
   SFX.play('tap'); var n=30; $('waitN').textContent=n; $('waitStart').disabled=true;
-  var timer=setInterval(function(){
-    n--; var wn=$('waitN'); if(!wn){ clearInterval(timer); return; } wn.textContent=Math.max(0,n);
+  state.waitTimer=setInterval(function(){
+    n--; var wn=$('waitN'); if(!wn){ clearInterval(state.waitTimer); return; } wn.textContent=Math.max(0,n);
     if(n%10===0 && n>0) SFX.play('tick');
     if(n<=0){
-      clearInterval(timer); state.waited=true;
+      clearInterval(state.waitTimer); state.waitTimer=0;
+      state.waited=true;
       SFX.play('correct'); if(window.buzz) buzz(HAP.star);
       UI.toast('看，你等住了！','ok');
       track('end',{stage:'wait',waited:true});
-      setTimeout(finish,900);
+      state.finTimer=setTimeout(finish,900);
     }
   },1000);
 };
-$('waitSkip').onclick=function(){ SFX.play('tap'); track('end',{stage:'wait',waited:false}); finish(); };
+$('waitSkip').onclick=function(){
+  SFX.play('tap');
+  if(state.waitTimer){ clearInterval(state.waitTimer); state.waitTimer=0; }
+  if(state.finTimer){ clearTimeout(state.finTimer); state.finTimer=0; }
+  state.waited=false;
+  track('end',{stage:'wait',waited:false});
+  finish();
+};
 function finish(){
+  if(state.ended) return;
+  state.ended=true;
   show('s3');
+  $('bagHint').textContent='我的策略背包（'+state.bag.length+' 种）';
   $('bag').innerHTML=state.bag.map(function(t){ return '<span>'+UI.icon('check')+t+'</span>'; }).join('');
   SFX.play('celebrate');
   UI.confetti();
@@ -227,7 +244,7 @@ function finish(){
     sub:'等待和停下，都有办法。你已经收好了'+state.bag.length+'种。',
     gains:[{icon:'clock',text:state.bag.length+' 种策略'},{icon:'heart',text:'自己选的办法'}],
     nextText:'再练一遍', retryText:'回大厅',
-    onNext:function(){ state.idx=0; state.bag=[]; show('s1'); render(); },
+    onNext:function(){ state.idx=0; state.bag=[]; state.ended=false; show('s1'); render(); },
     onRetry:function(){ location.href='../index.html'; }
   });
   try{ localStorage.setItem('eq_g8',JSON.stringify({bag:state.bag,waited:state.waited,t:Date.now()})); }catch(e){}

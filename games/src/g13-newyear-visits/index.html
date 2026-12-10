@@ -160,7 +160,7 @@ function renderPuzzle(){
     b.onclick=function(){
       var p=b.getAttribute('data-p');
       if(p===E().parts[state.slot.length]){
-        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
+        state.slot.push(p); b.remove(); SFX.play('tap');
         $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
         if(state.slot.length===3){
           SFX.play('correct'); if(window.buzz) buzz(HAP.ok);

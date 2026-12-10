@@ -26,6 +26,7 @@
     display:grid;place-items:center;font-size:var(--fs-sm);color:var(--ink-3)}
   .scale .on b{background:var(--brand-deep);color:var(--ink-inv)}
   .card-steps{display:flex;flex-direction:column;gap:var(--sp-2)}
+  #fb{display:flex;flex-direction:column;gap:var(--sp-2)}
   .step-item{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);border:2px solid var(--line);
     border-radius:var(--r-md);background:var(--surface)}
   .step-item.got{background:var(--brand-tint);border-color:var(--brand-soft)}
@@ -106,9 +107,9 @@
     <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
       <div class="big-compare">
-        <div class="col"><div class="num" id="beforeN">–</div><div class="lab">刚开始</div></div>
+        <div class="col"><div class="num" id="beforeN">–</div><div class="lab">刚开始的紧张</div></div>
         <div class="arrow">→</div>
-        <div class="col"><div class="num" id="afterN">–</div><div class="lab">现在</div></div>
+        <div class="col"><div class="num" id="afterN">–</div><div class="lab">做到的步数</div></div>
       </div>
       <div class="hint" id="compareHint"></div>
       <div id="resultHost"></div>
@@ -148,7 +149,7 @@ const CONFIG = {
   ]
 };
 
-const state={ theme:0, before:null, after:null, lit:0, page:'theme' };
+const state={ theme:0, before:null, after:null, lit:0, page:'theme', breathed:false };
 function $(id){ return document.getElementById(id); }
 function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function T(){ return CONFIG.themes[state.theme]; }
@@ -159,7 +160,7 @@ $('leadAv').innerHTML=UI.img(UI.pose('stand'));
 $('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); renderTheme(); };
 
 function renderTheme(){
-  state.before=null; state.after=null; state.lit=0;
+  state.before=null; state.after=null; state.lit=0; state.breathed=false;
   $('themes').innerHTML=CONFIG.themes.map(function(t,i){
     return '<button class="chip '+(i===state.theme?'on':'')+'" data-i="'+i+'"><img src="'+UI.mascot(t.emo)+'" alt="">'+t.title+'</button>';
   }).join('');
@@ -208,7 +209,6 @@ function renderSteps(){
     $('fb').appendChild(btn);
     var skip=document.createElement('button');
     skip.className='btn btn--ghost'; skip.textContent='今天先到这里';
-    skip.style.marginLeft='8px';
     skip.onclick=function(){ SFX.play('tap'); state.lit=Math.max(1,state.lit); finish(); };
     $('fb').appendChild(skip);
   }
@@ -233,6 +233,7 @@ function doBreathe(){
           c.className='breath-circle'; c.textContent='做完了';
           var bh=$('breathHint'), rm=$('remeasure');
           if(!bh||!rm) return;          /* 呼吸途中已切走，不再回写 */
+          state.breathed=true;
           bh.textContent='你陪着自己做完了一次呼吸。';
           rm.style.display='';
         },6000);
@@ -245,23 +246,29 @@ function doBreathe(){
     c.className='breath-circle'; c.textContent='慢慢吸气，再慢慢呼气';
     $('breathHint').textContent='跟着文字，做三次深呼吸就好。';
     $('remeasure').style.display='';
+    state.breathed=true;
   }
 }
 $('skipBreathe').onclick=function(){
-  SFX.play('tap'); $('breathe').style.display='none'; $('remeasure').style.display='';
+  SFX.play('tap'); state.breathed=false; $('breathe').style.display='none'; $('remeasure').style.display='';
 };
 $('remeasure').onclick=function(){ SFX.play('tap'); finish(); };
 function finish(){
   $('breathe').style.display='none';
   show('s3');
   $('beforeN').textContent=state.before;
-  $('afterN').textContent='做了一步';
-  $('compareHint').textContent='你从“'+CONFIG.scale[state.before-1].label+'”走到了“'+state.lit+' 级勇气”。不需要一下子不怕，慢慢就好。';
+  $('afterN').textContent=state.lit+' 步';
+  $('compareHint').textContent='从“'+CONFIG.scale[state.before-1].label+'”出发，你做到了第 '+state.lit+' 步。不需要一下子不怕，慢慢就好。';
   SFX.play('celebrate');
+  var gains=[{icon:'star',text:state.lit+' 级勇气'}];
+  /* 徽章按实际发生的事给：跳过呼吸就说跳过，不替他记功 */
+  gains.push(state.breathed
+    ? {icon:'heart',text:'陪自己做了一次呼吸'}
+    : {icon:'check',text:'今天先到这里也很好'});
   UI.mountResult($('resultHost'),{
     stars:3, title:'阶梯亮起来了',
     sub:'你比刚开始时，往前走了一点点。',
-    gains:[{icon:'star',text:state.lit+' 级勇气'},{icon:'heart',text:'陪自己做了一次呼吸'}],
+    gains:gains,
     nextText:'换个主题再练', retryText:'回大厅',
     onNext:function(){ state.theme=(state.theme+1)%2; show('s1'); renderTheme(); },
     onRetry:function(){ location.href='../index.html'; }

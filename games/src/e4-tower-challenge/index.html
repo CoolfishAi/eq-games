@@ -47,9 +47,8 @@
   .block.partner{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0)),var(--c-green)}
   .block.fall{transform:rotate(14deg) translateY(70px);opacity:.45;transition:.65s}
   .com{position:absolute;top:64px;z-index:1;bottom:18px;width:0;border-left:2px dashed var(--c-red);transition:left .25s}
-  .comtag{position:absolute;top:44px;z-index:4;transform:translateX(-50%);font-size:14px;font-weight:900;
-    color:var(--c-red-d);background:var(--surface);border:2px solid var(--c-red);border-radius:var(--r-pill);
-    padding:1px 8px;white-space:nowrap;line-height:1.2}
+  .com::after{content:'';position:absolute;left:-4px;bottom:-8px;width:8px;height:8px;border-radius:50%;
+    background:var(--c-red)}
 
   /* 图例 */
   .legend{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -230,7 +229,7 @@ function renderBoard(){
 function drawBlocks(){
   const board = $('board');
   if (!board) return;
-  Array.prototype.forEach.call(board.querySelectorAll('.block,.com,.comtag'), function(x){ x.remove(); });
+  Array.prototype.forEach.call(board.querySelectorAll('.block,.com'), function(x){ x.remove(); });
   state.blocks.forEach(function(b, i){
     const el = document.createElement('div');
     el.className = 'block ' + (b.who === 'me' ? 'mine' : 'partner');
@@ -246,17 +245,12 @@ function drawBlocks(){
     com.className = 'com';
     com.style.left = left + '%';
     board.appendChild(com);
-    const tg = document.createElement('div');
-    tg.className = 'comtag';
-    tg.textContent = '重心';
-    tg.style.left = left + '%';
-    board.appendChild(tg);
   }
 }
 
 /* ---------- ③ 放一块 ---------- */
 function place(col){
-  if (state.busy) return;
+  if (state.busy || state.ended) return;
   if (!state.instr){ SFX.play('gentle'); notify('先选一句要说的话', 'gentle'); return; }
   state.busy = true;
   state.blocks.push({ col: col, who:'me' });
@@ -286,10 +280,10 @@ function evaluate(){
   const mean = state.blocks.reduce(function(a, b){ return a + b.col; }, 0) / state.blocks.length;
   const stable = mean >= 1.05 && mean <= 2.95;
   if (!stable){
-    state.busy = false;
     track('feedback', { result:'fall', height: state.level / 2, mean: mean });
     SFX.play('gentle');
     Array.prototype.forEach.call(document.querySelectorAll('.block'), function(b){ b.classList.add('fall'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.colbtn,.ins'), function(b){ b.disabled = true; });
     setTimeout(function(){ showResult('fall'); }, 850);
     return;
   }
@@ -329,7 +323,7 @@ function showResult(kind){
         ? '合作不是各搭各的，是每一块都想着「我们」的中心。'
         : '倒了不是谁的错。下一次，先商量好再放。') + '</div>' +
       '<div class="whisper" style="margin-top:8px"><img src="' + UI.asset('cat-calm') + '" alt="">' +
-        (kind === 'win' ? '换一句「下一块跟着我放」，看看结果会不会不一样。' : '试试点「我们一起往中间放」，重心会稳很多。') +
+        (kind === 'win' ? '换一句「你看着放吧」，看看塔还稳不稳。' : '试试点「我们一起往中间放」，重心会稳很多。') +
       '</div>' +
       '<div class="pnote" style="margin-top:8px"><b>给家长：</b>可以真的用积木陪孩子玩一次，体验「说清楚」和「各放各的」有什么不一样。</div>' +
     '</div>' +
