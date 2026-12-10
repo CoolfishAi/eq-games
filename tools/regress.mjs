@@ -145,6 +145,17 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('四方目录与落盘键一致', problems.join(' ; '));
 }
 
+// 18. manifest 登记的素材 file 必须在磁盘存在：文件丢失时 sync 静默跳过、页面回落 calm 且不报错
+{
+  const man = JSON.parse(read(ROOT + '\\tools\\assets\\manifest.json'));
+  const missing = [];
+  for (const [k, v] of Object.entries(man)) {
+    if (!fs.existsSync(ROOT + '\\tools\\assets\\' + v.file)) missing.push(k + ' -> ' + v.file);
+  }
+  if (!missing.length) ok('素材清单 file 磁盘存在', Object.keys(man).length + ' 项');
+  else bad('素材清单 file 磁盘存在', missing.join(' , '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
