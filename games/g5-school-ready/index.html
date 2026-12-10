@@ -1961,9 +1961,14 @@ window.UI = (function () {
     };
     return mask;
   }
+  var _sheetClearTimer = null;
   function closeSheet() {
     var m = document.getElementById('eq-sheet');
-    if (m) { m.classList.remove('show'); setTimeout(function () { m.innerHTML = ''; }, 320); }
+    if (m) {
+      m.classList.remove('show');
+      if (_sheetClearTimer) { clearTimeout(_sheetClearTimer); _sheetClearTimer = null; }
+      _sheetClearTimer = setTimeout(function () { m.innerHTML = ''; }, 320);
+    }
     _unbindSheetA11y();
   }
   /* 通用半屏弹层：内容自己拼，外壳与动画走这里 */
@@ -1975,6 +1980,7 @@ window.UI = (function () {
       mask.className = 'sheet-mask';
       document.body.appendChild(mask);
     }
+    if (_sheetClearTimer) { clearTimeout(_sheetClearTimer); _sheetClearTimer = null; }
     mask.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' +
       '<button class="close" id="eqSheetX" aria-label="关闭">' + icon('close') + '</button>' +
       html + '</div>';

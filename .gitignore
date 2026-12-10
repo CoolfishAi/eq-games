@@ -4,3 +4,4 @@
 games/_*.html
 *.genie
 tools/node_modules/
+tools/debug-tmp.mjs
