@@ -41,6 +41,15 @@ const TARGETS = [
   { dir: 'g1-friend-quest', eq: 'eq_g1' },
   { dir: 'g3-me-yesterday', eq: 'eq_g3' },
   { dir: 'g10-say-truth', eq: 'eq_g10' },
+  /* 二次扩样：词汇/热点/接龙/话术/滑杆/道歉/预测/值日生排序 */
+  { dir: 'a2-emotion-words', eq: 'eq_a2' },
+  { dir: 'a4-body-signals', eq: 'eq_a4' },
+  { dir: 'c5-tom-story', eq: 'eq_c5' },
+  { dir: 'c6-comfort-lab', eq: 'eq_c6' },
+  { dir: 'd5-emotion-thermometer', eq: 'eq_d5' },
+  { dir: 'e3-apology-steps', eq: 'eq_e3' },
+  { dir: 'g9-choice-forecast', eq: 'eq_g9' },
+  { dir: 'g12-class-duty', eq: 'eq_g12' },
 ];
 
 const MAIN_IDS = ['nextBtn', 'next', 'okBtn', 'confirmBtn', 'finishBtn', 'finish', 'subBtn', 'fbBtn', 'contBtn', 'cont', 'done', 'readBtn', 'makeBtn', 'saveBtn', 'goBtn', 'nextZ', 'eqFbBtn', 'ideaBtn', 'skipMove', 'resume'];
