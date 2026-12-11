@@ -238,6 +238,25 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 图标名都在精灵表内', uniq.slice(0, 8).join(' ; '));
 }
 
+// 23. 大厅每关条目必须有非空、唯一、长度受限的练习名（地图节点下方的主题名）
+{
+  const lobby23 = read(G + 'index.html');
+  const entries = [...lobby23.matchAll(/\{ id:'([a-z0-9]+)', no:'[^']+', name:'([^']+)', age:'[^']+', desc:'[^']*', dir:'([^']+)' \}/g)];
+  const names = entries.map(e => e[2]);
+  const dup = [...new Set(names.filter((x, i) => names.indexOf(x) !== i))];
+  const long = entries.filter(e => e[2].length > 10).map(e => e[1] + ':' + e[2]);
+  const empty = entries.filter(e => !e[2].trim()).map(e => e[1]);
+  const tplOk = /<span class="nm">/.test(lobby23);
+  const problems = [];
+  if (entries.length !== 50) problems.push(`条目数 ${entries.length} ≠ 50`);
+  if (dup.length) problems.push('名称重复: ' + dup.join(','));
+  if (long.length) problems.push('名称超 10 字: ' + long.join(','));
+  if (empty.length) problems.push('名称为空: ' + empty.join(','));
+  if (!tplOk) problems.push('节点模板缺 .nm 标签');
+  if (!problems.length) ok('源码 大厅练习名齐全', entries.length + ' 关');
+  else bad('源码 大厅练习名齐全', problems.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 

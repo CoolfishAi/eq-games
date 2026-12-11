@@ -128,7 +128,7 @@ const CONFIG = {
   chapterEmo: { a:'happy', b:'excited', c:'surprise', d:'calm', e:'proud', f:'touched', g:'proud' },
   /* 节点横向摆动幅度（百分比），做蜿蜒路径 */
   wave: [50, 27, 70, 31, 68, 48, 40],
-  rowGap: 104,
+  rowGap: 122,
   topPad: 76
 };
 
@@ -418,7 +418,8 @@ GAMES.forEach((grp, gi) => {
     el.setAttribute('aria-label', p.it.no + ' ' + p.it.name +
       (review ? '，专业审校中，暂未开放' : st === 'done' ? '，已练过，可再玩' : st === 'now' ? '，推荐先玩这个' : ''));
     el.innerHTML = (review ? UI.icon('think') : st === 'done' ? UI.icon('check') : st === 'now' ? UI.icon('star') : UI.icon('play')) +
-      '<span class="lb">' + (review ? '审校' : p.it.no) + '</span>';
+      '<span class="lb">' + (review ? '审校' : p.it.no) + '</span>' +
+      '<span class="nm">' + p.it.name + '</span>';
     el.onclick = () => openNode(p.it);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNode(p.it); } };
     wrap.appendChild(el);

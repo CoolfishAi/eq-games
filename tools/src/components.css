@@ -169,6 +169,11 @@ header h1,.topbar h1,.top h1{
 }
 .node.done .lb{color:var(--c-green-d)}
 .node.now .lb{color:var(--c-blue-d)}
+/* 节点下方的练习名：不点进去也知道这关练什么；单行省略兜底窄屏 */
+.node .nm{position:absolute;left:50%;top:calc(100% + 24px);transform:translateX(-50%);
+  width:112px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:var(--fs-micro);font-weight:800;color:var(--ink-2);
+  text-shadow:0 1px 0 #fff,0 0 6px #fff;pointer-events:none}
 .node.done{background:linear-gradient(180deg,#6FD916,var(--c-green));border-color:var(--c-green-d);color:#fff}
 .node.lock{background:#EDF1F6;border-color:#E0E7EE;color:#B7C2CE;cursor:default}
 .node.now{
