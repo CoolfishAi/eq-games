@@ -200,6 +200,23 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 引用素材已登记 manifest', dangling.join(' ; '));
 }
 
+// 21. dev-assets 开发预览路径表必须覆盖 manifest 全部 key 且映射文件在磁盘存在（否则 kit 页预览时图标空 src）
+{
+  const man21 = JSON.parse(read(ROOT + '\\tools\\assets\\manifest.json'));
+  const devSrc = read(ROOT + '\\tools\\assets\\dev-assets.js');
+  const devJson = JSON.parse(devSrc.slice(devSrc.indexOf('{'), devSrc.lastIndexOf('}') + 1));
+  const manKeys = Object.keys(man21);
+  const prob = [];
+  manKeys.forEach(k => { if (!devJson[k]) prob.push(k + ' 缺映射'); });
+  Object.keys(devJson).forEach(k => { if (!man21[k]) prob.push(k + ' 不在 manifest'); });
+  Object.entries(devJson).forEach(([k, p]) => {
+    const fp = ROOT + '\\tools\\assets\\' + p.replace('../assets/', '');
+    if (!fs.existsSync(fp)) prob.push(k + ' -> ' + p + ' 文件不存在');
+  });
+  if (!prob.length) ok('源码 dev-assets 覆盖 manifest', manKeys.length + ' 项');
+  else bad('源码 dev-assets 覆盖 manifest', prob.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
