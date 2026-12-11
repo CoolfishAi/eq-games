@@ -19,15 +19,19 @@
   .intro .lockline svg{width:15px;height:15px;flex:none}
   #cta{width:100%}
   #cta[hidden]{display:none}
-  /* 未解锁章节只留一张预告条，不再画一整屏灰锁 */
-  .locked-teaser{display:flex;align-items:center;gap:11px;padding:14px 15px;
-    border-radius:var(--r-lg);background:var(--surface-2);border:2px dashed var(--line-d);
-    color:var(--ink-3);font-size:var(--fs-sm);font-weight:800;line-height:1.45}
-  .locked-teaser svg{width:22px;height:22px;flex:none}
-  .locked-teaser span{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .locked-teaser b{font-weight:900;color:var(--ink-2)}
-  .locked-teaser em{font-style:normal;font-size:var(--fs-xs);color:var(--ink-3);font-weight:800}
-  .band-locked{opacity:.72}
+  /* ===== 情绪签到 ===== */
+  .moodbar{display:flex;align-items:center;gap:11px;flex-wrap:wrap;width:100%;
+    padding:10px 12px;margin:0 0 10px;border-radius:var(--r-lg);
+    background:var(--surface-2);border:2px solid var(--line);
+    font-family:inherit;text-align:left;cursor:pointer}
+  .moodbar img{width:46px;aspect-ratio:1;flex:none;object-fit:contain}
+  .moodbar .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .moodbar .tx b{font-size:var(--fs-sm);font-weight:900;color:var(--ink-1)}
+  .moodbar .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.45}
+  .moodbar .go{flex:none;padding:0 14px}
+  .mood-opt img{width:42px;aspect-ratio:1;flex:none;object-fit:contain}
+  .mood-q{margin:2px 40px 4px 0;font-size:var(--fs-h2);font-weight:900;color:var(--ink-1)}
+  .mood-sub{margin:0 0 14px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
 
   /* ===== 成就页 ===== */
   .ach-wrap{display:flex;flex-direction:column;gap:16px;padding:4px 0 8px}
@@ -73,14 +77,15 @@
   .set-danger .tx b{color:var(--c-red)}
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="happy,excited,surprise,calm,proud,touched,cat-pose-cheer">
+<body data-brand="a" data-ui="v2" data-need="happy,excited,surprise,calm,proud,touched,sad,angry,fear,cat-pose-cheer">
 
 <div class="app">
 
   <div id="hud"></div>
 
   <div class="intro">
-    <p>从第一关开始，一关一关往上走。每关两三分钟。</p>
+    <p>每个小练习都开放着，想练哪个点哪个，一次两三分钟。</p>
+    <div id="moodbar"></div>
     <div class="lockline" id="lockline"></div>
   </div>
 
@@ -93,7 +98,7 @@
   <div id="achView" hidden></div>
 
   <div class="sticky">
-    <button class="btn btn--blue" id="cta">继续闯关</button>
+    <button class="btn btn--blue" id="cta">继续练习</button>
     <nav class="tabbar" aria-label="主导航">
       <a href="#top" class="on" id="tabMap" aria-current="page"></a>
       <a href="#" id="tabStar"></a>
@@ -124,11 +129,10 @@ const CONFIG = {
 
 /* ===== 审校闸门：敏感主题须专业签署后才上架 =====
  * 机制说明（2026-12-09 起数组为空，当前没有锁定页；以下描述的是挂进名单后的行为）：
- * （'lock' + 灰点 + aria-label「专业审校中，暂未开放」+ 点击 toast），
- * 神不空缺、位置可预期；章节进度/成就/章节完成度则一律走 liveItems，按可玩关数算，
- * 所以 G 章会显示 17 / 17（闸门未开）→ 20 / 20（闸门解除）。
- * 注意：曾有一版注释写成"liveItems 过滤、节点与连线都不渲染"，与实现相反——渲染处用的是
- * grp.items（第 307 行），liveItems 只参与统计与解锁判断。已按实际行为改正。
+ * （普通节点样式 + 「审校」标签 + aria-label「专业审校中，暂未开放」+ 点击 toast），
+ * 位置可预期；章节进度/成就/章节完成度则一律走 liveItems，按可玩关数算。
+ * 注意：闯关式解锁已于 2026-12-11 移除，51 个练习全部开放；本数组只是内容安全闸门，
+ * 与"按进度解锁"无关。
  * 解除方法：把对应 id 从 PENDING_REVIEW 删除（或清空数组），重跑 node tools/sync.mjs 即自动上架。
  *
  * 2026-12-09：项目负责人自行确认 24 项风险点的工程侧处置全部可接受，G14-1 选用 C 方案
@@ -253,6 +257,82 @@ document.getElementById('hud').innerHTML = UI.hud({
 document.getElementById('lockline').innerHTML =
   UI.icon('lock') + '进度只存在这台设备上，换设备不会同步';
 
+/* ===== 情绪签到：每天选一个最像的心情，顺手推荐一个对应的小练习 =====
+ * 状态：localStorage['eq_mood'] = { date:'YYYY-MM-DD', mood:'angry' }，当天有效。
+ * 选心情没有对错，不计分、不打星；推荐只做入口，不强制。 */
+const MOODS = [
+  { k:'happy', label:'开心', tip:'把开心多存一点，去播报给全家听', rec:'b2' },
+  { k:'angry', label:'生气', tip:'先给身体降降温，做几次慢慢的深呼吸', rec:'d2' },
+  { k:'sad',   label:'难过', tip:'难过可以说出来，走走"好好说"的路', rec:'g20' },
+  { k:'fear',  label:'有点怕', tip:'勇气一小步一小步长，点亮一级勇气阶梯', rec:'g4' }
+];
+function moodToday(){
+  try {
+    const d = JSON.parse(localStorage.getItem('eq_mood') || 'null');
+    return (d && d.date === new Date().toDateString()) ? d : null;
+  } catch(e){ return null; }
+}
+function moodOf(k){ return MOODS.find(m => m.k === k) || MOODS[0]; }
+function moodRec(m){
+  const it = FLAT.find(x => x.id === m.rec);
+  return it ? { it: it } : null;
+}
+function renderMoodbar(){
+  const host = document.getElementById('moodbar');
+  const d = moodToday();
+  if (!d) {
+    host.innerHTML = '';
+    const btn = document.createElement('button');
+    btn.className = 'moodbar';
+    btn.id = 'moodBtn';
+    btn.setAttribute('aria-label', '情绪签到，选一个今天的心情');
+    btn.innerHTML = UI.avatar('happy') +
+      '<span class="tx"><b>今天心情怎么样？</b><span>点一点，选一个最像的，告诉小猫</span></span>';
+    btn.onclick = function(){ SFX.play('click'); openMoodSheet(false); };
+    host.appendChild(btn);
+    return;
+  }
+  const m = moodOf(d.mood);
+  const rec = moodRec(m);
+  host.innerHTML = '';
+  const bar = document.createElement('div');
+  bar.className = 'moodbar';
+  bar.innerHTML = UI.avatar(m.k) +
+    '<span class="tx"><b>今天的心情：' + m.label + '</b><span>' + m.tip + '</span></span>' +
+    (rec ? '<button class="btn btn--blue go" id="moodGo">去练习</button>' : '') +
+    '<button class="btn btn--ghost" id="moodRe">换一个</button>';
+  host.appendChild(bar);
+  const go = document.getElementById('moodGo');
+  if (go && rec) go.onclick = function(){ SFX.play('click'); openNode(rec.it); };
+  document.getElementById('moodRe').onclick = function(){ SFX.play('click'); openMoodSheet(false); };
+}
+function openMoodSheet(auto){
+  if (document.getElementById('eq-sheet') && document.getElementById('eq-sheet').classList.contains('show')) return;
+  track(auto ? 'mood_checkin_auto' : 'mood_checkin_open');
+  let h = '<h3 class="mood-q">今天心情怎么样？</h3><p class="mood-sub">选一个最像的，没有对错，也可以明天再换</p><div class="opts">';
+  MOODS.forEach(m => {
+    h += '<button class="opt mood-opt" data-mood="' + m.k + '">' + UI.avatar(m.k) + '<span>' + m.label + '</span></button>';
+  });
+  h += '</div>';
+  UI.sheet(h);
+  [...document.querySelectorAll('.mood-opt')].forEach(btn => {
+    btn.onclick = function(){
+      const m = moodOf(this.getAttribute('data-mood'));
+      try { localStorage.setItem('eq_mood', JSON.stringify({ date: new Date().toDateString(), mood: m.k })); } catch(e){}
+      track('mood_checkin', { mood: m.k });
+      SFX.play('lamp');
+      UI.closeSheet();
+      renderMoodbar();
+      UI.toast('好，记下啦：今天' + m.label, 'ok');
+    };
+  });
+}
+/* 开场自动弹一次：今天还没签到就先问问心情，关掉也不勉强，入口一直在 */
+renderMoodbar();
+setTimeout(function(){
+  if (!moodToday() && !document.getElementById('eq-sheet')) openMoodSheet(true);
+}, 600);
+
 /* ===== 组导航 ===== */
 const chipRow = document.getElementById('chipRow');
 GAMES.forEach(grp => {
@@ -273,20 +353,6 @@ GAMES.forEach((grp, gi) => {
   const band = document.createElement('section');
   band.className = 'chapter-band';
   band.id = 'ch-' + grp.g;
-
-  /* 章节是否已开启：本组有任何一关被打通，或当前关就在本组 */
-  const unlocked = live.some(it => it.id === currentId || isDone(it.id));
-  if (!unlocked) {
-    band.classList.add('band-locked');
-    const teaser = document.createElement('div');
-    teaser.className = 'locked-teaser';
-    teaser.innerHTML = UI.icon('lock') +
-      '<span><b>第 ' + (gi + 1) + ' 章 · ' + grp.title + '</b>' +
-      '<em>完成第 ' + gi + ' 章后打开</em></span>';
-    band.appendChild(teaser);
-    board.appendChild(band);
-    return;
-  }
 
   /* 章节卡 */
   const ch = document.createElement('div');
@@ -334,18 +400,19 @@ GAMES.forEach((grp, gi) => {
 
   pts.forEach(p => {
     const review = isReview(p.it.id);
-    const st = review ? 'lock' : (isDone(p.it.id) ? 'done' : (p.it.id === currentId ? 'now' : 'lock'));
+    const st = isDone(p.it.id) ? 'done' : (p.it.id === currentId ? 'now' : 'wait');
     const el = document.createElement('div');
-    el.className = 'node ' + st;
+    el.className = 'node ' + (st === 'wait' ? '' : st);
     el.style.left = p.x + '%';
     el.style.top = p.y + 'px';
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');
-    el.setAttribute('aria-label', p.it.no + ' ' + p.it.name + (review ? '，专业审校中，暂未开放' : st === 'lock' ? '，未解锁' : ''));
-    el.innerHTML = (review || st === 'lock' ? UI.icon('lock') : st === 'done' ? UI.icon('check') : UI.icon('star')) +
+    el.setAttribute('aria-label', p.it.no + ' ' + p.it.name +
+      (review ? '，专业审校中，暂未开放' : st === 'done' ? '，已练过，可再玩' : st === 'now' ? '，推荐先玩这个' : ''));
+    el.innerHTML = (review ? UI.icon('think') : st === 'done' ? UI.icon('check') : st === 'now' ? UI.icon('star') : UI.icon('play')) +
       '<span class="lb">' + (review ? '审校' : p.it.no) + '</span>';
-    el.onclick = () => openNode(p.it, st);
-    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNode(p.it, st); } };
+    el.onclick = () => openNode(p.it);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNode(p.it); } };
     wrap.appendChild(el);
     if (st === 'now') {
       nowEl = el;
@@ -360,16 +427,15 @@ GAMES.forEach((grp, gi) => {
 });
 
 /* ===== 节点点击：半屏关卡预告 ===== */
-function openNode(it, st){
+function openNode(it){
   if (isReview(it.id)) { SFX.play('gentle'); UI.toast('这一关正在做专业审校，通过后会开放'); return; }
-  if (st === 'lock') { UI.toast('先完成前面的关卡，一关一关来'); return; }
   SFX.play('click');
   track('open_game_peek', { gameId: it.id });
   UI.stage({
     title: it.no + ' · ' + it.name,
     goal: it.desc + '（' + it.age + '）',
     emo: 'happy',
-    cta: st === 'done' ? '再玩一次' : '开始这一关',
+    cta: isDone(it.id) ? '再玩一次' : '开始这一关',
     onStart: function(){
       track('open_game', { gameId: it.id });
       location.href = './' + it.dir + '/index.html';
@@ -382,7 +448,7 @@ const cur = FLAT.find(it => it.id === currentId) || FLAT[0];
 document.getElementById('cta').textContent = (doneCount ? '继续 ' : '开始 ') + cur.no;
 document.getElementById('cta').onclick = function(){
   if (nowEl) { nowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-  setTimeout(function(){ openNode(cur, isDone(cur.id) ? 'done' : 'now'); }, 260);
+  setTimeout(function(){ openNode(cur); }, 260);
 };
 
 /* ===== 成就页 ===== */
@@ -571,7 +637,7 @@ function showSettings(){
 
 /* ===== Tab 栏 ===== */
 const tabs = [
-  ['tabMap', 'map', '闯关'],
+  ['tabMap', 'map', '练习'],
   ['tabStar', 'trophy', '成就'],
   ['tabParent', 'user', '家长']
 ];
