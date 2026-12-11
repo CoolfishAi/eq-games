@@ -136,6 +136,10 @@ body::before{
 }
 @media (max-width:380px){ body::before{background:linear-gradient(180deg,var(--bg-a),var(--bg-b))} }
 
+/* 宽屏（桌面 / 大平板）：内容容器适度放宽，减少两侧大留白；
+   字号、按钮、列数一律不放大，保住手机/平板触屏手感 */
+@media (min-width:1024px){ :root{ --wrap-max:620px } }
+
 /* —— 降级：统一在此处收口，页面不用各写一份 —— */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{

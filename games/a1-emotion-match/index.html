@@ -144,6 +144,10 @@ body::before{
 }
 @media (max-width:380px){ body::before{background:linear-gradient(180deg,var(--bg-a),var(--bg-b))} }
 
+/* 宽屏（桌面 / 大平板）：内容容器适度放宽，减少两侧大留白；
+   字号、按钮、列数一律不放大，保住手机/平板触屏手感 */
+@media (min-width:1024px){ :root{ --wrap-max:620px } }
+
 /* —— 降级：统一在此处收口，页面不用各写一份 —— */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
@@ -749,10 +753,16 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .coach{gap:9px}
   .coach .cb{padding:10px 12px;font-size:var(--fs-xs)}
 }
-/* 宽屏（平板 / 桌面）：内容仍是 430 的手机版式居中，但两侧留白给一层光晕，
-   免得 iPad 上左右各 169px 纯色看着像没加载完 */
+/* 宽屏（平板 / 桌面）：内容居中，两侧留白给一层光晕，
+   免得 iPad 上左右大片纯色看着像没加载完 */
 @media (min-width:600px){
   body{background:radial-gradient(880px 520px at 50% -14%, var(--bg-b) 0%, var(--bg-a) 62%, var(--bg-b) 100%) fixed}
+}
+
+/* 桌面宽屏：母版卡片网格 2 列 → 3 列，避免正方形格子随容器放宽被拉得过高；
+   只作用于 .grid（当前仅 a1 配对板），.grid--3/4 与各页自定义网格不动 */
+@media (min-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
 }
 
 /* 矮横屏（手机横拿）：整站按竖向排版，横过来只会滚一两屏。
@@ -790,6 +800,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .wd{background:var(--brand-tint);border-color:var(--brand-soft)}
   #board{grid-template-columns:1fr 1fr;gap:12px;align-content:center;padding:6px 0 10px}
   #board>*{aspect-ratio:4/3}
+  @media (min-width:1024px){ #board{grid-template-columns:repeat(3,1fr)} }
   .bagwrap{margin-top:auto;padding:10px 0 14px;flex:none}
   .bagwrap h2{margin:0 0 8px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px}
   .bag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}

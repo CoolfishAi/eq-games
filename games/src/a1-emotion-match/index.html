@@ -16,6 +16,7 @@
   .wd{background:var(--brand-tint);border-color:var(--brand-soft)}
   #board{grid-template-columns:1fr 1fr;gap:12px;align-content:center;padding:6px 0 10px}
   #board>*{aspect-ratio:4/3}
+  @media (min-width:1024px){ #board{grid-template-columns:repeat(3,1fr)} }
   .bagwrap{margin-top:auto;padding:10px 0 14px;flex:none}
   .bagwrap h2{margin:0 0 8px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px}
   .bag{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}

@@ -257,6 +257,18 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 大厅练习名齐全', problems.join(' ; '));
 }
 
+// 24. 宽屏适配：≥1024 容器放宽到 620，母版网格宽屏 3 列；a1 配对板同步 3 列
+{
+  const tokens = read(ROOT + '\\tools\\src\\tokens-candy.css');
+  const a1src = read(G + 'src\\a1-emotion-match\\index.html');
+  const problems = [];
+  if (!/@media \(min-width:\s*1024px\)\{[^}]*:root\{[^}]*--wrap-max:\s*620px/.test(tokens)) problems.push('令牌缺宽屏 --wrap-max 覆盖');
+  if (!/@media \(min-width:\s*1024px\)\{[^}]*\.grid\{[^}]*repeat\(3,1fr\)/.test(comp)) problems.push('母版缺宽屏 .grid 3 列');
+  if (!/#board\{grid-template-columns:repeat\(3,1fr\)\}/.test(a1src)) problems.push('a1 缺宽屏 #board 3 列');
+  if (!problems.length) ok('源码 宽屏容器与网格适配');
+  else bad('源码 宽屏容器与网格适配', problems.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
@@ -703,6 +715,24 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
     if (/星球|收集|图鉴/.test(title) && saved && !over.length) ok('a2 词汇收集到结算落盘', title.trim());
     else bad('a2 词汇收集到结算落盘', `title=${title} saved=${saved} over=${JSON.stringify(over)}`);
   } catch (e) { bad('a2 词汇收集到结算落盘', e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 L：宽屏 1440 容器 620、a1 配对板三列、零横向溢出
+{
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    await p.goto('file:///' + (G + 'a1-emotion-match\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    const geo = await p.evaluate(() => {
+      const app = document.querySelector('.app,.wrap');
+      const grid = document.querySelector('#board');
+      const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : null;
+      return { appW: Math.round(app.getBoundingClientRect().width), cols, over: document.documentElement.scrollWidth - innerWidth };
+    });
+    if (geo.appW === 620 && geo.cols === 3 && geo.over <= 1) ok('宽屏 1440 容器620/a1三列', JSON.stringify(geo));
+    else bad('宽屏 1440 容器620/a1三列', JSON.stringify(geo));
+  } catch (e) { bad('宽屏 1440 容器620/a1三列', e.message.slice(0, 50)); }
   await p.close();
 }
 
