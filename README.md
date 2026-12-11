@@ -23,7 +23,7 @@ games/index.html  大厅 · 关卡地图
 games/<dir>/      50 款游戏的产物
 games/src/        唯一真源，51 个 index.html
 tools/src/        母版三件：tokens-candy.css / components.css / ui.js
-tools/assets/     51 项 webp + manifest.json
+tools/assets/     46 项 webp + manifest.json
 tools/*.mjs       构建、校验、审计、报表
 design/           UI 设计系统归档：图册 index.html + UI设计系统.md + 页面/玩法态截图、素材与令牌副本、机读 tokens.json/components.json/mapping.json 与复刻 CSV 及派生/截图脚本
 design-samples/   早期方向样稿，已归档
@@ -99,7 +99,7 @@ shots-*/ review-preview/ .ui-baseline/   历轮验收截图与审计报告，只
 
 `report.mjs` 统计每页产物实际字节、素材占用、占预算比，`--md` 写出 `产物体积报表.md`。
 
-当前：51 页共 13649.0KB，均值 267.6KB，最大 `e1-peace-table` 387.2KB，最小 `a5-situation-guess` 188.7KB，素材库 51 项 513.5KB，超预算 0 个。
+当前：51 页共 13746.8KB，均值 269.5KB，最大 `e1-peace-table` 389.0KB，最小 `a5-situation-guess` 190.5KB，素材库 46 项 464.7KB，超预算 0 个。
 
 预算定在 420KB：单页要能在地铁弱网下打开，而最大的页面已经用掉 92%，再紧就没有改动余地。
 
@@ -226,7 +226,7 @@ Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路
 
 气泡要分清两种：`.bubble` 是**绝对定位**的节点小标签（地图节点上那个「开始」），`white-space:nowrap`、不参与排版；正文里要用 `.bubble--flat`，它在文档流里、可换行、可多行。把 `.bubble` 当正文块写，文字会横向溢出去、整个块会脱离布局。
 
-素材：12 个头部表情（240×240）、7 个全身姿势（480×480）、32 个道具（200×200）。表情是头部特写，铺页面要包圆形头像框，否则会硬切出平边；开场和结算用全身姿势图更自然。
+素材：12 个头部表情（240×240）、6 个全身姿势（480×480）、28 个道具（200×200）。表情是头部特写，铺页面要包圆形头像框，否则会硬切出平边；开场和结算用全身姿势图更自然。
 
 ## 相关文档
 

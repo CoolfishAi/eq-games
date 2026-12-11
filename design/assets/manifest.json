@@ -107,23 +107,11 @@
     "h": 480,
     "bytes": 22048
   },
-  "cat-pose-stomp": {
-    "file": "cat-pose-stomp.webp",
-    "w": 480,
-    "h": 480,
-    "bytes": 24154
-  },
   "prop-bulb": {
     "file": "prop-bulb.webp",
     "w": 200,
     "h": 200,
     "bytes": 5830
-  },
-  "prop-star": {
-    "file": "prop-star.webp",
-    "w": 200,
-    "h": 200,
-    "bytes": 7132
   },
   "prop-flame": {
     "file": "prop-flame.webp",
@@ -167,12 +155,6 @@
     "h": 200,
     "bytes": 7866
   },
-  "prop-bottle": {
-    "file": "prop-bottle.webp",
-    "w": 200,
-    "h": 200,
-    "bytes": 5944
-  },
   "prop-shell": {
     "file": "prop-shell.webp",
     "w": 200,
@@ -215,23 +197,11 @@
     "h": 200,
     "bytes": 5228
   },
-  "prop-glasses": {
-    "file": "prop-glasses.webp",
-    "w": 200,
-    "h": 200,
-    "bytes": 6174
-  },
   "prop-heart": {
     "file": "prop-heart.webp",
     "w": 200,
     "h": 200,
     "bytes": 5908
-  },
-  "prop-balloons": {
-    "file": "prop-balloons.webp",
-    "w": 200,
-    "h": 200,
-    "bytes": 6580
   },
   "prop-gift": {
     "file": "prop-gift.webp",
