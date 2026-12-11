@@ -2597,6 +2597,7 @@ const mapOnly = [document.querySelector('.intro'), document.getElementById('nav'
 function showAchieve(){
   mapOnly.forEach(el => { if (el) el.hidden = true; });
   achView.hidden = false;
+  setActiveTab('tabStar');
 
   const stars = totalStars();
   const doneN = FLAT.filter(it => isDone(it.id)).length;
@@ -2657,6 +2658,7 @@ const PARENT_TIPS = {
 function showParent(){
   mapOnly.forEach(el => { if (el) el.hidden = true; });
   achView.hidden = false;
+  setActiveTab('tabParent');
 
   const doneN = FLAT.filter(it => isDone(it.id)).length;
   /* 玩得最多的那一章，用来挑建议 */
@@ -2695,6 +2697,7 @@ function backToMap(){
   SFX.play('click');
   achView.hidden = true;
   mapOnly.forEach(el => { if (el) el.hidden = false; });
+  setActiveTab('tabMap');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2783,6 +2786,14 @@ const tabs = [
 tabs.forEach(([id, ic, tx]) => {
   document.getElementById(id).innerHTML = UI.icon(ic) + tx;
 });
+function setActiveTab(id){
+  ['tabMap','tabStar','tabParent'].forEach(t => {
+    const el = document.getElementById(t);
+    const on = t === id;
+    el.classList.toggle('on', on);
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+}
 document.getElementById('tabMap').onclick = e => {
   e.preventDefault();
   backToMap();

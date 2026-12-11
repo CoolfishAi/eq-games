@@ -269,6 +269,18 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 宽屏容器与网格适配', problems.join(' ; '));
 }
 
+// 25. 大厅底部 tab 切页必须同步高亮：setActiveTab 存在，且成就/家长/地图分别挂对对应 tab
+{
+  const lobby25 = read(G + 'index.html');
+  const problems = [];
+  if (!/function setActiveTab\(id\)/.test(lobby25)) problems.push('缺 setActiveTab 函数');
+  if (!/function showAchieve\(\)\{[\s\S]*?setActiveTab\('tabStar'\)/.test(lobby25)) problems.push('成就页未挂 tabStar 高亮');
+  if (!/function showParent\(\)\{[\s\S]*?setActiveTab\('tabParent'\)/.test(lobby25)) problems.push('家长页未挂 tabParent 高亮');
+  if (!/function backToMap\(\)\{[\s\S]*?setActiveTab\('tabMap'\)/.test(lobby25)) problems.push('回地图未挂 tabMap 高亮');
+  if (!problems.length) ok('源码 大厅 tab 高亮跟随切页');
+  else bad('源码 大厅 tab 高亮跟随切页', problems.join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 
@@ -715,6 +727,25 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
     if (/星球|收集|图鉴/.test(title) && saved && !over.length) ok('a2 词汇收集到结算落盘', title.trim());
     else bad('a2 词汇收集到结算落盘', `title=${title} saved=${saved} over=${JSON.stringify(over)}`);
   } catch (e) { bad('a2 词汇收集到结算落盘', e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 M：大厅底部 tab 切换，高亮 .on 跟随被点项
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto('file:///' + (G + 'index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(700);
+    await p.evaluate(() => { const s = document.getElementById('eq-sheet'); if (s) { s.classList.remove('show'); s.style.display = 'none'; } });
+    await p.waitForTimeout(150);
+    const active = () => p.evaluate(() => ['tabMap', 'tabStar', 'tabParent'].find(id => document.getElementById(id).classList.contains('on')));
+    const seq = [];
+    await p.click('#tabStar'); await p.waitForTimeout(150); seq.push(await active());
+    await p.click('#tabParent'); await p.waitForTimeout(150); seq.push(await active());
+    await p.click('#tabMap'); await p.waitForTimeout(150); seq.push(await active());
+    if (JSON.stringify(seq) === JSON.stringify(['tabStar', 'tabParent', 'tabMap'])) ok('大厅 tab 高亮跟随切页', seq.join(' → '));
+    else bad('大厅 tab 高亮跟随切页', seq.join(' → '));
+  } catch (e) { bad('大厅 tab 高亮跟随切页', e.message.slice(0, 50)); }
   await p.close();
 }
 
