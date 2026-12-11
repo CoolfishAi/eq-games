@@ -6,3 +6,4 @@ games/_*.html
 tools/node_modules/
 tools/debug-tmp.mjs
 tools/narrow-walk-log.txt
+tools/_tmp-*.mjs
