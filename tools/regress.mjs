@@ -217,6 +217,27 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 dev-assets 覆盖 manifest', prob.join(' ; '));
 }
 
+// 22. 页面调用的 UI.icon('x') 必须都在 ui.js 的 SYM 里：名字写错时只渲染一个空白 svg，不报错也不掉字
+{
+  const uiSrc = read(ROOT + '\\tools\\src\\ui.js');
+  const symBlock = uiSrc.slice(uiSrc.indexOf('var SYM'), uiSrc.indexOf('var spriteReady'));
+  const defined = new Set([...symBlock.matchAll(/^\s{4}([a-z]+):/gm)].map(m => m[1]));
+  const pages = [G + 'index.html'].concat(
+    fs.readdirSync(G + 'src', { withFileTypes: true }).filter(d => d.isDirectory()).map(d => G + 'src\\' + d.name + '\\index.html')
+  );
+  const probs = [];
+  let usedN = 0;
+  pages.forEach(f => {
+    for (const m of read(f).matchAll(/icon\(\s*'([a-z0-9_-]+)'/g)) {
+      usedN++;
+      if (!defined.has(m[1])) probs.push(f.split('\\games\\')[1] + ' -> ' + m[1]);
+    }
+  });
+  const uniq = [...new Set(probs)];
+  if (!uniq.length) ok('源码 图标名都在精灵表内', usedN + ' 处 / ' + defined.size + ' 个图标');
+  else bad('源码 图标名都在精灵表内', uniq.slice(0, 8).join(' ; '));
+}
+
 /* ---------- 浏览器断言 ---------- */
 const b = await chromium.launch({ executablePath: EXE });
 

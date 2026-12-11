@@ -25,10 +25,15 @@
     background:var(--surface-2);border:2px solid var(--line);
     font-family:inherit;text-align:left;cursor:pointer}
   .moodbar img{width:46px;aspect-ratio:1;flex:none;object-fit:contain}
-  .moodbar .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .moodbar .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 100px}
   .moodbar .tx b{font-size:var(--fs-sm);font-weight:900;color:var(--ink-1)}
   .moodbar .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.45}
-  .moodbar .go{flex:none;padding:0 14px}
+  /* 状态条里的按钮不能继承通用按钮的 width:100%，否则会把整条撑成三行 */
+  .moodbar .acts{display:flex;gap:8px;flex:1 1 100%;justify-content:flex-start}
+  .moodbar .go,.moodbar .re{width:auto;flex:none;height:48px;padding:0 16px;
+    font-size:var(--fs-sm);box-shadow:0 4px 0 var(--c-blue-d)}
+  .moodbar .re{box-shadow:0 4px 0 var(--line-d)}
+  .moodbar .go{padding:0 18px}
   .mood-opt img{width:42px;aspect-ratio:1;flex:none;object-fit:contain}
   .mood-q{margin:2px 40px 4px 0;font-size:var(--fs-h2);font-weight:900;color:var(--ink-1)}
   .mood-sub{margin:0 0 14px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
@@ -297,10 +302,13 @@ function renderMoodbar(){
   host.innerHTML = '';
   const bar = document.createElement('div');
   bar.className = 'moodbar';
+  bar.style.cursor = 'default';
   bar.innerHTML = UI.avatar(m.k) +
     '<span class="tx"><b>今天的心情：' + m.label + '</b><span>' + m.tip + '</span></span>' +
-    (rec ? '<button class="btn btn--blue go" id="moodGo">去练习</button>' : '') +
-    '<button class="btn btn--ghost" id="moodRe">换一个</button>';
+    '<span class="acts">' +
+      (rec ? '<button class="btn btn--blue go" id="moodGo">去练习</button>' : '') +
+      '<button class="btn btn--ghost re" id="moodRe">换一个</button>' +
+    '</span>';
   host.appendChild(bar);
   const go = document.getElementById('moodGo');
   if (go && rec) go.onclick = function(){ SFX.play('click'); openNode(rec.it); };
@@ -465,7 +473,7 @@ function showAchieve(){
   /* 三个数字 */
   let h = '<div class="ach-wrap">' +
     '<div class="ach-nums">' +
-      '<div><b>' + doneN + '</b><span>通关 / ' + FLAT.length + '</span></div>' +
+      '<div><b>' + doneN + '</b><span>练过 / ' + FLAT.length + '</span></div>' +
       '<div><b>' + stars + '</b><span>星星</span></div>' +
       '<div><b>' + streak() + '</b><span>连续天数</span></div>' +
     '</div>';
@@ -479,7 +487,7 @@ function showAchieve(){
     const on = d > 0;
     h += '<div class="ach-badge ' + (full ? 'is-on' : (on ? '' : 'is-off')) + ' g-' + grp.brand + '">' +
       '<span class="em" style="' + (full ? 'background:var(--group-' + grp.brand + ')' : '') + '">' + UI.icon(full ? 'trophy' : 'star') + '</span>' +
-      '<span class="tx"><b>' + grp.title + '</b><span>' + d + ' / ' + live.length + ' 关</span></span>' +
+      '<span class="tx"><b>' + grp.title + '</b><span>' + d + ' / ' + live.length + ' 个</span></span>' +
     '</div>';
   });
   h += '</div>';
@@ -487,8 +495,8 @@ function showAchieve(){
   /* 下一步提示 */
   const nextIt = FLAT.find(it => !isDone(it.id));
   h += '<div class="ach-tip">' + UI.img(UI.mascot(doneN ? 'proud' : 'happy'), '', '') +
-    '<span>' + (nextIt ? '还有 ' + (FLAT.length - doneN) + ' 关没走过，下一关是 ' + nextIt.no + '。' :
-      '全部 ' + FLAT.length + ' 关都走完了，可以挑喜欢的再玩一次。') + '</span></div>';
+    '<span>' + (nextIt ? '还有 ' + (FLAT.length - doneN) + ' 个练习没试过，可以先玩 ' + nextIt.no + '。' :
+      '全部 ' + FLAT.length + ' 个练习都练过了，可以挑喜欢的再玩一次。') + '</span></div>';
 
   h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
 
@@ -530,7 +538,7 @@ function showParent(){
 
   let h = '<div class="ach-wrap">' +
     '<div class="ach-tip">' + UI.img(UI.mascot('calm'), '', '') +
-      '<span>' + (doneN ? '孩子已经走过 ' + doneN + ' 关，练得最多的是「' + best.title + '」。' :
+      '<span>' + (doneN ? '孩子已经练过 ' + doneN + ' 个练习，练得最多的是「' + best.title + '」。' :
         '还没开始也别急，从第 1 章「认识情绪」开始最顺。') + '</span></div>';
 
   h += '<div class="ach-badges" style="grid-template-columns:1fr">';
@@ -579,10 +587,10 @@ function showSettings(){
     '</div>' +
     '<div class="set-group"><h3>进度</h3>' +
       '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
-        UI.icon('map') + '<span>已通关 ' + FLAT.filter(it => isDone(it.id)).length + ' / ' + FLAT.length +
-        ' 关。清空后全部回到未开始，不能撤销。</span></div>' +
+        UI.icon('map') + '<span>已练过 ' + FLAT.filter(it => isDone(it.id)).length + ' / ' + FLAT.length +
+        ' 个练习。清空后全部回到未开始，不能撤销。</span></div>' +
       '<button class="set-row set-danger" id="setClear">' +
-        '<span class="tx"><b id="clearLabel">清空全部进度</b><span>通关记录和星星都会一起清掉</span></span></button>' +
+        '<span class="tx"><b id="clearLabel">清空全部进度</b><span>练习记录和星星都会一起清掉</span></span></button>' +
     '</div>' +
     '<div class="set-group"><h3>关于</h3>' +
       '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
