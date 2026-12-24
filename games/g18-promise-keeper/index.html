@@ -2018,6 +2018,7 @@ function phaseRemind(){
   $('fb').innerHTML = ''; $('next').style.display = 'none';
   $('next').textContent = '下一步 · 卡住了怎么办';
   setHero('calm', false);
+  UI.setNarrate('第二步，选提醒办法。' + C().promise + '。选一个帮你记住的小提醒吧。');
 
   Array.prototype.forEach.call($('remZ').querySelectorAll('button'), function(b){
     b.onclick = function(){
@@ -2050,6 +2051,7 @@ function phaseBlock(){
   $('fb').innerHTML = ''; $('next').style.display = 'none';
   $('next').textContent = state.idx < CONFIG.cases.length - 1 ? '存进存折，下一关' : '打开我的承诺存折';
   setHero('touched', false);
+  UI.setNarrate('第三步，卡住了怎么办。' + C().block + '。没做到不是坏孩子，挑一个补救办法吧。');
 
   Array.prototype.forEach.call($('fixZ').querySelectorAll('button'), function(b){
     b.onclick = function(){

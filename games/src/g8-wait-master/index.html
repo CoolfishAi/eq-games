@@ -196,24 +196,28 @@ function showView(name){
 }
 
 function syncParentTip(isWait){
+  var tipText = !isWait
+    ? '让孩子干盯着倒计时只会越等越急。帮他挑一件能转移注意力的小办法（数数、分颜色、画一笔），等待立刻变轻松。'
+    : '这 30 秒可以陪孩子一起安静看着圈转动，什么都不催。等完夸一句“你真的稳住了”。';
   if (!isWait){
     UI.parentTip({
       title: '家长锦囊 · 等待不是干坐着',
-      text: '让孩子干盯着倒计时只会越等越急。帮他挑一件能转移注意力的小办法（数数、分颜色、画一笔），等待立刻变轻松。',
+      text: tipText,
       items: [
-        '让孩子干盯着倒计时只会越等越急。帮他挑一件能转移注意力的小办法（数数、分颜色、画一笔），等待立刻变轻松。',
+        tipText,
         '屏幕时间结束前，约定好“保存 → 说最后一句 → 做下一件事”，比突然抢走手机更少冲突。'
       ]
     });
   } else {
     UI.parentTip({
       title: '家长锦囊 · 30 秒真实等待',
-      text: '这 30 秒可以陪孩子一起安静看着圈转动，什么都不催。等完夸一句“你真的稳住了”。',
+      text: tipText,
       items: [
-        '这 30 秒可以陪孩子一起安静看着圈转动，什么都不催。等完夸一句“你真的稳住了”。'
+        tipText
       ]
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
 }
 
 function render(){

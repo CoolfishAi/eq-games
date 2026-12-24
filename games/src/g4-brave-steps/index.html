@@ -220,25 +220,29 @@ function showView(name){
 }
 
 function syncParentTip(stage){
+  var tipText = stage === 'theme'
+    ? '不用催孩子“这有什么好怕的”。先一起给紧张打个分，再从他愿意试的最小一步开始。'
+    : '点亮台阶后的慢呼吸，可以和孩子面对面一起吸气、呼气；如果孩子不想做呼吸，点跳过也完全没关系。';
   if (stage === 'theme'){
     UI.parentTip({
       title: '家长锦囊 · 允许紧张，慢慢搭阶梯',
-      text: '不用催孩子“这有什么好怕的”。先一起给紧张打个分，再从他愿意试的最小一步开始。',
+      text: tipText,
       items: [
-        '不用催孩子“这有什么好怕的”。先一起给紧张打个分，再从他愿意试的最小一步开始。',
+        tipText,
         '就算今天只走到第 1 步，也是真正长出来的勇气。'
       ]
     });
   } else {
     UI.parentTip({
       title: '家长锦囊 · 陪呼吸不催促',
-      text: '点亮台阶后的慢呼吸，可以和孩子面对面一起吸气、呼气；如果孩子不想做呼吸，点跳过也完全没关系。',
+      text: tipText,
       items: [
-        '点亮台阶后的慢呼吸，可以和孩子面对面一起吸气、呼气；如果孩子不想做呼吸，点跳过也完全没关系。',
+        tipText,
         '睡前或分离前，可以把这里挑好的第一步写成小卡片贴在门边。'
       ]
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
 }
 
 function renderTheme(){

@@ -225,14 +225,16 @@ function showView(name){
 }
 
 function syncParentTip(){
+  var tipText = '孩子中途喊累时，允许他短暂歇十秒或帮他搭一把手，比硬逼着“不许停”更能保护内在动力。';
   UI.parentTip({
     title: '家长锦囊 · 休息也是坚持的一部分',
-    text: '孩子中途喊累时，允许他短暂歇十秒或帮他搭一把手，比硬逼着“不许停”更能保护内在动力。',
+    text: tipText,
     items: [
-      '孩子中途喊累时，允许他短暂歇十秒或帮他搭一把手，比硬逼着“不许停”更能保护内在动力。',
+      tipText,
       '大任务拆成 5 个肉眼可见的小台阶，每走完一步都一起看见进步。'
     ]
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
 }
 
 function quests(){

@@ -1962,26 +1962,36 @@ function renderLamps(){
   $('lamps').innerHTML = h;
 }
 
+function esc(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function syncParentTip(isShine){
+  var tipText = !isShine
+    ? '被拿来和别人比较时，孩子心里发酸很正常。引导他看见自己从昨天到今天的小进步，最能稳住自信。'
+    : '如果孩子一时想不出来，爸妈可以先讲一个你最近看见他的小闪光点，帮他打开思路。';
   if (!isShine){
     UI.parentTip({
       title: '家长锦囊 · 只和昨天的自己比',
-      text: '被拿来和别人比较时，孩子心里发酸很正常。引导他看见自己从昨天到今天的小进步，最能稳住自信。',
+      text: tipText,
       items: [
-        '被拿来和别人比较时，孩子心里发酸很正常。引导他看见自己从昨天到今天的小进步，最能稳住自信。',
+        tipText,
         '生活中多说具体的进步（“你这次比上次多坚持了五分钟”），少做横向排名。'
       ]
     });
   } else {
     UI.parentTip({
       title: '家长锦囊 · 一起写闪光册',
-      text: '如果孩子一时想不出来，爸妈可以先讲一个你最近看见他的小闪光点，帮他打开思路。',
+      text: tipText,
       items: [
-        '如果孩子一时想不出来，爸妈可以先讲一个你最近看见他的小闪光点，帮他打开思路。',
+        tipText,
         '写完可以点“读给我听”，把闪光册当成睡前小故事一起听一遍。'
       ]
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
 }
 
 function showView(name){
@@ -2087,7 +2097,7 @@ function renderShine(){
   $('shine').innerHTML = CONFIG.shine.map(function(s, i){
     return '<div class="g3-shine-item">' +
       '<label for="a' + i + '">' + (i + 1) + '. ' + s.q + '</label>' +
-      '<input class="inp" id="a' + i + '" maxlength="80" placeholder="想到什么写什么" value="' + (state.answers[i] || '').replace(/"/g, '&quot;') + '">' +
+      '<input class="inp" id="a' + i + '" maxlength="80" placeholder="想到什么写什么" value="' + esc(state.answers[i] || '') + '">' +
       '<div class="g3-eg">比如：' + s.eg + '</div></div>';
   }).join('');
 }
@@ -2104,7 +2114,8 @@ $('makeBook').onclick = function(){
   showView('result');
   $('bar').style.width = '100%';
   var lines = CONFIG.shine.map(function(s, i){
-    return '<div class="line"><span>' + UI.icon('star') + '</span><span>' + (state.answers[i] || '（这一项先空着，随时再补）') + '</span></div>';
+    var txt = state.answers[i] ? esc(state.answers[i]) : '（这一项先空着，随时再补）';
+    return '<div class="line"><span>' + UI.icon('star') + '</span><span>' + txt + '</span></div>';
   }).join('');
   $('book').innerHTML = '<h2 class="g3-book-title">我的闪光册</h2>' + lines +
     '<div class="hint">你不需要和别人一样棒，只要看见自己往前走了一点点。</div>';

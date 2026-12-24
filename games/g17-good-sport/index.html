@@ -2154,8 +2154,7 @@ function phrases(){
         '</div></div>';
       $('againBtn').onclick = function(){
         SFX.play('tap');
-        if (state.round === 1) renderLuck(); else renderSkill();
-        $('loseHost').innerHTML = ''; $('fb').innerHTML = '';
+        renderRound();
       };
       $('stopBtn').onclick = function(){ SFX.play('tap'); finish(); };
       track('feedback', { stage:'lose-flow', phase:'phrase', phrase:p });

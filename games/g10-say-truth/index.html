@@ -1948,24 +1948,28 @@ function showView(name){
 }
 
 function syncParentTip(isDilemma){
+  var tipText = !isDilemma
+    ? '如果孩子说出真相后立刻挨骂，下次他就只会躲起来。先说“谢谢你愿意告诉我”，再一起收拾残局，诚实才会长出来。'
+    : '帮孩子记住一条简单的尺子：求助是为了让需要帮助的人安全，告状往往只是想让别人难堪。';
   if (!isDilemma){
     UI.parentTip({
       title: '家长锦囊 · 孩子说实话时先夸勇气',
-      text: '如果孩子说出真相后立刻挨骂，下次他就只会躲起来。先说“谢谢你愿意告诉我”，再一起收拾残局，诚实才会长出来。',
+      text: tipText,
       items: [
-        '如果孩子说出真相后立刻挨骂，下次他就只会躲起来。先说“谢谢你愿意告诉我”，再一起收拾残局，诚实才会长出来。',
+        tipText,
         '深呼吸 → 说真相 → 说感受 → 一起想办法，大人做错事时也可以示范一遍。'
       ]
     });
   } else {
     UI.parentTip({
       title: '家长锦囊 · 求助和告状的区别',
-      text: '帮孩子记住一条简单的尺子：求助是为了让需要帮助的人安全，告状往往只是想让别人难堪。',
+      text: tipText,
       items: [
-        '帮孩子记住一条简单的尺子：求助是为了让需要帮助的人安全，告状往往只是想让别人难堪。'
+        tipText
       ]
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
 }
 
 function render(){
