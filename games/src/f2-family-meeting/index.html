@@ -6,117 +6,137 @@
 <title>家庭会议小主持人</title>
 <style>
   .app{min-height:100vh;display:flex;flex-direction:column}
-  @media (min-width:768px){.app{height:auto;min-height:100vh;overflow:visible}.midwrap,.midwrap.top{overflow-y:visible}}
-  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
-  .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
-  .intro{display:flex;flex-direction:column;flex:1;min-height:0}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;
-    align-items:stretch;min-height:0}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center;padding:var(--sp-2) 0 var(--sp-3)}
+  .tag14{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);flex:none;text-align:right}
+  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0}
   .midwrap.top{justify-content:safe center;overflow-y:auto;padding-bottom:4px}
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .actrow2{display:flex;gap:9px}
-  .actrow2>*{flex:1}
-  .actrow2>*:last-child{flex:1.6}
 
-  /* ---- 封面 ---- */
-  .tt{font-size:25px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 7px}
-  .lead{font-size:15px;font-weight:800;color:var(--ink-3);text-align:center;line-height:1.6;margin:0 0 12px}
-  .flow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:13px}
-  .flow span{font-size:14px;font-weight:900;color:var(--brand-deep);background:var(--brand-tint);
-    border-radius:var(--r-pill);padding:5px 10px}
-  .setbox{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    padding:12px 13px;box-shadow:var(--sh-1)}
-  .slab{font-size:14px;font-weight:900;color:var(--ink-3);margin:0 0 6px}
-  .sin{width:100%;border-radius:var(--r-md);border:2px solid var(--line);padding:12px;
-    font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface-2)}
-  .sin::placeholder{color:var(--ink-3);font-weight:700}
-  .chrow{display:flex;gap:7px;margin-bottom:11px}
-  .chrow>*{flex:1;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
-    background:var(--surface-2);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:11px 5px;text-align:center}
-  .chrow>*.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
-  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 10px}
-  .tgrid>button{font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
-    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:14px 8px;text-align:center;line-height:1.35;min-height:58px}
-  .tgrid>button:last-child{grid-column:1 / -1}
-  .tgrid>button.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
-  .cue{display:flex;gap:10px;align-items:center;background:var(--surface);
-    border:2px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;margin-top:10px}
-  .cue img{width:56px;aspect-ratio:1;flex:none}
-  .cue .cx{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.55}
-  .pn2{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
-    font-size:14px;font-weight:800;color:var(--ink-3);line-height:1.55}
-  .pn2 b{color:var(--ink);font-weight:900}
+  .f2-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    padding:5px 12px;border-radius:var(--r-pill);
+    background:var(--warm-tint);color:var(--warm-deep);
+    border:1.5px solid var(--line);font-size:var(--fs-xs);font-weight:900;
+  }
+  .f2-badge svg{width:16px;aspect-ratio:1;flex:none}
+  .f2-tt{font-size:var(--fs-h1);font-weight:900;color:var(--ink);margin:0;line-height:1.3;letter-spacing:-.3px;text-align:center}
+  .f2-lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center;line-height:1.6;margin:0}
+  .f2-flow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .f2-flow span{
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);background:var(--brand-tint);
+    border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);padding:4px 10px;
+  }
+  .f2-setbox{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px;
+  }
+  .f2-slab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:0}
+  .f2-chrow{display:flex;gap:7px;width:100%}
+  .f2-chrow > button{
+    flex:1;min-height:48px;font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    background:var(--surface-2);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:8px 5px;text-align:center;cursor:pointer;touch-action:manipulation;
+  }
+  .f2-chrow > button.on{border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint);color:var(--brand-deep)}
+  .f2-tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .f2-tgrid > button{
+    font-family:inherit;font-size:15px;font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:12px 8px;text-align:center;line-height:1.35;min-height:54px;
+    cursor:pointer;box-shadow:var(--sh-1);touch-action:manipulation;
+  }
+  .f2-tgrid > button:last-child{grid-column:1 / -1}
+  .f2-tgrid > button.on{border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint);color:var(--brand-deep)}
+  .f2-cue{
+    display:flex;gap:10px;align-items:center;width:100%;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;box-shadow:var(--sh-1);
+  }
+  .f2-cue img{width:64px;aspect-ratio:1;flex:none;object-fit:contain}
+  .f2-cue .cx{font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);line-height:1.55;text-align:left}
 
-  /* ---- 环节 ---- */
-  .phead2{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-  .phead2 .pic{width:34px;aspect-ratio:1;flex:none}
-  .phead2 .pn3{flex:1;min-width:0}
-  .phead2 .pn3 b{display:block;font-size:16px;font-weight:900;color:var(--ink)}
-  .phead2 .pn3 em{display:block;font-style:normal;font-size:14px;font-weight:800;color:var(--ink-3)}
-  .clock{flex:none;font-size:24px;font-weight:900;color:var(--brand-deep);
-    font-variant-numeric:tabular-nums;letter-spacing:1px}
-  .clock.over{color:var(--c-red-d)}
-  .pdot{display:flex;gap:5px;margin-bottom:10px}
-  .pdot i{flex:1;height:7px;border-radius:var(--r-pill);background:var(--line)}
-  .pdot i.on{background:var(--brand)}
-  .pdot i.done{background:var(--brand-soft)}
-  .prompt{background:var(--brand-tint);border-left:4px solid var(--brand);
-    border-radius:var(--r-sm);padding:11px 13px;font-size:14px;font-weight:800;
-    color:var(--brand-deep);line-height:1.6;margin-bottom:10px}
-  .stuckrow{display:flex;gap:8px;margin-bottom:10px}
-  .stuckrow>*{flex:1;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-2);
-    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);
-    padding:11px 6px;box-shadow:var(--sh-1)}
-  .wbox{width:100%;border-radius:var(--r-md);border:2px solid var(--line);padding:11px 12px;
-    font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
-    background:var(--surface);resize:none;line-height:1.55;display:block;min-height:52px}
-  .wbox::placeholder{color:var(--ink-3);font-weight:700}
-  .addrow{display:flex;gap:8px;margin-top:8px}
-  .addrow>*{flex:1}
-  .addrow>*:first-child{flex:2.2}
-  .sbtn{font-family:inherit;font-size:14px;font-weight:900;color:var(--ink-inv);
-    background:var(--brand);border:0;border-radius:var(--r-md);padding:13px 10px;box-shadow:var(--sh-1)}
-  .sbtn.ghost{background:var(--surface);color:var(--brand-deep);border:2px solid var(--brand-soft)}
-  .rec{background:var(--surface-2);border-radius:var(--r-md);padding:9px 12px;margin-top:8px;
-    display:flex;align-items:center;gap:8px}
-  .rec span{font-size:14px;font-weight:800;color:var(--ink);flex:1;min-width:0;line-height:1.45}
-  .empty{background:var(--surface);border:2px dashed var(--line-d);border-radius:var(--r-md);
-    padding:22px 14px;margin-top:8px;text-align:center;font-size:14px;font-weight:800;
-    color:var(--ink-3)}
-  .rec .del{flex:none;border-radius:var(--r-pill);border:0;
-    background:var(--surface);color:var(--ink-3);font-size:16px;font-weight:900;
-    padding:11px 15px;line-height:1}
-  .tipsmall{font-size:14px;font-weight:800;color:var(--ink-3);margin-top:8px}
+  /* ---- 环节舞台 ---- */
+  .f2-phead2{display:flex;align-items:center;gap:10px;width:100%}
+  .f2-phead2 .pic{width:40px;aspect-ratio:1;flex:none;object-fit:contain}
+  .f2-phead2 .pn3{flex:1;min-width:0;text-align:left}
+  .f2-phead2 .pn3 b{display:block;font-size:17px;font-weight:900;color:var(--ink)}
+  .f2-phead2 .pn3 em{display:block;font-style:normal;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .f2-clock{
+    flex:none;font-size:24px;font-weight:900;color:var(--brand-deep);
+    font-variant-numeric:tabular-nums;letter-spacing:1px;
+  }
+  .f2-clock.over{color:var(--c-red-d)}
+  .f2-pdot{display:flex;gap:5px;width:100%}
+  .f2-pdot i{flex:1;height:8px;border-radius:var(--r-pill);background:var(--line)}
+  .f2-pdot i.on{background:var(--brand)}
+  .f2-pdot i.done{background:var(--brand-soft)}
+  .f2-prompt{
+    width:100%;background:var(--brand-tint);border-left:4px solid var(--brand);
+    border-radius:var(--r-sm);padding:11px 13px;font-size:var(--fs-xs);font-weight:800;
+    color:var(--brand-deep);line-height:1.6;text-align:left;
+  }
+  .f2-stuckrow{display:flex;gap:8px;width:100%}
+  .f2-stuckrow > button{
+    flex:1;min-height:48px;font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:10px 8px;box-shadow:var(--sh-1);cursor:pointer;touch-action:manipulation;
+  }
+  .f2-addrow{display:flex;gap:8px;width:100%;align-items:stretch}
+  .f2-addrow > input{flex:1;min-width:0}
+  .f2-sbtn{
+    flex:none;min-height:48px;min-width:74px;font-family:inherit;font-size:var(--fs-xs);font-weight:900;
+    color:var(--ink-inv);background:var(--brand);border:1.5px solid var(--brand-deep);border-bottom:3px solid var(--brand-deep);
+    border-radius:var(--r-md);padding:0 14px;box-shadow:var(--sh-1);cursor:pointer;touch-action:manipulation;
+  }
+  .f2-sbtn.ghost{background:var(--surface);color:var(--brand-deep);border-color:var(--brand-soft);border-bottom-color:var(--brand-soft)}
+  .f2-rec{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:8px 10px 8px 12px;display:flex;align-items:center;gap:8px;min-height:48px;
+  }
+  .f2-rec span{font-size:var(--fs-xs);font-weight:800;color:var(--ink);flex:1;min-width:0;line-height:1.45;text-align:left}
+  .f2-vote{
+    width:100%;min-height:50px;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:10px 14px;font-family:inherit;font-size:15px;font-weight:900;color:var(--ink);
+    text-align:left;cursor:pointer;box-shadow:var(--sh-1);touch-action:manipulation;
+  }
+  .f2-vote.on{border-color:var(--brand);border-bottom-color:var(--brand-deep);background:var(--brand-tint);color:var(--brand-deep)}
+  .f2-empty{
+    width:100%;background:var(--surface-2);border:1.5px dashed var(--line-d);border-radius:var(--r-md);
+    padding:18px 14px;text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);
+  }
+  .f2-rec .del{
+    flex:none;min-width:48px;min-height:48px;border-radius:var(--r-pill);border:1.5px solid var(--line);
+    background:var(--surface-2);color:var(--ink-2);font-size:18px;font-weight:900;line-height:1;
+    cursor:pointer;display:grid;place-items:center;
+  }
+  .f2-tipsmall{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:0;text-align:left}
+  .f2-actrow2{display:flex;gap:9px;width:100%}
+  .f2-actrow2 > *{flex:1}
+  .f2-actrow2 > *:last-child{flex:1.5}
+  .f2-album{width:100%;border-radius:var(--r-md);border:1.5px solid var(--line);display:block}
+  .f2-list{display:flex;flex-direction:column;gap:8px;width:100%}
 
-  /* ---- 结算 ---- */
-  .endcat{width:120px;flex:none;align-self:center}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
-    font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.55}
-  .pnote b{color:var(--ink);font-weight:900}
-  .album{width:100%;border-radius:var(--r-md);border:2px solid var(--line);display:block;margin-top:10px}
+  @media (hover:hover) and (pointer:fine){
+    .f2-chrow > button:hover,.f2-tgrid > button:hover,.f2-stuckrow > button:hover,.f2-vote:hover{border-color:var(--brand-soft)}
+  }
+  @media (min-width:768px){
+    .app{height:auto;min-height:100vh;overflow:visible}
+    .midwrap,.midwrap.top{overflow-y:visible}
+  }
 </style>
 </head>
-<body data-brand="f" data-ui="v2" data-need="cat-pose-wave,cat-pose-cheer,cat-happy,prop-table,prop-note,prop-calendar,prop-gift">
+<body data-brand="f" data-ui="v2" data-need="cat-pose-wave,cat-pose-cheer,prop-table,prop-note,prop-calendar,prop-gift">
 <div class="app">
   <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="返回大厅"></a>
-    <div class="pbar" id="barwrap"></div>
+    <div class="pbar" id="barwrap"><i id="bar"></i></div>
     <span class="tag14" id="ptext"></span>
   </div>
   <div id="screen"></div>
 </div>
 
 <script>
-/* ===== 统一埋点 ===== */
+/* ===== 统一埋点（家长共主持工具，按规范免除页眉朗读 UI.setNarrate） ===== */
 window.__telemetry = { gameId: 'f2', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({type, t: Date.now()}, extra||{})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({type: type, t: Date.now()}, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); stopTimer(); });
 
 const CONFIG = {
@@ -144,7 +164,7 @@ const CONFIG = {
 };
 
 const $ = function(id){ return document.getElementById(id); };
-const screenEl = $('screen'), phead = $('phead');
+const screenEl = $('screen');
 let state = {}, timerId = null;
 
 function esc(s){
@@ -152,13 +172,24 @@ function esc(s){
     return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
   });
 }
-function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
-  if (show){
-    $('ptext').textContent = txt || '';
-    $('barwrap').innerHTML = UI.progress(pct || 0, 1);
-    $('barwrap').style.opacity = pct ? '1' : '0';
+function head(txt, pct){
+  const pt = $('ptext');
+  if (pt) pt.textContent = txt || '';
+  const bw = $('barwrap');
+  if (bw){
+    bw.innerHTML = UI.progress(pct || 0, 1);
+    bw.style.opacity = pct ? '1' : '0.35';
   }
+}
+function syncParentTip(items){
+  const list = items || [
+    CONFIG.parentGuide,
+    CONFIG.rotationTip
+  ];
+  UI.parentTip({ title: '家长锦囊 · 家庭会议', text: list[0], items: list, autoCollect: false });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(el){
+    el.textContent = list[0];
+  });
 }
 function fmt(s){
   const m = Math.floor(Math.max(0, s) / 60), ss = Math.max(0, s) % 60;
@@ -186,39 +217,47 @@ function showRules(){
     mode:'full', grade:'mid', host:'', phaseIdx:0, left:0, running:false,
     data:{ thanks:[], charter:{ feeling:'', agreements:[], sign:'' }, topic:'', ideas:[], votes:[], fun:'' }
   };
-  head(true, '', 0);
+  head('', 0);
   screenEl.innerHTML =
-    '<div class="intro"><div class="introbody">' +
-      '<h1 class="tt">家庭会议小主持人</h1>' +
-      '<div class="lead">今天由你主持，按流程带全家开一个小会议。</div>' +
-      '<div class="flow">' +
-        '<span>感谢</span><span>情绪公约</span><span>议题</span><span>想办法</span><span>表决</span><span>娱乐</span>' +
-      '</div>' +
-      '<div class="setbox">' +
-        '<p class="slab">今天的主持人是</p>' +
-        '<input class="sin" id="hostInput" placeholder="例如：小宇" maxlength="12">' +
-        '<p class="slab" style="margin-top:12px">议程版本</p>' +
-        '<div class="chrow" id="modeRow">' +
-          Object.keys(CONFIG.modes).map(function(k){
-            return '<button class="' + (k === 'full' ? 'on' : '') + '" data-m="' + k + '">' +
-              CONFIG.modes[k].label + '</button>';
-          }).join('') +
+    '<div class="midwrap">' +
+      '<div class="book-spread">' +
+        '<div class="book-left">' +
+          '<span class="f2-badge">' + UI.icon('tools') + '家庭陪伴工具 · 亲子共主持</span>' +
+          '<h1 class="f2-tt">家庭会议小主持人</h1>' +
+          '<p class="f2-lead">今天由你主持，按温和议程带全家开一次 15 分钟的小会议。</p>' +
+          '<div class="f2-flow">' +
+            '<span>感谢</span><span>情绪公约</span><span>议题</span><span>想办法</span><span>表决</span><span>娱乐</span>' +
+          '</div>' +
+          '<div class="f2-cue">' +
+            '<img src="' + UI.asset('cat-pose-wave') + '" alt="">' +
+            '<div class="cx">每个环节都有倒计时和主持提示词。<br>卡住了，就点「卡壳怎么办」。</div>' +
+          '</div>' +
+          '<div class="pc-whisper"></div>' +
         '</div>' +
-        '<p class="slab">议题卡学段</p>' +
-        '<div class="chrow" id="gradeRow" style="margin-bottom:0">' +
-          '<button data-g="low">低年级</button>' +
-          '<button class="on" data-g="mid">中年级</button>' +
-          '<button data-g="high">高年级</button>' +
+        '<div class="book-right">' +
+          '<div class="f2-setbox">' +
+            '<p class="f2-slab">今天的主持人是</p>' +
+            '<input class="inp" id="hostInput" placeholder="例如：小宇" maxlength="12">' +
+            '<p class="f2-slab">议程版本</p>' +
+            '<div class="f2-chrow" id="modeRow">' +
+              Object.keys(CONFIG.modes).map(function(k){
+                return '<button type="button" class="' + (k === 'full' ? 'on' : '') + '" data-m="' + k + '">' +
+                  CONFIG.modes[k].label + '</button>';
+              }).join('') +
+            '</div>' +
+            '<p class="f2-slab">议题卡学段</p>' +
+            '<div class="f2-chrow" id="gradeRow">' +
+              '<button type="button" data-g="low">低年级</button>' +
+              '<button type="button" class="on" data-g="mid">中年级</button>' +
+              '<button type="button" data-g="high">高年级</button>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn--primary" id="startBtn">开始主持会议</button>' +
         '</div>' +
       '</div>' +
-      '<div class="cue">' +
-        '<img src="' + UI.asset('cat-pose-wave') + '" alt="">' +
-        '<div class="cx">每个环节都有倒计时和提示词。<br>卡住了，就点「卡壳怎么办」。</div>' +
-      '</div>' +
-      '<div class="pn2"><b>家长须知</b>：' + esc(CONFIG.parentGuide) + '</div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="btn btn--primary main" id="startBtn">开始主持会议</button></div>' +
     '</div>';
+
+  syncParentTip();
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function(b){
     b.onclick = function(){
@@ -256,7 +295,7 @@ function enterPhase(i){
 function renderPhase(){
   const key = phaseKey(), ph = CONFIG.phases[key], keys = CONFIG.modes[state.mode].phases;
   const pct = (state.phaseIdx + 1) / keys.length;
-  head(true, '第 ' + (state.phaseIdx + 1) + ' / ' + keys.length + ' 环节', pct);
+  head((state.phaseIdx + 1) + ' / ' + keys.length, pct);
 
   const dots = keys.map(function(k, i){
     return '<i class="' + (i === state.phaseIdx ? 'on' : (i < state.phaseIdx ? 'done' : '')) + '"></i>';
@@ -265,113 +304,117 @@ function renderPhase(){
   let body = '';
   if (key === 'thanks'){
     body =
-      '<p class="tipsmall">请邀请每位家人说一件感谢的事，并记下来。</p>' +
-      '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="in" placeholder="例如：谢谢爸爸今天接送我" maxlength="60">' +
-        '<button class="sbtn" id="add">＋ 记下</button>' +
+      '<p class="f2-tipsmall">请邀请每位家人说一件感谢的事，并记下来。</p>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="in" placeholder="例如：谢谢爸爸今天接送我" maxlength="60">' +
+        '<button type="button" class="f2-sbtn" id="add">＋ 记下</button>' +
       '</div>' + listRows(state.data.thanks, 'thanks');
   }else if (key === 'charter'){
     const c = state.data.charter;
     body =
-      '<p class="tipsmall">先写下「我们家想要的感觉」。</p>' +
-      '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="feelIn" placeholder="例如：轻松一点，能好好说话" maxlength="60">' +
-        '<button class="sbtn ghost" id="setFeeling">记下</button>' +
+      '<p class="f2-tipsmall">先写下「我们家想要的感觉」。</p>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="feelIn" placeholder="例如：轻松一点，能好好说话" maxlength="60">' +
+        '<button type="button" class="f2-sbtn ghost" id="setFeeling">记下</button>' +
       '</div>' +
-      (c.feeling ? '<div class="rec" style="margin-top:8px"><span>我们家想要：<b>' + esc(c.feeling) + '</b></span>' +
-        '<button class="del" data-clear="feeling">×</button></div>' : '') +
-      '<p class="slab" style="margin-top:13px">再约定一件事</p>' +
-      '<div class="addrow">' +
-        '<input class="wbox" id="agreeIn" placeholder="例如：说话时不打断别人" maxlength="60">' +
-        '<button class="sbtn ghost" id="addAgree">＋ 加</button>' +
+      (c.feeling ? '<div class="f2-rec"><span>我们家想要：<b>' + esc(c.feeling) + '</b></span>' +
+        '<button type="button" class="del" data-clear="feeling" aria-label="清除">×</button></div>' : '') +
+      '<p class="f2-slab">再约定一件事</p>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="agreeIn" placeholder="例如：说话时不打断别人" maxlength="60">' +
+        '<button type="button" class="f2-sbtn ghost" id="addAgree">＋ 加</button>' +
       '</div>' + listRows(c.agreements, 'charter') +
-      '<p class="slab" style="margin-top:13px">每人签名或画个符号</p>' +
-      '<div class="addrow">' +
-        '<input class="wbox" id="signIn" placeholder="例如：小宇、爸爸、妈妈" maxlength="60">' +
-        '<button class="sbtn ghost" id="setSign">签名</button>' +
+      '<p class="f2-slab">每人签名或画个符号</p>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="signIn" placeholder="例如：小宇、爸爸、妈妈" maxlength="60">' +
+        '<button type="button" class="f2-sbtn ghost" id="setSign">签名</button>' +
       '</div>' +
-      (c.sign ? '<div class="rec" style="margin-top:8px"><span>签名：<b>' + esc(c.sign) + '</b></span>' +
-        '<button class="del" data-clear="sign">×</button></div>' : '');
+      (c.sign ? '<div class="f2-rec"><span>签名：<b>' + esc(c.sign) + '</b></span>' +
+        '<button type="button" class="del" data-clear="sign" aria-label="清除">×</button></div>' : '');
   }else if (key === 'topic'){
     body =
-      '<p class="tipsmall">选一张议题卡，或自己写一件想商量的事。</p>' +
-      '<div class="tgrid">' +
+      '<p class="f2-tipsmall">选一张议题卡，或自己写一件想商量的事。</p>' +
+      '<div class="f2-tgrid">' +
         CONFIG.topicCards[state.grade].map(function(t){
           const on = state.data.topic === t ? ' class="on"' : '';
-          return '<button data-topic="' + esc(t) + '"' + on + '>' + esc(t) + '</button>';
+          return '<button type="button" data-topic="' + esc(t) + '"' + on + '>' + esc(t) + '</button>';
         }).join('') +
       '</div>' +
-      '<div class="addrow">' +
-        '<input class="wbox" id="in" placeholder="也可以自己写一个本周议题" maxlength="60">' +
-        '<button class="sbtn" id="setTopic">确定</button>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="in" placeholder="也可以自己写一个本周议题" maxlength="60">' +
+        '<button type="button" class="f2-sbtn" id="setTopic">确定</button>' +
       '</div>' +
       '<div id="neutralBox"></div>' +
-      (state.data.topic ? '<div class="rec" style="margin-top:8px"><span>本周议题：<b>' +
-        esc(state.data.topic) + '</b></span></div>' : '');
+      (state.data.topic ? '<div class="f2-rec"><span>本周议题：<b>' + esc(state.data.topic) + '</b></span></div>' : '');
   }else if (key === 'brain'){
     body =
-      '<p class="tipsmall">每人提一个办法，先全部记下，不评价。</p>' +
-      '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="in" placeholder="例如：把看动画的时间定在作业后" maxlength="60">' +
-        '<button class="sbtn" id="add">＋ 记下</button>' +
+      '<p class="f2-tipsmall">每人提一个办法，先全部记下，不评价。</p>' +
+      '<div class="f2-addrow">' +
+        '<input class="inp" id="in" placeholder="例如：把看动画的时间定在作业后" maxlength="60">' +
+        '<button type="button" class="f2-sbtn" id="add">＋ 记下</button>' +
       '</div>' + listRows(state.data.ideas, 'brain');
   }else if (key === 'vote'){
-    body = '<p class="tipsmall">轮流点选大家同意的办法（可多选），没有对错。</p>';
+    body = '<p class="f2-tipsmall">轮流点选大家同意的办法（可多选），没有对错。</p>';
     if (!state.data.ideas.length){
-      body += '<div class="addrow" style="margin-top:8px">' +
-        '<input class="wbox" id="in" placeholder="上一环节还没有办法，先写一个" maxlength="60">' +
-        '<button class="sbtn" id="add">＋ 记下</button></div>';
+      body += '<div class="f2-addrow">' +
+        '<input class="inp" id="in" placeholder="上一环节还没有办法，先写一个" maxlength="60">' +
+        '<button type="button" class="f2-sbtn" id="add">＋ 记下</button></div>';
     }else{
-      body += '<div style="margin-top:8px">' + state.data.ideas.map(function(idea, i){
+      body += '<div class="f2-list">' + state.data.ideas.map(function(idea, i){
         const on = state.data.votes.indexOf(i) >= 0;
-        return '<button class="rec" data-vote="' + i + '" style="width:100%;text-align:left;' +
-          'border:2px solid ' + (on ? 'var(--brand)' : 'var(--line)') + '">' +
-          '<span style="font-weight:900">' + (on ? '✓ ' : '') + esc(idea) + '</span></button>';
+        return '<button type="button" class="f2-vote' + (on ? ' on' : '') + '" data-vote="' + i + '">' +
+          (on ? '✓ ' : '') + esc(idea) + '</button>';
       }).join('') + '</div>';
     }
   }else{
-    body = '<p class="tipsmall">投票决定周末活动，票数最多的就是本周决定（并列也没关系）。</p>' +
-      '<div class="tgrid">' +
+    body = '<p class="f2-tipsmall">投票决定周末活动，票数最多的就是本周决定（并列也没关系）。</p>' +
+      '<div class="f2-tgrid">' +
         CONFIG.funOptions.map(function(f){
-          return '<button data-fun="' + esc(f) + '"' + (state.data.fun === f ? ' class="on"' : '') +
+          return '<button type="button" data-fun="' + esc(f) + '"' + (state.data.fun === f ? ' class="on"' : '') +
             '>' + esc(f) + '</button>';
         }).join('') +
       '</div>' +
-      (state.data.fun ? '<div class="rec" style="margin-top:8px"><span>周末决定：<b>' +
-        esc(state.data.fun) + '</b></span></div>' : '');
+      (state.data.fun ? '<div class="f2-rec"><span>周末决定：<b>' + esc(state.data.fun) + '</b></span></div>' : '');
   }
 
   screenEl.innerHTML =
     '<div class="midwrap top">' +
-      '<div class="pdot">' + dots + '</div>' +
-      '<div class="phead2">' +
-        '<img class="pic" src="' + UI.asset(ph.ico) + '" alt="">' +
-        '<div class="pn3"><b>' + ph.name + '</b><em>主持人：' + esc(state.host) + '</em></div>' +
-        '<span class="clock" id="clock">' + fmt(state.left) + '</span>' +
+      '<div class="book-spread">' +
+        '<div class="book-left">' +
+          '<div class="f2-pdot">' + dots + '</div>' +
+          '<div class="f2-phead2">' +
+            '<img class="pic" src="' + UI.asset(ph.ico) + '" alt="">' +
+            '<div class="pn3"><b>' + ph.name + '</b><em>主持人：' + esc(state.host) + '</em></div>' +
+            '<span class="f2-clock" id="clock">' + fmt(state.left) + '</span>' +
+          '</div>' +
+          '<div class="f2-prompt">主持人提示词：' + ph.prompt + '</div>' +
+          '<div class="f2-stuckrow">' +
+            '<button type="button" id="pause">' + (state.running ? '暂停计时' : '继续计时') + '</button>' +
+            '<button type="button" id="stuck">卡壳怎么办</button>' +
+          '</div>' +
+          '<div class="pc-whisper"></div>' +
+        '</div>' +
+        '<div class="book-right">' +
+          body +
+          '<div class="f2-actrow2">' +
+            '<button type="button" class="btn btn--ghost" id="prevBtn"' + (state.phaseIdx === 0 ? ' disabled' : '') + '>上一环节</button>' +
+            '<button type="button" class="btn btn--primary" id="nextBtn">' +
+              (state.phaseIdx === keys.length - 1 ? '结束会议' : '下一环节') + '</button>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-      '<div class="prompt">主持人提示词：' + ph.prompt + '</div>' +
-      '<div class="stuckrow">' +
-        '<button id="pause">' + (state.running ? '暂停计时' : '继续计时') + '</button>' +
-        '<button id="stuck">卡壳怎么办</button>' +
-      '</div>' +
-      body +
-      '<div class="pn2" style="margin-top:11px;text-align:left">' + esc(CONFIG.parentGuide) + '</div>' +
-    '</div>' +
-    '<div class="bottomact"><div class="actrow2">' +
-      '<button class="btn btn--ghost" id="prevBtn"' + (state.phaseIdx === 0 ? ' disabled' : '') + '>上一环节</button>' +
-      '<button class="btn btn--primary" id="nextBtn">' +
-        (state.phaseIdx === keys.length - 1 ? '结束会议' : '下一环节') + '</button>' +
-    '</div></div>';
+    '</div>';
 
+  syncParentTip([CONFIG.parentGuide, '主持卡壳时可以点「卡壳怎么办」，家长先帮孩子搭台阶，最后再发表意见。']);
   bindPhase();
 }
 
 function listRows(arr, kind){
-  if (!arr.length) return '<div class="empty">还没有记录，先写一条吧。</div>';
-  return arr.map(function(v, i){
-    return '<div class="rec"><span>' + esc(v) + '</span>' +
-      '<button class="del" data-del="' + i + '" data-kind="' + kind + '">×</button></div>';
-  }).join('');
+  if (!arr.length) return '<div class="f2-empty">还没有记录，先写一条吧。</div>';
+  return '<div class="f2-list">' + arr.map(function(v, i){
+    return '<div class="f2-rec"><span>' + esc(v) + '</span>' +
+      '<button type="button" class="del" data-del="' + i + '" data-kind="' + kind + '" aria-label="删除">×</button></div>';
+  }).join('') + '</div>';
 }
 
 function bindPhase(){
@@ -383,10 +426,9 @@ function bindPhase(){
   if ($('stuck')) $('stuck').onclick = function(){
     SFX.play('tap');
     const key = phaseKey();
-    UI.sheet('<h2 style="margin:0 0 10px;font-size:20px;color:var(--brand-deep)">卡壳怎么办</h2>' +
-      '<div style="font-size:15px;font-weight:800;color:var(--ink-2);line-height:1.6">' +
-      CONFIG.phases[key].stuck + '</div>' +
-      '<button class="btn btn--primary" id="stuckOk" style="width:100%;margin-top:14px">知道啦</button>');
+    UI.sheet('<h2>卡壳怎么办</h2>' +
+      '<p>' + esc(CONFIG.phases[key].stuck) + '</p>' +
+      '<button type="button" class="btn btn--primary" id="stuckOk">知道啦</button>');
     setTimeout(function(){
       const b = $('stuckOk');
       if (b) b.onclick = function(){ SFX.play('click'); UI.closeSheet(); };
@@ -431,10 +473,10 @@ function bindPhase(){
     const bad = CONFIG.blameWords.find(function(w){ return v.indexOf(w) >= 0; });
     if (bad){
       const neutral = '我想和你商量：关于这件事，我希望我们一起想个办法，而不是责怪谁。';
-      $('neutralBox').innerHTML = '<div class="prompt" style="margin-top:8px;border-left-color:var(--c-yellow);' +
+      $('neutralBox').innerHTML = '<div class="f2-prompt" style="border-left-color:var(--c-yellow);' +
         'background:var(--c-yellow-t);color:var(--c-yellow-ink)">出现了「' + esc(bad) +
         '」这样的词，会议容易变成批斗会。可以换成中性说法：<br><b>' + neutral + '</b><br>' +
-        '<button class="sbtn ghost" id="useNeutral" style="margin-top:8px;padding:9px 14px">用这个说法</button></div>';
+        '<button type="button" class="f2-sbtn ghost" id="useNeutral" style="margin-top:8px">用这个说法</button></div>';
       $('useNeutral').onclick = function(){ SFX.play('tap'); $('in').value = neutral; $('neutralBox').innerHTML = ''; };
       SFX.play('gentle');
       return;
@@ -447,12 +489,10 @@ function bindPhase(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-topic]'), function(b){
     b.onclick = function(){
       SFX.play('tap');
-      /* 点卡片即视为选定：不必再点「确定」，避免孩子点了卡就走、
-         议题没记进纪要（走查时踩到过，纪要显示「未定」）。 */
       state.data.topic = b.dataset.topic;
       track('answer', { phase:'topic', text: state.data.topic });
       renderPhase();
-      UI.toast('议题选好啦','gentle');
+      UI.toast('议题选好啦', 'gentle');
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-clear]'), function(b){
@@ -549,15 +589,15 @@ function buildMinutes(){
 
   c.height = 142 + rows.length * 30 + 60;
   const g = ctx.createLinearGradient(0, 0, 0, c.height);
-  g.addColorStop(0, 'rgba(255,246,236,1)');
-  g.addColorStop(1, 'rgba(255,238,224,1)');
+  g.addColorStop(0, '#FFFBF4');
+  g.addColorStop(1, '#FBF0E4');
   ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(168,94,0,1)';
+  ctx.fillStyle = '#9A5520';
   ctx.font = 'bold 27px sans-serif';
   ctx.fillText('本周家庭会议纪要', 320, 56);
-  ctx.fillStyle = 'rgba(140,150,165,1)';
+  ctx.fillStyle = '#8D7B6E';
   ctx.font = '14px sans-serif';
   ctx.fillText(new Date().toLocaleDateString('zh-CN') + ' · 仅保存在本机', 320, 86);
 
@@ -566,11 +606,11 @@ function buildMinutes(){
     const r = rows[i];
     if (!r.t) continue;
     ctx.font = r.b ? 'bold 17px sans-serif' : '16px sans-serif';
-    ctx.fillStyle = r.b ? 'rgba(60,70,90,1)' : 'rgba(96,106,124,1)';
+    ctx.fillStyle = r.b ? '#3D3028' : '#756458';
     ctx.fillText(r.t, 64, 118 + i * 30);
   }
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(168,94,0,1)';
+  ctx.fillStyle = '#9A5520';
   ctx.font = '17px sans-serif';
   ctx.fillText('谢谢每一位发言的家人', 320, c.height - 26);
   return c.toDataURL('image/png');
@@ -601,10 +641,15 @@ function showResult(){
     localStorage.setItem('eq_f2', JSON.stringify(window.__telemetry));
     localStorage.setItem('eq_f2_minutes', JSON.stringify(state.data));
   }catch(e){}
-  SFX.play('celebrate');
-  head(true, '会议结束', 1);
+  SFX.play('lamp');
+  head('会议结束', 1);
 
-  UI.mountResult(screenEl, {
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center';
+  screenEl.innerHTML = '';
+  screenEl.appendChild(host);
+
+  UI.mountResult(host, {
     mode: 'tool',
     stickerKey: 'cat-pose-cheer',
     stamp: '家庭工具 · 会议纪要',
@@ -621,16 +666,16 @@ function showResult(){
     onRetry: function(){ SFX.play('click'); showRules(); }
   });
 
-  const ks = screenEl.querySelector('.keepsake');
+  const ks = host.querySelector('.keepsake');
   const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
   if (ks && anchor){
     const extra = document.createElement('div');
     extra.style.margin = '0 0 16px';
     extra.innerHTML =
-      '<img class="album" style="margin-top:0" src="' + url + '" alt="本周家庭会议纪要">' +
-      '<div class="actrow2" style="margin-top:12px">' +
-        '<button class="btn btn--ghost" id="copyBtn">复制纪要</button>' +
-        '<button class="btn btn--blue" id="dlBtn">下载会议纪要</button>' +
+      '<img class="f2-album" src="' + url + '" alt="本周家庭会议纪要">' +
+      '<div class="f2-actrow2" style="margin-top:12px">' +
+        '<button type="button" class="btn btn--ghost" id="copyBtn">复制纪要</button>' +
+        '<button type="button" class="btn btn--blue" id="dlBtn">下载会议纪要</button>' +
       '</div>';
     ks.insertBefore(extra, anchor);
   }
@@ -654,8 +699,8 @@ function showResult(){
   };
 }
 
-showRules();
 document.getElementById('quit').innerHTML = UI.icon('close');
+showRules();
 </script>
 </body>
 </html>

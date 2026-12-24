@@ -5,236 +5,362 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>身体活力释放</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
+  .sc{display:none;flex:1;min-height:0;flex-direction:column}
+  .sc.on{display:flex}
   #app{height:100vh;min-height:0;overflow:hidden}
   @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
   #app > .sc{min-height:0}
-  .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center;align-self:stretch;max-width:100%}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
-  .moods > button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;font-size:var(--fs-xs)}
-  .moods > button img{width:62px;height:62px}
-  /* 四个心情各给一层浅底，靠色先分一半，图再分另一半 */
-  .moods > button[data-key="angry"]{background:var(--c-red-t)}
-  .moods > button[data-key="excited"]{background:var(--c-yellow-t)}
-  .moods > button[data-key="fuss"]{background:var(--c-purple-t)}
-  .moods > button[data-key="tired"]{background:var(--c-blue-t)}
-  .moods > button[data-key].on{background:var(--brand);border-color:var(--brand-deep)}
-  @media (max-width:360px){ .moods > button img{width:52px;height:52px} .moods > button{min-height:84px} }
-  .movelist{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .movelist > button{min-height:64px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
-  .movelist > button .mi{width:52px;height:52px;flex:none;display:grid;place-items:center;
-    border-radius:50%;background:var(--brand-tint);border:2px solid var(--brand-soft);
-    font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
-  .movelist > button.on .mi{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
-  .movelist > button .mi svg{width:48px;height:48px}
-  .stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
-  .bigicon{width:170px;height:170px;border-radius:50%;background:var(--brand-tint);border:6px solid var(--brand-soft);
-    display:grid;place-items:center}
-  .bigicon svg{width:110px;height:110px;color:var(--brand-deep)}
-  .bigicon.beat{animation:bp var(--dur-3) var(--ease-soft) infinite}
-  @keyframes bp{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
-  .count{font-size:var(--fs-num-xl);font-weight:900;color:var(--brand-deep)}
-  .breathe-circle{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:4px solid var(--brand);
-    display:grid;place-items:center;transform:scale(.7);font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
-  .breathe-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
-  .restline{display:flex;gap:var(--sp-2);align-items:center;justify-content:center;padding:var(--sp-3);flex-wrap:wrap}
-  .saybox{padding:var(--sp-3)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
+  .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2) 0 var(--sp-3);overflow-y:auto;justify-content:safe center;align-self:stretch;max-width:100%}
+
+  .g16-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    padding:5px 12px;border-radius:var(--r-pill);
+    background:var(--warm-tint);color:var(--warm-deep);
+    border:1.5px solid var(--line);font-size:var(--fs-xs);font-weight:900;
+  }
+  .g16-badge svg{width:16px;aspect-ratio:1;flex:none}
+  .g16-title{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.3px}
+  .g16-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6}
+  .g16-av{width:156px;height:156px;flex:none;animation:fl 2.6s var(--ease-soft) infinite}
+  .g16-av img{width:100%;height:100%;object-fit:contain;display:block}
   @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+
+  .g16-rules{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g16-rule{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:11px 14px;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1);
+  }
+
+  .g16-moods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+  .g16-moods > button{
+    min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-weight:900;font-size:var(--fs-sm);padding:8px 6px;
+  }
+  .g16-moods > button img{width:56px;height:56px;object-fit:contain}
+  .g16-moods > button[data-key="angry"]{background:var(--c-red-t)}
+  .g16-moods > button[data-key="excited"]{background:var(--c-yellow-t)}
+  .g16-moods > button[data-key="fuss"]{background:var(--c-purple-t)}
+  .g16-moods > button[data-key="tired"]{background:var(--c-blue-t)}
+  .g16-moods > button[data-key].on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
+
+  .g16-movelist{display:flex;flex-direction:column;gap:10px;width:100%}
+  .g16-movelist > button{min-height:64px;display:flex;align-items:center;gap:var(--sp-3);text-align:left;font-weight:900}
+  .g16-movelist > button .mi{
+    width:48px;height:48px;flex:none;display:grid;place-items:center;
+    border-radius:50%;background:var(--brand-tint);border:1.5px solid var(--brand-soft);
+    font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep);
+  }
+  .g16-movelist > button .mn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .g16-movelist > button .mn small{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3)}
+
+  .g16-stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 6px;width:100%}
+  .g16-bigicon{
+    width:156px;height:156px;border-radius:50%;background:var(--brand-tint);
+    border:4px solid var(--brand-soft);display:grid;place-items:center;box-shadow:var(--sh-2);
+  }
+  .g16-bigicon svg{width:88px;height:88px;color:var(--brand-deep)}
+  .g16-bigicon.beat{animation:bp var(--dur-3) var(--ease-soft) infinite}
+  @keyframes bp{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+  .g16-count{font-size:var(--fs-num-xl);font-weight:900;color:var(--brand-deep);line-height:1}
+
+  .g16-breathe{
+    width:148px;height:148px;border-radius:50%;background:var(--brand-soft);border:4px solid var(--brand);
+    display:grid;place-items:center;transform:scale(.76);font-size:var(--fs-sm);font-weight:900;
+    color:var(--brand-deep);text-align:center;padding:12px;transition:transform 4s var(--ease-soft);
+  }
+  .g16-breathe.in{transform:scale(1)}
+
+  .g16-coach{display:flex;align-items:center;gap:10px;width:100%}
+  .g16-coach img{width:76px;height:76px;flex:none;object-fit:contain}
+  .g16-coach .cb{
+    flex:1;min-width:0;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-lg);border-bottom-left-radius:var(--r-xs);padding:10px 12px;
+    font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1);text-align:left;
+  }
+
+  @media (min-width:768px){
+    #app{height:auto;min-height:100vh;overflow:visible}
+    .wrap{overflow-y:visible}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,excited,angry,disappointed,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,excited,angry,disappointed,cat-pose-cheer,cat-pose-stand">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
   <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>身体活力释放</h2>
-          <p>为什么玩：生气、兴奋、累了，身体可以帮心里松一松。动一动，再静静躺一会儿。</p></div>
+      <div class="book-spread">
+        <div class="book-left">
+          <span class="g16-av" id="leadAv"></span>
+          <div class="pc-whisper"></div>
+        </div>
+        <div class="book-right">
+          <span class="g16-badge" id="b0"></span>
+          <h1 class="g16-title">身体活力释放</h1>
+          <p class="g16-lead">生气、兴奋或有点累的时候，身体可以帮心里松一松。动一动，再静静收一收。</p>
+          <div class="g16-rules">
+            <div class="g16-rule">先说现在的心情，再跟着做 2 到 3 组小动作，最后收在“月亮静躺”。</div>
+            <div class="g16-rule">不用摄像头，每个动作都可以跳过，不想动也没关系。</div>
+          </div>
+          <button type="button" class="btn btn--primary" id="start">开始动一动</button>
+        </div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">先说现在的心情，再做 2 到 3 组动作，最后一定要收在“月亮静躺”。</div>
-        <div class="bubble bubble--flat">每个动作都可以跳过。不想动也没关系。</div>
-      </div>
-      <div class="hint">不用摄像头，不用体感。跟着数字和动作名做就好。</div>
-      </div>
-      <button class="btn btn--primary" id="start">动一动</button>
     </div>
   </section>
 
   <section class="screen sc" id="s1">
-    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
-      <div class="hint">你现在的心情是？</div>
-      <div class="moods" id="moods"></div>
-      <div class="hint">选一个心情，我帮你挑几个动作。</div>
-      <div class="movelist" id="movelist"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">先看看，自己现在是什么心情。</div></div>
+      <div class="book-spread">
+        <div class="book-left">
+          <span class="g16-badge" id="b1"></span>
+          <div class="g16-moods" id="moods"></div>
+          <div class="g16-coach"><img id="coachImg" alt=""><div class="cb" id="coachTxt">先看看，自己现在是什么心情。</div></div>
+          <div class="pc-whisper"></div>
+        </div>
+        <div class="book-right">
+          <h2 class="g16-title" style="font-size:var(--fs-h2)">挑一个动作开始</h2>
+          <p class="g16-lead">点一下你想先做的动作，剩下的小动作我会陪你接下去。</p>
+          <div class="g16-movelist" id="movelist"></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="screen sc" id="s2">
-    <div class="play-head">
-      <a class="close" id="q2" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
-    </div>
     <div class="wrap">
-      <div class="hint" id="moveName"></div>
-      <div class="stage">
-        <div class="bigicon" id="bigicon"></div>
-        <div class="hint" id="moveDesc"></div>
-        <div class="count" id="cnt">0</div>
+      <div class="book-spread">
+        <div class="book-left">
+          <div class="g16-stage">
+            <div class="g16-bigicon" id="bigicon"></div>
+            <div class="g16-count" id="cnt">0</div>
+          </div>
+          <div class="pc-whisper"></div>
+        </div>
+        <div class="book-right">
+          <span class="g16-badge" id="b2"></span>
+          <h2 class="g16-title" id="moveName"></h2>
+          <p class="g16-lead" id="moveDesc"></p>
+          <button type="button" class="btn btn--ghost" id="skipMove">跳过这个动作</button>
+        </div>
       </div>
-      <button class="btn btn--ghost" id="skipMove" style="max-width:240px;margin:0 auto;min-height:48px;font-size:var(--fs-sm)">跳过这个动作</button>
     </div>
   </section>
 
   <section class="screen sc" id="s3">
-    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap">
-      <div class="hint">最后收一收：跟着圆，慢慢吸气、慢慢呼气。</div>
-      <div class="stage">
-        <div class="breathe-circle" id="bcircle">吸气</div>
-        <div class="hint">做完三次，心里就松下来了。</div>
+      <div class="book-spread">
+        <div class="book-left">
+          <div class="g16-stage">
+            <div class="g16-breathe" id="bcircle">吸气，慢慢来</div>
+          </div>
+          <div class="pc-whisper"></div>
+        </div>
+        <div class="book-right">
+          <span class="g16-badge" id="b3"></span>
+          <h2 class="g16-title">月亮静躺 · 最后收一收</h2>
+          <p class="g16-lead">跟着圆慢慢吸气、慢慢呼气，感受心跳和肩膀一起松下来。</p>
+          <button type="button" class="btn btn--primary" id="done">收好小工具</button>
+        </div>
       </div>
-      <button class="btn btn--primary" id="done">做完了</button>
     </div>
   </section>
 
   <section class="screen sc" id="s4">
-    <div class="play-head"><a class="close" id="q4" href="../index.html" aria-label="退出"></a></div>
     <div class="wrap" id="resultHost" style="justify-content:center"></div>
   </section>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g16_energy_dance', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, data || {})); }
 track('start');
+window.addEventListener('pagehide', function(){ clearAllTimers(); track('exit'); });
 
 const CONFIG = {
   moods:[
-    { key:'angry', label:'生气', emo:'angry', moves:['jump','running','cool_down'] },
-    { key:'excited', label:'兴奋', emo:'excited', moves:['running','jump','stretch'] },
-    { key:'fuss', label:'烦', emo:'disappointed', moves:['stretch','walk','breathe'] },
-    { key:'tired', label:'累', emo:'calm', moves:['stretch','walk','rest'] }
+    { key:'angry',   label:'生气', emo:'angry',        moves:['jump','running','cool_down'] },
+    { key:'excited', label:'兴奋', emo:'excited',      moves:['running','jump','stretch'] },
+    { key:'fuss',    label:'烦',   emo:'disappointed', moves:['stretch','walk','breathe'] },
+    { key:'tired',   label:'累',   emo:'calm',         moves:['stretch','walk','rest'] }
   ],
   moves:{
-    jump:{ name:'原地跳一跳', icon:'jump', sec:20, desc:'双脚轻轻离地，落地时弯一下膝盖。' },
-    running:{ name:'原地快踏步', icon:'running', sec:20, desc:'像跑步一样原地踏步，手臂跟着摆。' },
-    stretch:{ name:'长颈鹿拉伸', icon:'stretch', sec:15, desc:'把手举高，慢慢往上够，再放下来。' },
-    cool_down:{ name:'甩甩手', icon:'water_drink', sec:15, desc:'把手腕放松，轻轻甩一甩。' },
-    walk:{ name:'慢慢走一走', icon:'walk', sec:20, desc:'在原地慢慢走，感受脚踩在地上。' },
-    breathe:{ name:'呼呼深呼吸', icon:'breathe', sec:15, desc:'慢慢吸气，再慢慢呼出来。' },
-    rest:{ name:'伸个懒腰坐下', icon:'clock', sec:15, desc:'伸个懒腰，然后轻轻坐下。' }
+    jump:      { name:'原地跳一跳',   icon:'flame',   sec:20, desc:'双脚轻轻离地，落地时弯一下膝盖。' },
+    running:   { name:'原地快踏步',   icon:'walk',    sec:20, desc:'像跑步一样原地踏步，手臂跟着摆。' },
+    stretch:   { name:'长颈鹿拉伸',   icon:'sun',     sec:15, desc:'把手举高，慢慢往上够，再放下来。' },
+    cool_down: { name:'甩甩手',       icon:'sparkle', sec:15, desc:'把手腕放松，轻轻甩一甩。' },
+    walk:      { name:'慢慢走一走',   icon:'walk',    sec:20, desc:'在原地慢慢走，感受脚踩在地上。' },
+    breathe:   { name:'呼呼深呼吸',   icon:'leaf',    sec:15, desc:'慢慢吸气，再慢慢呼出来。' },
+    rest:      { name:'伸个懒腰坐下', icon:'clock',   sec:15, desc:'伸个懒腰，然后轻轻坐下。' }
   }
 };
-const state={ mood:0, queue:[], now:0, timer:null };
+
+const state = { mood: 0, queue: [], now: 0, timer: null, breatheTimers: [] };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2','s3','s4'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
-
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
-$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close'); $('q4').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('coachImg').src = UI.mascot('excited');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); moods(); };
-
-function moods(){
-  $('moods').innerHTML=CONFIG.moods.map(function(m,i){
-    return '<button class="opt" data-key="'+m.key+'" data-i="'+i+'"><img src="'+UI.mascot(m.emo)+'" alt="">'+m.label+'</button>';
-  }).join('');
-  Array.prototype.forEach.call($('moods').querySelectorAll('button'),function(b){
-    b.onclick=function(){ state.mood=parseInt(b.getAttribute('data-i'),10); SFX.play('tap'); moves(); };
+function setProgress(pct){ const b = $('bar'); if (b) b.style.width = Math.round(Math.max(0, Math.min(1, pct)) * 100) + '%'; }
+function clearAllTimers(){
+  clearInterval(state.timer); state.timer = null;
+  state.breatheTimers.forEach(function(id){ clearTimeout(id); });
+  state.breatheTimers = [];
+}
+function syncParentTip(items){
+  const list = items || [
+    '这是随时可用的身体放松小工具。高能量情绪先通过安全动作释放，再收在安静呼吸里，比硬憋更有效。',
+    '每个动作都可以随时跳过，不用追求做完秒数，陪孩子一起动一动更容易松下来。'
+  ];
+  UI.parentTip({ title: '家长锦囊 · 身体活力释放', text: list[0], items: list, autoCollect: false });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(el){
+    el.textContent = list[0];
   });
 }
-function moves(){
-  var m=CONFIG.moods[state.mood];
-  $('movelist').innerHTML=m.moves.map(function(k,i){
-    var mv=CONFIG.moves[k];
-    return '<button class="opt" data-i="'+i+'"><span class="mi">'+(i+1)+'</span>'+mv.name+'</button>';
+function show(id){
+  ['s0','s1','s2','s3','s4'].forEach(function(k){ $(k).classList.toggle('on', k === id); });
+}
+
+$('quit').innerHTML = UI.icon('close');
+$('b0').innerHTML = UI.icon('tools') + '随时冷静工具';
+$('b1').innerHTML = UI.icon('tools') + '选现在的心情';
+$('b2').innerHTML = UI.icon('walk') + '跟着动一动';
+$('b3').innerHTML = UI.icon('leaf') + '收个小尾';
+$('leadAv').innerHTML = UI.img(UI.pose('stand'));
+$('coachImg').src = UI.mascot('excited');
+
+setProgress(0.1);
+syncParentTip();
+UI.setNarrate('身体活力释放。生气、兴奋或有点累的时候，选现在的心情，跟着动一动，再收在月亮静躺。');
+
+$('start').onclick = function(){
+  SFX.play('tap');
+  track('answer', { stage: 'start' });
+  setProgress(0.3);
+  show('s1');
+  moods();
+  moves();
+  UI.setNarrate('你现在是什么心情？选一个心情，再从右边挑一个动作开始吧。');
+};
+
+function moods(){
+  $('moods').innerHTML = CONFIG.moods.map(function(m, i){
+    return '<button type="button" class="opt' + (i === state.mood ? ' on' : '') + '" data-key="' + m.key + '" data-i="' + i + '">' +
+      '<img src="' + UI.mascot(m.emo) + '" alt="">' + m.label + '</button>';
   }).join('');
-  Array.prototype.forEach.call($('movelist').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var i=parseInt(b.getAttribute('data-i'),10);
-      state.queue=m.moves.slice(i); state.now=0;
+  Array.prototype.forEach.call($('moods').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      state.mood = parseInt(b.getAttribute('data-i'), 10);
+      SFX.play('tap');
+      moods();
+      moves();
+    };
+  });
+}
+
+function moves(){
+  const m = CONFIG.moods[state.mood];
+  $('coachImg').src = UI.mascot(m.emo);
+  $('coachTxt').textContent = '现在有点「' + m.label + '」，挑一个小动作帮身体松一松。';
+  $('movelist').innerHTML = m.moves.map(function(k, i){
+    const mv = CONFIG.moves[k];
+    return '<button type="button" class="opt" data-i="' + i + '"><span class="mi">' + (i + 1) + '</span>' +
+      '<span class="mn"><span>' + mv.name + '</span><small>' + mv.sec + ' 秒 · ' + mv.desc + '</small></span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('movelist').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      const i = parseInt(b.getAttribute('data-i'), 10);
+      state.queue = m.moves.slice(i); state.now = 0;
       SFX.play('flip'); show('s2'); doMove();
     };
   });
 }
+
 function doMove(){
-  var k=state.queue[state.now];
-  if(!k){ show('s3'); breathe(); return; }
-  var mv=CONFIG.moves[k];
-  $('bar').style.width=Math.round(state.now/state.queue.length*100)+'%';
-  $('moveName').textContent=mv.name+' · 第 '+(state.now+1)+' / '+state.queue.length+' 组';
-  $('moveDesc').textContent=mv.desc;
-  $('bigicon').className='bigicon beat';
-  $('bigicon').innerHTML=UI.icon(mv.icon);
-  var n=mv.sec; $('cnt').textContent=n;
+  const k = state.queue[state.now];
+  if (!k){ clearAllTimers(); show('s3'); breathe(); return; }
+  const mv = CONFIG.moves[k];
+  setProgress(0.35 + (state.now / Math.max(1, state.queue.length)) * 0.45);
+  $('moveName').textContent = mv.name + ' · 第 ' + (state.now + 1) + ' / ' + state.queue.length + ' 组';
+  $('moveDesc').textContent = mv.desc;
+  $('bigicon').className = 'g16-bigicon beat';
+  $('bigicon').innerHTML = UI.icon(mv.icon);
+  let n = mv.sec;
+  $('cnt').textContent = n;
   SFX.play('tick');
+  UI.setNarrate(mv.name + '。' + mv.desc);
   clearInterval(state.timer);
-  state.timer=setInterval(function(){
-    var el=$('cnt');
-    if(!el){ clearInterval(state.timer); return; }   /* 切走了就别再往下发动作 */
-    n--; el.textContent=Math.max(0,n);
-    if(n<=0){ clearInterval(state.timer); SFX.play('tap');
-      state.now++; doMove(); }
-  },1000);
-  track('feedback',{stage:'move',move:k});
+  state.timer = setInterval(function(){
+    const el = $('cnt');
+    if (!el){ clearInterval(state.timer); return; }
+    n--; el.textContent = Math.max(0, n);
+    if (n <= 0){ clearInterval(state.timer); SFX.play('tap'); state.now++; doMove(); }
+  }, 1000);
+  track('feedback', { stage: 'move', move: k });
 }
-$('skipMove').onclick=function(){
-  SFX.play('tap'); clearInterval(state.timer); state.now++; doMove();
+
+$('skipMove').onclick = function(){
+  SFX.play('tap');
+  clearInterval(state.timer);
+  state.now++;
+  doMove();
 };
+
 function breathe(){
-  var c=$('bcircle'); c.className='breathe-circle'; c.textContent='吸气，慢慢来';
-  SFX.play('breatheIn',{dur:4000});
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('in'); }); });
-  var t=setTimeout(function(){
-    c.textContent='呼气，慢慢放'; SFX.play('breatheOut',{dur:6000});
-    c.classList.remove('in');
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-      c.className='breathe-circle'; c.textContent='慢慢吸气，再慢慢呼气';
-    }
-  },4000);
-  clearTimeout(t);
-  /* reduced-motion 下不跑动画，直接给文字 */
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    clearTimeout(t); c.className='breathe-circle'; c.textContent='慢慢吸气，再慢慢呼气';
-  }else{ setTimeout(function(){ c.className='breathe-circle'; c.textContent='做完了'; },10000); }
+  clearAllTimers();
+  setProgress(0.9);
+  UI.setNarrate('最后收一收，跟着圆慢慢吸气，再慢慢呼气。');
+  const c = $('bcircle');
+  if (!c) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    c.className = 'g16-breathe';
+    c.textContent = '慢慢吸气，再慢慢呼气';
+    return;
+  }
+  c.className = 'g16-breathe';
+  c.textContent = '吸气，慢慢来';
+  SFX.play('breatheIn', { dur: 4000 });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ if ($('bcircle')) $('bcircle').classList.add('in'); }); });
+  state.breatheTimers.push(setTimeout(function(){
+    const el = $('bcircle');
+    if (!el) return;
+    el.textContent = '呼气，慢慢放';
+    SFX.play('breatheOut', { dur: 5000 });
+    el.classList.remove('in');
+  }, 4000));
+  state.breatheTimers.push(setTimeout(function(){
+    const el = $('bcircle');
+    if (!el) return;
+    el.className = 'g16-breathe';
+    el.textContent = '稳下来啦';
+  }, 9500));
 }
-$('done').onclick=function(){
-  SFX.play('celebrate');
+
+$('done').onclick = function(){
+  clearAllTimers();
+  setProgress(1);
+  UI.setNarrate(null);
+  SFX.play('lamp');
   show('s4');
-  UI.confetti();
-    UI.mountResult($('resultHost'),{
-    stars:3, title:'动过了，心里松开了',
-    sub:'身体动一动，心里也会跟着松开。',
-    gains:[{icon:'star',text:'活力释放'},{icon:'clock',text:'收在静躺'}],
-    nextText:'再动一次', retryText:'回大厅',
-    onNext:function(){ show('s1'); moves(); },
-    onRetry:function(){ location.href='../index.html'; }
+  UI.mountResult($('resultHost'), {
+    mode: 'tool',
+    stickerKey: 'cat-pose-cheer',
+    stamp: '随时冷静工具 · 身体松开啦',
+    title: '动过了，心里松开了',
+    sub: '身体动一动再静下来，心里也会跟着松开。需要的时候随时再打开。',
+    gains: [{ icon: 'walk', text: '活力释放' }, { icon: 'leaf', text: '收在静躺' }],
+    parentChat: '平时感觉孩子坐不住或憋着一口气时，可以一起打开这里跳两下，再靠在一起做三次慢呼吸。',
+    nextText: '收好工具 · 回画册',
+    retryText: '再动一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ setProgress(0.3); show('s1'); moods(); moves(); UI.setNarrate('你现在是什么心情？选一个心情，再从右边挑一个动作开始吧。'); }
   });
-  try{ localStorage.setItem('eq_g16',JSON.stringify({mood:CONFIG.moods[state.mood].key,t:Date.now()})); }catch(e){}
-  track('end',{mood:CONFIG.moods[state.mood].key,moves:state.queue.length});
+  try { localStorage.setItem('eq_g16', JSON.stringify({ mood: CONFIG.moods[state.mood].key, t: Date.now() })); } catch(e){}
+  track('end', { mood: CONFIG.moods[state.mood].key, moves: state.queue.length });
 };
-['q0','q1','q2','q3','q4'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').addEventListener('click', function(){ clearAllTimers(); track('exit', { from: 'quit' }); });
 </script>
 </body>
 </html>

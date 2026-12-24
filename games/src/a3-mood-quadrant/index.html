@@ -5,164 +5,205 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>心情象限仪</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center;padding:var(--sp-2) 0 var(--sp-3)}
+  .a3-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    padding:5px 12px;border-radius:var(--r-pill);
+    background:var(--warm-tint);color:var(--warm-deep);
+    border:1.5px solid var(--line);font-size:var(--fs-xs);font-weight:900;
+  }
+  .a3-badge svg{width:16px;aspect-ratio:1;flex:none}
+  .a3-title{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.3px}
+  .a3-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6}
+  .a3-hero{width:128px;height:128px;object-fit:contain;display:block;animation:bob 3.4s ease-in-out infinite}
+  .a3-howto{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:8px 14px;box-shadow:var(--sh-1);
+  }
+  .a3-howto div{
+    display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-2);line-height:1.45;padding:7px 0;
+  }
+  .a3-howto div + div{border-top:1.5px solid var(--surface-2)}
+  .a3-howto b{
+    flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+    font-size:var(--fs-xs);display:grid;place-items:center;
+  }
+  .a3-flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:4px 0 0}
+  .a3-seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .a3-pickb{
+    min-height:64px;padding:10px 6px;text-align:center;font-family:inherit;font-size:15px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    line-height:1.25;cursor:pointer;box-shadow:var(--sh-1);touch-action:manipulation;
+    transition:transform var(--dur-1) linear,border-color var(--dur-2),background var(--dur-2);
+  }
+  .a3-pickb:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .a3-pickb span{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.2}
+  .a3-pickb.on{color:var(--ink-inv);border-color:var(--brand-deep);border-bottom-color:var(--brand-deep);background:var(--brand)}
+  .a3-pickb.on span{color:var(--ink-inv);opacity:.92}
 
-  /* ---- 设置 ---- */
-  .setup{display:flex;flex-direction:column;flex:1}
-  .setup .midwrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}
-  .hero{display:flex;align-items:center;gap:6px;padding:2px 0 8px}
-  .hero .ht{flex:1;min-width:0}
-  .hero h2{font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;margin:0 0 6px}
-  .hero img{width:132px;flex:none;margin:0 -4px 0 0}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.5;margin:0}
-  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:10px 16px;margin-top:8px}
-  .howto div{display:flex;gap:10px;align-items:center;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.45;padding:8px 0}
-  .howto div + div{border-top:2px solid var(--surface-2)}
-  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
-    font-size:14px;display:grid;place-items:center}
-  .flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:16px 0 8px}
-  .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .pickb{padding:11px 6px;text-align:center;font-family:inherit;font-size:15px;font-weight:900;
-    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.25;
-    min-height:68px;justify-content:center}
-  .pickb span{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.2}
-  .pickb.on{color:var(--ink-inv);border-color:var(--brand-deep);border-bottom-color:var(--brand-deep);background:var(--brand)}
-  .pickb.on span{color:var(--ink-inv);opacity:.9}
-  .preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 2px}
-  .pq{border-radius:var(--r-md);padding:13px 14px;font-size:15px;font-weight:900;line-height:1.35}
-  .pq span{display:block;font-size:14px;font-weight:700;opacity:.86;margin-top:3px}
+  .a3-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .a3-pq{border-radius:var(--r-md);padding:11px 12px;font-size:15px;font-weight:900;line-height:1.35;text-align:left}
+  .a3-pq span{display:block;font-size:var(--fs-xs);font-weight:700;opacity:.88;margin-top:3px}
   .pr{background:var(--c-red-t);color:var(--c-red-d)}
   .py{background:var(--c-yellow-t);color:var(--c-yellow-ink)}
   .pb{background:var(--c-blue-t);color:var(--c-blue-d)}
   .pg{background:var(--c-green-t);color:var(--c-green-d)}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:12px;
-    font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.5}
-  .pnote b{color:var(--ink-2);font-weight:900}
 
-  /* ---- 定位 ---- */
-  .locate{display:flex;flex-direction:column;flex:1;min-height:0}
-  .lwrap{flex:1;min-height:0;overflow-y:auto;padding-bottom:10px}
-  .say{display:flex;align-items:center;gap:10px;margin:8px 0 10px}
-  .say img{width:92px;flex:none;margin:6px 0 -4px 0}
-  .say .bub{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:11px 14px;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.45;flex:1;position:relative}
+  /* ---- 定位舞台 ---- */
+  .a3-say{display:flex;align-items:center;gap:10px;width:100%}
+  .a3-say img{width:68px;height:68px;flex:none;object-fit:contain}
+  .a3-say .bub{
+    flex:1;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.5;text-align:left;
+    box-shadow:var(--sh-1);
+  }
+  .a3-quadbox{
+    position:relative;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-xl);padding:8px;width:100%;max-width:340px;box-shadow:var(--sh-1);
+  }
+  .a3-quadbox canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:var(--r-md);touch-action:manipulation;cursor:pointer}
+  .a3-qtag{
+    position:absolute;font-size:var(--fs-xs);font-weight:900;padding:4px 9px;border-radius:var(--r-pill);
+    background:rgba(255,251,244,.92);color:var(--ink-2);pointer-events:none;
+  }
+  .a3-qtag.tl{left:14px;top:14px;color:var(--c-red-d)}
+  .a3-qtag.tr{right:14px;top:14px;color:var(--c-yellow-ink)}
+  .a3-qtag.bl{left:14px;bottom:14px;color:var(--c-blue-d)}
+  .a3-qtag.br{right:14px;bottom:14px;color:var(--c-green-d)}
 
-  .quadbox{position:relative;background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-xl);padding:8px;margin:0 auto 2px;max-width:340px;width:100%}
-  .quadbox canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:var(--r-md);touch-action:manipulation}
-  .qtag{position:absolute;font-size:14px;font-weight:900;padding:4px 9px;border-radius:var(--r-pill);
-    background:rgba(255,255,255,.92);color:var(--ink-2);pointer-events:none}
-  .qtag.tl{left:14px;top:14px;color:var(--c-red-d)}
-  .qtag.tr{right:14px;top:14px;color:var(--c-yellow-ink)}
-  .qtag.bl{left:14px;bottom:14px;color:var(--c-blue-d)}
-  .qtag.br{right:14px;bottom:14px;color:var(--c-green-d)}
+  .a3-picked{
+    display:flex;align-items:center;gap:10px;width:100%;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:10px 12px;min-height:56px;box-shadow:var(--sh-1);
+  }
+  .a3-picked .ld{width:28px;height:28px;border-radius:50%;flex:none;background:var(--surface-2)}
+  .a3-picked .lt{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35;text-align:left}
+  .a3-picked .lt b{display:block;font-size:17px;font-weight:900;color:var(--ink);margin-top:1px}
 
-  .picked{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);
-    border-bottom:5px solid var(--line-d);border-radius:var(--r-md);padding:10px 13px;margin:9px 0 8px;min-height:56px}
-  .picked .ld{width:28px;height:28px;border-radius:50%;flex:none;background:var(--surface-2)}
-  .picked .lt{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.3}
-  .picked .lt b{display:block;font-size:17px;font-weight:900;color:var(--ink);margin-top:1px}
+  .a3-wordwrap{width:100%;min-height:116px}
+  .a3-wordttl{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin-bottom:8px}
+  .a3-words{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+  .a3-wbtn{
+    min-height:52px;padding:10px;border-radius:var(--r-md);font-family:inherit;font-size:16px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    cursor:pointer;box-shadow:var(--sh-1);touch-action:manipulation;
+    transition:transform var(--dur-1) linear,border-color var(--dur-2),background var(--dur-2);
+  }
+  .a3-wbtn:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .a3-wbtn.on{color:var(--ink-inv);background:var(--brand);border-color:var(--brand-deep);border-bottom-color:var(--brand-deep)}
+  .a3-wempty{
+    background:var(--surface-2);border:1.5px dashed var(--line-d);border-radius:var(--r-md);
+    padding:16px 14px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.55;
+  }
+  .a3-clue{
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:10px 12px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.55;
+  }
+  .a3-clue b{color:var(--ink);font-weight:900}
 
-  .wordwrap{margin-top:4px;min-height:110px}
-  .wordttl{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin-bottom:8px}
-  .words{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .wbtn{min-height:52px;padding:11px 10px;border-radius:var(--r-md);font-family:inherit;font-size:16px;font-weight:900;
-    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:4px solid var(--line-d)}
-  .wbtn.on{color:var(--ink-inv);background:var(--brand);border-color:var(--brand-deep);border-bottom-color:var(--brand-deep)}
-  .wempty{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.5}
-  .tipcard{background:var(--surface-2);border-radius:var(--r-md);
-    padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.5;margin-top:12px}
-  .tipcard b{color:var(--ink-2);font-weight:900}
+  /* ---- 记录与回顾 ---- */
+  .a3-sec{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-1);
+  }
+  .a3-sec h3{
+    font-size:16px;font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:7px;color:var(--ink);
+  }
+  .a3-sec h3 svg{width:18px;height:18px;color:var(--brand);flex:none}
+  .a3-wk{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:var(--fs-xs);font-weight:900;
+    color:var(--ink-3);text-align:center;margin-bottom:5px;
+  }
+  .a3-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .a3-cd{
+    aspect-ratio:1/1;border-radius:var(--r-xs);background:var(--surface-2);display:grid;place-items:center;
+    font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);
+  }
+  .a3-cd.blank{background:transparent}
+  .a3-cd.rec{color:var(--ink-inv);font-weight:900}
+  .a3-cd.today{outline:2px solid var(--brand);outline-offset:1px;color:var(--ink);font-weight:900}
 
-  /* ---- 记录 ---- */
-  .recwrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-bottom:6px}
-  .sec{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px;margin-bottom:12px}
-  .sec h3{font-size:16px;font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:7px;color:var(--ink)}
-  .sec h3 svg{width:18px;height:18px;color:var(--brand)}
-  .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:14px;font-weight:900;
-    color:var(--ink-3);text-align:center;margin-bottom:5px}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .cd{aspect-ratio:1/1;border-radius:var(--r-xs);background:var(--surface-2);display:grid;place-items:center;
-    font-size:14px;font-weight:800;color:var(--ink-3)}
-  .cd.blank{background:transparent}
-  .cd.rec{color:var(--ink-inv);font-weight:900}
-  .cd.today{outline:2px solid var(--brand);outline-offset:1px;color:var(--ink);font-weight:900}
+  .a3-cmprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px}
+  .a3-cmpbox{text-align:center;flex:1;min-width:0}
+  .a3-cmpdot{
+    width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
+    font-size:15px;font-weight:900;color:var(--ink-inv);line-height:1.1;padding:0 4px;
+  }
+  .a3-cmpdot.none{background:var(--surface-2);color:var(--ink-3);font-size:20px}
+  .a3-cmplb{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35}
+  .a3-cmplb b{display:block;font-size:15px;font-weight:900;color:var(--ink)}
+  .a3-cmparrow{flex:none;display:grid;place-items:center;color:var(--line-d)}
+  .a3-cmparrow svg{width:22px;height:22px}
 
-  .cmprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
-  .cmpbox{text-align:center;flex:1;min-width:0}
-  .cmpdot{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
-    font-size:15px;font-weight:900;color:var(--ink-inv);line-height:1.1;padding:0 4px}
-  .cmpdot.none{background:var(--surface-2);color:var(--ink-3);font-size:20px}
-  .cmplb{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.35}
-  .cmplb b{display:block;font-size:15px;font-weight:900;color:var(--ink)}
-  .cmparrow{flex:none;display:grid;place-items:center;color:var(--line-d)}
-  .cmparrow svg{width:22px;height:22px}
+  .a3-rvtxt{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:8px;text-align:left}
+  .a3-rvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .a3-rvmini{
+    display:flex;align-items:center;gap:7px;background:var(--surface-2);border-radius:var(--r-sm);
+    padding:9px 10px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);min-width:0;
+  }
+  .a3-rvmini i{width:12px;height:12px;border-radius:50%;flex:none}
+  .a3-rvmini b{font-weight:900;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .a3-rvmini span{flex:none;color:var(--ink-3);font-weight:800}
+  .a3-acts{display:flex;flex-direction:column;gap:8px;width:100%}
 
-  .rvtxt{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin-bottom:8px}
-  .rvrow{margin-bottom:8px}
-  .rvlb{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--ink-2);margin-bottom:3px}
-  .rvbar{height:12px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}
-  .rvbar i{display:block;height:100%;border-radius:var(--r-pill);min-width:10px}
-  .rvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .rvmini{display:flex;align-items:center;gap:7px;background:var(--surface-2);border-radius:var(--r-sm);
-    padding:9px 10px;font-size:14px;font-weight:800;color:var(--ink-2);min-width:0}
-  .rvmini i{width:12px;height:12px;border-radius:50%;flex:none}
-  .rvmini b{font-weight:900;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rvmini span{flex:none;color:var(--ink-3);font-weight:800}
-
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  @media (hover:hover) and (pointer:fine){
+    .a3-pickb:hover,.a3-wbtn:hover{border-color:var(--brand-soft)}
+  }
+  @media (min-width:768px){
+    .a3-acts{flex-direction:row}
+    .a3-acts > *{flex:1}
+  }
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="cat-calm,cat-proud,cat-happy,cat-pose-stand,cat-pose-cheer,cat-pose-wave,prop-calendar,cat-pose-think">
+<body data-brand="a" data-ui="v2" data-need="cat-calm,cat-proud,cat-pose-stand,cat-pose-wave,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
   </div>
   <div id="screen"></div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'a3', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 const CONFIG = {
   shareHint: '分享心情是一种亲密，不是汇报。',
   quadrants: {
-    red:    { name:'高能 · 不舒服', color:'rgba(255,138,142,1)', word:'生气、着急、紧张…',
+    red:    { name:'高能 · 不舒服', color:'rgba(217,107,92,1)',  word:'生气、着急、紧张…',
               words:['生气','着急','紧张','烦躁','害怕','委屈'] },
-    yellow: { name:'高能 · 舒服',   color:'rgba(255,206,64,1)', word:'开心、兴奋、自豪…',
+    yellow: { name:'高能 · 舒服',   color:'rgba(221,162,59,1)',  word:'开心、兴奋、自豪…',
               words:['开心','兴奋','自豪','惊喜','期待','感动'] },
-    blue:   { name:'低能 · 不舒服', color:'rgba(126,186,247,1)', word:'难过、失望、疲惫…',
+    blue:   { name:'低能 · 不舒服', color:'rgba(91,151,201,1)',  word:'难过、失望、疲惫…',
               words:['难过','失望','疲惫','孤单','没劲','后悔'] },
-    green:  { name:'低能 · 舒服',   color:'rgba(114,220,148,1)', word:'平静、放松、安心…',
+    green:  { name:'低能 · 舒服',   color:'rgba(91,159,110,1)',  word:'平静、放松、安心…',
               words:['平静','放松','安心','满足','温暖','舒服'] }
   },
   recordKey: 'eq_a3_records'
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
-function head(show, txt){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
-  if (show) document.getElementById('ptext').textContent = txt || '';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function setProgress(pct){ const b = $('bar'); if (b) b.style.width = Math.round(pct * 100) + '%'; }
+function syncParentTip(items){
+  const list = items || [
+    CONFIG.shareHint + '先接纳孩子说出的感受，再一起找找合适的词。',
+    '四种颜色没有好坏之分，帮孩子给当下的心情找到一个落脚点就很有意义。'
+  ];
+  UI.parentTip({ title: '家长锦囊 · 每日心情工具', text: list[0], items: list, autoCollect: false });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(el){
+    el.textContent = list[0];
+  });
 }
+
 function todayKey(){
   const d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -182,90 +223,101 @@ function quadrantOf(x, y){
   return 'green';
 }
 
-/* ---------- ① 设置 ---------- */
+/* ---------- ① 工具封面与精度设置 ---------- */
 function renderSetup(){
-  head(false);
-  state = { simple:false, precision:4, point:null, word:null, saved:false };
+  setProgress(0.15);
+  state = { simple:true, precision:4, point:null, word:null, saved:false };
   const opts = [
-    { v:4, t:'四大块', d:'第一次玩' },
-    { v:16, t:'4 × 4', d:'说更细' },
-    { v:64, t:'8 × 8', d:'高年级' }
+    { v:4, t:'四大块', d:'轻快定位' },
+    { v:16, t:'4 × 4', d:'分得更细' },
+    { v:64, t:'8 × 8', d:'高年级用' }
   ];
   screen.innerHTML =
-    '<div class="setup">' +
-      '<div class="midwrap">' +
-      '<div class="hero"><div class="ht">' +
-        '<h2>心情象限仪</h2>' +
-        '<p class="lead">在方块上点一个位置，说说今天的心情。</p>' +
-      '</div><img src="' + UI.asset('cat-pose-wave') + '" alt=""></div>' +
-      '<div class="howto">' +
-        '<div><b>1</b>横着看：舒服 ↔ 不舒服</div>' +
-        '<div><b>2</b>竖着看：能量高 ↔ 能量低</div>' +
-        '<div><b>3</b>点一下，再从词里挑一个</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<img class="a3-hero" src="' + UI.asset('cat-pose-wave') + '" alt="">' +
+        '<div class="a3-preview">' +
+          '<div class="a3-pq pr">高能 · 不舒服<span>生气 着急 紧张</span></div>' +
+          '<div class="a3-pq py">高能 · 舒服<span>开心 兴奋 自豪</span></div>' +
+          '<div class="a3-pq pb">低能 · 不舒服<span>难过 失望 疲惫</span></div>' +
+          '<div class="a3-pq pg">低能 · 舒服<span>平静 放松 安心</span></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="preview">' +
-        '<div class="pq pr">高能 · 不舒服<span>生气 着急 紧张</span></div>' +
-        '<div class="pq py">高能 · 舒服<span>开心 兴奋 自豪</span></div>' +
-        '<div class="pq pb">低能 · 不舒服<span>难过 失望 疲惫</span></div>' +
-        '<div class="pq pg">低能 · 舒服<span>平静 放松 安心</span></div>' +
+      '<div class="book-right">' +
+        '<span class="a3-badge">' + UI.icon('tools') + '随时可用小工具</span>' +
+        '<h1 class="a3-title">心情象限仪</h1>' +
+        '<p class="a3-lead">每天随时打开，在色块上点一个位置，说说此刻的心情在哪里。</p>' +
+        '<div class="a3-howto">' +
+          '<div><b>1</b>横着看：舒服 ↔ 不舒服</div>' +
+          '<div><b>2</b>竖着看：能量高 ↔ 能量低</div>' +
+          '<div><b>3</b>点一下位置，再挑一个最像的词</div>' +
+        '</div>' +
+        '<div class="a3-flab">选择象限精细度</div>' +
+        '<div class="a3-seg3" id="precs">' + opts.map(function(o){
+          return '<button type="button" class="a3-pickb' + (o.v === 4 ? ' on' : '') + '" data-p="' + o.v + '">' +
+            o.t + '<span>' + o.d + '</span></button>';
+        }).join('') + '</div>' +
+        '<button type="button" class="btn btn--primary" id="start">开始记录今天的心情</button>' +
       '</div>' +
-      '<div class="flab">用哪种精度</div>' +
-      '<div class="seg3" id="precs">' + opts.map(function(o){
-        return '<button class="pickb' + (o.v === 4 ? ' on' : '') + '" data-p="' + o.v + '">' +
-          o.t + '<span>' + o.d + '</span>' +
-        '</button>';
-      }).join('') + '</div>' +
-      '<div class="pnote"><b>' + CONFIG.shareHint + '</b>先接纳孩子说出的感受，再一起找找合适的词。</div>' +
-      '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary main" id="start">开始定位</button></div>' +
     '</div>';
 
-  Array.prototype.forEach.call(document.querySelectorAll('#precs .pickb'), function(b){
+  syncParentTip();
+  UI.setNarrate('心情象限仪。横着看舒服和不舒服，竖着看能量高和能量低，选好精细度就能点出今天的心情。');
+
+  Array.prototype.forEach.call(document.querySelectorAll('#precs .a3-pickb'), function(b){
     b.onclick = function(){
       state.precision = Number(b.dataset.p);
       state.simple = state.precision === 4;
-      Array.prototype.forEach.call(document.querySelectorAll('#precs .pickb'), function(x){
-        x.classList.remove('on');
-      });
+      Array.prototype.forEach.call(document.querySelectorAll('#precs .a3-pickb'), function(x){ x.classList.remove('on'); });
       b.classList.add('on');
       SFX.play('tap');
     };
   });
-  document.getElementById('start').onclick = function(){
+  $('start').onclick = function(){
     track('start', { precision: state.precision });
     SFX.play('click');
     renderLocate();
   };
 }
 
-/* ---------- ② 定位 ---------- */
+/* ---------- ② 象限定位与选词 ---------- */
 function renderLocate(){
-  head(true, '点一个位置');
+  setProgress(0.5);
   screen.innerHTML =
-    '<div class="locate">' +
-      '<div class="lwrap">' +
-      '<div class="say"><img src="' + UI.asset('cat-calm') + '" alt="">' +
-        '<div class="bub" id="sayBub">点一下方块，告诉我今天的心情在哪里。</div></div>' +
-      '<div class="quadbox" id="quadbox">' +
-        '<canvas id="meter" width="600" height="600"></canvas>' +
-        (state.simple ? '' :
-          '<div class="qtag tl">高能 · 不舒服</div>' +
-          '<div class="qtag tr">高能 · 舒服</div>' +
-          '<div class="qtag bl">低能 · 不舒服</div>' +
-          '<div class="qtag br">低能 · 舒服</div>') +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="a3-say"><img src="' + UI.asset('cat-calm') + '" alt="">' +
+          '<div class="bub" id="sayBub">点一下方块，告诉我现在的心情落在哪里。</div></div>' +
+        '<div class="a3-quadbox" id="quadbox">' +
+          '<canvas id="meter" width="600" height="600" aria-label="心情象限图"></canvas>' +
+          '<div class="a3-qtag tl">高能 · 不舒服</div>' +
+          '<div class="a3-qtag tr">高能 · 舒服</div>' +
+          '<div class="a3-qtag bl">低能 · 不舒服</div>' +
+          '<div class="a3-qtag br">低能 · 舒服</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="picked" id="picked"><span class="ld"></span>' +
-        '<span class="lt">还没有选位置<b>点一下方块试试</b></span></div>' +
-      '<div class="wordwrap" id="wordArea"><div class="wempty">点亮位置以后，这里会出现可以挑的词。</div></div>' +
-      '<div class="tipcard" id="tipCard"><b>说不清也没关系。</b>可以先说身体的感觉：胸口紧、手心凉、肩膀沉。</div>' +
-      '</div>' +
-      '<div class="bottomact">' +
-        '<button class="btn btn--primary main" id="confirmBtn" disabled style="opacity:.45">确认今天的心情</button>' +
+      '<div class="book-right">' +
+        '<span class="a3-badge">' + UI.icon('tools') + '点一个位置 · 再挑一个词</span>' +
+        '<div class="a3-picked" id="picked"><span class="ld"></span>' +
+          '<span class="lt">还没有选位置<b>在左侧方块里点一下试试</b></span></div>' +
+        '<div class="a3-wordwrap" id="wordArea">' +
+          '<div class="a3-wempty">点亮位置以后，这里会出现对应的心情词，随时可以重选。</div>' +
+        '</div>' +
+        '<div class="a3-clue"><b>说不清也没关系。</b>可以先感受一下身体：胸口紧、手心暖，还是肩膀沉？</div>' +
+        '<button type="button" class="btn btn--primary" id="confirmBtn" disabled>记下今天的心情</button>' +
       '</div>' +
     '</div>';
-  const cv = document.getElementById('meter');
-  cv.addEventListener('click', onMeterClick);
-  document.getElementById('confirmBtn').onclick = confirmRecord;
+
+  syncParentTip([
+    '说不清情绪词时，可以陪孩子先感受身体：心跳快不快、肩膀紧不紧，再慢慢挑词。',
+    CONFIG.shareHint + '不用催着换到“舒服区”，被看见本身就会让人稳一点。'
+  ]);
+  UI.setNarrate('在四块颜色里点一下现在的心情位置，再从右边的词里挑一个最像的。');
+
+  $('meter').addEventListener('click', onMeterClick);
+  $('confirmBtn').onclick = confirmRecord;
   drawMeter();
 }
 
@@ -281,7 +333,7 @@ function drawMeter(){
 
   const steps = state.precision === 16 ? 4 : (state.precision === 64 ? 8 : 0);
   if (steps > 0){
-    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.strokeStyle = 'rgba(255,251,244,.55)';
     ctx.lineWidth = 2;
     for (let i = 1; i < steps; i++){
       const p = W * i / steps;
@@ -289,8 +341,7 @@ function drawMeter(){
       ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
     }
   }
-  /* 十字轴 */
-  ctx.strokeStyle = 'rgba(255,255,255,.95)';
+  ctx.strokeStyle = 'rgba(255,251,244,.95)';
   ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(half, 0); ctx.lineTo(half, H); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0, half); ctx.lineTo(W, half); ctx.stroke();
@@ -298,11 +349,11 @@ function drawMeter(){
   if (state.point){
     const px = state.point.x * W, py = state.point.y * H;
     ctx.beginPath(); ctx.arc(px, py, 44, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,251,244,.52)'; ctx.fill();
     ctx.beginPath(); ctx.arc(px, py, 27, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,1)'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,251,244,1)'; ctx.fill();
     ctx.lineWidth = 9;
-    ctx.strokeStyle = 'rgba(58,74,96,1)';
+    ctx.strokeStyle = 'rgba(61,48,40,1)';
     ctx.stroke();
   }
 }
@@ -323,13 +374,12 @@ function onMeterClick(e){
   track('answer', { action:'locate', q: state.point.q, precision: state.precision });
   SFX.play('tap');
   drawMeter();
-  $('sayBub').textContent = '这里没有对错，谢谢你愿意说。';
+  $('sayBub').textContent = '这里没有对错，谢谢你愿意说说此刻的感觉。';
   const q = CONFIG.quadrants[state.point.q];
   $('picked').innerHTML = '<span class="ld" style="background:' + q.color + '"></span>' +
     '<span class="lt">你落在<b>' + q.name + '</b></span>';
   renderWords();
   $('confirmBtn').disabled = true;
-  $('confirmBtn').style.opacity = '.45';
 }
 
 function renderWords(){
@@ -337,19 +387,17 @@ function renderWords(){
   if (!area || !state.point) return;
   const q = CONFIG.quadrants[state.point.q];
   area.innerHTML =
-    '<div class="wordttl">这个区域里，哪个词最像现在的心情</div>' +
-    '<div class="words">' + q.words.map(function(w){
-      return '<button class="wbtn' + (state.word === w ? ' on' : '') + '" data-w="' + w + '">' + w + '</button>';
+    '<div class="a3-wordttl">这个区域里，哪个词最像现在的心情</div>' +
+    '<div class="a3-words">' + q.words.map(function(w){
+      return '<button type="button" class="a3-wbtn' + (state.word === w ? ' on' : '') + '" data-w="' + w + '">' + w + '</button>';
     }).join('') + '</div>';
-  Array.prototype.forEach.call(area.querySelectorAll('.wbtn'), function(b){
+  Array.prototype.forEach.call(area.querySelectorAll('.a3-wbtn'), function(b){
     b.onclick = function(){
       state.word = b.dataset.w;
       track('answer', { action:'choose-word', word: state.word, q: state.point.q });
       SFX.play('click');
       renderWords();
-      const btn = $('confirmBtn');
-      btn.disabled = false;
-      btn.style.opacity = '1';
+      $('confirmBtn').disabled = false;
     };
   });
 }
@@ -368,35 +416,46 @@ function confirmRecord(){
   renderRecord();
 }
 
-/* ---------- ③ 记录与回顾 ---------- */
+/* ---------- ③ 记录与本月回顾 ---------- */
 function renderRecord(){
-  head(true, '今天的记录');
+  setProgress(0.85);
   try { const t = document.getElementById('eq-toast'); if (t) t.classList.remove('show'); } catch(e){}
   const all = loadRecords(), cur = all[todayKey()], prev = all[shiftKey(-7)];
   screen.innerHTML =
-    '<div class="recwrap">' +
-    '<div class="sec">' +
-      '<h3>' + UI.icon('check') + '今天记好了：' + esc(state.word) + '</h3>' +
-      '<div class="rvtxt">颜色只用来区分不同的感受，没有哪种更好。</div>' +
-      '<div class="cmprow">' +
-        cmpBox(prev, '上周同一天') +
-        '<div class="cmparrow">' + UI.icon('right') + '</div>' +
-        cmpBox(cur, '今天') +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="a3-sec">' +
+          '<h3>' + UI.icon('check') + '今天记好了：' + esc(state.word) + '</h3>' +
+          '<div class="a3-rvtxt">颜色只用来区分不同的感受，没有哪种更好。</div>' +
+          '<div class="a3-cmprow">' +
+            cmpBox(prev, '上周同一天') +
+            '<div class="a3-cmparrow">' + UI.icon('right') + '</div>' +
+            cmpBox(cur, '今天') +
+          '</div>' +
+        '</div>' +
+        '<div class="a3-sec">' +
+          '<h3>' + UI.icon('leaf') + '这个月的回顾</h3>' + reviewHTML() +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-    '</div>' +
-    '<div class="sec">' +
-      '<h3>' + UI.icon('clock') + '本月心情日历</h3>' + calendarHTML() +
-    '</div>' +
-    '<div class="sec">' +
-      '<h3>' + UI.icon('star') + '这个月的回顾</h3>' + reviewHTML() +
-    '</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="doneBtn">完成今日打卡</button>' +
-      '<button class="side" id="againBtn">重新点一次</button>' +
+      '<div class="book-right">' +
+        '<span class="a3-badge">' + UI.icon('clock') + '本月心情日历</span>' +
+        '<div class="a3-sec">' + calendarHTML() + '</div>' +
+        '<div class="a3-acts">' +
+          '<button type="button" class="btn btn--primary" id="doneBtn">收好今日记录</button>' +
+          '<button type="button" class="btn btn--ghost" id="againBtn">重新点一次</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
-  document.getElementById('doneBtn').onclick = function(){ SFX.play('click'); endGame(); };
-  document.getElementById('againBtn').onclick = function(){
+
+  syncParentTip([
+    '看看日历时，可以和孩子聊聊“颜色会变来变去，每种心情都会慢慢流动”。',
+    CONFIG.shareHint
+  ]);
+  UI.setNarrate('今天的心情已经记好了，是' + state.word + '。看看本月心情日历，每一种颜色都值得被看见。');
+
+  $('doneBtn').onclick = function(){ SFX.play('click'); endGame(); };
+  $('againBtn').onclick = function(){
     SFX.play('click');
     state.saved = false; state.point = null; state.word = null;
     renderLocate();
@@ -404,25 +463,25 @@ function renderRecord(){
 }
 
 function cmpBox(rec, label){
-  if (!rec) return '<div class="cmpbox"><div class="cmpdot none">?</div><div class="cmplb">' + label + '<b>暂无记录</b></div></div>';
-  return '<div class="cmpbox"><div class="cmpdot" style="background:' + CONFIG.quadrants[rec.q].color + '">' +
-    esc(rec.word) + '</div><div class="cmplb">' + label + '<b>' + esc(rec.word) + '</b></div></div>';
+  if (!rec) return '<div class="a3-cmpbox"><div class="a3-cmpdot none">?</div><div class="a3-cmplb">' + label + '<b>暂无记录</b></div></div>';
+  return '<div class="a3-cmpbox"><div class="a3-cmpdot" style="background:' + CONFIG.quadrants[rec.q].color + '">' +
+    esc(rec.word) + '</div><div class="a3-cmplb">' + label + '<b>' + esc(rec.word) + '</b></div></div>';
 }
 
 function calendarHTML(){
   const all = loadRecords(), now = new Date(), y = now.getFullYear(), m = now.getMonth();
   const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
   let cells = '';
-  for (let i = 0; i < first; i++) cells += '<div class="cd blank"></div>';
+  for (let i = 0; i < first; i++) cells += '<div class="a3-cd blank"></div>';
   for (let d = 1; d <= days; d++){
     const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
     const rec = all[key];
     const isToday = key === todayKey();
-    cells += '<div class="cd' + (rec ? ' rec' : '') + (isToday ? ' today' : '') + '"' +
+    cells += '<div class="a3-cd' + (rec ? ' rec' : '') + (isToday ? ' today' : '') + '"' +
       (rec ? ' style="background:' + CONFIG.quadrants[rec.q].color + '"' : '') + '>' + d + '</div>';
   }
-  return '<div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>' +
-    '<div class="cal">' + cells + '</div>';
+  return '<div class="a3-wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>' +
+    '<div class="a3-cal">' + cells + '</div>';
 }
 
 function reviewHTML(){
@@ -433,32 +492,40 @@ function reviewHTML(){
   Object.keys(all).forEach(function(k){
     if (k.indexOf(prefix) === 0 && all[k].q){ cnt[all[k].q]++; total++; }
   });
-  if (!total) return '<div class="rvtxt">这个月还没有记录，今天就是第一天。</div>';
+  if (!total) return '<div class="a3-rvtxt">这个月还没有记录，今天就是第一天。</div>';
   let bars = '';
   ['yellow','green','red','blue'].forEach(function(k){
     const q = CONFIG.quadrants[k];
-    bars += '<div class="rvmini"><i style="background:' + q.color + '"></i><b>' + q.name + '</b><span>' + cnt[k] + ' 天</span></div>';
+    bars += '<div class="a3-rvmini"><i style="background:' + q.color + '"></i><b>' + q.name + '</b><span>' + cnt[k] + ' 天</span></div>';
   });
-  return '<div class="rvtxt">这个月记录了 ' + total + ' 天心情。每一种心情都值得被看见。</div>' +
-    '<div class="rvgrid">' + bars + '</div>';
+  return '<div class="a3-rvtxt">这个月记录了 ' + total + ' 天心情。每一种心情都值得被看见。</div>' +
+    '<div class="a3-rvgrid">' + bars + '</div>';
 }
 
-/* ---------- ④ 结算 ---------- */
+/* ---------- ④ 工具收好结算 ---------- */
 function endGame(){
+  setProgress(1);
   track('end', { result:'complete', word: state.word, q: state.point ? state.point.q : null });
   try { localStorage.setItem('eq_a3', JSON.stringify(window.__telemetry)); } catch(e){}
-  SFX.play('celebrate');
-  head(false);
+  SFX.play('lamp');
+  UI.setNarrate(null);
   const q = state.point ? CONFIG.quadrants[state.point.q] : null;
-  UI.mountResult(screen, {
+  const host = document.createElement('div');
+  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center';
+  screen.innerHTML = '';
+  screen.appendChild(host);
+  UI.mountResult(host, {
+    mode: 'tool',
+    stickerKey: 'cat-proud',
+    stamp: '随时可用小工具 · 已记好',
     title: '今天的心情记好了',
-    sub: q ? ('你在「' + q.name + '」里选了「' + state.word + '」。' + CONFIG.shareHint) : CONFIG.shareHint,
-    gains: [{ icon: 'check', text: '记录 1 天' }, { icon: 'sparkle', text: '选了 1 个词' }],
-    stars: 3,
-    nextText: '回大厅',
+    sub: q ? ('你在「' + q.name + '」里选了「' + esc(state.word) + '」。' + CONFIG.shareHint) : CONFIG.shareHint,
+    gains: [{ icon: 'check', text: '记录 1 天' }, { icon: 'leaf', text: esc(state.word || '已觉察') }],
+    parentChat: '睡前可以轻轻聊一句：今天心情颜色变化最大的那一刻，发生了什么小事？',
+    nextText: '收好工具 · 回画册',
     retryText: '再记一次',
     onNext: function(){ location.href = '../index.html'; },
-    onRetry: function(){ state = { simple:false, precision:4, point:null, word:null, saved:false }; renderSetup(); }
+    onRetry: function(){ state = { simple:true, precision:4, point:null, word:null, saved:false }; renderSetup(); }
   });
 }
 
