@@ -5,139 +5,157 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情绪灭火器</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .d3-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .d3-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .d3-cnt{
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
 
-  /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:8px 0 4px}
-  .herowrap img.cat{width:152px;flex:none}
-  .herowrap img.prop{width:96px;flex:none;margin-left:-6px;margin-bottom:10px}
-  .excard{display:flex;gap:7px;align-items:center;background:var(--c-blue-t);border:2px solid var(--c-blue);
-    border-radius:var(--r-md);padding:10px 12px;margin-top:9px;font-size:14px;font-weight:800;
-    color:var(--c-blue-d);line-height:1.45}
-  .excard span{flex:none;background:var(--c-blue);color:var(--ink-inv);border-radius:var(--r-pill);
-    padding:2px 8px;font-size:14px;font-weight:900}
-  .flab{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 7px}
-  .picks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-  .picks.two{grid-template-columns:1fr 1fr}
-  .pb{padding:11px 6px;border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:900;
-    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    line-height:1.3;text-align:center}
-  .pb.on{color:var(--c-blue-d);background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
-  .pb small{display:block;font-size:14px;font-weight:700;color:var(--ink-3);margin-top:2px}
-  .pb.on small{color:var(--c-blue-d);opacity:.85}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:11px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .pnote b{color:var(--ink);font-weight:900}
-
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-
-  /* ---- 火焰 ---- */
-  .firebox{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;
-    margin:4px 0 10px;height:162px}
-  .firebox img.catf{width:124px;height:124px;flex:none;object-fit:contain;margin-right:-10px;margin-bottom:0}
-  .flame{width:96px;flex:none;transform-origin:bottom center;animation:flick .8s ease-in-out infinite alternate;
-    transition:opacity .8s,transform .8s}
-  .flame.soft{animation-duration:1.6s}
+  /* ---- 火焰视觉 ---- */
+  .d3-firebox{
+    position:relative;display:flex;justify-content:center;align-items:flex-end;
+    width:100%;height:148px;
+  }
+  .d3-firebox img.catf{width:116px;height:116px;flex:none;object-fit:contain;margin-right:-10px}
+  .flame{
+    width:88px;flex:none;transform-origin:bottom center;
+    animation:d3Flick .8s ease-in-out infinite alternate;
+    transition:opacity .8s,transform .8s;
+  }
   .flame.out{opacity:0;transform:scale(.3) translateY(16px);animation:none}
-  @keyframes flick{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.06) rotate(3deg)}}
-  .ext{width:94px;flex:none;margin-left:-18px;transform:rotate(-14deg);transition:transform .5s}
+  @keyframes d3Flick{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.06) rotate(3deg)}}
+  .ext{width:86px;flex:none;margin-left:-16px;transform:rotate(-14deg);transition:transform .5s}
   .ext.spray{transform:rotate(-32deg) translateY(-3px)}
   .drops{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-  .drop{position:absolute;top:-14px;width:10px;height:15px;border-radius:50%;
-    background:var(--c-blue);animation:fall 1s linear forwards}
-  @keyframes fall{to{transform:translateY(150px);opacity:0}}
+  .drop{
+    position:absolute;top:-14px;width:10px;height:15px;border-radius:50%;
+    background:var(--c-blue);animation:d3Drop 1s linear forwards;
+  }
+  @keyframes d3Drop{to{transform:translateY(140px);opacity:0}}
 
-  /* ---- 情景 ---- */
-  .sit{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
-    padding:13px 15px;margin-bottom:10px}
-  .sit .sl{font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-ink);margin-bottom:4px}
-  .sit .sx{font-size:19px;font-weight:900;color:var(--ink);line-height:1.42}
+  .d3-sit{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .d3-sl{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);margin-bottom:4px}
+  .d3-sx{font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.55}
+  .d3-pubtip{
+    width:100%;background:var(--warm-tint);border:1.5px solid var(--c-yellow);
+    border-radius:var(--r-md);padding:10px 12px;font-size:var(--fs-xs);font-weight:800;
+    color:var(--warm-deep);line-height:1.5;text-align:left;
+  }
 
-  .picktip{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);font-weight:900;
-    color:var(--ink-2);margin:6px 0 9px}
-  .picktip b{color:var(--c-blue-d)}
+  /* ---- 轻量顶部场景与难度切换 ---- */
+  .d3-bar-row{display:flex;flex-direction:column;gap:8px;width:100%}
+  .d3-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .d3-picks.is-two{grid-template-columns:repeat(2,1fr)}
+  .d3-pill{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:48px;padding:6px 8px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;text-align:center;
+  }
+  .d3-pill.on{
+    background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep);
+  }
 
-  /* ---- 卡堆 ---- */
-  .deck{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .deck.cols1{grid-template-columns:1fr;gap:7px}
-  .deck.cols1 .cbtn{min-height:80px;padding-right:64px;display:flex;flex-direction:column;justify-content:center}
-  .cic{display:none;position:absolute;right:11px;top:50%;transform:translateY(-50%);width:38px;height:38px;
-    border-radius:50%;background:var(--surface-2);place-items:center;color:var(--ink-2)}
-  .cic svg{width:20px;height:20px}
-  .deck.cols1 .cic{display:grid}
-  .cbtn{position:relative;min-height:70px;border-radius:var(--r-md);padding:12px 14px 12px 20px;font-family:inherit;font-size:18px;
-    font-weight:900;text-align:left;line-height:1.3;background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);color:var(--ink)}
-  .cbtn::before{content:'';position:absolute;left:5px;top:9px;bottom:9px;width:6px;border-radius:var(--r-pill);background:var(--line-d)}
+  .picktip{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);
+  }
+  .picktip b{color:var(--brand-deep)}
+
+  /* ---- 灭火卡堆 ---- */
+  .cbtn{position:relative;padding-left:20px;min-height:66px;gap:2px}
+  .cbtn::before{
+    content:'';position:absolute;left:6px;top:10px;bottom:10px;width:5px;
+    border-radius:var(--r-pill);background:var(--line-d);
+  }
   .cbtn.self::before{background:var(--c-green)}
   .cbtn.adult::before{background:var(--c-orange)}
   .cbtn.on::before{background:var(--brand)}
-  .cbtn.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);box-shadow:var(--sh-2)}
-  .cbtn.on::after{content:'✓';position:absolute;top:5px;right:7px;width:18px;height:18px;line-height:18px;
-    text-align:center;border-radius:50%;background:var(--brand);color:var(--ink-inv);font-size:14px;font-weight:900}
-  .cbtn small{display:block;font-size:14px;font-weight:700;color:var(--ink-3);margin-top:3px}
-  .cbtn.on small{color:var(--brand-deep);opacity:.9}
-  .legend{display:flex;gap:10px;font-size:14px;font-weight:800;color:var(--ink-3);margin-top:8px}
-  .legend span{display:flex;align-items:center;gap:5px}
-  .legend i{width:10px;height:10px;border-radius:50%;display:block}
-  .legend .g{background:var(--c-green)}
-  .legend .b{background:var(--c-orange)}
+  .cbtn.on{
+    background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep);
+  }
+  .cbtn small{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3)}
+  .cbtn.on small{color:var(--brand-deep)}
+  .d3-legend{display:flex;gap:12px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);flex-wrap:wrap}
+  .d3-legend span{display:inline-flex;align-items:center;gap:5px}
+  .d3-legend i{width:10px;height:10px;border-radius:50%;display:block}
+  .d3-legend .g{background:var(--c-green)}
+  .d3-legend .b{background:var(--c-orange)}
 
-  /* ---- 为什么 ---- */
-  .whycard{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);
-    border-left:7px solid var(--c-green);border-radius:0 var(--r-md) var(--r-md) 0;padding:13px 14px;margin:4px 0 14px}
-  .whycard img{width:74px;height:74px;flex:none;border-radius:50%;background:var(--c-green-t);object-fit:contain;padding:5px}
-  .whycard .wn{font-size:21px;font-weight:900;color:var(--ink);line-height:1.3}
-  .whycard .wt{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:3px}
-  .whyq{font-size:24px;font-weight:900;color:var(--ink);text-align:center;margin:14px 0 6px;letter-spacing:-.3px}
-  .whys{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);text-align:center;margin-bottom:16px}
-  .tipcard{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:12px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .chiprow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-  .chiprow span{background:var(--surface);border:2px solid var(--c-green);border-bottom-width:4px;color:var(--c-green-d);
-    border-radius:var(--r-pill);padding:9px 16px;font-size:var(--fs-sm);font-weight:900}
-  .rbtn{width:100%;text-align:left;padding:16px 15px;border-radius:var(--r-md);font-family:inherit;
-    font-size:17px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:10px}
-  .rbtn:active{transform:translateY(2px);border-bottom-width:3px}
-  .rhint{font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);margin:0 0 10px}
+  /* ---- 为什么 / 排序 ---- */
+  .whycard{
+    display:flex;align-items:center;gap:12px;width:100%;
+    background:var(--surface);border:1.5px solid var(--line);
+    border-left:5px solid var(--c-green);border-radius:var(--r-md);
+    padding:12px 14px;box-shadow:var(--sh-1);
+  }
+  .whycard img{width:58px;height:58px;flex:none;border-radius:50%;background:var(--c-green-t);object-fit:contain;padding:4px}
+  .whycard .wn{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.3}
+  .whycard .wt{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:2px}
+  .d3-rhint{margin:0;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2)}
+  .d3-echo{width:100%}
+  .d3-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .d3-chips span{
+    background:var(--surface);border:1.5px solid var(--c-green);border-bottom:3px solid var(--c-green-d);
+    color:var(--ok-deep);border-radius:var(--r-pill);padding:7px 14px;
+    font-size:var(--fs-sm);font-weight:900;
+  }
+  .d3-actbar{width:100%;padding-top:var(--sp-1)}
 
   /* ---- 方案卡 ---- */
-  .plan{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:13px 14px;margin-bottom:10px}
-  .plan .ph{font-size:14px;font-weight:900;color:var(--ink-3);margin-bottom:6px}
-  .prow{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:2px dashed var(--line)}
+  .plan{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh-1);
+  }
+  .plan .ph{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin-bottom:6px}
+  .prow{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1.5px dashed var(--line)}
   .prow:first-of-type{border-top:0}
-  .prow .pn{width:22px;height:22px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
-    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none;margin-top:1px}
-  .prow b{display:block;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:3px}
-  .prow span{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .prow .pn{
+    width:22px;height:22px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
+    font-size:var(--fs-xs);font-weight:900;display:grid;place-items:center;flex:none;margin-top:1px;
+  }
+  .prow b{display:block;font-size:var(--fs-body);font-weight:900;color:var(--ink);margin-bottom:2px}
+  .prow span{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .d3-mcount{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:0 0 10px;text-align:center}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  @media (min-width:768px){
+    .d3-firebox{height:172px}
+    .d3-firebox img.catf{width:132px;height:132px}
+    .flame,.ext{width:98px}
+  }
+  @media (max-width:360px){
+    .d3-picks{gap:6px}
+    .d3-pill{padding:6px 4px}
+  }
 </style>
 </head>
 <body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-point,prop-card,prop-flame,prop-extinguisher,prop-house,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
-    <div class="pbar" id="barwrap"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <div class="pbar"><i id="bar"></i></div>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'd3', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 const CONFIG = {
@@ -191,25 +209,16 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
-let state = {};
+const state = { place:'school', grade:'low', scenario:0, selected:[], choices:[], reasonIndex:0, order:[], ended:false, token:0 };
 
-function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
-function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
-  if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
-  }
+function setBar(pct){
+  const bar = document.getElementById('bar');
+  if (bar) bar.style.width = Math.round(pct * 100) + '%';
 }
 function manual(){ try { return JSON.parse(localStorage.getItem('eq_d3_manual') || '[]'); } catch(e){ return []; } }
 function cardById(id){ return CONFIG.cards.filter(function(c){ return c.id === id; })[0]; }
-const CARD_PIC = {
-  leave:'map', count:'clock', sport:'play', say:'sound', breathe:'refresh',
-  draw:'book', wait:'clock', teacher:'user', parent:'heart', helper:'sparkle'
-};
+function placeLabel(){ return state.place === 'school' ? '学校里' : (state.place === 'family' ? '在家里' : '公共场合'); }
 function pool(){
   return CONFIG.cards.filter(function(c){ return state.grade === 'high' || c.low; })
     .slice(0, state.grade === 'high' ? CONFIG.highCount : CONFIG.lowCount);
@@ -219,88 +228,91 @@ function currentSituation(){
   return list[state.scenario % list.length];
 }
 
-/* ---------- ① 开场 ---------- */
-function renderIntro(){
-  head(false);
-  state.place = 'school';
-  state.grade = 'low';
-  screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>情绪灭火器</h2>' +
-        '<div class="lead">看到生气的情景，挑两张灭火卡，再想一想它们为什么有用。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
-          '<img class="prop" src="' + UI.asset('prop-extinguisher') + '" alt=""></div>' +
-        '<div class="flab">先选一组情景</div>' +
-        '<div class="picks" id="picks">' +
-          '<button class="pb on" data-place="school">学校<small>排队 · 外号</small></button>' +
-          '<button class="pb" data-place="family">家里<small>玩具 · 睡觉</small></button>' +
-          '<button class="pb" data-place="public">公共场合<small>商场 · 高铁</small></button>' +
-        '</div>' +
-        '<div class="flab">选难度</div>' +
-        '<div class="picks two" id="grades">' +
-          '<button class="pb on" data-grade="low">低年级<small>5 张灭火卡</small></button>' +
-          '<button class="pb" data-grade="high">高年级<small>10 张灭火卡</small></button>' +
-        '</div>' +
-        '<div class="excard"><span>玩法</span>选情景 → 挑 2 张灭火卡 → 说说为什么有用 → 看火灭掉</div>' +
-        '<div class="pnote"><b>灭火手册里已有 ' + manual().length + ' 张方案卡。</b>' + CONFIG.line + '</div>' +
-      '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary" id="start">开始灭火</button></div>' +
-    '</div>';
-  Array.prototype.forEach.call(document.querySelectorAll('#picks .pb'), function(b){
-    b.onclick = function(){
-      state.place = b.dataset.place;
-      Array.prototype.forEach.call(document.querySelectorAll('#picks .pb'), function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      SFX.play('tap');
-    };
+function syncParentTip(){
+  const items = [CONFIG.line];
+  if (state.place === 'public') items.unshift(CONFIG.publicTip);
+  items.push('当前灭火手册里已收存 ' + manual().length + ' 张方案卡，平时不生气时也可以和孩子一起翻翻。');
+  UI.parentTip({
+    title: '家长锦囊 · 情绪灭火器',
+    text: items[0],
+    items: items
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#grades .pb'), function(b){
-    b.onclick = function(){
-      state.grade = b.dataset.grade;
-      Array.prototype.forEach.call(document.querySelectorAll('#grades .pb'), function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      SFX.play('tap');
-    };
-  });
-  document.getElementById('start').onclick = function(){
-    track('start', { grade: state.grade, place: state.place });
-    SFX.play('click');
-    state.selected = []; state.choices = []; state.reasonIndex = 0; state.order = []; state.ended = false;
-    state.scenario = 0;
-    showDeck();
-  };
 }
 
-function fireBlock(){
-  return '<div class="firebox" id="firebox">' +
-    '<img class="catf" src="' + UI.asset('cat-angry') + '" alt="">' +
+function fireBlock(catKey){
+  return '<div class="d3-firebox" id="firebox">' +
+    '<img class="catf" id="catf" src="' + UI.asset(catKey || 'cat-angry') + '" alt="小橘猫">' +
     '<img class="flame" id="flame" src="' + UI.asset('prop-flame') + '" alt="">' +
     '<img class="ext" id="ext" src="' + UI.asset('prop-extinguisher') + '" alt="">' +
     '<div class="drops" id="drops"></div>' +
   '</div>';
 }
 
-/* ---------- ② 选卡 ---------- */
+/* ---------- ① 选灭火卡 ---------- */
 function showDeck(){
+  state.token++;
   const sc = currentSituation();
-  head(true, '第 ' + (state.scenario + 1) + ' 个情景', (state.scenario % 3) / 3);
-  screen.innerHTML =
-    '<div class="midwrap">' +
-    '<div class="sit"><div class="sl">' + (state.place === 'school' ? '学校里' : (state.place === 'family' ? '在家里' : '在外面')) + '</div>' +
-      '<div class="sx">' + esc(sc.text) + '</div></div>' +
-    fireBlock() +
-    '<div class="picktip"><span>挑 <b>2 张</b>灭火卡</span><b id="pickTip">已选 0 / 2</b></div>' +
-    '<div class="deck' + (pool().length <= 5 ? ' cols1' : '') + '" id="deck">' + pool().map(function(c){
-      return '<button class="cbtn ' + c.type + '" data-id="' + c.id + '">' + esc(c.name) +
-        (c.type === 'adult' ? '<small>需要大人帮忙</small>' : '') +
-        '<span class="cic">' + UI.icon(CARD_PIC[c.id] || 'star') + '</span></button>';
-    }).join('') + '</div>' +
-    '<div class="legend"><span><i class="g"></i>自己就能用</span><span><i class="b"></i>需要大人帮忙</span></div>' +
-    '<div class="tipcard">挑一张「自己就能用」的，再挑一张你最想试的，都可以。</div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="btn btn--primary main" id="confirmBtn" disabled style="opacity:.45">就选这两张</button></div>';
+  setBar(0.25);
 
+  screen.innerHTML =
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d3-stagebar">' +
+          '<span class="d3-badge">' + placeLabel() + ' · 情绪灭火器</span>' +
+          '<span class="d3-cnt" id="ptext">第 ' + (state.scenario + 1) + ' 幕</span>' +
+        '</div>' +
+        fireBlock('cat-angry') +
+        '<div class="d3-sit">' +
+          '<div class="d3-sl">这件事发生了</div>' +
+          '<div class="d3-sx">' + esc(sc.text) + '</div>' +
+        '</div>' +
+        (state.place === 'public' ? '<div class="d3-pubtip">' + esc(CONFIG.publicTip) + '</div>' : '') +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="d3-bar-row">' +
+          '<div class="d3-picks" role="group" aria-label="切换场景组">' +
+            '<button type="button" class="d3-pill' + (state.place === 'school' ? ' on' : '') + '" data-place="school">学校</button>' +
+            '<button type="button" class="d3-pill' + (state.place === 'family' ? ' on' : '') + '" data-place="family">家里</button>' +
+            '<button type="button" class="d3-pill' + (state.place === 'public' ? ' on' : '') + '" data-place="public">公共场合</button>' +
+          '</div>' +
+          '<div class="d3-picks is-two" role="group" aria-label="切换卡片数量">' +
+            '<button type="button" class="d3-pill' + (state.grade === 'low' ? ' on' : '') + '" data-grade="low">低年级 · 5 卡</button>' +
+            '<button type="button" class="d3-pill' + (state.grade === 'high' ? ' on' : '') + '" data-grade="high">高年级 · 10 卡</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="picktip"><span>挑 <b>2 张</b>灭火卡</span><b id="pickTip">已选 ' + state.selected.length + ' / 2</b></div>' +
+        '<div class="choice-cards" id="deck">' + pool().map(function(c){
+          const isOn = state.selected.indexOf(c.id) >= 0;
+          return '<button type="button" class="ccard cbtn ' + c.type + (isOn ? ' on' : '') + '" data-id="' + c.id + '">' +
+            '<span>' + esc(c.name) + '</span>' +
+            (c.type === 'adult' ? '<small>需要大人帮忙</small>' : '<small>自己就能用</small>') +
+          '</button>';
+        }).join('') + '</div>' +
+        '<div class="d3-legend"><span><i class="g"></i>自己就能用</span><span><i class="b"></i>需要大人帮忙</span></div>' +
+        '<div class="d3-echo" id="echoHost"></div>' +
+        '<div class="d3-actbar"><button type="button" class="btn btn--primary" id="confirmBtn"' + (state.selected.length !== 2 ? ' disabled' : '') + '>就选这两张灭火卡</button></div>' +
+      '</div>' +
+    '</div>';
+
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-place]'), function(b){
+    b.onclick = function(){
+      const pl = b.dataset.place;
+      if (pl === state.place) return;
+      state.place = pl; state.scenario = 0; state.selected = [];
+      SFX.play('tap');
+      showDeck();
+    };
+  });
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-grade]'), function(b){
+    b.onclick = function(){
+      const gr = b.dataset.grade;
+      if (gr === state.grade) return;
+      state.grade = gr; state.selected = [];
+      SFX.play('tap');
+      showDeck();
+    };
+  });
   Array.prototype.forEach.call(document.querySelectorAll('.cbtn'), function(b){
     b.onclick = function(){
       const id = b.dataset.id, i = state.selected.indexOf(id);
@@ -314,13 +326,18 @@ function showDeck(){
         SFX.play('click');
       } else {
         SFX.play('gentle');
-        notify('先取消一张，再换新的吧', 'gentle');
+        UI.echo(document.getElementById('echoHost'), {
+          kind: 'soft',
+          emo: 'calm',
+          title: '已经选好 2 张灭火卡啦',
+          text: '如果想换一张，先点一下已选的卡片取消，再挑新的哦。'
+        });
         return;
       }
-      $('pickTip').textContent = '已选 ' + state.selected.length + ' / 2';
-      const btn = $('confirmBtn');
-      btn.disabled = state.selected.length !== 2;
-      btn.style.opacity = state.selected.length === 2 ? '1' : '.45';
+      const tip = document.getElementById('pickTip');
+      if (tip) tip.textContent = '已选 ' + state.selected.length + ' / 2';
+      const btn = document.getElementById('confirmBtn');
+      if (btn) btn.disabled = state.selected.length !== 2;
       track('answer', { kind:'pick-card', card:id, scenario: sc.id, selected: state.selected.slice() });
     };
   });
@@ -328,125 +345,214 @@ function showDeck(){
     track('answer', { kind:'confirm-pair', scenario: sc.id, cards: state.selected.slice() });
     track('feedback', { kind:'pair-ok', message:'两张灭火卡选好啦' });
     SFX.play('correct');
-    state.reasonIndex = 0;
+    state.choices = []; state.reasonIndex = 0;
     showReason();
   };
+
+  syncParentTip();
+  UI.setNarrate(placeLabel() + '。' + sc.text + ' 挑两张灭火卡来帮情绪降降温吧。');
+  window.scrollTo(0, 0);
 }
 
-/* ---------- ③ 为什么 ---------- */
+/* ---------- ② 想一想为什么 ---------- */
 function showReason(){
   if (state.reasonIndex >= state.selected.length){
     if (state.grade === 'high') showOrder(); else showExtinguish();
     return;
   }
+  state.token++;
+  const tok = state.token;
+  const sc = currentSituation();
   const c = cardById(state.selected[state.reasonIndex]);
-  head(true, '想一想为什么', 0.6);
+  setBar(0.5 + state.reasonIndex * 0.12);
+
   screen.innerHTML =
-    '<div class="midwrap">' +
-    '<div style="display:flex;justify-content:center;margin-bottom:2px">' +
-      '<img src="' + UI.asset('cat-pose-think') + '" alt="" style="width:150px;flex:none">' +
-    '</div>' +
-    '<div class="whycard"><img src="' + UI.asset('prop-' + (c.id === 'parent' ? 'house' : 'card')) + '" alt="">' +
-      '<div><div class="wn">' + esc(c.name) + '</div>' +
-      '<div class="wt">' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + ' · 这张卡为什么有用？</div></div></div>' +
-    '<div class="rhint">选一句你同意的，没有标准答案</div>' +
-    '<div id="rs">' + c.reasons.map(function(r, i){
-      return '<button class="rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
-    }).join('') + '</div>' +
-    '<div class="tipcard">同一张卡，每个人觉得有用的地方可能不一样，选你心里认同的那句。</div>' +
-    '<div class="tipcard" style="background:var(--c-yellow-t);color:var(--c-yellow-ink)">' + esc(CONFIG.line) + '</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d3-stagebar">' +
+          '<span class="d3-badge">想一想为什么</span>' +
+          '<span class="d3-cnt" id="ptext">第 ' + (state.reasonIndex + 1) + ' / ' + state.selected.length + ' 张卡</span>' +
+        '</div>' +
+        fireBlock('cat-pose-think') +
+        '<div class="d3-sit">' +
+          '<div class="d3-sl">' + placeLabel() + '</div>' +
+          '<div class="d3-sx">' + esc(sc.text) + '</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="whycard">' +
+          '<img src="' + UI.asset('prop-' + (c.id === 'parent' ? 'house' : 'card')) + '" alt="">' +
+          '<div><div class="wn">' + esc(c.name) + '</div>' +
+          '<div class="wt">' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + ' · 这张卡为什么有用？</div></div>' +
+        '</div>' +
+        '<p class="d3-rhint">选一句你心里认同的，没有标准答案：</p>' +
+        '<div class="choice-cards choice-cards--stack" id="rs">' + c.reasons.map(function(r, i){
+          return '<button type="button" class="ccard rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="d3-echo" id="echoHost"></div>' +
+      '</div>' +
     '</div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.rbtn'), function(b){
+
+  Array.prototype.forEach.call(document.querySelectorAll('#rs .rbtn'), function(b){
     b.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#rs .rbtn'), function(x){ x.disabled = true; });
+      b.classList.add('picked');
       const r = c.reasons[Number(b.dataset.i)];
       state.choices.push({ card: c.id, reason: r.text, note: r.note });
-      track('answer', { kind:'reason', card:c.id, scenario: currentSituation().id, reason: r.text });
+      track('answer', { kind:'reason', card:c.id, scenario: sc.id, reason: r.text });
       track('feedback', { kind:'reason-note', card:c.id, note: r.note });
       SFX.play('tap');
-      notify(r.note);
+      UI.echo(document.getElementById('echoHost'), {
+        kind: 'good',
+        emo: 'happy',
+        title: '说得很有道理',
+        text: r.note
+      });
       state.reasonIndex++;
-      setTimeout(showReason, 760);
+      setTimeout(function(){
+        if (state.token !== tok) return;
+        showReason();
+      }, 680);
     };
   });
+  syncParentTip();
+  UI.setNarrate(c.name + '，这张灭火卡为什么有用？选一句你同意的吧。');
+  window.scrollTo(0, 0);
 }
 
 function showOrder(){
+  state.token++;
+  const tok = state.token;
+  const sc = currentSituation();
   const a = cardById(state.selected[0]), b = cardById(state.selected[1]);
-  head(true, '排个顺序', 0.75);
+  setBar(0.75);
+
   screen.innerHTML =
-    '<div class="midwrap">' +
-    '<div style="display:flex;justify-content:center;margin-bottom:6px">' +
-      '<img src="' + UI.asset('cat-pose-point') + '" alt="" style="width:132px;flex:none">' +
-    '</div>' +
-    '<div class="whyq">哪一张先做？</div>' +
-    '<div class="whys">高年级小挑战：两张卡的先后，怎么舒服怎么来</div>' +
-    '<button class="rbtn" data-first="0">先「' + esc(a.name) + '」，再「' + esc(b.name) + '」</button>' +
-    '<button class="rbtn" data-first="1">先「' + esc(b.name) + '」，再「' + esc(a.name) + '」</button>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d3-stagebar">' +
+          '<span class="d3-badge">高年级小挑战</span>' +
+          '<span class="d3-cnt" id="ptext">排个顺序</span>' +
+        '</div>' +
+        fireBlock('cat-pose-point') +
+        '<div class="d3-sit"><div class="d3-sl">' + placeLabel() + '</div><div class="d3-sx">' + esc(sc.text) + '</div></div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<p class="d3-rhint">哪一张灭火卡先做？怎么舒服怎么来：</p>' +
+        '<div class="choice-cards choice-cards--stack">' +
+          '<button type="button" class="ccard rbtn" data-first="0">先「' + esc(a.name) + '」，再「' + esc(b.name) + '」</button>' +
+          '<button type="button" class="ccard rbtn" data-first="1">先「' + esc(b.name) + '」，再「' + esc(a.name) + '」</button>' +
+        '</div>' +
+        '<div class="d3-echo" id="echoHost"></div>' +
+      '</div>' +
     '</div>';
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-first]'), function(btn){
     btn.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-first]'), function(x){ x.disabled = true; });
+      btn.classList.add('picked');
       const f = Number(btn.dataset.first);
       state.order = f === 0 ? [a.id, b.id] : [b.id, a.id];
-      track('answer', { kind:'order', scenario: currentSituation().id, order: state.order.slice() });
+      track('answer', { kind:'order', scenario: sc.id, order: state.order.slice() });
       track('feedback', { kind:'order-ok', message:'两种顺序都可以，你选的适合你' });
       SFX.play('tap');
-      notify('两种顺序都可以，你选的适合你');
-      setTimeout(showExtinguish, 620);
+      UI.echo(document.getElementById('echoHost'), {
+        kind: 'good',
+        emo: 'proud',
+        title: '两种顺序都可以',
+        text: '你选的这一套，就是最适合自己的灭火顺序。'
+      });
+      setTimeout(function(){
+        if (state.token !== tok) return;
+        showExtinguish();
+      }, 620);
     };
   });
+  syncParentTip();
+  UI.setNarrate('两张灭火卡，哪一张先做呢？怎么舒服怎么来。');
 }
 
-/* ---------- ④ 熄灭 ---------- */
+/* ---------- ③ 熄灭 ---------- */
 function showExtinguish(){
+  state.token++;
+  const tok = state.token;
   const sc = currentSituation();
-  var _tt = document.getElementById('eq-toast');
-  if (_tt) _tt.classList.remove('show');
-  head(true, '灭火中', 0.9);
+  setBar(0.9);
+
   screen.innerHTML =
-    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">' +
-      fireBlock() +
-      '<div style="font-size:24px;font-weight:900;color:var(--ink);margin-top:10px;text-align:center" id="fireText">你找到了 ' + state.selected.length + ' 个办法</div>' +
-      '<div style="font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-top:6px">呼——怒火被浇灭啦</div>' +
-      '<div class="chiprow">' + state.selected.map(function(id){
-        return '<span>' + esc(cardById(id).name) + '</span>';
-      }).join('') + '</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d3-stagebar">' +
+          '<span class="d3-badge">灭火中</span>' +
+          '<span class="d3-cnt" id="ptext">呼——降降温</span>' +
+        '</div>' +
+        fireBlock('cat-angry') +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<h1 class="d3-sx" id="fireText">你找到了 ' + state.selected.length + ' 个灭火好办法</h1>' +
+        '<div class="d3-chips">' + state.selected.map(function(id){
+          return '<span>' + esc(cardById(id).name) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="d3-echo" id="echoHost"></div>' +
+      '</div>' +
     '</div>';
+
+  syncParentTip();
   setTimeout(function(){
-    const fire = $('flame'), ext = $('ext'), drops = $('drops'), catf = document.querySelector('.firebox .catf');
+    if (state.token !== tok) return;
+    const fire = document.getElementById('flame');
+    const ext = document.getElementById('ext');
+    const drops = document.getElementById('drops');
+    const catf = document.getElementById('catf');
     if (ext) ext.classList.add('spray');
     if (fire) fire.classList.add('out');
-    if (catf){ catf.src = UI.asset('cat-calm'); catf.style.animation = 'none'; }
+    if (catf) catf.src = UI.asset('cat-calm');
     if (drops){
       for (let i = 0; i < 9; i++) {
         const d = document.createElement('span');
         d.className = 'drop';
         d.style.left = (50 + i * 2.8) + '%';
-        d.style.animationDelay = (i * 0.13) + 's';
+        d.style.animationDelay = (i * 0.12) + 's';
         drops.appendChild(d);
       }
     }
-    const t = $('fireText');
+    const t = document.getElementById('fireText');
     if (t) t.textContent = '火小了，心里也松了一点';
-    UI.speak('火小了，心里也松了一点');
+    const echoEl = document.getElementById('echoHost');
+    if (echoEl) {
+      UI.echo(echoEl, {
+        kind: 'good',
+        emo: 'calm',
+        title: '呼——怒火慢慢浇灭啦',
+        text: CONFIG.line
+      });
+    }
     SFX.play('celebrate');
     UI.confetti();
     track('feedback', { kind:'fire-out', scenario: sc.id });
-    setTimeout(showPlan, 1800);
-  }, 420);
+    setTimeout(function(){
+      if (state.token !== tok) return;
+      showPlan();
+    }, 1500);
+  }, 380);
 }
 
-/* ---------- ⑤ 方案卡 ---------- */
+/* ---------- ④ 方案卡结算 ---------- */
 function showPlan(){
   const sc = currentSituation();
   const plan = { id:'p' + Date.now(), scenario: sc.text, place: state.place, grade: state.grade,
     cards: state.choices.slice(), order: state.order.slice(), date: new Date().toISOString().slice(0, 10) };
-  head(true, '我的方案卡', 1);
+  setBar(1);
   if (!state.ended){
     state.ended = true;
     track('end', { grade: state.grade, place: state.place, scenario: sc.id, cards: state.selected.slice() });
     try { localStorage.setItem('eq_d3', JSON.stringify(window.__telemetry)); } catch(e){}
   }
   SFX.play('star');
+  UI.setNarrate('我的灭火方案卡做好啦！火小了，心里也松了一点。');
   UI.mountResult(screen, {
     stars: 3,
     stickerKey: 'cat-pose-cheer',
@@ -454,7 +560,7 @@ function showPlan(){
     title: '我的灭火方案卡做好啦！',
     sub: '火小了，心里也松了一点。方案只保存在这台设备的灭火手册里。',
     gains: [{ icon: 'leaf', text: plan.cards.length + ' 张灭火卡' }],
-    parentChat: CONFIG.line,
+    parentChat: state.place === 'public' ? CONFIG.publicTip : CONFIG.line,
     nextText: '放进贴纸本 · 回画册',
     retryText: '换个情景再玩',
     onNext: function(){ location.href = '../index.html'; },
@@ -480,22 +586,27 @@ function showPlan(){
             '<span>为什么有用：' + esc(c.reason) + '。' + esc(c.note) + '</span></div></div>';
         }).join('') +
       '</div>' +
-      '<button class="btn btn--blue" id="saveBtn">保存到灭火手册</button>';
+      '<p class="d3-mcount" id="mcount">灭火手册里已有 ' + manual().length + ' 张方案卡</p>' +
+      '<button type="button" class="btn btn--blue" id="saveBtn">保存到灭火手册</button>';
     ks.insertBefore(extra, anchor);
   }
-  if ($('saveBtn')) $('saveBtn').onclick = function(){
+  const saveBtn = document.getElementById('saveBtn');
+  if (saveBtn) saveBtn.onclick = function(){
     const list = manual();
     list.push(plan);
     try { localStorage.setItem('eq_d3_manual', JSON.stringify(list.slice(-50))); } catch(e){}
     track('answer', { kind:'save-plan', scenario: sc.id });
     track('feedback', { kind:'saved', count: manual().length });
     SFX.play('correct');
-    notify('已保存，灭火手册现在有 ' + manual().length + ' 张方案卡');
+    const mc = document.getElementById('mcount');
+    if (mc) mc.textContent = '已保存！灭火手册现在有 ' + manual().length + ' 张方案卡';
+    UI.toast('已保存到灭火手册（共 ' + manual().length + ' 张）');
   };
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');
-renderIntro();
+track('start', { grade: state.grade, place: state.place });
+showDeck();
 </script>
 </body>
 </html>

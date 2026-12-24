@@ -5,115 +5,155 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>换位眼镜</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
-
-  /* ---- 选关 ---- */
-  .pick{display:flex;flex-direction:column;flex:1;justify-content:center;padding-top:6px}
-  .pick h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 4px}
-  .pick .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.5;margin-bottom:22px}
-  .modecard{display:flex;align-items:center;gap:12px;width:100%;min-height:86px;text-align:left;font-family:inherit;
-    background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px 16px;margin-bottom:12px;color:var(--ink)}
-  .modecard .lvno{flex:none;width:46px;height:46px;border-radius:var(--r-md);display:grid;place-items:center;
-    font-size:19px;font-weight:900;color:var(--ink-inv);background:var(--c-blue)}
-  .modecard.b .lvno{background:var(--c-green)}
-  .modecard.c .lvno{background:var(--brand)}
-  .modecard strong{display:block;font-size:17px;font-weight:900}
-  .modecard span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);margin-top:2px}
-  .modecard.on{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);background:var(--c-blue-t)}
-  .pickcat{display:flex;justify-content:center;margin:6px 0 12px}
-  .pickcat img{width:148px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
-  .howto{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-  .hintrow{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2)}
-  .hintrow .hi{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-blue-t);color:var(--c-blue-d);display:grid;place-items:center}
-  .hintrow .hi svg{width:17px;height:17px}
-
-  /* ---- 场景 ---- */
-  .scene{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
-    border-bottom:6px solid var(--c-yellow-d);border-radius:var(--r-lg);padding:16px;margin:12px 0}
-  .scene .flag{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--c-yellow-ink);
-    background:var(--surface);border-radius:var(--r-pill);padding:3px 10px;margin-bottom:8px}
-  .scene p{margin:0;font-size:17px;font-weight:800;line-height:1.55;color:var(--ink)}
+  #screen{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .c1-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .c1-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .c1-cnt{
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .c1-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .c1-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .c1-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .c1-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .c1-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
+  .c1-scene-txt{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.6}
+  .c1-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .c1-mpill{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:48px;padding:6px 8px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;text-align:center;line-height:1.25;
+  }
+  .c1-mpill.on{
+    background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep);
+  }
 
   /* ---- 眼镜卡 ---- */
-  .glasses{display:flex;flex-direction:column;gap:10px}
-  .gcard{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:12px 14px;transition:border-color .16s,background .16s}
+  .glasses{display:flex;flex-direction:column;gap:10px;width:100%}
+  .gcard{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:10px 12px;box-shadow:var(--sh-1);
+    transition:border-color var(--dur-2),background var(--dur-2);
+  }
   .gcard.on{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);background:var(--c-blue-t)}
-  .ghead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .ghead .who{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-    font-size:17px;font-weight:900;color:var(--ink-inv);background:var(--c-blue)}
+  .ghead{
+    display:flex;align-items:center;gap:10px;width:100%;min-height:48px;
+    background:none;border:0;padding:2px 0;font-family:inherit;text-align:left;
+    cursor:pointer;color:var(--ink);
+  }
+  .ghead .who{
+    width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink-inv);background:var(--c-blue);
+  }
   .ghead .who.w-b{background:var(--c-green)}
   .ghead .who.w-c{background:var(--brand)}
-  .ghead b{font-size:16px;font-weight:900}
+  .ghead b{font-size:var(--fs-body);font-weight:900}
   .ghead .st{margin-left:auto;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
   .gcard.on .ghead .st{color:var(--c-blue-d)}
-  .slotq{display:flex;align-items:center;gap:8px;min-height:48px;border:2px dashed var(--line-d);
-    border-radius:var(--r-md);padding:8px 10px;margin-top:8px;font-size:15px;font-weight:700;color:var(--ink-3);cursor:text}
-  .slotq.filled{border-style:solid;border-color:var(--c-blue);background:var(--surface);color:var(--ink)}
+  .slotq{
+    display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px dashed var(--line-d);
+    border-radius:var(--r-md);padding:4px 8px 4px 10px;margin-top:8px;
+    font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);background:var(--surface);
+  }
+  .slotq.filled{border-style:solid;border-color:var(--c-blue);color:var(--ink)}
   .slotq .q{color:var(--line-d);font-weight:900;flex:none}
   .slotq.filled .q{color:var(--c-blue)}
-  .slotq input{flex:1;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;
-    color:inherit;min-width:0;outline:none}
-  .slotq .del{display:none;flex:none;font-size:var(--fs-sm);font-weight:900;color:var(--ink-3);padding:2px 4px;cursor:pointer} .slotq.filled .del{display:block}
+  .slotq input{
+    flex:1;border:0;background:transparent;font-family:inherit;font-size:var(--fs-sm);font-weight:700;
+    color:inherit;min-width:0;min-height:40px;padding:4px 0;box-shadow:none;
+  }
+  .slotq input:focus{box-shadow:none;border:0}
+  .c1-clear{
+    display:none;flex:none;width:48px;height:48px;min-height:48px;
+    border:0;background:none;border-radius:var(--r-sm);
+    font-family:inherit;font-size:var(--fs-h2);font-weight:900;color:var(--ink-3);
+    cursor:pointer;place-items:center;
+  }
+  .slotq.filled .c1-clear{display:grid}
 
   /* ---- 句子池 ---- */
-  .pooltt{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);margin:14px 0 8px}
-  .pool{display:flex;flex-wrap:wrap;gap:8px}
-  .poolb{min-height:48px;max-width:100%;text-align:left;font-family:inherit;font-size:14px;font-weight:800;
-    line-height:1.35;color:var(--ink);background:var(--surface);border:2px solid var(--line);
-    border-bottom:4px solid var(--line-d);border-radius:var(--r-md);padding:10px 12px}
-  .poolb:active{background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
+  .c1-pooltt{margin:4px 0 0;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
+  .poolb{min-height:56px;padding:10px 12px;font-size:var(--fs-xs);font-weight:800;line-height:1.4}
+  .c1-echo{width:100%}
+  .c1-actbar{width:100%;display:flex;flex-direction:column;gap:8px;padding-top:var(--sp-1)}
+  .c1-skip{
+    width:100%;min-height:48px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px;
+    cursor:pointer;border-radius:var(--r-md);
+  }
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 10px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:4px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px}
-
-  /* ---- 反馈 ---- */
-  .revhead{font-size:22px;font-weight:900;letter-spacing:-.4px;margin:14px 0 12px}
-  .rev{background:var(--surface);border:2px solid var(--line);border-bottom:6px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px;margin-bottom:12px}
-  .rev .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .rev .top .who{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-    font-size:17px;font-weight:900;color:var(--ink-inv);background:var(--c-blue)}
-  .rev .top .who.w-b{background:var(--c-green)}
-  .rev .top .who.w-c{background:var(--brand)}
-  .rev .top b{font-size:16px;font-weight:900}
-  .rev .sayq{position:relative;background:var(--c-blue-t);border-radius:var(--r-md);padding:10px 12px;
-    font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);margin-bottom:8px}
+  /* ---- 反馈对照 ---- */
+  .revhead{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink)}
+  .rev{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-1);
+  }
+  .rev .rtop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .rev .rtop .who{
+    width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink-inv);background:var(--c-blue);
+  }
+  .rev .rtop .who.w-b{background:var(--c-green)}
+  .rev .rtop .who.w-c{background:var(--brand)}
+  .rev .rtop b{font-size:var(--fs-body);font-weight:900}
+  .rev .sayq{
+    background:var(--c-blue-t);border-radius:var(--r-md);padding:9px 12px;
+    font-size:var(--fs-sm);font-weight:800;line-height:1.5;color:var(--ink);margin-bottom:6px;
+  }
   .rev .sayq.none{background:var(--surface-2);color:var(--ink-3);font-weight:700}
-  .rev .why{display:flex;gap:8px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
-    background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px;line-height:1.45}
-  .rev .why .i{display:block;flex:none;width:18px;height:18px;color:var(--c-yellow-ink);margin-top:1px} .rev .why .i svg{width:18px;height:18px}
-  .fbcat{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding:10px 0 6px}
-  .fbcat img{width:88px;flex:none;filter:drop-shadow(0 8px 10px rgba(74,59,51,.14))}
-  .fbubble{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);border-bottom-left-radius:var(--r-xs);padding:10px 12px;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.45}
-  .sum{text-align:center;font-size:15px;font-weight:900;color:var(--brand-deep);padding:4px 0 10px}
+  .rev .why{
+    display:flex;gap:8px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
+    background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px;line-height:1.5;
+  }
+  .rev .why .wi{flex:none;width:18px;color:var(--c-yellow-ink);margin-top:2px}
+  .rev .why .wi svg{width:18px;aspect-ratio:1}
+
+  @media (min-width:768px){
+    .c1-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .c1-hero{width:110px;height:110px}
+    .c1-modes{gap:6px}
+    .c1-mpill{padding:6px 4px}
+  }
 </style>
 </head>
 <body data-brand="c" data-ui="v2" data-need="cat-pose-stand,cat-pose-think,cat-pose-cheer,cat-happy,cat-calm,cat-surprise">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
-    <span class="hill" id="ptext"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'c1', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 const CONFIG = {
   levels: [
-    { id:1, name:'入门 · 面对面', desc:'两个人，各写两句心里话', face:'cat-happy' },
-    { id:2, name:'进阶 · 三个人', desc:'多一个人，句子更好用', face:'cat-calm' },
-    { id:3, name:'挑战 · 第三只眼镜', desc:'自己写，还多一位旁观者', face:'cat-surprise' }
+    { id:1, short:'入门', sub:'面对面', name:'入门 · 面对面', desc:'两个人，各说两句心里话', face:'happy' },
+    { id:2, short:'进阶', sub:'三个人', name:'进阶 · 三个人', desc:'多一个人，句子更好用', face:'calm' },
+    { id:3, short:'挑战', sub:'旁观者', name:'挑战 · 第三只眼镜', desc:'自己写，还多一位旁观者', face:'surprise' }
   ],
   comment: '两边都有自己的道理，这就是换位眼镜看到的。',
   praise: ['你认真替两个人想了，真棒！', '你能看见不同的心情，很了不起。', '两副眼镜都戴过了，你真仔细。'],
@@ -121,100 +161,98 @@ const CONFIG = {
     { id:'s1', level:1,
       situation:'你和小伙伴约好一起搭积木，可小伙伴中途跑去画画了。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'想一起把作品搭完，是很自然的期待。', starters:['我心里其实在想…','我之所以不开心是因为…'] },
-        { name:'小伙伴', face:'cat-calm', reason:'被画画吸引过去，也很正常。', starters:['我心里其实在想…','我之所以去画画是因为…'] }
+        { name:'你', face:'happy', reason:'想一起把作品搭完，是很自然的期待。', starters:['我心里其实在想…','我之所以不开心是因为…'] },
+        { name:'小伙伴', face:'calm', reason:'被画画吸引过去，也很正常。', starters:['我心里其实在想…','我之所以去画画是因为…'] }
       ],
       candidates:['我本来很期待我们一起搭完','画画我也超喜欢，有点忍不住','我等了好久，有点失落','我不是故意的，就是被吸引过去了'] },
     { id:'s2', level:1,
       situation:'你排练了很久的节目，好朋友中途去玩了。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'练了很久，想把它演好，这很正常。', starters:['我心里其实在想…','我之所以有点难过是因为…'] },
-        { name:'好朋友', face:'cat-calm', reason:'想去玩也很正常，并不是不在乎你。', starters:['我心里其实在想…','我之所以去玩是因为…'] }
+        { name:'你', face:'happy', reason:'练了很久，想把它演好，这很正常。', starters:['我心里其实在想…','我之所以有点难过是因为…'] },
+        { name:'好朋友', face:'calm', reason:'想去玩也很正常，并不是不在乎你。', starters:['我心里其实在想…','我之所以去玩是因为…'] }
       ],
       candidates:['我练了好久，想演好它','我也有点想玩，没忍住','有点失望，但我不怪他','我不是故意走开的'] },
     { id:'s3', level:2,
       situation:'你和小美约好一起看书，小美又邀请了小丽，你觉得自己被冷落了。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'想被好朋友优先想起，是人之常情。', starters:['我心里其实在想…','我之所以有点失落是因为…'] },
-        { name:'小美', face:'cat-calm', reason:'想让大家都开心，也是一份好意。', starters:['我心里其实在想…','我之所以叫上小丽是因为…'] },
-        { name:'小丽', face:'cat-surprise', reason:'被邀请很开心，可能没察觉你的为难。', starters:['我心里其实在想…','我其实不太确定…'] }
+        { name:'你', face:'happy', reason:'想被好朋友优先想起，是人之常情。', starters:['我心里其实在想…','我之所以有点失落是因为…'] },
+        { name:'小美', face:'calm', reason:'想让大家都开心，也是一份好意。', starters:['我心里其实在想…','我之所以叫上小丽是因为…'] },
+        { name:'小丽', face:'surprise', reason:'被邀请很开心，可能没察觉你的为难。', starters:['我心里其实在想…','我其实不太确定…'] }
       ],
       candidates:['我以为就我们俩','我想三个人一起也挺好','我有点被忽略的感觉','我不是不想带你，是想一起玩'] },
     { id:'s4', level:2,
       situation:'小组做海报，你想用红彩笔，另一位同学也想用，第三个同学提议轮流。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'想用喜欢的颜色完成自己的部分。', starters:['我心里其实在想…','我之所以想用这支笔是因为…'] },
-        { name:'同学', face:'cat-calm', reason:'他也想画出自己的创意，很正常。', starters:['我心里其实在想…','我之所以也想用是因为…'] },
-        { name:'提建议的同学', face:'cat-surprise', reason:'他只是想找个大家都不吃亏的办法。', starters:['我心里其实在想…'] }
+        { name:'你', face:'happy', reason:'想用喜欢的颜色完成自己的部分。', starters:['我心里其实在想…','我之所以想用这支笔是因为…'] },
+        { name:'同学', face:'calm', reason:'他也想画出自己的创意，很正常。', starters:['我心里其实在想…','我之所以也想用是因为…'] },
+        { name:'提建议的同学', face:'surprise', reason:'他只是想找个大家都不吃亏的办法。', starters:['我心里其实在想…','我希望大家都开心…'] }
       ],
       candidates:['我真的很想用这支','我也想画我的那部分','轮流好像也公平','我不是要抢，就是太想用了'] },
     { id:'s5', level:3,
       situation:'你借给同学的书被他折了角，你有点心疼。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'爱惜自己的书，是很自然的。', starters:['我心里其实在想…'] },
-        { name:'同学', face:'cat-calm', reason:'可能没注意到，并不是故意的。', starters:['我心里其实在想…'] }
+        { name:'你', face:'happy', reason:'爱惜自己的书，是很自然的。', starters:['我心里其实在想…','我最在意的是…'] },
+        { name:'同学', face:'calm', reason:'可能没注意到，并不是故意的。', starters:['我心里其实在想…','我想说的是…'] }
       ],
       candidates:['这是我的书，我有点心疼','我没注意到折角，对不起','我想下次小心一点','我们可以一起把书压平'],
-      thirdEye:{ name:'旁边的同学', face:'cat-surprise', reason:'旁观者看到两个人都在乎这本书。', starters:['我看见…','我想说…'] } },
+      thirdEye:{ name:'旁边的同学', face:'surprise', reason:'旁观者看到两个人都在乎这本书。', starters:['我看见…','我想说…'] } },
     { id:'s6', level:3,
       situation:'午餐时你分享的零食，同学没说谢谢就走开了。',
       roles:[
-        { name:'你', face:'cat-happy', reason:'付出后想被回应，很正常。', starters:['我心里其实在想…'] },
-        { name:'同学', face:'cat-calm', reason:'可能太急着去玩，忘了说。', starters:['我心里其实在想…'] }
+        { name:'你', face:'happy', reason:'付出后想被回应，很正常。', starters:['我心里其实在想…','我最期待的是…'] },
+        { name:'同学', face:'calm', reason:'可能太急着去玩，忘了说。', starters:['我心里其实在想…','其实当时我是…'] }
       ],
       candidates:['我有点期待一句谢谢','我刚才太急了，忘了说','其实我很开心你分享','下次我会记得说谢谢'],
-      thirdEye:{ name:'老师', face:'cat-surprise', reason:'老师看到你很慷慨，也看到同学可能忘了。', starters:['我看见…','我想说…'] } }
+      thirdEye:{ name:'老师', face:'surprise', reason:'老师看到你很慷慨，也看到同学可能忘了。', starters:['我看见…','我想说…'] } }
   ]
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
-const state = { level:1, list:[], idx:0, answers:{}, active:'a', roles:[], stars:0, stage:'pick' };
+const state = { level:1, list:[], idx:0, answers:{}, active:'a', roles:[], stars:0, stage:'scene' };
 
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
-  if (show){ document.getElementById('ptext').textContent = txt; document.getElementById('bar').style.width = (pct * 100) + '%'; }
+function esc(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function setBar(pct){
+  const bar = document.getElementById('bar');
+  if (bar) bar.style.width = Math.round(pct * 100) + '%';
 }
 
-/* ---------- 选关 ---------- */
-function renderPick(){
-  state.stage = 'pick'; head(false);
-  screen.innerHTML =
-    '<div class="pick">' +
-      '<h2>换位眼镜</h2>' +
-      '<div class="lead">戴上眼镜，就能听见别人心里的话。<br>选一档，读一个场景，替每个人说两句。</div>' +
-      '<div class="pickcat"><img src="' + UI.pose('think') + '" alt=""></div>' +
-      '<div id="modes">' + CONFIG.levels.map(function(l){
-        return '<button class="modecard ' + (l.id === 1 ? 'a' : l.id === 2 ? 'b' : 'c') + (l.id === state.level ? ' on' : '') + '" data-lv="' + l.id + '">' +
-          '<span class="lvno">' + l.id + '</span>' +
-          '<span><strong>' + l.name + '</strong><span>' + l.desc + '</span></span></button>';
-      }).join('') + '</div>' +
-      '<div class="howto">' +
-        '<div class="hintrow"><span class="hi">' + UI.icon('book') + '</span><span>先读一个小场景，看清谁和谁。</span></div>' +
-        '<div class="hintrow"><span class="hi">' + UI.icon('user') + '</span><span>替每个人说两句，点句子更快。</span></div>' +
-        '<div class="hintrow"><span class="hi">' + UI.icon('check') + '</span><span>最后对照看：两边都有道理。</span></div>' +
-      '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary main" id="go">开始戴眼镜</button></div>' +
-    '</div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.modecard'), function(b){
-    b.onclick = function(){
-      state.level = +b.dataset.lv;
-      Array.prototype.forEach.call(document.querySelectorAll('.modecard'), function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      SFX.play('tap');
-    };
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 换位眼镜',
+    text: '可以轻声问孩子一句：“如果我是他，我会怎么想？”不用评判谁对谁错，看见两边各有道理就够了。',
+    items: [
+      '可以轻声问孩子一句：“如果我是他，我会怎么想？”',
+      '不用评判谁对谁错，看见两个人都各有期待和心情，换位思考就已经发生了。'
+    ]
   });
-  document.getElementById('go').onclick = start;
 }
 
-function start(){
+function start(playClick){
   track('start', { level: state.level });
   state.list = CONFIG.scenes.filter(function(s){ return s.level === state.level; }).slice(0, 3);
   if (!state.list.length) state.list = CONFIG.scenes.slice(0, 2);
   state.idx = 0; state.stars = 0;
-  SFX.play('click');
+  if (playClick) SFX.play('click');
   renderScene();
+}
+
+function modeStripHtml(){
+  return '<div class="c1-modes" role="group" aria-label="切换视角难度">' + CONFIG.levels.map(function(l){
+    return '<button type="button" class="c1-mpill' + (l.id === state.level ? ' on' : '') + '" data-lv="' + l.id + '">' +
+      '<span>' + l.short + '</span><span>' + l.sub + '</span></button>';
+  }).join('') + '</div>';
+}
+
+function bindModeStrip(){
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-lv]'), function(b){
+    b.onclick = function(){
+      const lv = +b.dataset.lv;
+      if (lv === state.level) return;
+      state.level = lv;
+      SFX.play('tap');
+      start(false);
+    };
+  });
 }
 
 /* ---------- 场景 ---------- */
@@ -225,33 +263,73 @@ function renderScene(){
   if (state.level === 3 && sc.thirdEye) state.roles.push(sc.thirdEye);
   state.answers = {}; state.active = 'a';
   state.roles.forEach(function(r, i){ state.answers[i === 0 ? 'a' : i === 1 ? 'b' : 'c'] = ['', '']; });
-  head(true, '第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 个场景', state.idx / state.list.length);
+  setBar(state.idx / state.list.length);
 
   screen.innerHTML =
-    '<div class="scene"><span class="flag">小场景</span><p>' + esc(sc.situation) + '</p></div>' +
-    '<div class="glasses" id="glasses">' + state.roles.map(function(r, i){
-      const key = i === 0 ? 'a' : i === 1 ? 'b' : 'c';
-      return '<div class="gcard' + (key === 'a' ? ' on' : '') + '" data-card="' + key + '">' +
-        '<div class="ghead" data-side="' + key + '"><span class="who w-' + key + '">' + (i + 1) + '</span>' +
-          '<b>' + r.name + '</b><span class="st">' + (key === 'a' ? '正在写' : '点我') + '</span></div>' +
-        [0, 1].map(function(j){
-          return '<label class="slotq" data-side="' + key + '" data-i="' + j + '">' +
-            '<span class="q">“</span>' +
-            '<input type="text" data-side="' + key + '" data-i="' + j + '" placeholder="' + esc(r.starters[j]) + '">' +
-            '<span class="del" data-del="' + key + '" data-di="' + j + '">×</span></label>';
-        }).join('') +
-      '</div>';
-    }).join('') + '</div>' +
-    (state.level === 3 ? '' :
-      '<div class="pooltt">点一句，填进正在写的那一张</div>' +
-      '<div class="pool" id="pool">' + (sc.candidates || []).map(function(c, i){
-        return '<button class="poolb" data-c="' + i + '">' + c + '</button>';
-      }).join('') + '</div>') +
-    '<div class="bottomact"><button class="btn btn--primary main" id="submit">看看两副眼镜</button>' +
-      '<button class="side" id="skip">这个场景先跳过</button></div>';
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="c1-stagebar">' +
+          '<span class="c1-badge">换位眼镜 · 场景剧场</span>' +
+          '<span class="c1-cnt" id="ptext">第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 幕</span>' +
+        '</div>' +
+        '<div class="c1-hero" id="heroWrap"><img id="heroImg" src="' + UI.mascot(state.roles[0].face) + '" alt="小橘猫"></div>' +
+        '<div class="c1-scene-box">' +
+          '<h1 class="c1-scene-title">故事发生了</h1>' +
+          '<p class="c1-scene-txt">' + esc(sc.situation) + '</p>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        modeStripHtml() +
+        '<div class="glasses" id="glasses">' + state.roles.map(function(r, i){
+          const key = i === 0 ? 'a' : i === 1 ? 'b' : 'c';
+          return '<div class="gcard' + (key === 'a' ? ' on' : '') + '" data-card="' + key + '">' +
+            '<button type="button" class="ghead" data-side="' + key + '">' +
+              '<span class="who w-' + key + '">' + (i + 1) + '</span>' +
+              '<b>' + esc(r.name) + '</b>' +
+              '<span class="st">' + (key === 'a' ? '正在写' : '点我切换') + '</span>' +
+            '</button>' +
+            [0, 1].map(function(j){
+              return '<div class="slotq" data-side="' + key + '" data-i="' + j + '">' +
+                '<span class="q">“</span>' +
+                '<input type="text" data-side="' + key + '" data-i="' + j + '" aria-label="' + esc(r.name) + '第' + (j + 1) + '句心里话" placeholder="' + esc(r.starters[j] || '我心里其实在想…') + '">' +
+                '<button type="button" class="c1-clear" data-del="' + key + '" data-di="' + j + '" aria-label="清空这一句">×</button>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }).join('') + '</div>' +
+        (state.level === 3 ? '' :
+          '<p class="c1-pooltt">点一句心里话，填进正在写的那一副眼镜</p>' +
+          '<div class="choice-cards" id="pool">' + (sc.candidates || []).map(function(c, i){
+            return '<button type="button" class="ccard poolb" data-c="' + i + '">' + esc(c) + '</button>';
+          }).join('') + '</div>') +
+        '<div class="c1-echo" id="echoHost"></div>' +
+        '<div class="c1-actbar">' +
+          '<button type="button" class="btn btn--primary" id="submit">看看大家的眼镜</button>' +
+          '<button type="button" class="c1-skip" id="skip">这个场景先跳过</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
 
+  bindModeStrip();
   bindGlasses();
+  syncParentTip();
+  UI.setNarrate(sc.situation + ' 戴上换位眼镜，替每个人说两句心里话吧。');
   window.scrollTo(0, 0);
+}
+
+function setActiveRole(side){
+  state.active = side;
+  Array.prototype.forEach.call(document.querySelectorAll('.gcard'), function(g){
+    const on = g.dataset.card === state.active;
+    g.classList.toggle('on', on);
+    const st = g.querySelector('.st');
+    if (st) st.textContent = on ? '正在写' : '点我切换';
+  });
+  const roleIdx = side === 'a' ? 0 : (side === 'b' ? 1 : 2);
+  const r = state.roles[roleIdx];
+  const img = document.getElementById('heroImg');
+  if (r && img) img.src = UI.mascot(r.face);
 }
 
 function bindGlasses(){
@@ -259,18 +337,19 @@ function bindGlasses(){
   Array.prototype.forEach.call(document.querySelectorAll('.ghead'), function(h){
     h.onclick = function(){
       SFX.play('tap');
-      state.active = h.dataset.side;
-      Array.prototype.forEach.call(document.querySelectorAll('.gcard'), function(g){
-        const on = g.dataset.card === state.active;
-        g.classList.toggle('on', on);
-        g.querySelector('.st').textContent = on ? '正在写' : '点我';
-      });
+      setActiveRole(h.dataset.side);
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('.slotq input'), function(inp){
-    inp.oninput = function(){ state.answers[inp.dataset.side][+inp.dataset.i] = inp.value; paintSlot(inp.dataset.side, +inp.dataset.i); };
+    inp.onfocus = function(){
+      if (state.active !== inp.dataset.side) setActiveRole(inp.dataset.side);
+    };
+    inp.oninput = function(){
+      state.answers[inp.dataset.side][+inp.dataset.i] = inp.value;
+      paintSlot(inp.dataset.side, +inp.dataset.i);
+    };
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.del'), function(d){
+  Array.prototype.forEach.call(document.querySelectorAll('.c1-clear'), function(d){
     d.onclick = function(e){
       e.preventDefault(); e.stopPropagation();
       const k = d.dataset.del, i = +d.dataset.di;
@@ -285,13 +364,20 @@ function bindGlasses(){
     b.onclick = function(){
       const text = sc.candidates[+b.dataset.c];
       const arr = state.answers[state.active];
-      let idx = arr[0].trim() ? (arr[1].trim() ? 1 : 1) : 0;
+      const idx = arr[0].trim() ? 1 : 0;
       arr[idx] = text;
       const inp = document.querySelector('.slotq input[data-side="' + state.active + '"][data-i="' + idx + '"]');
       if (inp) inp.value = text;
       paintSlot(state.active, idx);
       SFX.play('star');
-      UI.speak(text);
+      const roleIdx = state.active === 'a' ? 0 : (state.active === 'b' ? 1 : 2);
+      const r = state.roles[roleIdx];
+      UI.echo(document.getElementById('echoHost'), {
+        kind: 'good',
+        emo: r ? r.face : 'happy',
+        title: '帮「' + (r ? r.name : '他') + '」记下了一句心里话',
+        text: '点另一副眼镜，还可以听听另一边的心声哦。'
+      });
     };
   });
   document.getElementById('submit').onclick = submit;
@@ -330,27 +416,52 @@ function advance(){
   else finish();
 }
 
-/* ---------- 反馈 ---------- */
+/* ---------- 反馈对照 ---------- */
 function renderFeedback(){
   state.stage = 'fb';
   const sc = state.list[state.idx];
-  head(true, '第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 个场景', (state.idx + 1) / state.list.length);
+  setBar((state.idx + 1) / state.list.length);
+
   screen.innerHTML =
-    '<div class="revhead">两副眼镜看到的</div>' +
-    state.roles.map(function(r, i){
-      const key = i === 0 ? 'a' : i === 1 ? 'b' : 'c';
-      const arr = state.answers[key] || ['', ''];
-      const lines = [0, 1].map(function(j){
-        const v = (arr[j] || '').trim();
-        return '<div class="sayq' + (v ? '' : ' none') + '">' + (v ? '“' + esc(v) + '”' : '（这次没写，也没关系）') + '</div>';
-      }).join('');
-      return '<div class="rev"><div class="top"><span class="who w-' + key + '">' + (i + 1) + '</span><b>' + r.name + '</b></div>' +
-        lines + '<div class="why"><span class="i">' + UI.icon('bulb') + '</span><span>' + r.reason + '</span></div></div>';
-    }).join('') +
-    '<div class="sum">' + CONFIG.comment + '</div>' +
-    '<div class="fbcat"><img src="' + UI.pose('think') + '" alt="">' +
-      '<div class="fbubble">家长可以问一句：<br>“如果我是他，我会怎么想？”</div></div>' +
-    '<div class="bottomact"><button class="btn btn--primary main" id="next">' + (state.idx === state.list.length - 1 ? '看看小结' : '下一个场景') + '</button></div>';
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="c1-stagebar">' +
+          '<span class="c1-badge">眼镜对照</span>' +
+          '<span class="c1-cnt" id="ptext">第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 幕</span>' +
+        '</div>' +
+        '<div class="c1-hero is-pose"><img src="' + UI.pose('cheer') + '" alt="小橘猫"></div>' +
+        '<div class="c1-scene-box">' +
+          '<h1 class="c1-scene-title">回到刚才的故事</h1>' +
+          '<p class="c1-scene-txt">' + esc(sc.situation) + '</p>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<h2 class="revhead">几副眼镜看到的</h2>' +
+        state.roles.map(function(r, i){
+          const key = i === 0 ? 'a' : i === 1 ? 'b' : 'c';
+          const arr = state.answers[key] || ['', ''];
+          const lines = [0, 1].map(function(j){
+            const v = (arr[j] || '').trim();
+            return '<div class="sayq' + (v ? '' : ' none') + '">' + (v ? '“' + esc(v) + '”' : '（这次没写，也没关系）') + '</div>';
+          }).join('');
+          return '<div class="rev"><div class="rtop"><span class="who w-' + key + '">' + (i + 1) + '</span><b>' + esc(r.name) + '</b></div>' +
+            lines + '<div class="why"><span class="wi">' + UI.icon('bulb') + '</span><span>' + esc(r.reason) + '</span></div></div>';
+        }).join('') +
+        '<div class="c1-echo" id="fbEcho"></div>' +
+        '<div class="c1-actbar"><button type="button" class="btn btn--primary" id="next">' +
+          (state.idx === state.list.length - 1 ? '收下换位贴纸' : '翻到下一幕故事') + '</button></div>' +
+      '</div>' +
+    '</div>';
+
+  UI.echo(document.getElementById('fbEcho'), {
+    kind: 'good',
+    emo: 'happy',
+    title: '两边都有自己的道理',
+    text: CONFIG.comment
+  });
+  syncParentTip();
+  UI.setNarrate(CONFIG.comment);
   document.getElementById('next').onclick = function(){
     SFX.play('click');
     track('feedback', { scene: sc.id, kind: 'recap' });
@@ -363,26 +474,27 @@ function renderFeedback(){
 function finish(){
   track('end', { level: state.level, scenes: state.list.length, stars: state.stars });
   try { localStorage.setItem('eq_c1', JSON.stringify(window.__telemetry)); } catch(e){}
-  head(false); state.stage = 'end';
-  screen.innerHTML = '';
-  const host = document.createElement('div');
-  host.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px';
-  screen.appendChild(host);
-  UI.mountResult(host, {
+  setBar(1);
+  state.stage = 'end';
+  UI.setNarrate('换位眼镜戴好了！你能看见不同人的心情，很了不起。');
+  UI.mountResult(screen, {
     stars: Math.max(1, Math.min(3, state.stars)),
+    stickerKey: 'cat-pose-cheer',
+    stamp: '点亮换位贴纸',
     title: '换位眼镜戴好了',
     sub: CONFIG.praise[Math.floor(Math.random() * CONFIG.praise.length)] + ' 你一共看了 ' + state.list.length + ' 个场景。',
     gains: [{ icon:'star', text: state.stars + ' 颗星' }, { icon:'user', text: state.roles.length + ' 个视角' }],
-    nextText: '再玩一次',
-    retryText: '回大厅',
-    onNext: function(){ renderPick(); },
-    onRetry: function(){ location.href = '../index.html'; }
+    parentChat: '下次遇到小分歧时，可以一起玩“戴眼镜”：先说说你的想法，再猜猜对方的想法。',
+    nextText: '放进贴纸本 · 回画册',
+    retryText: '再玩一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ start(true); }
   });
   SFX.play('celebrate');
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');
-renderPick();
+start(false);
 </script>
 </body>
 </html>

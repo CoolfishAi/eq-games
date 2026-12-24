@@ -917,49 +917,71 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 }
 </style>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
-  .cnt{flex:none;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);background:var(--surface);
-    border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-pill);padding:5px 12px}
-
-  .scene{display:flex;gap:12px;align-items:center;background:var(--surface);border:2px solid var(--line);
-    border-bottom:6px solid var(--line-d);border-radius:var(--r-lg);padding:14px;margin:0}
-  .scene .av{width:74px;height:74px;flex:none;border-radius:var(--r-pill);overflow:hidden;
-    background:var(--surface-2);border:2px solid var(--surface);transition:.2s}
-  .scene .av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-  .scene .cat{display:inline-block;font-size:var(--fs-xs);font-weight:900;color:var(--ink-inv);
-    background:var(--brand);border-radius:var(--r-pill);padding:2px 10px;margin-bottom:5px}
-  .scene .txt{font-size:17px;line-height:1.6;color:var(--ink);font-weight:700}
-
-  .askline{margin:14px 0 10px;font-size:var(--fs-h2);font-weight:900;letter-spacing:-.3px}
-  #spk{margin:0 0 0 8px;vertical-align:middle}
-  #words{display:grid;grid-template-columns:1fr;gap:8px}
-  #words>button{min-height:70px;justify-content:center;font-size:20px;font-weight:900;padding:8px 14px}
-  .skip{width:100%;background:none;border:0;font-family:inherit;font-size:var(--fs-sm);
-    font-weight:800;color:var(--ink-3);padding:12px;letter-spacing:.3px}
-
-  .bottomact{position:sticky;bottom:0;margin-top:auto;z-index:5;padding:12px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact button{width:100%}
-
-  .modecard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;
-    padding:14px 16px;border-radius:var(--r-md);background:var(--surface);border:2px solid var(--line);
-    border-bottom:5px solid var(--line-d);font-family:inherit;margin-bottom:10px;transition:border-color var(--dur-2)}
-  .modecard .t{font-size:16px;font-weight:900;color:var(--ink)}
-  .modecard .d{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.45}
-  .modecard.on{background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d)}
-  .modecard.on .t{color:var(--c-blue-d)}
-
-  .atlas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .atlas .wd{font-size:14px;font-weight:900;color:var(--brand-deep);background:var(--surface);
-    border:2px solid var(--line);border-bottom:4px solid var(--line-d);border-radius:var(--r-pill);padding:6px 12px}
+  /* 仅写本页局部排布，组件视觉由母版提供 */
+  #screen{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .a2-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .a2-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .a2-cnt{
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .a2-hero{
+    width:136px;height:136px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .a2-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .a2-hero.is-pop{animation:a2Pop .42s var(--ease-pop)}
+  @keyframes a2Pop{0%{transform:scale(1)}45%{transform:scale(1.1) rotate(-3deg)}100%{transform:scale(1)}}
+  .a2-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .a2-scene-txt{margin:0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.65}
+  .a2-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .a2-mpill{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:48px;padding:6px 8px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;text-align:center;line-height:1.25;
+  }
+  .a2-mpill.on{
+    background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep);
+  }
+  .a2-prompt{margin:0;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
+  #words>button{min-height:66px;align-items:center;text-align:center;font-size:19px;font-weight:900;padding:10px 12px}
+  #words>button.is-dim{opacity:.48}
+  .a2-echo{width:100%}
+  .a2-actbar{width:100%;padding-top:var(--sp-1)}
+  .a2-skip{
+    width:100%;min-height:48px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px;
+    cursor:pointer;border-radius:var(--r-md);
+  }
+  .atlas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+  .atlas .wd{
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:6px 12px;
+  }
   .bigcount{font-size:52px;font-weight:900;color:var(--brand-deep);text-align:center;line-height:1.1;margin:6px 0}
-  .tail{margin-top:auto;display:flex;flex-direction:column;align-items:center;padding:6px 0 16px}
-  .tail img{width:140px;animation:bob 3.8s ease-in-out infinite}
-  .tail i{display:block;width:104px;height:13px;margin-top:-6px;border-radius:50%;background:radial-gradient(closest-side,var(--line-d),transparent 78%)}
-  .mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:2px}
-  .mid.flush{justify-content:flex-start;padding-top:4px}
-  .pop{animation:pop .45s}
-  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14) rotate(-4deg)}100%{transform:scale(1)}}
+  .a2-result-sub{text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-bottom:8px}
+  @media (min-width:768px){
+    .a2-hero{width:164px;height:164px}
+  }
+  @media (max-width:360px){
+    .a2-hero{width:112px;height:112px}
+    .a2-modes{gap:6px}
+    .a2-mpill{padding:6px 4px}
+  }
 </style>
 </head>
 <body data-brand="a" data-ui="v2" data-need="cat-calm,cat-pose-cheer,cat-pose-think,cat-excited,cat-shy,cat-disappointed">
@@ -968,9 +990,8 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   <div class="play-head">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
-    <span class="cnt" id="cnt"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script id="eq-sfx">
@@ -1816,15 +1837,15 @@ window.UI = (function () {
 <script>
 /* ===== 统一埋点 ===== */
 window.__telemetry = { gameId: 'a2', version: 1, events: [] };
-function track(type, extra){ window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, extra || {})); }
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
 window.addEventListener('pagehide', function(){ track('exit'); });
 
 /* ===== 全部参数集中在此 ===== */
 const CONFIG = {
   modes: {
-    easy:   { label:'入门 · 4 选 1', n:4, limit:12, tip:'先认识最常见的心情词' },
-    normal: { label:'进阶 · 6 选 1', n:6, limit:22, tip:'同一个情境，可能好几个词都接近' },
-    expert: { label:'高手 · 6 选 1', n:6, limit:30, tip:'分辨近义词的细微差别，还能遇到语文课本里的情绪成语' }
+    easy:   { short:'入门', sub:'4选1', label:'入门 · 4 选 1', n:4, limit:12, tip:'先认识最常见的心情词' },
+    normal: { short:'进阶', sub:'6选1', label:'进阶 · 6 选 1', n:6, limit:22, tip:'同一个情境，可能好几个词都接近' },
+    expert: { short:'高手', sub:'成语', label:'高手 · 6 选 1', n:6, limit:30, tip:'分辨近义词的细微差别，还能遇到语文课本里的情绪成语' }
   },
   cards: [
     {c:'家庭', s:'妈妈出差三天，今天一进门就喊你的名字。', best:'激动', ok:['开心','安心'], bad:['生气','委屈','无聊'],
@@ -1887,8 +1908,6 @@ const CONFIG = {
      tip:'别扭是说不出的不舒服；你可以直接说「我不喜欢这个称呼」。'},
     {c:'同伴', s:'吵完架，朋友先走过来问你要不要一起玩。', best:'释然', ok:['意外','轻松'], bad:['愤怒','嫉妒','骄傲'],
      tip:'释然是心里那块石头终于放下；它不代表谁对谁错，只代表关系还在。'},
-
-    /* ===== 精细度扩展：同一档情绪的细微差别 ===== */
     {c:'精细', s:'排队时有人一直插到前面，你心里嘀咕了一句，还没真的发火。', best:'不爽', ok:['恼火','生气'], bad:['开心','感激','自豪'],
      tip:'「不爽」是轻轻的、闷着的不高兴；比它再强一点，才是「恼火」。'},
     {c:'精细', s:'作业写完了，旁边有人一直聊天，你怎么也静不下心。', best:'烦躁', ok:['着急','不爽'], bad:['平静','开心','自豪'],
@@ -1897,8 +1916,6 @@ const CONFIG = {
      tip:'「不甘心」是那股劲还没用完；它也可以变成下一次努力的开始。'},
     {c:'精细', s:'明明很难过，却有人说「这有什么好哭的」，你更难受了。', best:'委屈', ok:['难过','被冷落'], bad:['开心','自豪','感激'],
      tip:'「委屈」是感受没被看见；它不是小题大做，只是需要被听一听。'},
-
-    /* ===== 中文情绪成语：联动语文教材 ===== */
     {c:'语文', s:'他低着头走回座位，肩膀垮下来，一句话也不想说。', best:'垂头丧气', ok:['失落','沮丧'], bad:['喜出望外','自豪','兴奋'],
      tip:'「垂头丧气」把失落写在了脑袋和肩膀上，是语文课本里很有画面感的成语。'},
     {c:'语文', s:'本来以为去不成了，突然听到可以去，你一下子跳了起来。', best:'喜出望外', ok:['惊喜','激动'], bad:['垂头丧气','失落','平静'],
@@ -1911,8 +1928,6 @@ const CONFIG = {
      tip:'「心花怒放」把开心写成了花开，是中文里很美的说法。'},
     {c:'语文', s:'一整天都没精神，做什么都提不起劲，连最喜欢的球也不想拍。', best:'无精打采', ok:['疲惫','失落'], bad:['兴奋','自豪','惊喜'],
      tip:'「无精打采」说的是没力气、没兴致；它不一定是难过，也可能只是累了。'},
-
-    /* ===== 中国校园场景本土化 ===== */
     {c:'校园', s:'今天轮到你值日，同学都走了，只剩你一个人扫地。', best:'憋屈', ok:['委屈','不爽'], bad:['开心','自豪','感激'],
      tip:'「憋屈」是话堵在心里说不出口；明天可以把值日分工说清楚。'},
     {c:'校园', s:'课间只有十分钟，你想去操场，又怕来不及回教室。', best:'犹豫', ok:['纠结','着急'], bad:['平静','开心','满足'],
@@ -1925,46 +1940,32 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const state = { mode:'normal', list:[], idx:0, stars:0, got:{}, picked:null, answered:false, options:[] };
+const state = { mode:'normal', list:[], idx:0, stars:0, got:{}, picked:null, answered:false, options:[], token:0 };
 document.getElementById('quit').innerHTML = UI.icon('close');
 
-function shuffle(a){
-  const r = a.slice();
-  for (let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
-  return r;
-}
 function mode(){ return CONFIG.modes[state.mode]; }
-function setBar(p, txt){
-  document.getElementById('bar').style.width = p + '%';
-  document.getElementById('cnt').textContent = txt;
+function setBar(p){
+  const bar = document.getElementById('bar');
+  if (bar) bar.style.width = p + '%';
 }
 
-function renderStart(){
-  setBar(0, '情绪星球');
-  screen.innerHTML =
-    '<div class="mid">' +
-      '<div style="display:flex;justify-content:center;padding:6px 0 10px">' +
-        '<img src="' + UI.pose('think') + '" alt="" style="width:150px">' +
-      '</div>' +
-      '<div class="askline" style="text-align:center">读一张情境卡，挑出最贴切的心情词</div>' +
-      '<div class="soft-note" style="text-align:center;font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);margin-bottom:14px">' +
-        '选中的词会收进你的情绪星球图鉴</div>' +
-      Object.keys(CONFIG.modes).map(function(k){
-        const m = CONFIG.modes[k];
-        return '<button class="modecard' + (k === state.mode ? ' on' : '') + '" data-mode="' + k + '">' +
-          '<span class="t">' + m.label + '</span><span class="d">' + m.tip + '</span></button>';
-      }).join('') +
-    '</div>' +
-    '<div class="bottomact"><button class="btn" id="startBtn">进入情绪星球</button></div>';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function(b){
-    b.onclick = function(){ state.mode = b.dataset.mode; SFX.play('tap'); renderStart(); };
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 情绪词收集',
+    text: '孩子把“不高兴”拆成失落、委屈、憋屈时，情绪就已经软下来一半。选词没有对错，听孩子说说为什么挑这个词最重要。',
+    items: [
+      '孩子把“不高兴”拆成失落、委屈、憋屈时，情绪就已经软下来一半。',
+      '选到接近的词时，可以顺口问一句：“如果是你遇到这件事，会更像哪个词？”'
+    ]
   });
-  document.getElementById('startBtn').onclick = function(){ SFX.play('click'); startGame(); };
 }
 
 function startGame(){
+  state.token++;
+  const fb = document.querySelector('.feedback');
+  if (fb) fb.classList.remove('show');
   state.idx = 0; state.stars = 0; state.got = {}; state.answered = false;
-  state.list = shuffle(CONFIG.cards).slice(0, mode().limit);
+  state.list = UI.shuffle(CONFIG.cards).slice(0, mode().limit);
   track('start', { mode: state.mode, total: state.list.length });
   renderCard();
 }
@@ -1973,33 +1974,61 @@ function renderCard(){
   const card = state.list[state.idx];
   state.answered = false; state.picked = null;
   const n = mode().n;
-  state.options = shuffle([card.best].concat(card.ok.slice(0, n === 4 ? 1 : 2), card.bad.slice(0, n === 4 ? 2 : 3)));
-  setBar(state.idx / state.list.length * 100, '第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 题');
+  state.options = UI.shuffle([card.best].concat(card.ok.slice(0, n === 4 ? 1 : 2), card.bad.slice(0, n === 4 ? 2 : 3)));
+  setBar(state.idx / state.list.length * 100);
+
   screen.innerHTML =
-    '<div class="mid flush">' +
-    '<div class="scene"><div class="av" id="sceneAv"><img src="' + UI.mascot('calm') + '" alt=""></div>' +
-      '<div><span class="cat">' + card.c + '</span><div class="txt">' + card.s + '</div></div></div>' +
-    '<div class="askline">哪个词最贴近这个人的感受？' +
-      '<button class="speak" id="spk" aria-label="朗读这道题"></button></div>' +
-    '<div id="words">' + state.options.map(function(w, i){
-      return '<button class="opt" data-i="' + i + '">' + w + '</button>';
-    }).join('') + '</div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="skip" id="skipBtn">拿不准？直接看答案</button></div>';
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="a2-stagebar">' +
+          '<span class="a2-badge">' + card.c + ' · 情绪星球</span>' +
+          '<span class="a2-cnt" id="cnt">第 ' + (state.idx + 1) + ' / ' + state.list.length + ' 幕</span>' +
+        '</div>' +
+        '<div class="a2-hero" id="sceneAv"><img src="' + UI.mascot('calm') + '" alt="小橘猫"></div>' +
+        '<div class="a2-scene-box"><p class="a2-scene-txt">' + card.s + '</p></div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="a2-modes" role="group" aria-label="切换词汇难度">' +
+          Object.keys(CONFIG.modes).map(function(k){
+            const m = CONFIG.modes[k];
+            return '<button type="button" class="a2-mpill' + (k === state.mode ? ' on' : '') + '" data-mode="' + k + '">' +
+              '<span>' + m.short + '</span><span>' + m.sub + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<p class="a2-prompt">哪个词最贴近这一刻的心情？选中的词会收进情绪星球图鉴。</p>' +
+        '<div class="choice-cards" id="words">' + state.options.map(function(w, i){
+          return '<button type="button" class="ccard" data-i="' + i + '">' + w + '</button>';
+        }).join('') + '</div>' +
+        '<div class="a2-echo" id="echoHost"></div>' +
+        '<div class="a2-actbar"><button type="button" class="a2-skip" id="skipBtn">拿不准？直接看故事解析</button></div>' +
+      '</div>' +
+    '</div>';
+
+  Array.prototype.forEach.call(screen.querySelectorAll('[data-mode]'), function(b){
+    b.onclick = function(){
+      const nextMode = b.dataset.mode;
+      if (nextMode === state.mode) return;
+      state.mode = nextMode;
+      SFX.play('tap');
+      startGame();
+    };
+  });
   Array.prototype.forEach.call(document.querySelectorAll('#words>button'), function(b){
     b.onclick = function(){ pick(+b.dataset.i); };
   });
-  document.getElementById('skipBtn').onclick = function(){ reveal(); };
-  const spk = document.getElementById('spk');
-  spk.innerHTML = UI.icon('sound') + '听一听';
-  spk.onclick = function(){ UI.speak(card.s + '哪个词最贴近这个人的感受？'); };
-  UI.speak(card.s + '哪个词最贴近这个人的感受？');
+  const skipBtn = document.getElementById('skipBtn');
+  if (skipBtn) skipBtn.onclick = function(){ reveal(); };
+
+  syncParentTip();
+  UI.setNarrate(card.s + ' 哪个词最贴近这一刻的心情？');
   window.scrollTo(0, 0);
 }
 
 function pick(i){
   if (state.answered) return;
   state.answered = true;
+  const tok = state.token;
   const card = state.list[state.idx];
   const word = state.options[i];
   const isBest = word === card.best;
@@ -2013,41 +2042,58 @@ function pick(i){
   Array.prototype.forEach.call(document.querySelectorAll('#words>button'), function(el){
     el.disabled = true;
     const w = state.options[+el.dataset.i];
-    if (w === card.best) el.classList.add('ok');
-    else if (+el.dataset.i === i) el.classList.add('no');
-    else el.classList.add('dim');
+    if (w === card.best) el.classList.add('picked');
+    else if (+el.dataset.i === i) el.classList.add('soft');
+    else el.classList.add('is-dim');
   });
+  const skipBtn = document.getElementById('skipBtn');
+  if (skipBtn) skipBtn.style.display = 'none';
+
   SFX.play(stars > 0 ? 'correct' : 'gentle');
-  const av = document.querySelector('#sceneAv');
+  const emo = stars === 2 ? 'excited' : (stars === 1 ? 'shy' : 'disappointed');
+  const av = document.getElementById('sceneAv');
   if (av){
-    av.innerHTML = '<img src="' + UI.mascot(stars === 2 ? 'excited' : (stars === 1 ? 'shy' : 'disappointed')) + '" alt="">';
-    av.classList.add('pop');
+    av.innerHTML = '<img src="' + UI.mascot(emo) + '" alt="小橘猫">';
+    av.classList.add('is-pop');
   }
   if (stars === 2) UI.confetti();
 
-  const title = isBest ? '太贴切了' : (isOk ? '这个词也说得通' : '还有一个更贴近的词');
+  const title = isBest ? '太贴切啦！收入「' + card.best + '」' : (isOk ? '很接近！「' + card.best + '」更贴切' : '故事里更像「' + card.best + '」');
+  const echoHost = document.getElementById('echoHost');
+  if (echoHost) {
+    UI.echo(echoHost, {
+      kind: stars === 2 ? 'good' : 'soft',
+      emo: emo,
+      title: title,
+      text: card.tip
+    });
+  }
+
   const sub = '<b>' + card.best + '</b> 最贴近。' +
-    (isBest ? '你的选择正是它。' : (isOk ? '你选的「' + word + '」接近，再看看细微的差别。' : '「' + word + '」也是一种可能，不过还有更准的。')) +
+    (isBest ? '你的选择正是它。' : (isOk ? '你选的「' + word + '」很接近，再感受一下细微差别。' : '「' + word + '」也有可能，这里还有更贴切的说法。')) +
     '<br>' + card.tip;
   const last = state.idx === state.list.length - 1;
   setTimeout(function(){
+    if (state.token !== tok) return;
     UI.feedback({
       kind: stars === 2 ? 'good' : 'soft',
-      title: title,
+      title: isBest ? '太贴切了' : (isOk ? '这个词也说得通' : '还有一个更贴近的词'),
       sub: sub,
-      cta: last ? '看看我的情绪星球' : '下一个情境',
+      cta: last ? '看看我的情绪星球' : '翻到下一幕',
       onAction: function(){
+        if (state.token !== tok) return;
         state.idx++;
         if (state.idx >= state.list.length) endGame(); else renderCard();
       }
     });
-  }, 420);
+  }, 260);
 }
 
 /* 拿不准：直接揭示答案，记 0 星 */
 function reveal(){
   if (state.answered) return;
   state.answered = true;
+  const tok = state.token;
   const card = state.list[state.idx];
   state.got[card.best] = true;
   track('answer', { card: state.idx + 1, word: null, best: false, ok: false, skipped: true });
@@ -2055,22 +2101,36 @@ function reveal(){
   Array.prototype.forEach.call(document.querySelectorAll('#words>button'), function(el){
     el.disabled = true;
     const w = state.options[+el.dataset.i];
-    el.classList.add(w === card.best ? 'ok' : 'dim');
+    el.classList.add(w === card.best ? 'picked' : 'is-dim');
   });
+  const skipBtn = document.getElementById('skipBtn');
+  if (skipBtn) skipBtn.style.display = 'none';
+
+  const echoHost = document.getElementById('echoHost');
+  if (echoHost) {
+    UI.echo(echoHost, {
+      kind: 'soft',
+      emo: 'calm',
+      title: '这个词是「' + card.best + '」',
+      text: card.tip
+    });
+  }
   SFX.play('tap');
   const last = state.idx === state.list.length - 1;
   setTimeout(function(){
+    if (state.token !== tok) return;
     UI.feedback({
       kind: 'soft',
       title: '这个词是「' + card.best + '」',
       sub: card.tip,
-      cta: last ? '看看我的情绪星球' : '下一个情境',
+      cta: last ? '看看我的情绪星球' : '翻到下一幕',
       onAction: function(){
+        if (state.token !== tok) return;
         state.idx++;
         if (state.idx >= state.list.length) endGame(); else renderCard();
       }
     });
-  }, 340);
+  }, 220);
 }
 
 function endGame(){
@@ -2079,7 +2139,8 @@ function endGame(){
   const level = state.stars >= max * .8 ? 3 : state.stars >= max * .5 ? 2 : 1;
   track('end', { cards: state.list.length, stars: state.stars, words: words.length });
   try { localStorage.setItem('eq_a2', JSON.stringify(window.__telemetry)); } catch(e){}
-  setBar(100, '已收集 ' + words.length + ' 词');
+  setBar(100);
+  UI.setNarrate('情绪星球点亮啦！你一共收进了 ' + words.length + ' 个情绪词。');
   SFX.play('celebrate');
   UI.mountResult(screen, {
     stars: level,
@@ -2101,15 +2162,15 @@ function endGame(){
     box.style.margin = '0 0 16px';
     box.innerHTML =
       '<div class="bigcount">' + words.length + '</div>' +
-      '<div style="text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-bottom:8px">个情绪词收入图鉴</div>' +
-      '<div class="atlas" style="justify-content:center">' + words.map(function(w){ return '<span class="wd">' + w + '</span>'; }).join('') + '</div>';
+      '<div class="a2-result-sub">个情绪词收入图鉴</div>' +
+      '<div class="atlas">' + words.map(function(w){ return '<span class="wd">' + w + '</span>'; }).join('') + '</div>';
     ks.insertBefore(box, anchor);
   }
   const retryBtn = document.getElementById('eqRetry');
   if (retryBtn) retryBtn.id = 'againBtn';
 }
 
-renderStart();
+startGame();
 </script>
 </body>
 </html>
