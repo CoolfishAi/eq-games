@@ -5,312 +5,447 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>输得起训练营</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center;align-self:stretch;max-width:100%}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .meter{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
-    border-radius:var(--r-pill);background:var(--brand-tint);border:2px solid var(--brand-soft)}
-  .meter .lab{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);white-space:nowrap}
-  .meter .cells{display:flex;gap:var(--sp-1);flex:1;justify-content:flex-end}
-  .meter .cells i{width:18px;height:18px;flex:0 0 auto;border-radius:50%;background:var(--surface-2);border:2px solid var(--line)}
-  .meter .cells i.on{background:var(--brand);border-color:var(--brand-deep)}
-  .rounds{display:flex;gap:var(--sp-2)}
-  .rounds > button{flex:1 1 0;min-width:0;width:0;min-height:62px;font-weight:900;font-size:var(--fs-xs);padding:4px 6px;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
-.rounds > button svg{width:var(--sp-5);height:var(--sp-5);flex:none;display:block}
-  .stage{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3);align-items:center}
-  .big-num{font-size:var(--fs-num-xl);font-weight:900;color:var(--brand-deep);line-height:1}
-  .numlabel{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .compare{display:flex;align-items:center;gap:var(--sp-4);justify-content:center}
-  .compare .col{text-align:center}
-  .dice{width:96px;height:96px;border-radius:var(--r-md);background:var(--surface);
-    border:3px solid var(--brand);display:grid;place-items:center;font-size:var(--fs-num-lg);font-weight:900;color:var(--brand-deep)}
-  .dice.rolling{animation:shk .5s var(--ease-soft)}
-  @keyframes shk{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.08)}}
-  .trackrow{display:flex;align-items:center;gap:var(--sp-2);width:100%}
-  .trackrow .me,.trackrow .mon{width:46px;height:46px;flex:none}
-  .trackrow .me img,.trackrow .mon img{width:100%;height:100%}
-  .trackrow .barline{flex:1;height:14px;border-radius:var(--r-pill);background:var(--surface-2);border:2px solid var(--line);position:relative;overflow:hidden}
-  .trackrow .barline i{display:block;height:100%;background:var(--brand);transition:width .6s var(--ease-soft)}
-  .trackrow .barline.mon i{background:var(--c-blue)}
-  .calm-stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-3)}
-  .calm-circle{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:4px solid var(--brand);
-    display:grid;place-items:center;transform:scale(.72);font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
-  .calm-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
-  .cards{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .cards > button{min-height:56px;text-align:left;font-weight:800}
-  .exits{display:flex;gap:var(--sp-2)}
-  .exits > button{flex:1;min-height:56px;font-weight:900}
-  .saybox{padding:var(--sp-3)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g17-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g17-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .g17-wrap{width:100%;min-width:0}
+  .g17-meter{
+    width:100%;display:flex;align-items:center;gap:var(--sp-2);padding:8px 12px;
+    border-radius:var(--r-pill);background:var(--surface);border:1.5px solid var(--brand-soft);
+  }
+  .g17-meter .g17-mlab{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);white-space:nowrap}
+  .g17-meter .g17-cells{display:flex;gap:5px;flex:1;justify-content:flex-end}
+  .g17-meter .g17-cells i{width:16px;height:16px;flex:0 0 auto;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line-d)}
+  .g17-meter .g17-cells i.on{background:var(--c-green);border-color:var(--c-green-d)}
+  .rounds{display:flex;gap:8px;width:100%}
+  .rounds > button{flex:1 1 0;min-width:0;width:0;min-height:58px;font-weight:900;font-size:var(--fs-xs);padding:4px 6px;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;border-radius:var(--r-md);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);font-family:inherit;color:var(--ink-2);cursor:pointer;touch-action:manipulation}
+  .rounds > button.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);color:var(--brand-deep)}
+  .rounds > button svg{width:var(--sp-5);height:var(--sp-5);flex:none;display:block}
+  .g17-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g17-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g17-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g17-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g17-scene-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  .g17-scene-text{margin:6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.58}
+  .g17-panel{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-lg);padding:18px 16px;box-shadow:var(--sh-1);
+    display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+  }
+  .g17-bignum{font-size:var(--fs-num-xl);font-weight:900;color:var(--brand-deep);line-height:1}
+  .g17-numlab{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  .g17-dice{
+    width:92px;height:92px;border-radius:var(--r-md);background:var(--surface-2);
+    border:3px solid var(--brand);display:grid;place-items:center;
+    font-size:var(--fs-num-lg);font-weight:900;color:var(--brand-deep);
+  }
+  .g17-dice.rolling{animation:g17shk .5s var(--ease-soft)}
+  @keyframes g17shk{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.08)}}
+  .g17-trackrow{display:flex;align-items:center;gap:10px;width:100%}
+  .g17-trackrow .g17-av{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:var(--brand-tint);border:1.5px solid var(--line)}
+  .g17-trackrow .g17-av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g17-barline{flex:1;height:14px;border-radius:var(--r-pill);background:var(--surface-2);border:1.5px solid var(--line);overflow:hidden}
+  .g17-barline i{display:block;height:100%;background:var(--c-green);transition:width .5s var(--ease-soft)}
+  .g17-barline.is-mon i{background:var(--c-yellow)}
+  .g17-skill-area{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+  .g17-facebtn{
+    width:88px;min-height:88px;padding:8px;align-items:center;justify-content:center;
+  }
+  .g17-facebtn img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block}
+  .g17-calm{
+    width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;
+    background:var(--surface);border:1.5px solid var(--brand-soft);border-radius:var(--r-lg);
+  }
+  .g17-calm-circle{
+    width:116px;height:116px;border-radius:50%;background:var(--brand-tint);border:4px solid var(--brand);
+    display:grid;place-items:center;transform:scale(.74);
+    font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);text-align:center;padding:8px;
+  }
+  .g17-calm-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
+  .g17-exits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+  .g17-fb{width:100%;display:flex;flex-direction:column;gap:10px}
+  @media (min-width:768px){
+    .g17-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g17-hero{width:112px;height:112px}
+    .g17-exits{grid-template-columns:1fr}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,touched,cat-pose-cheer,cat-pose-stand">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>输得起训练营</h2>
-          <p>为什么玩：输了会难受很正常。这里练的是——难受之后，还能决定下一步。</p></div>
+  <main class="g17-main" id="s1">
+    <div class="wrap g17-wrap" style="min-height:0;padding:0;max-width:none">
+      <div class="book-spread">
+        <div class="book-left">
+          <div class="g17-meter"><span class="g17-mlab">坚持能量</span><span class="g17-cells" id="meter1"></span></div>
+          <div class="rounds" id="rounds"></div>
+          <div class="g17-hero is-pose" id="heroWrap">
+            <img id="stageCat" alt="小橘猫">
+          </div>
+          <div class="g17-scene-box">
+            <h1 class="g17-scene-title" id="roundTitle"></h1>
+            <p class="g17-scene-text" id="roundDesc"></p>
+          </div>
+          <div class="pc-whisper"></div>
+        </div>
+
+        <div class="book-right">
+          <div id="zone"></div>
+          <div id="loseHost"></div>
+          <div class="g17-fb" id="fb"></div>
+        </div>
       </div>
-      <div class="meter"><span class="lab">坚持能量</span><span class="cells" id="meter"></span></div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">三关：先和自己比，再试试运气，最后玩一场短比赛。</div>
-        <div class="bubble bubble--flat">这里<span style="color:var(--brand-deep)">不会扣分、不会变灰、没有哭脸</span>。你做了选择，能量就加一格。</div>
-      </div>
-      <div class="hint">每一关都可以随时说“今天到这里”，这和“再来一次”一样好。</div>
-      </div>
-      <button class="btn btn--primary" id="start">开始三关</button>
     </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="meter"><span class="lab">坚持能量</span><span class="cells" id="meter1"></span></div>
-      <div class="rounds" id="rounds"></div>
-      <div id="zone"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">每多拍一次，都是一点进步。</div></div>
-      <div class="saybox" id="fb"></div>
-    </div>
-  </section>
-
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap" id="resultHost" style="justify-content:center"></div>
-  </section>
+  <div class="g17-result" id="resultHost" style="display:none"></div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g17_good_sport', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
   clapGoal: 12,
   phrases:['我很失望，但我还想玩','我先休息一下，等会儿再来','下次我想赢，现在先说再见'],
-  tips:{
-    before:'孩子这一局输了，先陪十秒，什么都别说。',
-    after:'平静后再问：“想再来一次，还是先休息？”',
-    model:'大人偶尔当着孩子面真的输，并说一句“好，再来一局”。'
-  }
+  roundInfo:[
+    { title:'第一关 · 跟自己比', desc:'没有对手，只有自己的双手。这里不扣分、不打叉，每次尝试都在给坚持能量充电。' },
+    { title:'第二关 · 看运气的一局', desc:'这一局谁先到终点都正常，因为看的是运气，不是本领。输了也不会掉能量。' },
+    { title:'第三关 · 一小局比赛', desc:'找到笑眯眯的小橘猫点 3 下。不管结果如何，难受之后还能决定下一步就是了不起。' }
+  ],
+  tips:[
+    '孩子这一局输了，先陪十秒，什么都别说。',
+    '平静后再问：“想再来一次，还是先休息？”两个选择一样好。',
+    '大人偶尔当着孩子面真的输，并说一句“好，再来一局”，是最好的示范。'
+  ]
 };
-const state={ round:0, energy:0, clap:0, lastClap:null, my:0, mon:0, rolling:false, finished:[false,false,false] };
+
+const state = { round:0, energy:0, clap:0, lastClap:null, my:0, mon:0, rolling:false, finished:[false,false,false], loseTimer:0 };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
-function renderMeter(host){
-  var h=''; for(var i=0;i<6;i++) h+='<i class="'+(i<state.energy?'on':'')+'"></i>';
-  $(host).innerHTML=h;
+
+function clearLoseTimer(){
+  if (state.loseTimer){ clearTimeout(state.loseTimer); state.loseTimer = 0; }
 }
+
+function setHero(key, isPose){
+  var wrap = $('heroWrap'), img = $('stageCat');
+  if (!wrap || !img) return;
+  wrap.classList.toggle('is-pose', !!isPose);
+  img.src = isPose ? UI.pose(key) : UI.mascot(key);
+}
+
+function renderMeter(){
+  var h = '';
+  for (var i = 0; i < 6; i++) h += '<i class="' + (i < state.energy ? 'on' : '') + '"></i>';
+  $('meter1').innerHTML = h;
+}
+
 function addEnergy(n){
-  state.energy=Math.min(6,state.energy+(n||1));
-  renderMeter('meter'); renderMeter('meter1');
-  SFX.play('star'); if(window.buzz) buzz(HAP.star);
+  state.energy = Math.min(6, state.energy + (n || 1));
+  renderMeter();
+  SFX.play('star'); if (window.buzz) buzz(HAP.star);
 }
-/* 全程使用中性表述，避免任何指向孩子本身的说法 */
+
 function loseText(){ return '这一局对手先到了。'; }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-renderMeter('meter');
-$('coachImg').src = UI.pose('cheer');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); renderRounds(); renderRound(); };
-
-function renderRounds(){
-  var names=['和自己比','看运气','短比赛'];
-  $('rounds').innerHTML=names.map(function(n,i){
-    return '<button class="chip '+(i===state.round?'on':'')+'" data-i="'+i+'">'+
-      (state.finished[i]?UI.icon('check'):(i+1))+' '+n+'</button>';
-  }).join('');
-  Array.prototype.forEach.call($('rounds').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var i=parseInt(b.getAttribute('data-i'),10);
-      if(i<=state.round){ state.round=i; SFX.play('flip'); renderRounds(); renderRound(); }
-      else UI.toast('先完成前面一关就好','gentle');
-    };
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 陪孩子练“输得起”',
+    text: CONFIG.tips[0],
+    items: CONFIG.tips
   });
 }
-function renderRound(){
-  $('fb').innerHTML='';
-  if(state.round===0) renderClap();
-  if(state.round===1) renderLuck();
-  if(state.round===2) renderSkill();
-}
-/* 第一关：和自己比 */
-function renderClap(){
-  state.clap=0;
-  $('zone').innerHTML='<div class="card stage">'+
-    '<div class="hint">第一关 · 跟自己比</div>'+
-    '<div class="big-num" id="clapN">0</div>'+
-    '<div class="numlabel">连拍次数</div>'+
-    '<button class="btn btn--primary" id="clapBtn">拍一次手</button>'+
-    '<div class="hint" id="clapCompare">先看你能拍几次，等会儿和自己比。</div>'+
-    '<button class="btn btn--ghost" id="clapDone" style="display:none">这一关到这里</button></div>';
-  $('clapBtn').onclick=function(){
-    SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
-    state.clap++;
-    $('clapN').textContent=state.clap;
-    if(state.clap===CONFIG.clapGoal){
-      $('clapBtn').disabled=true;
-      $('clapCompare').textContent='你拍到了 '+state.clap+' 次。'+(state.lastClap==null?'这是你第一次的成绩。':'上次 '+state.lastClap+' 次，这次 '+state.clap+' 次，都在练习。');
-      $('clapDone').style.display='';
-      addEnergy(1); SFX.play('correct');
-      track('feedback',{stage:'self',ok:true,n:state.clap});
-    }
-  };
-  $('clapDone').onclick=function(){
-    state.lastClap=state.clap; state.finished[0]=true; SFX.play('tap');
-    addEnergy(1); track('end',{stage:'self',n:state.clap});
-    state.round=1; renderRounds(); renderRound();
-  };
-}
-/* 第二关：运气局 */
-function renderLuck(){
-  state.my=0; state.mon=0;
-  $('zone').innerHTML='<div class="card stage">'+
-    '<div class="hint">第二关 · 看运气的一局</div>'+
-    '<div class="hint">这一局谁先到都正常，因为看的是运气，不是本领。</div>'+
-    '<div class="dice" id="dice">?</div>'+
-    '<div class="trackrow"><span class="me"><img src="'+UI.mascot('happy')+'" alt=""></span>'+
-      '<span class="barline"><i id="myBar" style="width:0%"></i></span></div>'+
-    '<div class="trackrow"><span class="mon"><img src="'+UI.mascot('calm')+'" alt=""></span>'+
-      '<span class="barline mon"><i id="monBar" style="width:0%"></i></span></div>'+
-    '<button class="btn btn--primary" id="roll">掷一次</button></div>';
-  $('roll').onclick=function(){
-    if(state.rolling) return;
-    state.rolling=true;
-    var d=$('dice'); d.classList.add('rolling'); SFX.play('flip');
-    setTimeout(function(){
-      var d=$('dice'), mb=$('myBar'), nb=$('monBar');
-      if(!d||!mb||!nb){ state.rolling=false; return; }   /* 期间已切走，放弃这一投 */
-      var me=Math.floor(Math.random()*3)+1, mon=Math.floor(Math.random()*3)+1;
-      d.textContent=me; d.classList.remove('rolling');
-      state.my=Math.min(10,state.my+me); state.mon=Math.min(10,state.mon+mon);
-      mb.style.width=state.my*10+'%'; nb.style.width=state.mon*10+'%';
-      state.rolling=false;
-      if(state.my>=10 || state.mon>=10) luckEnd();
-    },520);
-  };
-}
-function luckEnd(){
-  var won=state.my>=10;
-  track('feedback',{stage:'luck',won:won});
-  addEnergy(1);
-  if(won){ SFX.play('correct'); $('fb').innerHTML='<div class="bubble bubble--flat">这一局你先到了。小怪兽说：“下次我也要加油！”</div>'; }
-  else { softLose(); }
-  var b=document.createElement('button'); b.className='btn btn--primary'; b.textContent='下一关';
-  b.onclick=function(){ state.finished[1]=true; state.round=2; renderRounds(); renderRound(); };
-  $('fb').appendChild(b);
-}
-/* 第三关：短回合技巧局 */
-function renderSkill(){
-  state.my=0; state.mon=0;
-  $('zone').innerHTML='<div class="card stage">'+
-    '<div class="hint">第三关 · 一小局比赛</div>'+
-    '<div class="hint">找到和示范一样的表情，点一下。很短，一会儿就结束。</div>'+
-    '<div class="big-num" id="skillN">0 / 3</div>'+
-    '<div id="skillArea" style="display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center"></div></div>';
-  var faces=['happy','calm','proud'];
-  var target=faces[0];
-  $('skillArea').innerHTML=faces.map(function(f){
-    return '<button class="opt" data-f="'+f+'" style="width:88px;min-height:88px"><img src="'+UI.mascot(f)+'" alt="" style="width:56px;height:56px"></button>';
+
+function renderRounds(){
+  var names = ['和自己比','看运气','短比赛'];
+  $('rounds').innerHTML = names.map(function(n, i){
+    return '<button type="button" class="' + (i === state.round ? 'on' : '') + '" data-i="' + i + '">' +
+      (state.finished[i] ? UI.icon('check') : '<span>' + (i + 1) + '</span>') + '<span>' + n + '</span></button>';
   }).join('');
-  var found=0;
-  Array.prototype.forEach.call($('skillArea').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var f=b.getAttribute('data-f');
-      if(f===target){
-        found++; SFX.play('tap'); $('skillN').textContent=found+' / 3';
-        if(found===3){ SFX.play('correct'); addEnergy(1); skillEnd(true); }
-      }else{
-        /* 技巧局可以真的没找到，但绝不判错、不打叉 */
-        SFX.play('gentle'); state.mon++;
-        if(state.mon>=3){ addEnergy(1); skillEnd(false); }
+  Array.prototype.forEach.call($('rounds').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      if (i <= state.round || state.finished[i]){
+        state.round = i; SFX.play('flip'); renderRounds(); renderRound();
+      } else {
+        UI.toast('先完成前面一关就好', 'gentle');
       }
     };
   });
 }
-function skillEnd(won){
-  track('feedback',{stage:'skill',won:won});
-  if(won) $('fb').innerHTML='<div class="bubble bubble--flat">这一局你先找到了。小怪兽也找到了不一样的笑脸。</div>';
-  else softLose();
-  var b=document.createElement('button'); b.className='btn btn--primary'; b.textContent='看看结果';
-  b.onclick=function(){ finish(); };
+
+function renderRound(){
+  clearLoseTimer();
+  $('s1').style.display = '';
+  $('resultHost').style.display = 'none';
+  $('fb').innerHTML = '';
+  $('loseHost').innerHTML = '';
+  var info = CONFIG.roundInfo[state.round];
+  $('roundTitle').textContent = info.title;
+  $('roundDesc').textContent = info.desc;
+  $('bar').style.width = Math.round((state.round / 3) * 100) + '%';
+  setHero('cheer', true);
+  syncParentTip();
+  UI.setNarrate(info.title + '。' + info.desc);
+
+  if (state.round === 0) renderClap();
+  if (state.round === 1) renderLuck();
+  if (state.round === 2) renderSkill();
+}
+
+/* 第一关：和自己比 */
+function renderClap(){
+  state.clap = 0;
+  $('zone').innerHTML = '<div class="g17-panel">' +
+    '<div class="g17-bignum" id="clapN">0</div>' +
+    '<div class="g17-numlab">连拍次数（目标 ' + CONFIG.clapGoal + ' 次）</div>' +
+    '<button type="button" class="btn btn--primary" id="clapBtn">拍一次手</button>' +
+    '<div class="hint" id="clapCompare">每多拍一次，都是一点进步。</div>' +
+    '<button type="button" class="btn btn--ghost" id="clapDone" style="display:none">这一关到这里</button></div>';
+
+  $('clapBtn').onclick = function(){
+    SFX.play('tap'); if (window.buzz) buzz(HAP.tap);
+    state.clap++;
+    $('clapN').textContent = state.clap;
+    track('answer', { stage:'self', n:state.clap });
+    if (state.clap === CONFIG.clapGoal){
+      $('clapBtn').disabled = true;
+      $('clapCompare').textContent = '你拍到了 ' + state.clap + ' 次。' +
+        (state.lastClap == null ? '这是你第一次的成绩。' : '上次 ' + state.lastClap + ' 次，这次 ' + state.clap + ' 次，都在练习。');
+      $('clapDone').style.display = '';
+      addEnergy(1); SFX.play('correct');
+      setHero('proud', false);
+      UI.echo($('fb'), {
+        kind: 'good',
+        emo: 'proud',
+        title: '坚持能量加一格！',
+        text: '你稳稳拍到了 ' + state.clap + ' 次，点“这一关到这里”去下一关吧。'
+      });
+      track('feedback', { stage:'self', ok:true, n:state.clap });
+    }
+  };
+
+  $('clapDone').onclick = function(){
+    state.lastClap = state.clap; state.finished[0] = true; SFX.play('tap');
+    addEnergy(1);
+    state.round = 1; renderRounds(); renderRound();
+  };
+}
+
+/* 第二关：运气局 */
+function renderLuck(){
+  state.my = 0; state.mon = 0; state.rolling = false;
+  $('zone').innerHTML = '<div class="g17-panel">' +
+    '<div class="g17-dice" id="dice">?</div>' +
+    '<div class="g17-trackrow"><span class="g17-av"><img src="' + UI.mascot('happy') + '" alt="我"></span>' +
+      '<span class="g17-barline"><i id="myBar" style="width:0%"></i></span></div>' +
+    '<div class="g17-trackrow"><span class="g17-av"><img src="' + UI.mascot('calm') + '" alt="伙伴"></span>' +
+      '<span class="g17-barline is-mon"><i id="monBar" style="width:0%"></i></span></div>' +
+    '<button type="button" class="btn btn--primary" id="roll">掷一次骰子</button></div>';
+
+  $('roll').onclick = function(){
+    if (state.rolling || state.my >= 10 || state.mon >= 10) return;
+    state.rolling = true;
+    var d = $('dice'); d.classList.add('rolling'); SFX.play('flip');
+    setTimeout(function(){
+      var dEl = $('dice'), mb = $('myBar'), nb = $('monBar');
+      if (!dEl || !mb || !nb){ state.rolling = false; return; }
+      var me = Math.floor(Math.random() * 3) + 1;
+      var mon = Math.floor(Math.random() * 3) + 1;
+      dEl.textContent = me; dEl.classList.remove('rolling');
+      state.my = Math.min(10, state.my + me);
+      state.mon = Math.min(10, state.mon + mon);
+      mb.style.width = (state.my * 10) + '%';
+      nb.style.width = (state.mon * 10) + '%';
+      state.rolling = false;
+      track('answer', { stage:'luck', me:me, mon:mon });
+      if (state.my >= 10 || state.mon >= 10){
+        var rBtn = $('roll'); if (rBtn) rBtn.disabled = true;
+        luckEnd();
+      }
+    }, 520);
+  };
+}
+
+function luckEnd(){
+  var won = state.my >= 10;
+  track('feedback', { stage:'luck', won:won });
+  addEnergy(1);
+  if (won){
+    SFX.play('correct');
+    setHero('cheer', true);
+    UI.echo($('fb'), {
+      kind: 'good',
+      emo: 'happy',
+      title: '这一局你先到了！',
+      text: '小橘猫伙伴说：“下次我也要加油！”'
+    });
+  } else {
+    softLose();
+  }
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn--primary'; b.textContent = '下一关';
+  b.onclick = function(){ state.finished[1] = true; state.round = 2; renderRounds(); renderRound(); };
   $('fb').appendChild(b);
 }
-/* 输局三段：停十秒 → 借句式卡 → 双出口等权重 */
-function softLose(){
-  addEnergy(1);
-  SFX.play('gentle');
-  $('fb').innerHTML='<div class="hint">'+loseText()+'</div>'+
-    '<div class="calm-stage"><div class="calm-circle" id="cc">我陪你看一会儿</div>'+
-    '<div class="hint">不用说什么，先陪自己停十秒。</div></div>';
-  var c=$('cc'); SFX.play('breatheIn',{dur:4000});
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('in'); }); });
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    c.className='calm-circle'; c.textContent='慢慢停一会儿，我陪你';
-  }
-  setTimeout(function(){ phrases(); },4000);
-  track('feedback',{stage:'lose-flow',phase:'calm'});
-}
-function phrases(){
-  $('fb').innerHTML='<div class="hint">挑一句现在最想说的话，也可以都不挑。</div>'+
-    '<div class="cards" id="phr"></div>';
-  $('phr').innerHTML=CONFIG.phrases.map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
-  Array.prototype.forEach.call($('phr').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var p=b.getAttribute('data-p');
-      SFX.play('tap'); UI.speak(p);
-      addEnergy(1);
-      $('fb').innerHTML='<div class="bubble bubble--flat">'+p+'</div><div class="exits" id="ex"></div>';
-      /* 两个出口视觉等权重：同为 btn，不区分主次 */
-      $('ex').innerHTML='<button class="btn" id="againBtn">再来一局</button>'+
-        '<button class="btn" id="stopBtn">今天到这里</button>';
-      $('againBtn').onclick=function(){
-        SFX.play('tap'); track('end',{stage:'lose',choice:'again'});
-        if(state.round===1) renderLuck(); else renderSkill();
-      };
-      $('stopBtn').onclick=function(){ SFX.play('tap'); track('end',{stage:'lose',choice:'stop'}); finish(); };
-      track('feedback',{stage:'lose-flow',phase:'phrase',phrase:p});
+
+/* 第三关：短回合技巧局 */
+function renderSkill(){
+  state.my = 0; state.mon = 0;
+  var found = 0, ended = false;
+  var faces = ['happy','calm','proud'];
+  var target = faces[0];
+  $('zone').innerHTML = '<div class="g17-panel">' +
+    '<div class="g17-bignum" id="skillN">0 / 3</div>' +
+    '<div class="g17-numlab">点出开心笑脸小橘猫</div>' +
+    '<div class="g17-skill-area" id="skillArea"></div></div>';
+
+  $('skillArea').innerHTML = faces.map(function(f){
+    return '<button type="button" class="ccard g17-facebtn" data-f="' + f + '"><img src="' + UI.mascot(f) + '" alt="' + UI.EMO_LABEL[f] + '"></button>';
+  }).join('');
+
+  Array.prototype.forEach.call($('skillArea').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      if (ended) return;
+      var f = b.getAttribute('data-f');
+      track('answer', { stage:'skill', pick:f });
+      if (f === target){
+        found++; SFX.play('tap'); $('skillN').textContent = found + ' / 3';
+        if (found === 3){
+          ended = true; SFX.play('correct'); addEnergy(1); skillEnd(true);
+        }
+      } else {
+        SFX.play('gentle'); state.mon++;
+        if (state.mon >= 3){
+          ended = true; addEnergy(1); skillEnd(false);
+        }
+      }
     };
   });
 }
-function finish(){
-  SFX.play('celebrate');
-  show('s2');
-  UI.confetti();
-    UI.mountResult($('resultHost'),{
-    stars:3, title:'你是输得起的小选手',
-    sub:'输了会难过很正常，难过之后还想再来，就是了不起。',
-    gains:[{icon:'trophy',text:'三关挑战'},{icon:'refresh',text:'再战精神'},{icon:'heart',text:'照顾了自己的心情'}],
-    nextText:'再玩一次', retryText:'回大厅',
-    onNext:function(){ state.round=0; state.energy=0; state.finished=[false,false,false]; show('s1'); renderRounds(); renderRound(); },
-    onRetry:function(){ location.href='../index.html'; }
-  });
-  try{ localStorage.setItem('eq_g17',JSON.stringify({energy:state.energy,t:Date.now()})); }catch(e){}
-  track('end',{energy:state.energy});
+
+function skillEnd(won){
+  track('feedback', { stage:'skill', won:won });
+  if (won){
+    setHero('cheer', true);
+    UI.echo($('fb'), {
+      kind: 'good',
+      emo: 'proud',
+      title: '这一局你先找到了！',
+      text: '小橘猫伙伴也找到了不一样的表情。'
+    });
+  } else {
+    softLose();
+  }
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn--primary'; b.textContent = '看看结果';
+  b.onclick = function(){ state.finished[2] = true; finish(); };
+  $('fb').appendChild(b);
 }
-['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+/* 输局三段：停十秒 → 借句式卡 → 双出口等权重（零惩罚） */
+function softLose(){
+  clearLoseTimer();
+  UI.setNarrate(null);
+  addEnergy(1);
+  SFX.play('gentle');
+  setHero('touched', false);
+  $('loseHost').innerHTML = '<div class="g17-calm">' +
+    '<div class="hint">' + loseText() + '</div>' +
+    '<div class="g17-calm-circle" id="cc">我陪你看一会儿</div>' +
+    '<div class="hint">不用说什么，先陪自己停一会儿。</div></div>';
+  var c = $('cc'); SFX.play('breatheIn', { dur:4000 });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (c) c.classList.add('in'); }); });
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    c.className = 'g17-calm-circle'; c.textContent = '慢慢停一会儿，我陪你';
+  }
+  state.loseTimer = setTimeout(function(){
+    var host = $('loseHost');
+    if (!host) return;
+    phrases();
+  }, 4000);
+  track('feedback', { stage:'lose-flow', phase:'calm' });
+}
+
+function phrases(){
+  $('loseHost').innerHTML = '<div class="g17-panel">' +
+    '<div class="hint">挑一句现在最想说的话，也可以都不挑：</div>' +
+    '<div class="choice-cards choice-cards--stack" id="phr"></div></div>';
+  $('phr').innerHTML = CONFIG.phrases.map(function(p){
+    return '<button type="button" class="ccard" data-p="' + p + '">' + p + '</button>';
+  }).join('');
+  Array.prototype.forEach.call($('phr').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var p = b.getAttribute('data-p');
+      SFX.play('tap'); UI.speak(p);
+      addEnergy(1);
+      $('loseHost').innerHTML = '<div class="g17-panel">' +
+        '<div class="hint" style="color:var(--brand-deep);font-weight:900">“' + p + '”</div>' +
+        '<div class="g17-exits" id="ex">' +
+          '<button type="button" class="btn" id="againBtn">再来一局</button>' +
+          '<button type="button" class="btn" id="stopBtn">今天到这里</button>' +
+        '</div></div>';
+      $('againBtn').onclick = function(){
+        SFX.play('tap');
+        if (state.round === 1) renderLuck(); else renderSkill();
+        $('loseHost').innerHTML = ''; $('fb').innerHTML = '';
+      };
+      $('stopBtn').onclick = function(){ SFX.play('tap'); finish(); };
+      track('feedback', { stage:'lose-flow', phase:'phrase', phrase:p });
+    };
+  });
+}
+
+function finish(){
+  clearLoseTimer();
+  SFX.play('celebrate');
+  $('s1').style.display = 'none';
+  $('resultHost').style.display = '';
+  $('bar').style.width = '100%';
+  UI.setNarrate('你是输得起的小选手！输了会难过很正常，难过之后还想再来，就是了不起。');
+  UI.mountResult($('resultHost'), {
+    stars: 3,
+    stickerKey: 'cat-pose-cheer',
+    stamp: '点亮运动贴纸',
+    title: '你是输得起的小选手',
+    sub: '输了会难过很正常，难过之后还想再来，就是了不起。',
+    gains: [
+      { icon:'trophy', text:'三关挑战' },
+      { icon:'refresh', text:'再战精神' },
+      { icon:'heart', text:'照顾了自己的心情' }
+    ],
+    parentChat: '下次全家玩桌游或剪刀石头布时，大人输了也大大方方说一句“有点可惜，再来一局！”给孩子做示范。',
+    nextText: '放进贴纸本 · 回画册',
+    retryText: '再玩一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ state.round = 0; state.energy = 0; state.finished = [false,false,false]; renderMeter(); renderRounds(); renderRound(); }
+  });
+  try { localStorage.setItem('eq_g17', JSON.stringify({ energy:state.energy, t:Date.now() })); } catch(e){}
+  track('end', { energy:state.energy });
+}
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ clearLoseTimer(); track('exit', { round: state.round }); });
+window.addEventListener('pagehide', function(){ clearLoseTimer(); track('exit', { round: state.round }); });
+
+renderMeter();
+renderRounds();
+renderRound();
 </script>
 </body>
 </html>

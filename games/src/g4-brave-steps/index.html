@@ -5,124 +5,176 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>焦虑安抚小站</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
-  .themes > button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-weight:900}
-  .themes > button img{width:48px;height:48px}
-  .scale{display:flex;flex-direction:column;gap:8px}
-  .scale > button{flex:none;min-height:56px;justify-content:flex-start;gap:12px;padding:0 14px;
-    font-size:var(--fs-sm);text-align:left}
-  .scale b{width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
-    display:grid;place-items:center;font-size:var(--fs-sm);color:var(--ink-3)}
-  .scale .on b{background:var(--brand-deep);color:var(--ink-inv)}
-  .card-steps{display:flex;flex-direction:column;gap:var(--sp-2)}
-  #fb{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .step-item{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);border:2px solid var(--line);
-    border-radius:var(--r-md);background:var(--surface)}
-  .step-item.got{background:var(--brand-tint);border-color:var(--brand-soft)}
-  .step-item .n{width:34px;height:34px;flex:none;border-radius:50%;background:var(--surface-2);
-    display:grid;place-items:center;font-size:var(--fs-sm);font-weight:900;color:var(--ink-3)}
-  .step-item.got .n{background:var(--brand);color:var(--ink-inv)}
-  .step-item .t{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:900;line-height:1.5}
-  .breathe-stage{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);padding:var(--sp-4)}
-  .breath-circle{width:148px;height:148px;border-radius:50%;background:var(--brand-soft);
-    border:4px solid var(--brand);display:grid;place-items:center;transform:scale(.7);
-    font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);text-align:center}
-  .breath-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
-  .breath-circle.out{transform:scale(.7);transition:transform 6s var(--ease-soft)}
-  .big-compare{display:flex;align-items:center;justify-content:center;gap:var(--sp-4);padding:var(--sp-4)}
-  .big-compare .col{text-align:center}
-  .big-compare .col .num{font-size:var(--fs-num-xl);font-weight:900;color:var(--brand-deep)}
-  .big-compare .col .lab{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .big-compare .arrow{font-size:var(--fs-h1);color:var(--ink-3);font-weight:900}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-  /* 结算庆祝猫仅在本页缩小；全站模板结算猫高度不动 */
-  #resultHost .mascot{height:140px}
+  .g4-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g4-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:var(--sp-2) 0 var(--sp-4)}
+  .g4-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g4-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g4-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g4-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g4-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g4-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g4-scene-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  .g4-scene-text{margin:6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.58}
+  .g4-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g4-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+  .g4-tcard{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    min-height:92px;padding:10px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    box-shadow:var(--sh-1);font-family:inherit;font-size:var(--fs-sm);font-weight:900;color:var(--ink);
+    cursor:pointer;touch-action:manipulation;
+  }
+  .g4-tcard img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+  .g4-tcard.on{background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);color:var(--brand-deep)}
+  .g4-scale-row{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:54px;padding:10px 14px}
+  .g4-scale-num{
+    width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
+    border:1.5px solid var(--line);display:grid;place-items:center;
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink-2);
+  }
+  .g4-scale-row.picked .g4-scale-num{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
+  .g4-steps{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g4-step-item{
+    display:flex;align-items:center;gap:10px;padding:12px 14px;
+    border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--surface);
+    box-shadow:var(--sh-1);
+  }
+  .g4-step-item.got{background:var(--c-green-t);border-color:var(--c-green)}
+  .g4-step-item .g4-n{
+    width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
+    display:grid;place-items:center;font-size:var(--fs-sm);font-weight:900;color:var(--ink-3);
+  }
+  .g4-step-item.got .g4-n{background:var(--c-green);color:var(--ink-inv)}
+  .g4-step-item .g4-t{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.45}
+  .g4-step-item .g4-tip{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);margin-top:2px}
+  .g4-step-item .g4-chk{color:var(--ok-deep);flex:none}
+  .g4-step-item .g4-chk svg{width:20px;height:20px;display:block}
+  .g4-breathe{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    padding:16px;background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);width:100%;
+  }
+  .g4-circle{
+    width:136px;height:136px;border-radius:50%;background:var(--brand-tint);
+    border:4px solid var(--brand);display:grid;place-items:center;transform:scale(.72);
+    font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);text-align:center;padding:8px;
+  }
+  .g4-circle.in{transform:scale(1);transition:transform 4s var(--ease-soft)}
+  .g4-circle.out{transform:scale(.72);transition:transform 6s var(--ease-soft)}
+  .g4-echo{width:100%}
+  .g4-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g4-compare{
+    width:100%;max-width:520px;margin:0 auto;padding:16px 20px;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
+    box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;
+  }
+  .g4-compare-row{display:flex;align-items:center;justify-content:center;gap:24px}
+  .g4-compare .g4-num{font-size:var(--fs-num-lg);font-weight:900;color:var(--brand-deep);line-height:1.15}
+  .g4-compare .g4-lab{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-top:4px}
+  .g4-compare .g4-arr{font-size:var(--fs-h1);color:var(--ink-3);font-weight:900}
+  @media (min-width:768px){
+    .g4-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g4-hero{width:112px;height:112px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,shy,touched,cat-pose-cheer,cat-pose-stand">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>焦虑安抚小站</h2>
-          <p>为什么玩：勇气不是一下子变大，而是一小步一小步长出来的。</p></div>
+  <main class="g4-main" id="stageTheme">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g4-stagebar">
+          <span class="g4-badge">第一幕 · 挑一件想练的小事</span>
+        </div>
+        <div class="g4-hero" id="themeHero">
+          <img id="themeCat" alt="小橘猫">
+        </div>
+        <div class="g4-scene-box">
+          <h1 class="g4-scene-title">焦虑安抚小站</h1>
+          <p class="g4-scene-text">怕黑、和大人分开，心里会有点毛毛的——这很正常。勇气不是一下子变大，而是一小步一小步长出来的。</p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4)">
-        <div class="bubble bubble--flat">怕黑、和大人分开，心里会有点毛毛的——这很正常。</div>
-        <div class="bubble bubble--flat">这里没有“必须做到”。你愿意试哪一步，就从哪一步开始。</div>
-      </div>
-      <div class="hint">可以随时退出，也可以只做一步。</div>
-      </div>
-      <button class="btn btn--primary" id="start">开始</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head"><a class="close" id="q1" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="hint">今天想练哪一件事？</div>
-      <div class="themes" id="themes"></div>
-      <div class="hint">下面这个数字只是现在的感觉，没有好坏。</div>
-      <div class="scale" id="scale"></div>
-      <div class="qtitle" id="scaleBack"></div>
-      <button class="btn btn--primary" id="toSteps">看看勇气阶梯</button>
-    </div>
-  </section>
-
-  <section class="screen sc" id="s2">
-    <div class="play-head">
-      <a class="close" id="q2" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
-    </div>
-    <div class="wrap">
-      <div class="hint" id="stepHint">做到一步就点亮一步。不想做可以跳过。</div>
-      <div class="card card-steps" id="steps"></div>
-      <div class="breathe-stage" id="breathe" style="display:none">
-        <div class="breath-circle" id="circle">吸气，慢慢来</div>
-        <div class="hint" id="breathHint">跟着圆变大变小，一共三次呼吸。</div>
-        <button class="btn btn--ghost" id="skipBreathe">先不呼吸，继续</button>
+      <div class="book-right">
+        <p class="g4-q">今天想练哪一件事？</p>
+        <div class="g4-themes" id="themes"></div>
+        <p class="g4-q">现在的紧张感像几号？（数字没有好坏）</p>
+        <div class="choice-cards choice-cards--stack" id="scale"></div>
+        <div class="g4-echo" id="scaleEcho"></div>
+        <div class="g4-actions">
+          <button type="button" class="btn btn--primary" id="toSteps">看看勇气阶梯</button>
+        </div>
       </div>
-      <div class="saybox" id="fb"></div>
-      <button class="btn btn--primary" id="remeasure" style="display:none">再感觉一下</button>
     </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s3">
-    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="big-compare">
-        <div class="col"><div class="num" id="beforeN">–</div><div class="lab">刚开始的紧张</div></div>
-        <div class="arrow">→</div>
-        <div class="col"><div class="num" id="afterN">–</div><div class="lab">做到的步数</div></div>
+  <main class="g4-main" id="stageSteps" style="display:none">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g4-stagebar">
+          <span class="g4-badge" id="stepBadge">第二幕 · 勇气小阶梯</span>
+        </div>
+        <div class="g4-hero" id="stepHero">
+          <img id="stepCat" alt="小橘猫">
+        </div>
+        <div class="g4-scene-box">
+          <h2 class="g4-scene-title" id="stepThemeTitle"></h2>
+          <p class="g4-scene-text" id="stepHint">做到一步就点亮一步。没有“必须做到”，今天先到这里也很好。</p>
+        </div>
+        <div class="pc-whisper"></div>
+      </div>
+
+      <div class="book-right">
+        <div class="g4-steps" id="steps"></div>
+        <div class="g4-breathe" id="breathe" style="display:none">
+          <div class="g4-circle" id="circle">吸气，慢慢来</div>
+          <div class="hint" id="breathHint">跟着圆变大变小，一起陪身体慢下来。</div>
+          <button type="button" class="btn btn--ghost" id="skipBreathe">先不呼吸，继续</button>
+        </div>
+        <div class="g4-echo" id="stepEcho"></div>
+        <div class="g4-actions" id="fb"></div>
+        <button type="button" class="btn btn--primary" id="remeasure" style="display:none">看看我的勇气阶梯</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="g4-result" id="stageResult" style="display:none">
+    <div class="g4-compare">
+      <div class="g4-compare-row">
+        <div><div class="g4-num" id="beforeN">–</div><div class="g4-lab">刚开始的紧张</div></div>
+        <div class="g4-arr">→</div>
+        <div><div class="g4-num" id="afterN">–</div><div class="g4-lab">点亮的步数</div></div>
       </div>
       <div class="hint" id="compareHint"></div>
-      <div id="resultHost"></div>
     </div>
-  </section>
+    <div id="resultHost"></div>
+  </div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g4_brave_steps', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -151,156 +203,244 @@ const CONFIG = {
   ]
 };
 
-const state={ theme:0, before:null, after:null, lit:0, page:'theme', breathed:false };
+const state = { theme:0, before:null, after:null, lit:0, page:'theme', breathed:false, timers:[] };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function T(){ return CONFIG.themes[state.theme]; }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
-$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); renderTheme(); };
+function clearBreathTimers(){
+  state.timers.forEach(clearTimeout);
+  state.timers = [];
+}
+
+function showView(name){
+  state.page = name;
+  $('stageTheme').style.display = name === 'theme' ? '' : 'none';
+  $('stageSteps').style.display = name === 'steps' ? '' : 'none';
+  $('stageResult').style.display = name === 'result' ? '' : 'none';
+}
+
+function syncParentTip(stage){
+  if (stage === 'theme'){
+    UI.parentTip({
+      title: '家长锦囊 · 允许紧张，慢慢搭阶梯',
+      text: '不用催孩子“这有什么好怕的”。先一起给紧张打个分，再从他愿意试的最小一步开始。',
+      items: [
+        '不用催孩子“这有什么好怕的”。先一起给紧张打个分，再从他愿意试的最小一步开始。',
+        '就算今天只走到第 1 步，也是真正长出来的勇气。'
+      ]
+    });
+  } else {
+    UI.parentTip({
+      title: '家长锦囊 · 陪呼吸不催促',
+      text: '点亮台阶后的慢呼吸，可以和孩子面对面一起吸气、呼气；如果孩子不想做呼吸，点跳过也完全没关系。',
+      items: [
+        '点亮台阶后的慢呼吸，可以和孩子面对面一起吸气、呼气；如果孩子不想做呼吸，点跳过也完全没关系。',
+        '睡前或分离前，可以把这里挑好的第一步写成小卡片贴在门边。'
+      ]
+    });
+  }
+}
 
 function renderTheme(){
-  state.before=null; state.after=null; state.lit=0; state.breathed=false;
-  $('themes').innerHTML=CONFIG.themes.map(function(t,i){
-    return '<button class="chip '+(i===state.theme?'on':'')+'" data-i="'+i+'"><img src="'+UI.mascot(t.emo)+'" alt="">'+t.title+'</button>';
+  clearBreathTimers();
+  state.before = null; state.after = null; state.lit = 0; state.breathed = false;
+  showView('theme');
+  $('bar').style.width = '18%';
+  $('themeCat').src = UI.mascot(T().emo);
+  syncParentTip('theme');
+  UI.setNarrate('焦虑安抚小站。先挑一件今天想练的小事，再选一个最接近现在紧张感的数字吧。');
+
+  $('themes').innerHTML = CONFIG.themes.map(function(t, i){
+    return '<button type="button" class="g4-tcard ' + (i === state.theme ? 'on' : '') + '" data-i="' + i + '">' +
+      '<img src="' + UI.mascot(t.emo) + '" alt=""><span>' + t.title + '</span></button>';
   }).join('');
-  Array.prototype.forEach.call($('themes').querySelectorAll('button'),function(b){
-    b.onclick=function(){ state.theme=parseInt(b.getAttribute('data-i'),10); SFX.play('flip'); renderTheme(); };
+  Array.prototype.forEach.call($('themes').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      state.theme = parseInt(b.getAttribute('data-i'), 10);
+      SFX.play('flip');
+      renderTheme();
+    };
   });
-  $('scale').innerHTML=CONFIG.scale.map(function(s){
-    return '<button class="opt" data-n="'+s.n+'"><b>'+s.n+'</b><span>'+s.label+'</span></button>';
+
+  $('scale').innerHTML = CONFIG.scale.map(function(s){
+    return '<button type="button" class="ccard g4-scale-row" data-n="' + s.n + '">' +
+      '<span class="g4-scale-num">' + s.n + '</span><span>' + s.label + '</span></button>';
   }).join('');
-  $('scaleBack').textContent='选一个最接近现在的';
-  Array.prototype.forEach.call($('scale').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
-      state.before=parseInt(b.getAttribute('data-n'),10);
-      Array.prototype.forEach.call($('scale').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
-      b.classList.add('on');
-      $('scaleBack').textContent=CONFIG.scale[state.before-1].advice;
-      track('answer',{stage:'scale',n:state.before,theme:T().key});
+  $('scaleEcho').innerHTML = '';
+  Array.prototype.forEach.call($('scale').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      SFX.play('tap'); if (window.buzz) buzz(HAP.tap);
+      state.before = parseInt(b.getAttribute('data-n'), 10);
+      Array.prototype.forEach.call($('scale').querySelectorAll('button'), function(y){ y.classList.remove('picked'); });
+      b.classList.add('picked');
+      $('themeCat').src = UI.mascot(state.before >= 4 ? 'shy' : 'touched');
+      UI.echo($('scaleEcho'), {
+        kind: 'good',
+        emo: 'touched',
+        title: '现在的感觉是「' + CONFIG.scale[state.before - 1].label + '」',
+        text: CONFIG.scale[state.before - 1].advice
+      });
+      track('answer', { stage:'scale', n:state.before, theme:T().key });
     };
   });
 }
-$('toSteps').onclick=function(){
-  if(!state.before){ UI.toast('先选一个现在的感觉就好','gentle'); return; }
-  SFX.play('tap'); show('s2'); renderSteps();
+
+$('toSteps').onclick = function(){
+  if (!state.before){
+    UI.echo($('scaleEcho'), {
+      kind: 'soft',
+      emo: 'calm',
+      title: '先点一个现在的感觉数字',
+      text: '不用选最好的，选最像现在心里的那一个就好。'
+    });
+    return;
+  }
+  SFX.play('tap');
+  showView('steps');
+  syncParentTip('steps');
+  renderSteps();
 };
+
 function renderSteps(){
-  $('bar').style.width=Math.round(state.lit/T().steps.length*100)+'%';
-  $('steps').innerHTML=T().steps.map(function(s,i){
-    return '<div class="step-item '+(i<state.lit?'got':'')+'">'+
-      '<span class="n">'+(i+1)+'</span>'+
-      '<div class="t">'+s.t+'<div class="hint">'+s.tip+'</div></div>'+
-      (i<state.lit?'<span>'+UI.icon('check')+'</span>':'')+'</div>';
+  clearBreathTimers();
+  var pct = 25 + Math.round((state.lit / T().steps.length) * 65);
+  $('bar').style.width = pct + '%';
+  $('stepThemeTitle').textContent = T().title + ' · 勇气阶梯';
+  $('stepCat').src = state.lit > 0 ? UI.mascot('proud') : UI.mascot(T().emo);
+  UI.setNarrate(T().title + '的勇气阶梯。做到一步就点亮一步，今天先到这里也很好。');
+
+  $('steps').innerHTML = T().steps.map(function(s, i){
+    return '<div class="g4-step-item ' + (i < state.lit ? 'got' : '') + '">' +
+      '<span class="g4-n">' + (i + 1) + '</span>' +
+      '<div class="g4-t">' + s.t + '<div class="g4-tip">' + s.tip + '</div></div>' +
+      (i < state.lit ? '<span class="g4-chk">' + UI.icon('check') + '</span>' : '') + '</div>';
   }).join('');
-  $('fb').innerHTML='';
-  $('remeasure').style.display='none';
-  $('breathe').style.display='none';
-  if(state.lit<T().steps.length){
-    var btn=document.createElement('button');
-    btn.className='btn btn--primary'; btn.textContent='我做到了第 '+(state.lit+1)+' 步';
-    btn.onclick=function(){
-      SFX.play('lamp'); if(window.buzz) buzz(HAP.ok);
-      state.lit++; track('feedback',{stage:'step',n:state.lit,theme:T().key});
+
+  $('fb').innerHTML = '';
+  $('stepEcho').innerHTML = '';
+  $('remeasure').style.display = 'none';
+  $('breathe').style.display = 'none';
+
+  if (state.lit < T().steps.length){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--primary';
+    btn.textContent = '我做到了第 ' + (state.lit + 1) + ' 步';
+    btn.onclick = function(){
+      SFX.play('lamp'); if (window.buzz) buzz(HAP.ok);
+      state.lit++;
+      track('feedback', { stage:'step', n:state.lit, theme:T().key });
       renderSteps();
-      if(state.lit===1 || state.lit===T().steps.length) doBreathe();
+      if (state.lit === 1 || state.lit === T().steps.length) doBreathe();
     };
     $('fb').appendChild(btn);
-    var skip=document.createElement('button');
-    skip.className='btn btn--ghost'; skip.textContent='今天先到这里';
-    skip.onclick=function(){ SFX.play('tap'); state.lit=Math.max(1,state.lit); finish(); };
+
+    var skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'btn btn--ghost';
+    skip.textContent = '今天先到这里';
+    skip.onclick = function(){
+      SFX.play('tap');
+      state.lit = Math.max(1, state.lit);
+      finish();
+    };
     $('fb').appendChild(skip);
+  } else {
+    $('remeasure').style.display = '';
   }
 }
+
 function doBreathe(){
-  var b=$('breathe'), c=$('circle');
-  b.style.display=''; c.className='breath-circle'; c.textContent='吸气，慢慢来';
-  SFX.play('breatheIn',{dur:4000});
+  clearBreathTimers();
+  UI.setNarrate(null);
+  var b = $('breathe'), c = $('circle');
+  b.style.display = '';
+  $('stepCat').src = UI.mascot('calm');
+  c.className = 'g4-circle'; c.textContent = '吸气，慢慢来';
+  $('breathHint').textContent = '跟着圆变大变小，一起陪身体慢下来。';
+  SFX.play('breatheIn', { dur:4000 });
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('in'); }); });
-  var t1=setTimeout(function(){
-    c.textContent='呼气，慢慢放'; SFX.play('breatheOut',{dur:6000});
-    c.classList.remove('in'); c.classList.add('out');
-    var t2=setTimeout(function(){
-      c.textContent='再来一次';
-      c.classList.remove('out');
-      SFX.play('breatheIn',{dur:4000});
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('in'); }); });
-      var t3=setTimeout(function(){
-        c.textContent='呼气，最后一次'; SFX.play('breatheOut',{dur:6000});
-        c.classList.remove('in'); c.classList.add('out');
-        var t4=setTimeout(function(){
-          c.className='breath-circle'; c.textContent='做完了';
-          var bh=$('breathHint'), rm=$('remeasure');
-          if(!bh||!rm) return;          /* 呼吸途中已切走，不再回写 */
-          state.breathed=true;
-          bh.textContent='你陪着自己做完了一次呼吸。';
-          rm.style.display='';
-        },6000);
-      },4000);
-    },6000);
-  },4000);
-  /* 降级：prefers-reduced-motion 下不做动画，仅文字提示 */
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    [t1].forEach(clearTimeout);
-    c.className='breath-circle'; c.textContent='慢慢吸气，再慢慢呼气';
-    $('breathHint').textContent='跟着文字，做三次深呼吸就好。';
-    $('remeasure').style.display='';
+
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    c.className = 'g4-circle'; c.textContent = '慢慢吸气，再慢慢呼气';
+    $('breathHint').textContent = '跟着文字，做三次深呼吸就好。';
+    $('remeasure').style.display = '';
     state.breathed=true;
+    return;
   }
+
+  state.timers.push(setTimeout(function(){
+    var c1 = $('circle'); if (!c1) return;
+    c1.textContent = '呼气，慢慢放'; SFX.play('breatheOut', { dur:6000 });
+    c1.classList.remove('in'); c1.classList.add('out');
+    state.timers.push(setTimeout(function(){
+      var c2 = $('circle'); if (!c2) return;
+      c2.textContent = '再来一次';
+      c2.classList.remove('out');
+      SFX.play('breatheIn', { dur:4000 });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ c2.classList.add('in'); }); });
+      state.timers.push(setTimeout(function(){
+        var c3 = $('circle'); if (!c3) return;
+        c3.textContent = '呼气，最后一次'; SFX.play('breatheOut', { dur:6000 });
+        c3.classList.remove('in'); c3.classList.add('out');
+        state.timers.push(setTimeout(function(){
+          var c4 = $('circle'), bh = $('breathHint'), rm = $('remeasure');
+          if (!c4 || !bh || !rm) return;
+          c4.className = 'g4-circle'; c4.textContent = '做完了';
+          state.breathed=true;
+          bh.textContent = '你陪着自己做完了一次呼吸。';
+          rm.style.display = '';
+        }, 6000));
+      }, 4000));
+    }, 6000));
+  }, 4000));
 }
-$('skipBreathe').onclick=function(){
-  SFX.play('tap'); state.breathed=false; $('breathe').style.display='none'; $('remeasure').style.display='';
+
+$('skipBreathe').onclick = function(){
+  clearBreathTimers();
+  SFX.play('tap'); state.breathed = false;
+  $('breathe').style.display = 'none';
+  $('remeasure').style.display = '';
 };
-$('remeasure').onclick=function(){ SFX.play('tap'); finish(); };
+
+$('remeasure').onclick = function(){ SFX.play('tap'); finish(); };
+
 function finish(){
-  $('breathe').style.display='none';
-  show('s3');
-  $('beforeN').textContent=state.before;
-  $('afterN').textContent=state.lit+' 步';
-  $('compareHint').textContent='从“'+CONFIG.scale[state.before-1].label+'”出发，你做到了第 '+state.lit+' 步。不需要一下子不怕，慢慢就好。';
+  clearBreathTimers();
+  $('breathe').style.display = 'none';
+  showView('result');
+  $('bar').style.width = '100%';
+  $('beforeN').textContent = state.before;
+  $('afterN').textContent = state.lit + ' 步';
+  $('compareHint').textContent = '从“' + CONFIG.scale[state.before - 1].label + '”出发，你点亮了第 ' + state.lit + ' 步。不需要一下子不怕，慢慢就好。';
+  UI.setNarrate('阶梯亮起来了！你比刚开始时，往前走了一点点。');
   SFX.play('celebrate');
-  var gains=[{icon:'star',text:state.lit+' 级勇气'}];
-  /* 徽章按实际发生的事给：跳过呼吸就说跳过，不替他记功 */
+  var gains = [{ icon:'star', text:state.lit + ' 级勇气' }];
   gains.push(state.breathed
-    ? {icon:'heart',text:'陪自己做了一次呼吸'}
-    : {icon:'check',text:'今天先到这里也很好'});
-  UI.mountResult($('resultHost'),{
-    stars:3, title:'阶梯亮起来了',
-    sub:'你比刚开始时，往前走了一点点。',
-    gains:gains,
-    nextText:'换个主题再练', retryText:'回大厅',
-    onNext:function(){ state.theme=(state.theme+1)%2; show('s1'); renderTheme(); },
-    onRetry:function(){ location.href='../index.html'; }
+    ? { icon:'heart', text:'陪自己做了一次呼吸' }
+    : { icon:'check', text:'今天先到这里也很好' });
+  UI.mountResult($('resultHost'), {
+    stars: 3,
+    stickerKey: 'cat-pose-cheer',
+    stamp: '点亮勇气贴纸',
+    title: '阶梯亮起来了',
+    sub: '你比刚开始时，往前走了一点点。',
+    gains: gains,
+    parentChat: '可以和孩子约定：今晚或下次分开前，一起试试刚才点亮的第 1 步小仪式。',
+    nextText: '换个主题再练',
+    retryText: '回画册',
+    onNext: function(){ state.theme = (state.theme + 1) % CONFIG.themes.length; renderTheme(); },
+    onRetry: function(){ location.href = '../index.html'; }
   });
-  /* 窄档收紧：运行时 inline 微调，不在 <style> 重定义系统类 */
-  (function(){
-    var host=$('resultHost');
-    var mascot=host.querySelector('.mascot');
-    if(mascot) mascot.style.height='56px';
-    var stars=host.querySelector('.stars');
-    if(stars){
-      stars.style.margin='4px 0 2px';
-      Array.prototype.forEach.call(stars.children,function(sv){ sv.style.width='20px'; sv.style.height='20px'; });
-    }
-    var h1=host.querySelector('.result h1');
-    if(h1) h1.style.margin='3px 0 2px';
-    var score=host.querySelector('.score');
-    if(score){
-      score.style.marginBottom='6px';
-      Array.prototype.forEach.call(score.children,function(sp){ sp.style.height='24px'; sp.style.padding='0 8px'; });
-    }
-    var sub=host.querySelector('.result p');
-    if(sub) sub.style.marginBottom='6px';
-    var acts=host.querySelector('.result .actions');
-    if(acts) acts.style.gap='6px';
-  })();
-  try{ localStorage.setItem('eq_g4',JSON.stringify({theme:T().key,lit:state.lit,t:Date.now()})); }catch(e){}
-  track('end',{theme:T().key,lit:state.lit,before:state.before});
+  try { localStorage.setItem('eq_g4', JSON.stringify({ theme:T().key, lit:state.lit, t:Date.now() })); } catch(e){}
+  track('end', { theme:T().key, lit:state.lit, before:state.before });
 }
-['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ clearBreathTimers(); track('exit', { from: state.page }); });
+window.addEventListener('pagehide', function(){ clearBreathTimers(); track('exit', { from: state.page }); });
+
+renderTheme();
 </script>
 </body>
 </html>

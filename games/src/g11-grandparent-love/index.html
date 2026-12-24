@@ -5,102 +5,133 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>隔代的爱</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .story .whoimg{width:64px;height:64px}
-  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
-  .mind{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
-    font-size:var(--fs-sm);font-weight:800;line-height:1.7}
-  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
-    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
-  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
-  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-  .puzzle .pool > button{min-height:48px}
-  .reply{padding:var(--sp-3);display:flex;gap:var(--sp-2);align-items:center}
-  .reply img{width:56px;height:56px;flex:none}
-  .letter{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g11-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g11-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:var(--sp-2) 0 var(--sp-4)}
+  .g11-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g11-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g11-lamps{display:flex;gap:6px;flex:none}
+  .g11-lamps i{width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--line-d)}
+  .g11-lamps i.done{background:var(--c-green);border-color:var(--c-green-d)}
+  .g11-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g11-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g11-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g11-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g11-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
+  .g11-scene-text{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.58}
+  .g11-mind{
+    width:100%;padding:12px 14px;background:var(--warm-tint);
+    border:1.5px solid var(--c-yellow);border-radius:var(--r-md);text-align:left;
+  }
+  .g11-mind-lab{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--warm-deep)}
+  .g11-mind-txt{margin:4px 0 0;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.55}
+  .g11-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g11-puzzle{display:flex;flex-direction:column;gap:10px;width:100%}
+  .g11-slotline{
+    min-height:54px;border:1.5px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:8px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--brand-tint);
+  }
+  .g11-slotline span{
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line);
+    padding:5px 12px;border-radius:var(--r-pill);
+  }
+  .g11-slotline .g11-slotph{background:transparent;border:0;padding:0;color:var(--ink-3);font-size:var(--fs-xs);font-weight:800}
+  .g11-pool{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g11-echo{width:100%}
+  .g11-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%;display:flex;flex-direction:column;gap:8px}
+  .g11-skip{
+    width:100%;min-height:48px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px;
+    cursor:pointer;border-radius:var(--r-md);
+  }
+  .g11-letter{
+    width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
+    box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px;
+  }
+  .g11-letter-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
+  .g11-letter-line{
+    padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2);
+    border:1.5px solid var(--line);font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.55;
+  }
+  .g11-f3-wrap{width:100%;max-width:520px;margin:0 auto}
+  @media (min-width:768px){
+    .g11-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g11-hero{width:112px;height:112px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad,touched">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,touched,cat-pose-cheer,cat-pose-think">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>隔代的爱</h2>
-          <p>为什么玩：爷爷奶奶的爱是真的，你想长大也是真的。两件事都可以同时成立。</p></div>
+  <main class="g11-main" id="stageWrap">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g11-stagebar">
+          <span class="g11-badge" id="stageBadge">第 1 / 5 幕 · 隔代的爱</span>
+          <div class="g11-lamps" id="lamps"></div>
+        </div>
+        <div class="g11-hero" id="heroWrap">
+          <img id="stageCat" alt="小橘猫">
+        </div>
+        <div class="g11-scene-box">
+          <p class="g11-scene-title">和长辈之间</p>
+          <p class="g11-scene-text" id="story"></p>
+        </div>
+        <div class="g11-mind" id="mindBox" style="display:none">
+          <p class="g11-mind-lab">长辈心里可能想的是</p>
+          <p class="g11-mind-txt" id="mind"></p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">先看看长辈心里在想什么，再试着说三句话：<b style="color:var(--brand-deep)">先谢谢 → 说我长大了 → 给个替代做法</b>。</div>
-        <div class="bubble bubble--flat">这里不会说长辈的坏话。我们只是把想法说清楚。</div>
-      </div>
-      <div class="hint">每一关都可以跳过。</div>
-      </div>
-      <button class="btn btn--primary" id="start">开始</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head">
-      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
-    </div>
-    <div class="wrap">
-      <div class="count" id="count" style="font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);text-align:center"></div>
-      <div class="card story"><div class="bubble bubble--flat" id="story"></div>
-        <div class="qtitle" id="mindTitle" style="display:none">长辈心里可能想的是：</div>
-        <div class="mind" id="mind" style="display:none"></div>
-        <button class="btn btn--ghost" id="peek" style="display:none">看看长辈的心里话</button>
+      <div class="book-right">
+        <p class="g11-q" id="promptTxt">第一步 · 先看看长辈为什么这样做</p>
+        <button type="button" class="btn btn--primary" id="peek">看看长辈的心里话</button>
+        <div class="g11-puzzle" id="puzzle" style="display:none">
+          <div class="g11-slotline" id="pslot"></div>
+          <div class="g11-pool" id="ppool"></div>
+        </div>
+        <div class="g11-echo" id="fb"></div>
+        <div class="g11-actbar">
+          <button type="button" class="btn btn--primary" id="next" style="display:none">翻到下一幕故事</button>
+          <button type="button" class="g11-skip" id="skip">先跳过这一幕</button>
+        </div>
       </div>
-      <div class="qtitle" id="q2title" style="display:none">用三句话说说看</div>
-      <div class="puzzle" id="puzzle" style="display:none">
-        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
-      </div>
-      <div class="reply card" id="reply" style="display:none"></div>
-      <div class="saybox" id="fb"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">爷爷奶奶的爱，藏在细节里。</div></div>
-      <button class="btn btn--primary" id="next" style="display:none">下一种情境</button>
-      <button class="btn btn--ghost" id="skip" style="max-width:240px;margin:0 auto;min-height:48px;font-size:var(--fs-sm)">先跳过</button>
     </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="card letter" id="letter"></div>
-      <a class="btn" id="toF3" href="../f3-grandparent-memory/index.html">去做长辈访谈</a>
-      <div id="resultHost"></div>
+  <div class="g11-result" id="stageResult" style="display:none">
+    <div class="g11-letter" id="letter"></div>
+    <div class="g11-f3-wrap">
+      <a class="btn btn--warm" id="toF3" href="../f3-grandparent-memory/index.html">去做长辈访谈</a>
     </div>
-  </section>
+    <div id="resultHost"></div>
+  </div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g11_grandparent_love', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -128,86 +159,153 @@ const CONFIG = {
   ]
 };
 
-const state={ idx:0, seenMind:false, slot:[], letter:[] };
+const state = { idx:0, seenMind:false, slot:[], letter:[] };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function M(){ return CONFIG.moments[state.idx]; }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('coachImg').src = UI.mascot('touched');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+function setHero(key, isPose){
+  var wrap = $('heroWrap'), img = $('stageCat');
+  if (!wrap || !img) return;
+  wrap.classList.toggle('is-pose', !!isPose);
+  img.src = isPose ? UI.pose(key) : UI.mascot(key);
+}
+
+function renderLamps(){
+  var h = '';
+  for (var i = 0; i < CONFIG.moments.length; i++) h += '<i class="' + (i < state.idx ? 'done' : '') + '"></i>';
+  $('lamps').innerHTML = h;
+}
+
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 既接住爱，也说出界限',
+    text: '教孩子用“先谢谢 → 说我长大了 → 给个替代做法”三句话，既不让老人寒心，也让孩子学会温和表达独立。',
+    items: [
+      '教孩子用“先谢谢 → 说我长大了 → 给个替代做法”三句话，既不让老人寒心，也让孩子学会温和表达独立。',
+      '可以请孩子在家里提前演练一遍，见到爷爷奶奶外公外婆时更容易说出口。'
+    ]
+  });
+}
 
 function render(){
-  state.seenMind=false; state.slot=[];
-  $('count').textContent=(state.idx+1)+' / '+CONFIG.moments.length;
-  $('bar').style.width=Math.round(state.idx/CONFIG.moments.length*100)+'%';
-  $('story').innerHTML='<b style="color:var(--brand-deep)">和长辈之间：</b>'+M().story;
-  $('mindTitle').style.display='none'; $('mind').style.display='none';
-  $('peek').style.display=''; $('peek').textContent='看看长辈的心里话';
-  $('q2title').style.display='none'; $('puzzle').style.display='none';
-  $('reply').style.display='none'; $('fb').innerHTML='';
-  $('next').style.display='none'; $('skip').style.display='';
+  state.seenMind = false; state.slot = [];
+  $('stageWrap').style.display = '';
+  $('stageResult').style.display = 'none';
+  renderLamps();
+  $('stageBadge').textContent = '第 ' + (state.idx + 1) + ' / ' + CONFIG.moments.length + ' 幕 · 隔代的爱';
+  $('bar').style.width = Math.round((state.idx / CONFIG.moments.length) * 100) + '%';
+  $('story').textContent = M().story;
+  setHero('touched', false);
+  syncParentTip();
+  UI.setNarrate('和长辈之间。' + M().story + ' 先看看长辈心里可能想的是什么吧。');
+
+  $('mindBox').style.display = 'none';
+  $('promptTxt').textContent = '第一步 · 先看看长辈为什么这样做';
+  $('peek').style.display = '';
+  $('puzzle').style.display = 'none';
+  $('fb').innerHTML = '';
+  $('next').style.display = 'none';
+  $('next').textContent = state.idx < CONFIG.moments.length - 1 ? '翻到下一幕故事' : '收下隔代爱贴纸';
+  $('skip').style.display = '';
 }
-$('peek').onclick=function(){
-  SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
-  state.seenMind=true;
-  $('mindTitle').style.display=''; $('mind').style.display='';
-  $('mind').textContent=M().mind;
-  $('peek').style.display='none';
-  $('q2title').style.display=''; $('puzzle').style.display='';
-  $('pslot').innerHTML='';
-  $('ppool').innerHTML=UI.shuffle(M().parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
-  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var p=b.getAttribute('data-p');
-      if(p===M().parts[state.slot.length]){
-        state.slot.push(p); b.classList.add('on'); b.disabled=true; SFX.play('tap');
-        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
-        if(state.slot.length===3){
-          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
-          $('reply').style.display='';
-          $('reply').innerHTML='<img src="'+UI.mascot('happy')+'" alt=""><div><b>'+M().reply+'</b>'+
-            '<div class="hint">你把话说清楚了，长辈也听见了。你们都还是相亲相爱的。</div></div>';
-          $('next').style.display=''; $('skip').style.display='none';
+
+$('peek').onclick = function(){
+  SFX.play('flip'); if (window.buzz) buzz(HAP.flip);
+  state.seenMind = true;
+  $('mindBox').style.display = '';
+  $('mind').textContent = M().mind;
+  $('peek').style.display = 'none';
+  $('promptTxt').textContent = '第二步 · 按顺序拼出三句话（先谢谢 → 我长大了 → 替代做法）';
+  $('puzzle').style.display = '';
+  $('pslot').innerHTML = '<span class="g11-slotph">按顺序点出三句话</span>';
+  $('ppool').innerHTML = UI.shuffle(M().parts.slice()).map(function(p){
+    return '<button type="button" class="ccard" data-p="' + p + '">' + p + '</button>';
+  }).join('');
+  setHero('calm', false);
+  UI.setNarrate(M().mind + ' 试着用三句话温和地说出来吧。');
+  track('answer', { stage:'mind', case:state.idx });
+
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var p = b.getAttribute('data-p');
+      if (p === M().parts[state.slot.length]){
+        state.slot.push(p); b.remove(); SFX.play('tap');
+        $('pslot').innerHTML = state.slot.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+        setHero('happy', false);
+        if (state.slot.length === M().parts.length){
+          SFX.play('correct'); if (window.buzz) buzz(HAP.ok);
+          setHero('cheer', true);
+          UI.echo($('fb'), {
+            kind: 'good',
+            emo: 'happy',
+            title: '长辈笑着说：“' + M().reply + '”',
+            text: '你把话说清楚了，长辈也听见了。爱还在，你也长大了。'
+          });
+          $('next').style.display = ''; $('skip').style.display = 'none';
+          $('bar').style.width = Math.round(((state.idx + 1) / CONFIG.moments.length) * 100) + '%';
           UI.speak(M().parts.join('。'));
-          track('feedback',{stage:'say',ok:true,case:state.idx});
+          track('feedback', { stage:'say', ok:true, case:state.idx });
         }
-      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+      } else {
+        SFX.play('gentle');
+        setHero('think', true);
+        UI.echo($('fb'), {
+          kind: 'soft',
+          emo: 'calm',
+          title: '先看看哪一句说在最前面',
+          text: '先说“谢谢”，再说“我已经学会了”，最后给一个一起做的替代办法。'
+        });
+      }
     };
   });
-  track('feedback',{stage:'mind',case:state.idx});
 };
-$('skip').onclick=function(){ SFX.play('tap'); nextCase(); };
-$('next').onclick=function(){
+
+$('skip').onclick = function(){ SFX.play('tap'); nextCase(); };
+$('next').onclick = function(){
   SFX.play('tap');
   state.letter.push({ story:M().story, words:M().parts.join('，') });
   nextCase();
 };
+
 function nextCase(){
-  if(state.idx<CONFIG.moments.length-1){ state.idx++; render(); }
-  else{
-    $('letter').innerHTML='<div class="qtitle">给长辈的一封悄悄话</div>'+
-      (state.letter.length?state.letter.map(function(l){
-        return '<div class="bubble bubble--flat">'+l.words+'</div>';
-      }).join(''):'<div class="hint">这一轮都跳过了。下次想说的时候再来。</div>')+
-      '<div class="hint">谢谢他们爱你，也允许自己长大。这两件事不冲突。</div>';
+  if (state.idx < CONFIG.moments.length - 1){ state.idx++; render(); }
+  else {
+    $('letter').innerHTML = '<h2 class="g11-letter-title">给长辈的一封悄悄话</h2>' +
+      (state.letter.length ? state.letter.map(function(l){
+        return '<div class="g11-letter-line">' + l.words + '</div>';
+      }).join('') : '<div class="hint">这一轮都先跳过了，下次想说的时候再来。</div>') +
+      '<div class="hint">谢谢他们爱你，也允许自己长大。这两件事可以同时成立。</div>';
     SFX.play('celebrate');
-    show('s2');
-    UI.confetti();
-    UI.mountResult($('resultHost'),{
-      stars:3, title:'爱还在，你也长大了',
-      sub:'温和地说出来，长辈会听见的。',
-      gains:[{icon:'heart',text:'先谢谢再说'},{icon:'sparkle',text:'给出替代做法'}],
-      nextText:'再练一遍', retryText:'回大厅',
-      onNext:function(){ state.idx=0; state.letter=[]; show('s1'); render(); },
-      onRetry:function(){ location.href='../index.html'; }
+    $('stageWrap').style.display = 'none';
+    $('stageResult').style.display = '';
+    $('bar').style.width = '100%';
+    UI.setNarrate('爱还在，你也长大了！温和地说出来，长辈会听见的。');
+    UI.mountResult($('resultHost'), {
+      stars: 3,
+      stickerKey: 'cat-pose-cheer',
+      stamp: '点亮温情贴纸',
+      title: '爱还在，你也长大了',
+      sub: '温和地说出来，长辈会听见的。',
+      gains: [
+        { icon:'heart', text:'先谢谢再说' },
+        { icon:'sparkle', text:'给出替代做法' }
+      ],
+      parentChat: '周末去见爷爷奶奶或外公外婆时，可以请孩子主动讲讲他最近新学会的一件本领。',
+      nextText: '放进贴纸本 · 回画册',
+      retryText: '再练一遍',
+      onNext: function(){ location.href = '../index.html'; },
+      onRetry: function(){ state.idx = 0; state.letter = []; render(); }
     });
-    try{ localStorage.setItem('eq_g11',JSON.stringify({n:state.letter.length,t:Date.now()})); }catch(e){}
-    track('end',{cases:state.letter.length});
+    try { localStorage.setItem('eq_g11', JSON.stringify({ n:state.letter.length, t:Date.now() })); } catch(e){}
+    track('end', { cases:state.letter.length });
   }
 }
-['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ track('exit', { idx: state.idx }); });
+window.addEventListener('pagehide', function(){ track('exit', { idx: state.idx }); });
+
+render();
 </script>
 </body>
 </html>

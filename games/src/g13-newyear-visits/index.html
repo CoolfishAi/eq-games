@@ -5,98 +5,106 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>春节走亲戚大冒险</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .fu{display:flex;gap:var(--sp-2);justify-content:center}
-  .fu i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:var(--surface-2);border:2px solid var(--line);font-style:normal;font-weight:900;color:var(--ink-3)}
-  .fu i.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
-  .fu i svg{width:18px;height:18px}
-  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
-  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
-  .feelgrid > button{min-height:56px}
-  .puzzle{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .puzzle .slotline{min-height:52px;border:2px dashed var(--brand-soft);border-radius:var(--r-md);
-    padding:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;background:var(--brand-tint)}
-  .puzzle .slotline span{font-size:var(--fs-sm);font-weight:900;background:var(--surface);padding:5px 10px;border-radius:var(--r-pill)}
-  .puzzle .pool{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-  .puzzle .pool > button{min-height:48px}
-  .tipbox{padding:var(--sp-3)}
-  .saybox{padding:var(--sp-3)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g13-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g13-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .g13-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g13-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g13-fu{display:flex;gap:6px;flex:none}
+  .g13-fu i{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface);border:1.5px solid var(--line-d);
+    font-style:normal;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+  }
+  .g13-fu i.on{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
+  .g13-fu i svg{width:15px;height:15px}
+  .g13-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g13-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g13-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g13-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g13-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
+  .g13-scene-text{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.58}
+  .g13-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g13-puzzle{display:flex;flex-direction:column;gap:10px;width:100%}
+  .g13-slotline{
+    min-height:54px;border:1.5px dashed var(--brand-soft);border-radius:var(--r-md);
+    padding:8px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--brand-tint);
+  }
+  .g13-slotline span{
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line);
+    padding:5px 12px;border-radius:var(--r-pill);
+  }
+  .g13-slotline .g13-slotph{background:transparent;border:0;padding:0;color:var(--ink-3);font-size:var(--fs-xs);font-weight:800}
+  .g13-pool{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g13-echo{width:100%}
+  .g13-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  @media (min-width:768px){
+    .g13-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g13-hero{width:112px;height:112px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad,shy">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,shy,touched,cat-pose-cheer,cat-pose-think">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>春节走亲戚大冒险</h2>
-          <p>为什么玩：过年见到好多大人，有些问题让人不舒服。练几句礼貌又保护自己的话。</p></div>
+  <main class="g13-main" id="stageWrap">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g13-stagebar">
+          <span class="g13-badge" id="stageBadge">第 1 / 5 家 · 过年走亲戚</span>
+          <div class="g13-fu" id="fu"></div>
+        </div>
+        <div class="g13-hero" id="heroWrap">
+          <img id="stageCat" alt="小橘猫">
+        </div>
+        <div class="g13-scene-box">
+          <p class="g13-scene-title">过年遇到</p>
+          <p class="g13-scene-text" id="story"></p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">五种常遇到的场景：问成绩、被逗弄、被要求表演、压岁钱、被捏脸。</div>
-        <div class="bubble bubble--flat">你不用忍着。可以<b style="color:var(--brand-deep)">温和地说出自己的感觉</b>。</div>
-      </div>
-      <div class="hint">每过一关点亮一张福卡。每关都有给爸妈的悄悄话。</div>
-      </div>
-      <button class="btn btn--primary" id="start">去走亲戚</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head">
-      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
-    </div>
-    <div class="wrap">
-      <div class="fu" id="fu"></div>
-      <div class="card story"><div class="bubble bubble--flat" id="story"></div></div>
-      <div class="qtitle">你心里可能是什么感觉？</div>
-      <div class="feelgrid" id="feels"></div>
-      <div class="qtitle" id="q2title" style="display:none">拼一句礼貌又能保护自己的话</div>
-      <div class="puzzle" id="puzzle" style="display:none">
-        <div class="slotline" id="pslot"></div><div class="pool" id="ppool"></div>
+      <div class="book-right">
+        <p class="g13-q">第一步 · 你心里可能是什么感觉？</p>
+        <div class="choice-cards" id="feels"></div>
+        <p class="g13-q" id="q2title" style="display:none">第二步 · 拼一句礼貌又能保护自己的话</p>
+        <div class="g13-puzzle" id="puzzle" style="display:none">
+          <div class="g13-slotline" id="pslot"></div>
+          <div class="g13-pool" id="ppool"></div>
+        </div>
+        <div class="g13-echo" id="fb"></div>
+        <div class="g13-actbar">
+          <button type="button" class="btn btn--primary" id="next" style="display:none">去下一家</button>
+        </div>
       </div>
-      <div class="tipbox" id="parentTip" style="display:none"></div>
-      <div class="saybox" id="fb"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">被问分数，一时间不知道说什么，很正常。</div></div>
-      <button class="btn btn--primary" id="next" style="display:none">下一家</button>
     </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap" id="resultHost" style="justify-content:center"></div>
-  </section>
+  <div class="g13-result" id="resultHost" style="display:none"></div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g13_newyear_visits', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -123,80 +131,152 @@ const CONFIG = {
       tip:'身体界限要从小练。告诉孩子：不想被碰，可以礼貌地拒绝。' }
   ]
 };
-const state={ idx:0, feel:null, slot:[], fu:0 };
-function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
-function E(){ return CONFIG.events[state.idx]; }
-function fu(){ var h=''; for(var i=0;i<5;i++) h+='<i class="'+(i<state.fu?'on':'')+'">'+
-  (i<state.fu?UI.icon('star'):(i+1))+'</i>'; $('fu').innerHTML=h; }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('coachImg').src = UI.mascot('shy');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+const state = { idx:0, feel:null, slot:[], fu:0 };
+function $(id){ return document.getElementById(id); }
+function E(){ return CONFIG.events[state.idx]; }
+
+function setHero(key, isPose){
+  var wrap = $('heroWrap'), img = $('stageCat');
+  if (!wrap || !img) return;
+  wrap.classList.toggle('is-pose', !!isPose);
+  img.src = isPose ? UI.pose(key) : UI.mascot(key);
+}
+
+function fu(){
+  var h = '';
+  for (var i = 0; i < CONFIG.events.length; i++){
+    h += '<i class="' + (i < state.fu ? 'on' : '') + '">' + (i < state.fu ? UI.icon('star') : (i + 1)) + '</i>';
+  }
+  $('fu').innerHTML = h;
+}
+
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 本幕悄悄话',
+    text: E().tip,
+    items: [
+      E().tip,
+      '过年聚会前，和孩子提前约好一个求助信号，遇到尴尬场面时大人及时帮他解围。'
+    ]
+  });
+}
 
 function render(){
-  state.feel=null; state.slot=[]; fu();
-  $('bar').style.width=Math.round(state.idx/5*100)+'%';
-  $('story').innerHTML='<b style="color:var(--brand-deep)">过年遇到：</b>'+E().story;
-  $('feels').innerHTML=E().feels.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
-  Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      state.feel=b.textContent; SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
-      Array.prototype.forEach.call($('feels').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
-      b.classList.add('on');
-      UI.feedback({kind:'good',title:'这种感觉不奇怪',sub:'说出来比忍着舒服',cta:'继续',onAction:function(){
-        $('q2title').style.display=''; $('puzzle').style.display=''; renderPuzzle();
-     }});
-      track('answer',{stage:'feel',feel:state.feel,case:state.idx});
+  state.feel = null; state.slot = []; fu();
+  $('stageWrap').style.display = '';
+  $('resultHost').style.display = 'none';
+  $('stageBadge').textContent = '第 ' + (state.idx + 1) + ' / ' + CONFIG.events.length + ' 家 · 过年走亲戚';
+  $('bar').style.width = Math.round((state.idx / CONFIG.events.length) * 100) + '%';
+  $('story').textContent = E().story;
+  setHero('shy', false);
+  syncParentTip();
+  UI.setNarrate('过年遇到。' + E().story + ' 你心里可能是什么感觉？');
+
+  $('feels').innerHTML = E().feels.map(function(f){
+    return '<button type="button" class="ccard">' + f + '</button>';
+  }).join('');
+  Array.prototype.forEach.call($('feels').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      if (state.feel) return;
+      state.feel = b.textContent; SFX.play('tap'); if (window.buzz) buzz(HAP.tap);
+      Array.prototype.forEach.call($('feels').querySelectorAll('button'), function(y){
+        if (y !== b) y.style.display = 'none';
+      });
+      b.classList.add('picked'); b.disabled = true;
+      setHero('touched', false);
+      UI.echo($('fb'), {
+        kind: 'good',
+        emo: 'touched',
+        title: state.feel + '，这种感觉不奇怪',
+        text: '被问到不舒服的问题时，不用忍着。拼一句礼貌又能保护自己的话吧。'
+      });
+      $('q2title').style.display = ''; $('puzzle').style.display = '';
+      renderPuzzle();
+      track('answer', { stage:'feel', feel:state.feel, case:state.idx });
     };
   });
-  $('q2title').style.display='none'; $('puzzle').style.display='none';
-  $('parentTip').style.display='none'; $('fb').innerHTML=''; $('next').style.display='none';
+  $('q2title').style.display = 'none'; $('puzzle').style.display = 'none';
+  $('fb').innerHTML = ''; $('next').style.display = 'none';
+  $('next').textContent = state.idx < CONFIG.events.length - 1 ? '去下一家拜年' : '收下福卡贴纸';
 }
+
 function renderPuzzle(){
-  $('pslot').innerHTML='';
-  $('ppool').innerHTML=UI.shuffle(E().parts.slice()).map(function(p){ return '<button class="opt" data-p="'+p+'">'+p+'</button>'; }).join('');
-  Array.prototype.forEach.call($('ppool').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var p=b.getAttribute('data-p');
-      if(p===E().parts[state.slot.length]){
+  $('pslot').innerHTML = '<span class="g13-slotph">按顺序点出三句话</span>';
+  $('ppool').innerHTML = UI.shuffle(E().parts.slice()).map(function(p){
+    return '<button type="button" class="ccard" data-p="' + p + '">' + p + '</button>';
+  }).join('');
+  Array.prototype.forEach.call($('ppool').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var p = b.getAttribute('data-p');
+      if (p === E().parts[state.slot.length]){
         state.slot.push(p); b.remove(); SFX.play('tap');
-        $('pslot').innerHTML=state.slot.map(function(t){ return '<span>'+t+'</span>'; }).join('');
-        if(state.slot.length===3){
-          SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
-          $('parentTip').style.display='';
-          $('parentTip').innerHTML='<b>给爸妈的悄悄话：</b>'+E().tip;
-          $('fb').innerHTML='<div class="bubble bubble--flat">你既礼貌，又说出了自己的想法。你可以的。</div>';
-          $('next').style.display='';
+        $('pslot').innerHTML = state.slot.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+        setHero('happy', false);
+        if (state.slot.length === E().parts.length){
+          SFX.play('correct'); if (window.buzz) buzz(HAP.ok);
+          setHero('cheer', true);
+          UI.echo($('fb'), {
+            kind: 'good',
+            emo: 'proud',
+            title: '既礼貌，又保护了自己！',
+            text: '这句台阶句真稳当，点亮一张福卡啦！'
+          });
+          $('next').style.display = '';
+          $('bar').style.width = Math.round(((state.idx + 1) / CONFIG.events.length) * 100) + '%';
           UI.speak(E().parts.join('。'));
           state.fu++; fu();
-          track('feedback',{stage:'say',ok:true,case:state.idx});
+          track('feedback', { stage:'say', ok:true, case:state.idx });
         }
-      }else{ SFX.play('gentle'); UI.toast('再看看哪一句在最前面','gentle'); }
+      } else {
+        SFX.play('gentle');
+        setHero('think', true);
+        UI.echo($('fb'), {
+          kind: 'soft',
+          emo: 'calm',
+          title: '先看看哪一句在最前面',
+          text: '先礼貌回应，再说出自己的感受，最后给一个温柔的台阶。'
+        });
+      }
     };
   });
 }
-$('next').onclick=function(){
+
+$('next').onclick = function(){
   SFX.play('tap');
-  if(state.idx<CONFIG.events.length-1){ state.idx++; render(); }
-  else{
+  if (state.idx < CONFIG.events.length - 1){ state.idx++; render(); }
+  else {
     SFX.play('celebrate');
-    show('s2');
-    UI.confetti();
-    UI.mountResult($('resultHost'),{
-      stars:3, title:'勇敢又礼貌的你',
-      sub:'过年见大人，你也有自己的办法了。',
-      gains:[{icon:'trophy',text:'5 张福卡'},{icon:'sparkle',text:'礼貌说出感觉'}],
-      nextText:'再走一次', retryText:'回大厅',
-      onNext:function(){ state.idx=0; state.fu=0; show('s1'); render(); },
-      onRetry:function(){ location.href='../index.html'; }
+    $('stageWrap').style.display = 'none';
+    $('resultHost').style.display = '';
+    $('bar').style.width = '100%';
+    UI.setNarrate('勇敢又礼貌的你！五张福卡全点亮啦。');
+    UI.mountResult($('resultHost'), {
+      stars: 3,
+      stickerKey: 'cat-pose-cheer',
+      stamp: '点亮福卡贴纸',
+      title: '勇敢又礼貌的你',
+      sub: '过年见大人，你也有自己的礼貌办法了。',
+      gains: [
+        { icon:'trophy', text:'5 张福卡' },
+        { icon:'sparkle', text:'礼貌说出感觉' }
+      ],
+      parentChat: '出门走亲戚前，可以和孩子一起选一句他最想记住的“礼貌台阶句”，并告诉他爸妈会站在他这边。',
+      nextText: '放进贴纸本 · 回画册',
+      retryText: '再走一次',
+      onNext: function(){ location.href = '../index.html'; },
+      onRetry: function(){ state.idx = 0; state.fu = 0; render(); }
     });
-    try{ localStorage.setItem('eq_g13',JSON.stringify({fu:state.fu,t:Date.now()})); }catch(e){}
-    track('end',{cases:5});
+    try { localStorage.setItem('eq_g13', JSON.stringify({ fu:state.fu, t:Date.now() })); } catch(e){}
+    track('end', { cases: CONFIG.events.length });
   }
 };
-['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ track('exit', { idx: state.idx }); });
+window.addEventListener('pagehide', function(){ track('exit', { idx: state.idx }); });
+
+render();
 </script>
 </body>
 </html>

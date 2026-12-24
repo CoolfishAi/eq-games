@@ -5,101 +5,116 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>停一下好好说</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .courage{display:flex;gap:var(--sp-1);justify-content:center;padding:var(--sp-1) 0}
-  .courage i{width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line);
-    display:grid;place-items:center;color:var(--ink-3)}
-  .courage i.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
-  .courage i svg{width:16px;height:16px}
-  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .roads{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
-  .roads > button{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);font-weight:900}
-  .roads > button svg{width:48px;height:48px}
-  .steps{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .step-item{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-3);
-    border:2px solid var(--line);border-radius:var(--r-md);background:var(--surface);
-    font-size:var(--fs-sm);font-weight:800;line-height:1.6}
-  .step-item .n{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;
-    background:var(--brand-tint);color:var(--brand-deep);font-weight:900}
-  .feelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
-  .feelgrid > button{min-height:56px}
-  .exits{display:flex;gap:var(--sp-2)}
-  .exits > button{flex:1;min-height:56px;font-weight:900}
-  .saybox{padding:var(--sp-3)}
-  .rulecard{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g20-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g20-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:var(--sp-2) 0 var(--sp-4)}
+  .g20-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g20-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g20-courage{display:flex;gap:5px;flex:none}
+  .g20-courage i{
+    width:26px;height:26px;border-radius:50%;background:var(--surface);
+    border:1.5px solid var(--line-d);display:grid;place-items:center;color:var(--ink-3);
+  }
+  .g20-courage i.on{background:var(--c-yellow-t);border-color:var(--c-yellow);color:var(--c-yellow-d)}
+  .g20-courage i svg{width:15px;height:15px}
+  .g20-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g20-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g20-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g20-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g20-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
+  .g20-scene-text{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.58}
+  .g20-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g20-roadbtn{align-items:center;text-align:center;min-height:80px;gap:6px}
+  .g20-roadbtn svg{width:26px;height:26px;color:var(--brand-deep)}
+  .g20-steps{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g20-step-item{
+    display:flex;gap:10px;align-items:center;padding:10px 14px;
+    border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--surface);
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.5;box-shadow:var(--sh-1);
+  }
+  .g20-step-item .g20-n{
+    width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--brand-tint);color:var(--brand-deep);font-size:var(--fs-sm);font-weight:900;
+  }
+  .g20-sayquote{
+    padding:12px 14px;border-radius:var(--r-md);background:var(--c-green-t);
+    border:1.5px solid var(--c-green);font-size:var(--fs-sm);font-weight:900;
+    color:var(--ok-deep);line-height:1.55;
+  }
+  .g20-zone{display:flex;flex-direction:column;gap:10px;width:100%}
+  .g20-echo{width:100%}
+  .g20-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  .g20-rule{
+    width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
+    box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px;
+  }
+  .g20-rule-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
+  @media (min-width:768px){
+    .g20-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g20-hero{width:112px;height:112px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,sad,touched,cat-pose-cheer">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>停一下好好说</h2>
-          <p>为什么玩：哭是可以的。哭完以后，我们再看看还能怎么把话说出来。</p></div>
+  <main class="g20-main" id="stageWrap">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g20-stagebar">
+          <span class="g20-badge" id="stageBadge">第 1 / 6 幕 · 停一下好好说</span>
+          <div class="g20-courage" id="stars"></div>
+        </div>
+        <div class="g20-hero" id="heroWrap">
+          <img id="stageCat" alt="小橘猫">
+        </div>
+        <div class="g20-scene-box">
+          <p class="g20-scene-title">遇到的事</p>
+          <p class="g20-scene-text" id="story"></p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">每个场景走两条路：先看看“一直哭”会怎样，再换一条“好好说”的路走走看。</div>
-        <div class="bubble bubble--flat">两条都走完才算过关。<b style="color:var(--brand-deep)">哭不会被批评</b>，它只是没能解决问题。</div>
-      </div>
-      <div class="hint">六件小事，每件都很短。不想走哪条都可以跳过。</div>
-      </div>
-      <button class="btn btn--primary" id="start">开始</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head">
-      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
+      <div class="book-right">
+        <p class="g20-q">两条路都走走看（哭不会被批评，我们看看两条路有什么不同）：</p>
+        <div class="choice-cards" id="roads"></div>
+        <div class="g20-zone" id="zone"></div>
+        <div class="g20-echo" id="fb"></div>
+        <div class="g20-actbar">
+          <button type="button" class="btn btn--primary" id="next" style="display:none">翻到下一个场景</button>
+        </div>
+      </div>
     </div>
-    <div class="wrap">
-      <div class="courage" id="stars"></div>
-      <div class="card story"><div class="bubble bubble--flat" id="story"></div></div>
-      <div class="hint">先选一条路走走看。</div>
-      <div class="roads" id="roads"></div>
-      <div id="zone"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">先停一下，再决定说什么。</div></div>
-      <div class="saybox" id="fb"></div>
-      <button class="btn btn--primary" id="next" style="display:none">下一个场景</button>
-    </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="card rulecard" id="rule"></div>
-      <div id="resultHost"></div>
-    </div>
-  </section>
+  <div class="g20-result" id="stageResult" style="display:none">
+    <div class="g20-rule" id="rule"></div>
+    <div id="resultHost"></div>
+  </div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g20_stop_and_say', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -137,129 +152,202 @@ const CONFIG = {
   ]
 };
 
-const state={ idx:0, roads:[], feel:null, act:null, stars:0 };
+const state = { idx:0, roads:[], feel:null, act:null, courage:0, cryTimer:0 };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function C(){ return CONFIG.scenes[state.idx]; }
-function starbar(){
-  var h=''; for(var i=0;i<6;i++) h+='<i class="'+(i<state.courage?'on':'')+'">'+
-    (i<state.courage?UI.icon('star'):UI.icon('question'))+'</i>';
-  $('stars').innerHTML=h;
+
+function clearCryTimer(){
+  if (state.cryTimer){ clearInterval(state.cryTimer); state.cryTimer = 0; }
 }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('coachImg').src = UI.mascot('calm');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+function setHero(key, isPose){
+  var wrap = $('heroWrap'), img = $('stageCat');
+  if (!wrap || !img) return;
+  wrap.classList.toggle('is-pose', !!isPose);
+  img.src = isPose ? UI.pose(key) : UI.mascot(key);
+}
+
+function starbar(){
+  var h = '';
+  for (var i = 0; i < CONFIG.scenes.length; i++){
+    h += '<i class="' + (i < state.courage ? 'on' : '') + '">' +
+      (i < state.courage ? UI.icon('star') : UI.icon('question')) + '</i>';
+  }
+  $('stars').innerHTML = h;
+}
+
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 允许哭，再陪着好好说',
+    text: '孩子哭闹时不用说“不许哭”。先允许眼泪流出来，等情绪稍微平稳，再提醒他试试“停一下 → 说感觉 → 提做法”。',
+    items: [
+      '孩子哭闹时不用说“不许哭”。先允许眼泪流出来，等情绪稍微平稳，再提醒他试试“停一下 → 说感觉 → 提做法”。',
+      '每幕让孩子把两条路都点开对比，能直观感受到“好好说”更容易被听见。'
+    ]
+  });
+}
 
 function render(){
-  state.roads=[]; state.feel=null; state.act=null;
+  clearCryTimer();
+  state.roads = []; state.feel = null; state.act = null;
+  $('stageWrap').style.display = '';
+  $('stageResult').style.display = 'none';
   starbar();
-  $('bar').style.width=Math.round((state.idx+(state.courage%2)/6)/6*100)+'%';
-  $('story').innerHTML='<b style="color:var(--brand-deep)">'+(state.idx+1)+'. 遇到的事：</b>'+C().story;
-  var order=['cry','say'];
-  $('roads').innerHTML=order.map(function(r){
-    return '<button class="opt" data-r="'+r+'">'+UI.icon(r==='cry'?'heart':'sound')+
-      (r==='cry'?'先走哭的那条路':'换好好说的路')+'</button>';
+  $('stageBadge').textContent = '第 ' + (state.idx + 1) + ' / ' + CONFIG.scenes.length + ' 幕 · 停一下好好说';
+  $('bar').style.width = Math.round((state.idx / CONFIG.scenes.length) * 100) + '%';
+  $('story').textContent = C().story;
+  setHero('calm', false);
+  syncParentTip();
+  UI.setNarrate('遇到的事。' + C().story + ' 两条路都走走看吧。');
+
+  var order = ['cry','say'];
+  $('roads').innerHTML = order.map(function(r){
+    return '<button type="button" class="ccard g20-roadbtn" data-r="' + r + '">' +
+      UI.icon(r === 'cry' ? 'heart' : 'sound') +
+      '<span>' + (r === 'cry' ? '先走哭的那条路' : '换好好说的路') + '</span></button>';
   }).join('');
-  $('zone').innerHTML=''; $('fb').innerHTML=''; $('next').style.display='none';
-  Array.prototype.forEach.call($('roads').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var r=b.getAttribute('data-r');
-      if(state.roads.indexOf(r)>=0) return;
-      state.roads.push(r);
-      b.classList.add('on');
-      SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
-      if(r==='cry') cryPath(); else sayPath();
-      track('answer',{stage:'road',road:r,case:state.idx});
+  $('zone').innerHTML = ''; $('fb').innerHTML = ''; $('next').style.display = 'none';
+  $('next').textContent = state.idx < CONFIG.scenes.length - 1 ? '翻到下一个场景' : '收下表达贴纸';
+
+  Array.prototype.forEach.call($('roads').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var r = b.getAttribute('data-r');
+      clearCryTimer();
+      b.classList.add('picked');
+      SFX.play('flip'); if (window.buzz) buzz(HAP.flip);
+      if (r === 'cry') cryPath(); else sayPath();
+      track('answer', { stage:'road', road:r, case:state.idx });
     };
   });
 }
+
 function cryPath(){
-  $('zone').innerHTML='<div class="steps" id="crySteps"></div>';
-  var steps=C().cry;
-  var i=0;
-  $('crySteps').innerHTML='';
-  var timer=setInterval(function(){
-    var host=$('crySteps');
-    if(!host){ clearInterval(timer); return; }   /* 切走/重来时容器已销毁，停表别报错 */
-    var row=document.createElement('div'); row.className='step-item';
-    row.innerHTML='<span class="n">'+(i+1)+'</span><span>'+steps[i]+'</span>';
+  setHero('sad', false);
+  $('zone').innerHTML = '<div class="g20-steps" id="crySteps"></div>';
+  var steps = C().cry;
+  var i = 0;
+  state.cryTimer = setInterval(function(){
+    var host = $('crySteps');
+    if (!host){ clearCryTimer(); return; }
+    var row = document.createElement('div');
+    row.className = 'g20-step-item';
+    row.innerHTML = '<span class="g20-n">' + (i + 1) + '</span><span>' + steps[i] + '</span>';
     host.appendChild(row); SFX.play('tap'); i++;
-    if(i>=steps.length){
-      clearInterval(timer);
-      /* 结局中性：只呈现没解决，不批评、不打叉、不变灰 */
-      $('fb').innerHTML='<div class="bubble bubble--flat">哭可以。哭完之后，这件事还在这里。我们再试试另一条路。</div>';
-      checkDone('cry');
+    if (i >= steps.length){
+      clearCryTimer();
+      setHero('touched', false);
+      UI.echo($('fb'), {
+        kind: 'soft',
+        emo: 'touched',
+        title: '哭是可以的',
+        text: '哭完之后，这件事还在这里。我们再去走走“好好说”那条路看看吧。'
+      });
+      markRoadDone('cry');
     }
-  },520);
+  }, 460);
 }
+
 function sayPath(){
-  $('zone').innerHTML='<div class="qtitle">第一步 · 先说出你的感觉</div>'+
-    '<div class="feelgrid" id="feelGrid"></div>'+
-    '<div id="sayRest" style="display:none"></div>';
-  $('feelGrid').innerHTML=C().feel.map(function(f){ return '<button class="opt">'+f+'</button>'; }).join('');
-  Array.prototype.forEach.call($('feelGrid').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      state.feel=b.textContent; SFX.play('tap'); if(window.buzz) buzz(HAP.tap);
-      Array.prototype.forEach.call($('feelGrid').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
-      b.classList.add('on');
-      $('sayRest').style.display='';
-      $('sayRest').innerHTML='<div class="qtitle">第二步 · 停一下，慢慢说</div>'+
-        '<div class="step-item"><span class="n">停</span><span>先深呼吸一下，再开口。</span></div>'+
-        '<div class="bubble bubble--flat" id="sayText">'+C().say+'</div>'+
-        '<div class="qtitle">第三步 · 选一个具体做法</div>'+
-        '<div class="exits" id="sayActs"></div>';
+  setHero('calm', false);
+  $('zone').innerHTML = '<p class="g20-q">第一步 · 先说出你的感觉</p>' +
+    '<div class="choice-cards" id="feelGrid"></div>' +
+    '<div id="sayRest" class="g20-zone" style="display:none"></div>';
+  $('feelGrid').innerHTML = C().feel.map(function(f){
+    return '<button type="button" class="ccard">' + f + '</button>';
+  }).join('');
+
+  Array.prototype.forEach.call($('feelGrid').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      state.feel = b.textContent; SFX.play('tap'); if (window.buzz) buzz(HAP.tap);
+      Array.prototype.forEach.call($('feelGrid').querySelectorAll('button'), function(y){ y.classList.remove('picked'); });
+      b.classList.add('picked');
+      setHero('happy', false);
+      $('sayRest').style.display = '';
+      $('sayRest').innerHTML = '<p class="g20-q">第二步 · 停一下，慢慢说</p>' +
+        '<div class="g20-step-item"><span class="g20-n">停</span><span>先深呼吸一下，再开口。</span></div>' +
+        '<div class="g20-sayquote" id="sayText">“' + C().say + '”</div>' +
+        '<p class="g20-q">第三步 · 选一个具体做法</p>' +
+        '<div class="choice-cards" id="sayActs"></div>';
       UI.speak(C().say);
-      SFX.play('breatheIn',{dur:3000});
-      $('sayActs').innerHTML=C().acts.map(function(a){ return '<button class="opt">'+a+'</button>'; }).join('');
-      Array.prototype.forEach.call($('sayActs').querySelectorAll('button'),function(x){
-        x.onclick=function(){
-          state.act=x.textContent; SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
-          Array.prototype.forEach.call($('sayActs').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
-          x.classList.add('on');
-          $('fb').innerHTML='<div class="bubble bubble--flat">你说出来了，对方也知道了你的想法。'+
-            (state.roads.indexOf('cry')>=0?'两条路都走过了，你拿到了一颗勇气星。':'')+'</div>';
-          checkDone('say');
-          track('feedback',{stage:'say',ok:true,case:state.idx,act:state.act});
+      SFX.play('breatheIn', { dur:3000 });
+      $('sayActs').innerHTML = C().acts.map(function(a){
+        return '<button type="button" class="ccard">' + a + '</button>';
+      }).join('');
+      Array.prototype.forEach.call($('sayActs').querySelectorAll('button'), function(x){
+        x.onclick = function(){
+          state.act = x.textContent; SFX.play('correct'); if (window.buzz) buzz(HAP.ok);
+          Array.prototype.forEach.call($('sayActs').querySelectorAll('button'), function(y){ y.classList.remove('picked'); });
+          x.classList.add('picked');
+          setHero('cheer', true);
+          UI.echo($('fb'), {
+            kind: 'good',
+            emo: 'proud',
+            title: '你说出来了，对方也听懂了！',
+            text: state.roads.indexOf('cry') >= 0
+              ? '两条路都走过了，点亮一颗勇气星！'
+              : '好好说真管用！也可以顺便点开左边“哭的那条路”对比看看哦。'
+          });
+          markRoadDone('say');
+          track('feedback', { stage:'say', ok:true, case:state.idx, act:state.act });
         };
       });
     };
   });
 }
-function checkDone(road){
-  if(state.roads.length===2){
+
+function markRoadDone(road){
+  if (state.roads.indexOf(road) < 0) state.roads.push(road);
+  if (state.roads.length === 2 && $('next').style.display === 'none'){
     state.courage++; starbar();
-    $('next').style.display='';
-    SFX.play('star'); if(window.buzz) buzz(HAP.star);
-    track('feedback',{stage:'both',case:state.idx,stars:state.courage});
+    $('next').style.display = '';
+    $('bar').style.width = Math.round(((state.idx + 1) / CONFIG.scenes.length) * 100) + '%';
+    SFX.play('star'); if (window.buzz) buzz(HAP.star);
+    track('feedback', { stage:'both', case:state.idx, stars:state.courage });
   }
 }
-$('next').onclick=function(){
+
+$('next').onclick = function(){
+  clearCryTimer();
   SFX.play('tap');
-  if(state.idx<CONFIG.scenes.length-1){ state.idx++; render(); }
-  else{
-    $('rule').innerHTML='<div class="qtitle">记住这三步</div>'+
-      '<div class="step-item"><span class="n">停</span><span>先停一下，做一次深呼吸。</span></div>'+
-      '<div class="step-item"><span class="n">说</span><span>说出感觉和想要什么：“我感到…因为…我希望…”</span></div>'+
-      '<div class="step-item"><span class="n">选</span><span>选一个具体的做法，试一试。</span></div>'+
+  if (state.idx < CONFIG.scenes.length - 1){ state.idx++; render(); }
+  else {
+    $('rule').innerHTML = '<h2 class="g20-rule-title">记住这三步</h2>' +
+      '<div class="g20-step-item"><span class="g20-n">停</span><span>先停一下，做一次深呼吸。</span></div>' +
+      '<div class="g20-step-item"><span class="g20-n">说</span><span>说出感觉和想要什么：“我感到…因为…我希望…”</span></div>' +
+      '<div class="g20-step-item"><span class="g20-n">选</span><span>选一个具体的做法，试一试。</span></div>' +
       '<div class="hint">哭是可以的。哭完我们再试试好好说。</div>';
     SFX.play('celebrate');
-    show('s2');
-    UI.confetti();
-    UI.mountResult($('resultHost'),{
-      stars:3, title:'两条路都走过了',
-      sub:'哭是心里的话，好好说出来的话更有用。',
-      gains:[{icon:'clock',text:'停一下'},{icon:'sparkle',text:'说出来'},{icon:'heart',text:'6 个新办法'}],
-      nextText:'再走一遍', retryText:'回大厅',
-      onNext:function(){ state.idx=0; state.courage=0; show('s1'); render(); },
-      onRetry:function(){ location.href='../index.html'; }
+    $('stageWrap').style.display = 'none';
+    $('stageResult').style.display = '';
+    $('bar').style.width = '100%';
+    UI.setNarrate('两条路都走过了！哭是心里的话，好好说出来的话更有用。');
+    UI.mountResult($('resultHost'), {
+      stars: 3,
+      stickerKey: 'cat-pose-cheer',
+      stamp: '点亮表达贴纸',
+      title: '两条路都走过了',
+      sub: '哭是心里的话，好好说出来的话更有用。',
+      gains: [
+        { icon:'clock', text:'停一下' },
+        { icon:'sparkle', text:'说出来' },
+        { icon:'heart', text:'6 个新办法' }
+      ],
+      parentChat: '下次孩子快要急哭时，可以轻轻抱住他提醒：“我们可以先哭一会儿，等准备好再试试停—说—选。”',
+      nextText: '放进贴纸本 · 回画册',
+      retryText: '再走一遍',
+      onNext: function(){ location.href = '../index.html'; },
+      onRetry: function(){ state.idx = 0; state.courage = 0; render(); }
     });
-    try{ localStorage.setItem('eq_g20',JSON.stringify({stars:state.courage,t:Date.now()})); }catch(e){}
-    track('end',{cases:6,stars:state.courage});
+    try { localStorage.setItem('eq_g20', JSON.stringify({ stars:state.courage, t:Date.now() })); } catch(e){}
+    track('end', { cases: CONFIG.scenes.length, stars:state.courage });
   }
 };
-['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ clearCryTimer(); track('exit', { idx: state.idx }); });
+window.addEventListener('pagehide', function(){ clearCryTimer(); track('exit', { idx: state.idx }); });
+
+render();
 </script>
 </body>
 </html>

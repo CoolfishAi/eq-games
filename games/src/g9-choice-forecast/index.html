@@ -5,98 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>后果预演机</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .story{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .choices{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .choices > button{min-height:64px;text-align:left;font-weight:800;padding:var(--sp-3)}
-  .machine{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);align-items:center}
-  .machine .eye{width:72px;height:72px;border-radius:50%;background:var(--brand-tint);border:4px solid var(--brand);
-    display:grid;place-items:center;animation:bl 1.4s var(--ease-soft) infinite}
-  @keyframes bl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-  .outbox{width:100%;display:flex;flex-direction:column;gap:var(--sp-2)}
-  .outrow{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-3);
-    background:var(--surface-2);border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:800;line-height:1.6}
-  .outrow .tagx{flex:none;padding:4px 8px;border-radius:var(--r-pill);background:var(--brand-tint);
-    color:var(--brand-deep);font-size:var(--fs-xs);font-weight:900;white-space:nowrap}
-  .reflect{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .reflect input{width:100%;min-height:48px}
-  .reflect .quick{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-  .reflect .quick > button{min-height:48px}
-  .saybox{padding:var(--sp-3)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:0 0 auto;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g9-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:var(--sp-2) 0 var(--sp-4)}
+  .g9-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .g9-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g9-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g9-lamps{display:flex;gap:6px;flex:none}
+  .g9-lamps i{width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--line-d)}
+  .g9-lamps i.done{background:var(--c-green);border-color:var(--c-green-d)}
+  .g9-hero{
+    width:132px;height:132px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g9-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g9-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g9-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g9-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
+  .g9-scene-text{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.58}
+  .g9-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g9-machine{
+    width:100%;padding:14px;background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px;
+  }
+  .g9-mhead{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
+  .g9-mhead svg{width:20px;height:20px;flex:none;color:var(--c-yellow)}
+  .g9-outrow{
+    display:flex;gap:10px;align-items:flex-start;padding:10px 12px;
+    background:var(--surface-2);border-radius:var(--r-md);
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.55;
+  }
+  .g9-tagx{
+    flex:none;padding:3px 9px;border-radius:var(--r-pill);background:var(--brand-tint);
+    color:var(--brand-deep);font-size:var(--fs-xs);font-weight:900;white-space:nowrap;
+  }
+  .g9-reflect{
+    display:flex;flex-direction:column;gap:8px;padding:10px 12px;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);
+    transition:border-color var(--dur-2),box-shadow var(--dur-2);
+  }
+  .g9-reflect:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--c-green-t)}
+  .g9-reflect label{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+  .g9-reflect input{width:100%;min-height:var(--tap-min)}
+  .g9-quick{display:flex;gap:6px;flex-wrap:wrap}
+  .g9-qbtn{
+    min-height:48px;padding:6px 12px;border-radius:var(--r-pill);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;
+  }
+  .g9-qbtn.on{background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);color:var(--ok-deep)}
+  .g9-echo{width:100%}
+  .g9-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%;display:flex;flex-direction:column;gap:8px}
+  @media (min-width:768px){
+    .g9-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g9-hero{width:112px;height:112px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad,cat-pose-think">
+<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,touched,cat-pose-cheer,cat-pose-think">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>后果预演机</h2>
-          <p>为什么玩：做决定之前，先看看可能会发生什么。每个选择都能走一遍。</p></div>
+  <main class="g9-main" id="stageWrap">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g9-stagebar">
+          <span class="g9-badge" id="stageBadge">第 1 / 6 幕 · 后果预演机</span>
+          <div class="g9-lamps" id="lamps"></div>
+        </div>
+        <div class="g9-hero is-pose" id="heroWrap">
+          <img id="stageCat" alt="小橘猫">
+        </div>
+        <div class="g9-scene-box">
+          <p class="g9-scene-title">两难时刻</p>
+          <p class="g9-scene-text" id="story"></p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
-        <div class="bubble bubble--flat">三步：<b style="color:var(--brand-deep)">选一选 → 看看后果 → 想一想下次</b>。</div>
-        <div class="bubble bubble--flat">这里没有唯一正确答案，也不是“标准做法”。每条路都可以看。</div>
-      </div>
-      <div class="hint">看完一条路，可以点“换个选择”回去走另一条。</div>
-      </div>
-      <button class="btn btn--primary" id="start">启动预演机</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head">
-      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
-    </div>
-    <div class="wrap">
-      <div class="card story"><div class="bubble bubble--flat" id="story"></div></div>
-      <div class="hint">你会怎么做？选一个看看。</div>
-      <div class="choices" id="choices"></div>
-      <div class="machine" id="machine" style="display:none">
-        <div class="eye" id="eye"></div>
-        <div class="outbox" id="outbox"></div>
-        <div class="reflect" id="reflect"></div>
+      <div class="book-right">
+        <p class="g9-q">你会怎么做？每条路都可以点开预演看看：</p>
+        <div class="choice-cards choice-cards--stack" id="choices"></div>
+        <div class="g9-machine" id="machine" style="display:none">
+          <div class="g9-mhead" id="mhead"></div>
+          <div id="outbox"></div>
+          <div class="g9-reflect" id="reflect"></div>
+        </div>
+        <div class="g9-echo" id="fb"></div>
+        <div class="g9-actbar">
+          <button type="button" class="btn btn--primary" id="next" style="display:none">翻到下一个情境</button>
+          <button type="button" class="btn btn--ghost" id="undo" style="display:none">换个选择再预演</button>
+        </div>
       </div>
-      <div class="saybox" id="fb"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">每条路，都有它的结果。</div></div>
-      <button class="btn btn--primary" id="next" style="display:none">下一个情境</button>
-      <button class="btn btn--ghost" id="undo" style="display:none">换个选择看看</button>
     </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap" id="resultHost" style="justify-content:center"></div>
-  </section>
+  <div class="g9-result" id="resultHost" style="display:none"></div>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g9_choice_forecast', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -147,82 +170,147 @@ const CONFIG = {
   quick:['下次我会先想一想','下次我会好好说出来','下次我会问一下对方']
 };
 
-const state={ idx:0, choice:null, reflect:'', explored:[] };
+const state = { idx:0, choice:null, reflect:'', explored:[] };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
 function D(){ return CONFIG.dilemmas[state.idx]; }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close'); $('q2').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
-$('coachImg').src = UI.pose('think');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+function setHero(key, isPose){
+  var wrap = $('heroWrap'), img = $('stageCat');
+  if (!wrap || !img) return;
+  wrap.classList.toggle('is-pose', !!isPose);
+  img.src = isPose ? UI.pose(key) : UI.mascot(key);
+}
+
+function renderLamps(){
+  var h = '';
+  for (var i = 0; i < CONFIG.dilemmas.length; i++) h += '<i class="' + (i < state.idx ? 'done' : '') + '"></i>';
+  $('lamps').innerHTML = h;
+}
+
+function syncParentTip(){
+  UI.parentTip({
+    title: '家长锦囊 · 让孩子看见每条路的结果',
+    text: '这里没有唯一标准答案。陪孩子把每个选择都点开看看“对自己、对别人会发生什么”，比直接告诉他该怎么做更能练出判断力。',
+    items: [
+      '这里没有唯一标准答案。陪孩子把每个选择都点开看看“对自己、对别人会发生什么”，比直接告诉他该怎么做更能练出判断力。',
+      '可以鼓励孩子点“换个选择再预演”，对比不同选择后的感受差异。'
+    ]
+  });
+}
 
 function render(){
-  state.choice=null; state.reflect='';
-  $('bar').style.width=Math.round(state.idx/6*100)+'%';
-  $('story').innerHTML='<b style="color:var(--brand-deep)">两难时刻：</b>'+D().story;
-  $('choices').style.display='';
-  $('choices').innerHTML=UI.shuffle(D().options.map(function(o,i){ return {o:o,i:i}; })).map(function(x){
-    return '<button class="opt" data-i="'+x.i+'">'+x.o.t+'</button>';
+  state.choice = null; state.reflect = '';
+  $('stageWrap').style.display = '';
+  $('resultHost').style.display = 'none';
+  renderLamps();
+  $('stageBadge').textContent = '第 ' + (state.idx + 1) + ' / ' + CONFIG.dilemmas.length + ' 幕 · 后果预演机';
+  $('bar').style.width = Math.round((state.idx / CONFIG.dilemmas.length) * 100) + '%';
+  $('story').textContent = D().story;
+  setHero('think', true);
+  syncParentTip();
+  UI.setNarrate('两难时刻。' + D().story + ' 选一个做法，看看预演结果吧。');
+
+  var shuffled = UI.shuffle(D().options.map(function(o, i){ return { o:o, orig:i }; }));
+  $('choices').innerHTML = shuffled.map(function(x, idx){
+    return '<button type="button" class="ccard" data-idx="' + idx + '">' + x.o.t + '</button>';
   }).join('');
-  $('machine').style.display='none';
-  $('fb').innerHTML=''; $('next').style.display='none'; $('undo').style.display='none';
-  Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var i=parseInt(b.getAttribute('data-i'),10);
-      state.choice=i;
-      Array.prototype.forEach.call($('choices').querySelectorAll('button'),function(y){ y.classList.remove('on'); });
-      b.classList.add('on');
-      SFX.play('flip'); if(window.buzz) buzz(HAP.flip);
-      forecast();
-      track('answer',{stage:'choose',case:state.idx,choice:i});
+  $('machine').style.display = 'none';
+  $('fb').innerHTML = ''; $('next').style.display = 'none'; $('undo').style.display = 'none';
+  $('next').textContent = state.idx < CONFIG.dilemmas.length - 1 ? '翻到下一个情境' : '收下思考贴纸';
+
+  Array.prototype.forEach.call($('choices').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var item = shuffled[parseInt(b.getAttribute('data-idx'), 10)];
+      state.choice = item.orig;
+      Array.prototype.forEach.call($('choices').querySelectorAll('button'), function(y){ y.classList.remove('picked'); });
+      b.classList.add('picked');
+      SFX.play('flip'); if (window.buzz) buzz(HAP.flip);
+      forecast(item.o);
+      track('answer', { stage:'choose', case:state.idx, choice:item.orig });
     };
   });
 }
-function forecast(){
-  var o=D().options[state.choice];
-  $('machine').style.display='';
-  $('eye').innerHTML=UI.icon('bulb');
-  $('outbox').innerHTML=''+
-    '<div class="outrow"><span class="tagx">对自己</span><span>'+o.out.self.join('<br>')+'</span></div>'+
-    '<div class="outrow"><span class="tagx">对别人</span><span>'+o.out.others.join('<br>')+'</span></div>';
-  $('reflect').innerHTML='<div class="hint" style="font-weight:900">'+D().reflect+'</div>'+
-    '<input class="inp" id="refInput" maxlength="80" placeholder="想到什么写什么，也可以不写">'+
-    '<div class="quick">'+CONFIG.quick.map(function(q){ return '<button class="opt" data-q="'+q+'">'+q+'</button>'; }).join('')+'</div>';
-  Array.prototype.forEach.call($('reflect').querySelectorAll('button'),function(b){
-    b.onclick=function(){ $('refInput').value=b.getAttribute('data-q'); state.reflect=b.getAttribute('data-q'); SFX.play('tap'); };
+
+function forecast(o){
+  $('machine').style.display = '';
+  $('mhead').innerHTML = UI.icon('bulb') + '<span>预演结果 · 可能会发生什么</span>';
+  $('outbox').innerHTML =
+    '<div class="g9-outrow"><span class="g9-tagx">对自己</span><span>' + o.out.self.join('<br>') + '</span></div>' +
+    '<div class="g9-outrow" style="margin-top:8px"><span class="g9-tagx">对别人</span><span>' + o.out.others.join('<br>') + '</span></div>';
+  $('reflect').innerHTML = '<label for="refInput">' + D().reflect + '</label>' +
+    '<input class="inp" id="refInput" maxlength="80" placeholder="想到什么写什么，也可以点下面一句">' +
+    '<div class="g9-quick">' + CONFIG.quick.map(function(q){
+      return '<button type="button" class="g9-qbtn" data-q="' + q + '">' + q + '</button>';
+    }).join('') + '</div>';
+
+  Array.prototype.forEach.call($('reflect').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      $('refInput').value = b.getAttribute('data-q');
+      state.reflect = b.getAttribute('data-q');
+      Array.prototype.forEach.call($('reflect').querySelectorAll('button'), function(y){ y.classList.remove('on'); });
+      b.classList.add('on');
+      SFX.play('tap');
+    };
   });
-  $('refInput').oninput=function(){ state.reflect=$('refInput').value; };
-  $('fb').innerHTML='<div class="bubble bubble--flat">这是其中一种可能。换个选择，还能看到别的路。</div>';
-  $('next').style.display=''; $('undo').style.display='';
-  if(state.explored.indexOf(state.choice)<0) state.explored.push(state.choice);
-  track('feedback',{stage:'forecast',case:state.idx,choice:state.choice});
+  $('refInput').oninput = function(){ state.reflect = $('refInput').value; };
+
+  setHero('happy', false);
+  UI.echo($('fb'), {
+    kind: 'good',
+    emo: 'calm',
+    title: '这是其中一种可能',
+    text: '点“换个选择再预演”，还能看看另一条路会发生什么。'
+  });
+  $('next').style.display = ''; $('undo').style.display = '';
+  if (state.explored.indexOf(state.choice) < 0) state.explored.push(state.choice);
+  track('feedback', { stage:'forecast', case:state.idx, choice:state.choice });
 }
-$('undo').onclick=function(){
-  SFX.play('tap'); $('machine').style.display='none';
-  $('next').style.display='none'; $('undo').style.display='none';
-  track('feedback',{stage:'undo',case:state.idx});
-};
-$('next').onclick=function(){
+
+$('undo').onclick = function(){
   SFX.play('tap');
-  if(state.idx<D().length-1){ state.idx++; render(); }
-  else{
+  $('machine').style.display = 'none';
+  $('fb').innerHTML = '';
+  $('next').style.display = 'none'; $('undo').style.display = 'none';
+  Array.prototype.forEach.call($('choices').querySelectorAll('button'), function(y){ y.classList.remove('picked'); });
+  setHero('think', true);
+  track('feedback', { stage:'undo', case:state.idx });
+};
+
+$('next').onclick = function(){
+  SFX.play('tap');
+  if (state.idx < CONFIG.dilemmas.length - 1){ state.idx++; render(); }
+  else {
     SFX.play('celebrate');
-    show('s2');
-    UI.confetti();
-    UI.mountResult($('resultHost'),{
-      stars:3, title:'决策三步学会了',
-      sub:'选之前想一想，对每个选择心里有数。',
-      gains:[{icon:'bulb',text:'选择 → 预判 → 复盘'},{icon:'heart',text:'每条路都能走'}],
-      nextText:'再练一遍', retryText:'回大厅',
-      onNext:function(){ state.idx=0; state.explored=[]; show('s1'); render(); },
-      onRetry:function(){ location.href='../index.html'; }
+    $('stageWrap').style.display = 'none';
+    $('resultHost').style.display = '';
+    $('bar').style.width = '100%';
+    UI.setNarrate('决策三步学会了！选之前先想一想，对每个选择心里都有数。');
+    UI.mountResult($('resultHost'), {
+      stars: 3,
+      stickerKey: 'cat-pose-cheer',
+      stamp: '点亮远见贴纸',
+      title: '决策三步学会了',
+      sub: '选之前想一想，对每个选择心里有数。',
+      gains: [
+        { icon:'bulb', text:'选择 → 预判 → 复盘' },
+        { icon:'heart', text:'每条路都能走' }
+      ],
+      parentChat: '遇到日常小纠结时，可以和孩子一起玩十秒“后果预演机”：如果这样做，对自己和别人会怎样？',
+      nextText: '放进贴纸本 · 回画册',
+      retryText: '再练一遍',
+      onNext: function(){ location.href = '../index.html'; },
+      onRetry: function(){ state.idx = 0; state.explored = []; render(); }
     });
-    try{ localStorage.setItem('eq_g9',JSON.stringify({n:6,t:Date.now()})); }catch(e){}
-    track('end',{cases:6});
+    try { localStorage.setItem('eq_g9', JSON.stringify({ n: CONFIG.dilemmas.length, t:Date.now() })); } catch(e){}
+    track('end', { cases: CONFIG.dilemmas.length });
   }
 };
-['q0','q1','q2'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ track('exit', { idx: state.idx }); });
+window.addEventListener('pagehide', function(){ track('exit', { idx: state.idx }); });
+
+render();
 </script>
 </body>
 </html>
