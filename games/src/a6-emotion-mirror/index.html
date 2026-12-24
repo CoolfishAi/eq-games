@@ -5,98 +5,134 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>情绪魔法镜</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:var(--sp-1) 0 var(--sp-3)}
+  .tag14{
+    flex:none;display:inline-flex;align-items:center;min-height:38px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:0 12px;box-shadow:var(--sh-1);white-space:nowrap;
+  }
 
-  /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .faces{display:flex;justify-content:center;align-items:center;gap:0;margin:6px 0 2px}
-  .faces img{width:74px;height:74px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
-    border:3px solid var(--surface);background:var(--surface-2)}
-  .faces img+img{margin-left:-16px}
-  .three{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .t3{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);
-    border-radius:var(--r-md);padding:10px 12px}
-  .t3 b{width:24px;height:24px;flex:none;border-radius:50%;background:var(--brand);color:var(--ink-inv);
-    font-size:14px;font-weight:900;line-height:24px;text-align:center}
-  .t3 span{font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .pnote b{color:var(--ink);font-weight:900}
-  .priv{display:flex;gap:8px;align-items:center;background:var(--c-green-t);border:2px solid var(--c-green);
-    border-radius:var(--r-md);padding:9px 12px;margin-top:10px;font-size:14px;font-weight:900;color:var(--c-green-d)}
+  .a6-pane{width:100%;display:flex;flex-direction:column;gap:12px}
+  .a6-title{margin:0;font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;color:var(--ink);text-align:center}
+  .a6-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6;text-align:center}
+  .faces{display:flex;justify-content:center;align-items:center;margin:4px 0 2px}
+  .faces img{
+    width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
+    border:3px solid var(--surface);background:var(--surface-2);box-shadow:var(--sh-1);
+  }
+  .faces img+img{margin-left:-14px}
+  .three{width:100%;display:flex;flex-direction:column;gap:8px}
+  .t3{
+    display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:11px 13px;box-shadow:var(--sh-1);
+  }
+  .t3 b{
+    width:24px;height:24px;flex:none;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+    font-size:14px;font-weight:900;line-height:24px;text-align:center;
+  }
+  .t3 span{font-size:15px;font-weight:800;color:var(--ink);line-height:1.4}
+  .priv{
+    width:100%;display:flex;gap:8px;align-items:center;justify-content:center;
+    background:var(--c-green-t);border:1.5px solid var(--c-green);
+    border-radius:var(--r-md);padding:9px 12px;font-size:14px;font-weight:900;color:var(--ok-deep);
+  }
+  .priv svg{width:17px;height:17px;flex:none}
 
   /* ---- 镜面 ---- */
-  .mirror{position:relative;width:100%;height:330px;border-radius:var(--r-xl);overflow:hidden;
-    background:linear-gradient(165deg,var(--bg-a) 0%,var(--c-blue-t) 100%);
-    border:3px solid var(--surface);box-shadow:var(--sh-2);margin-bottom:12px;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:46px 0 12px}
+  .mirror{
+    position:relative;width:100%;height:300px;border-radius:var(--r-xl);overflow:hidden;
+    background:linear-gradient(165deg,var(--bg-a) 0%,var(--brand-tint) 100%);
+    border:2px solid var(--surface);box-shadow:var(--sh-2);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:44px 0 14px;
+  }
   .mirror::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(120deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 34%)}
+    background:linear-gradient(120deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 34%)}
   .mirror video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:1}
-  .glass{position:relative;width:236px;height:236px;border-radius:50%;background:var(--surface);
-    display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-3)}
-  .glass img{width:206px;height:206px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+  .glass{
+    position:relative;width:214px;height:214px;border-radius:50%;background:var(--surface);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-3);
+  }
+  .glass img{width:188px;height:188px;border-radius:50%;object-fit:cover;object-position:50% 20%}
   .glass.pop{animation:pop .45s}
   @keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-  .mirror .badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--c-blue-t);border:2px solid var(--c-blue);
-    color:var(--c-blue-d);font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:5px 12px}
+  .mirror .badge{
+    position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+    background:var(--surface);border:1.5px solid var(--line);
+    color:var(--ok-deep);font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:4px 11px;
+  }
+  .mirror .badge svg{width:15px;height:15px;flex:none}
 
   /* ---- 示范 ---- */
-  .demo{display:flex;align-items:center;gap:11px;background:var(--surface);border:2px solid var(--line);
-    border-bottom:5px solid var(--line-d);border-radius:var(--r-lg);padding:11px 13px;margin-bottom:12px}
+  .demo{
+    width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-1);
+  }
   .demo img{width:60px;height:60px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
     background:var(--brand-tint)}
   .demo .dn{font-size:20px;font-weight:900;color:var(--ink);line-height:1.2}
-  .demo .dc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.45;margin-top:3px}
+  .demo .dc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-top:3px}
 
   /* ---- 自评 ---- */
-  .askline{font-size:16px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 10px}
-  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-  .chk{min-height:76px;padding:12px 4px;border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:900;
-    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.2}
-  .chk svg{width:24px;height:24px}
-  .chk.on{background:var(--c-green);border-color:var(--c-green-d);border-bottom-color:var(--c-green-d);color:var(--ink-inv)}
-  .chk.on svg{color:var(--ink-inv)}
-  .chk:disabled{opacity:.45}
-  .chk.on:disabled{opacity:1}
+  .askline{font-size:16px;font-weight:900;color:var(--ink);text-align:center;margin:2px 0 0}
+  .checks{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .a6-chk{
+    min-height:74px;padding:10px 4px;border-radius:var(--r-md);font-family:inherit;font-size:14px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    box-shadow:var(--sh-1);cursor:pointer;touch-action:manipulation;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.2;
+  }
+  .a6-chk svg{width:22px;height:22px}
+  .a6-chk.on{background:var(--c-green);border-color:var(--c-green-d);border-bottom-color:var(--c-green-d);color:var(--ink-inv)}
+  .a6-chk.on svg{color:var(--ink-inv)}
+  .a6-chk:disabled{opacity:.45}
+  .a6-chk.on:disabled{opacity:1}
 
-  .fbcard{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-lg);
-    padding:12px 14px;margin-top:12px}
+  .fbcard{
+    width:100%;background:var(--c-green-t);border:1.5px solid var(--c-green);border-radius:var(--r-lg);
+    padding:12px 14px;
+  }
   .fbcard .fh{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-  .fbcard .sth{font-size:17px;font-weight:900;color:var(--c-yellow-ink);letter-spacing:2px}
-  .fbcard .fx{font-size:15px;font-weight:800;color:var(--c-green-d);line-height:1.5}
+  .fbcard .sth{display:inline-flex;align-items:center;gap:3px;color:var(--c-yellow)}
+  .fbcard .sth svg{width:17px;height:17px}
+  .fbcard .ftitle{font-size:15px;font-weight:900;color:var(--ok-deep)}
+  .fbcard .fx{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.55}
 
   /* ---- 结算 ---- */
-  .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 4px}
-  .wall div{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:6px 2px;text-align:center}
+  .wall{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 16px}
+  .wall div{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:6px 2px;text-align:center}
   .wall img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;
     background:var(--brand-tint);display:block;margin:0 auto 3px}
   .wall b{display:block;font-size:14px;font-weight:900;color:var(--ink-2);line-height:1.2}
-  .wall em{display:block;font-style:normal;font-size:14px;color:var(--c-yellow-ink);font-weight:900;letter-spacing:1px}
-  .bigstar{text-align:center;font-size:44px;font-weight:900;color:var(--brand-deep);line-height:1;margin:6px 0 2px}
-  .bigstar small{font-size:16px;color:var(--ink-3);margin-left:4px}
+  .wall em{display:block;font-style:normal;font-size:14px;color:var(--ok-deep);font-weight:900}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:4px 0}
+  .a6-actions{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+  .a6-actions .main{width:100%}
+  .a6-actions .side{
+    width:100%;min-height:48px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px;cursor:pointer;
+    border-radius:var(--r-md);
+  }
+
+  @media (min-width:768px){
+    #screen{justify-content:center}
+    .mirror{height:336px}
+    .glass{width:236px;height:236px}
+    .glass img{width:206px;height:206px}
+  }
 </style>
 </head>
 <body data-brand="a" data-ui="v2" data-need="cat-happy,cat-angry,cat-sad,cat-fear,cat-surprise,cat-shy,cat-calm,cat-proud,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
-    <div class="pbar" id="barwrap"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext" style="display:none"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script>
@@ -118,17 +154,34 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+
+function syncParentTip(tipText){
+  const text = tipText || '没有“标准表情”。同一份心情，每个人的脸都不太一样，和孩子一起对着镜子做鬼脸就很好。';
+  UI.parentTip({
+    title: '家长锦囊 · 情绪魔法镜',
+    text: text,
+    items: [
+      text,
+      '孩子如果害羞不愿开摄像头，直接用小猫示范图练习同样有效；关掉页面摄像头会自动停止。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = text; });
+}
+
 function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
+  const pt = $('ptext');
   if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    pt.style.display = 'inline-flex';
+    pt.textContent = txt || '';
+    $('bar').style.width = ((pct || 0) * 100) + '%';
+  } else {
+    pt.style.display = 'none';
+    $('bar').style.width = '0%';
   }
 }
 function stopCam(){
@@ -141,26 +194,34 @@ function showRule(){
   head(false);
   state = { idx:0, stars:0, camOn:false, stream:null, checked:null, marks:[], ended:false };
   screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>情绪魔法镜</h2>' +
-        '<div class="lead">镜子给你一张表情示范，你照着做一遍，自己判断像不像。</div>' +
-        '<div class="faces">' +
-          ['cat-happy','cat-surprise','cat-angry','cat-shy'].map(function(f){
-            return '<img src="' + UI.asset(f) + '" alt="">';
-          }).join('') + '</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="a6-pane">' +
+          '<h1 class="a6-title">情绪魔法镜</h1>' +
+          '<p class="a6-lead">镜子给你一张表情示范，你照着做一遍，自己判断像不像。</p>' +
+          '<div class="faces">' +
+            ['cat-happy','cat-surprise','cat-angry','cat-shy'].map(function(f){
+              return '<img src="' + UI.asset(f) + '" alt="">';
+            }).join('') +
+          '</div>' +
+          '<div class="priv">' + UI.icon('lock') + '<span>不拍照 · 不识别 · 不上传，关页即停</span></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
         '<div class="three">' +
           '<div class="t3"><b>1</b><span>看表情，读一读「脸怎么动」</span></div>' +
           '<div class="t3"><b>2</b><span>对着镜子做一遍</span></div>' +
           '<div class="t3"><b>3</b><span>自己评：做到啦 / 有点像 / 再试一次</span></div>' +
         '</div>' +
-        '<div class="priv">🔒 不拍照 · 不识别 · 不上传，关掉页面摄像头就停</div>' +
-        '<div class="pnote"><b>没有「标准表情」。</b>同一份心情，每个人的脸都不太一样。</div>' +
+        '<div class="a6-actions">' +
+          '<button type="button" class="btn btn--primary main" id="start">不用摄像头，直接玩</button>' +
+          '<button type="button" class="side" id="camStart">打开镜子（需要摄像头）</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="bottomact">' +
-        '<button class="btn btn--primary main" id="start">不用摄像头，直接玩</button>' +
-        '<button class="side" id="camStart">打开镜子（需要摄像头）</button>' +
-      '</div>';
+    '</div>';
+  syncParentTip();
+  UI.setNarrate('情绪魔法镜。看一张表情示范，对着镜子做一遍，再自己评一评像不像。可以选择不用摄像头直接玩，也可以打开镜子。');
   $('start').onclick = function(){ SFX.play('click'); startGame(false); };
   $('camStart').onclick = function(){ startGame(true); };
 }
@@ -180,36 +241,42 @@ async function startGame(withCam){
   renderRound();
 }
 
-/* ---------- ② 单轮 ---------- */
+/* ---------- ② 单轮（静默照镜子动作步：豁免页眉朗读） ---------- */
 function renderRound(){
   const r = CONFIG.rounds[state.idx];
   state.checked = null;
-  head(true, '第 ' + (state.idx + 1) + ' / ' + CONFIG.rounds.length + ' · ' + state.stars + ' 星',
-    state.idx / CONFIG.rounds.length);
+  head(true, (state.idx + 1) + ' / ' + CONFIG.rounds.length, state.idx / CONFIG.rounds.length);
+  UI.setNarrate(null);
   screen.innerHTML =
-    '<div class="midwrap">' +
-      '<div class="mirror" id="mirror">' +
-        (state.camOn
-          ? '<video id="vid" autoplay playsinline muted></video>'
-          : '<div class="glass" id="glass"><img src="' + UI.asset(r.face) + '" alt=""></div>') +
-        '<div class="badge">不拍照 · 不识别 · 不上传</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="mirror" id="mirror">' +
+          (state.camOn
+            ? '<video id="vid" autoplay playsinline muted></video>'
+            : '<div class="glass" id="glass"><img src="' + UI.asset(r.face) + '" alt=""></div>') +
+          '<div class="badge">' + UI.icon('lock') + '<span>不拍照 · 不上传</span></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="demo"><img src="' + UI.asset(r.face) + '" alt="">' +
-        '<div><div class="dn">' + r.name + '</div><div class="dc">' + esc(r.cue) + '</div></div></div>' +
-      '<div class="askline">照着做一次。像不像？自己说了算。</div>' +
-      '<div class="checks" id="checks">' +
-        '<button class="chk" data-v="like">' + UI.icon('check') + '做到啦</button>' +
-        '<button class="chk" data-v="half">' + UI.icon('star') + '有点像</button>' +
-        '<button class="chk" data-v="again">' + UI.icon('refresh') + '再试一次</button>' +
+      '<div class="book-right">' +
+        '<div class="demo"><img src="' + UI.asset(r.face) + '" alt="">' +
+          '<div><div class="dn">' + esc(r.name) + '</div><div class="dc">' + esc(r.cue) + '</div></div></div>' +
+        '<div class="askline">照着做一次。像不像？自己说了算。</div>' +
+        '<div class="checks" id="checks">' +
+          '<button type="button" class="a6-chk" data-v="like">' + UI.icon('check') + '做到啦</button>' +
+          '<button type="button" class="a6-chk" data-v="half">' + UI.icon('star') + '有点像</button>' +
+          '<button type="button" class="a6-chk" data-v="again">' + UI.icon('refresh') + '再试一次</button>' +
+        '</div>' +
+        '<div id="fbSlot"></div>' +
+        '<div class="a6-actions"><button type="button" class="btn btn--primary main" id="nextBtn" style="visibility:hidden">下一个表情</button></div>' +
       '</div>' +
-      '<div id="fbSlot"></div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="btn btn--primary main" id="nextBtn" style="visibility:hidden">下一个表情</button></div>';
+    '</div>';
+  syncParentTip('正在练习「' + r.name + '」：大人也可以跟着一起做一次，让孩子点评一下你像不像。');
   if (state.camOn){
     const v = $('vid');
     if (v) v.srcObject = state.stream;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.chk'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('.a6-chk'), function(b){
     b.onclick = function(){ check(b.dataset.v); };
   });
 }
@@ -230,19 +297,18 @@ function check(v){
   track('answer', { round: state.idx + 1, value: v });
   track('feedback', { round: state.idx + 1, value: v, stars: stars });
   SFX.play('correct');
-  head(true, '第 ' + (state.idx + 1) + ' / ' + CONFIG.rounds.length + ' · ' + state.stars + ' 星',
-    state.idx / CONFIG.rounds.length);
+  head(true, (state.idx + 1) + ' / ' + CONFIG.rounds.length, (state.idx + 1) / CONFIG.rounds.length);
 
-  const btns = document.querySelectorAll('.chk');
+  const btns = document.querySelectorAll('.a6-chk');
   Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
-  const on = document.querySelector('.chk[data-v="' + v + '"]');
+  const on = document.querySelector('.a6-chk[data-v="' + v + '"]');
   if (on) on.classList.add('on');
 
   const last = state.idx === CONFIG.rounds.length - 1;
+  const starIcons = stars === 2 ? UI.icon('star') + UI.icon('star') : UI.icon('star');
   $('fbSlot').innerHTML =
-    '<div class="fbcard"><div class="fh"><span class="sth">' + (stars === 2 ? '★★' : '★') + '</span>' +
-      '<span style="font-size:14px;font-weight:900;color:var(--c-blue-d)">' +
-      (v === 'like' ? '这个表情你抓住了' : '已经很像了') + '</span></div>' +
+    '<div class="fbcard"><div class="fh"><span class="sth">' + starIcons + '</span>' +
+      '<span class="ftitle">' + (v === 'like' ? '这个表情你抓住了' : '已经很像了') + '</span></div>' +
       '<div class="fx">' + esc(CONFIG.rounds[state.idx].cue) + '</div></div>';
   const nb = $('nextBtn');
   nb.style.visibility = 'visible';
@@ -261,7 +327,8 @@ function endGame(){
   stopCam();
   track('end', { rounds: CONFIG.rounds.length, stars: state.stars });
   try { localStorage.setItem('eq_a6', JSON.stringify(window.__telemetry)); } catch(e){}
-  head(true, '我的表情记录', 1);
+  head(true, '表情记录', 1);
+  UI.setNarrate('表情练习完成啦！做表情的时候，心情也会跟着变一点点。');
   SFX.play('celebrate');
   UI.mountResult(screen, {
     stars: 3,
@@ -281,10 +348,9 @@ function endGame(){
   if (ks && anchor){
     const wall = document.createElement('div');
     wall.className = 'wall';
-    wall.style.margin = '0 0 16px';
     wall.innerHTML = state.marks.map(function(m){
-      return '<div><img src="' + UI.asset(m.face) + '" alt=""><b>' + m.name + '</b>' +
-        '<em style="color:var(--ok-deep);letter-spacing:0">练过啦</em></div>';
+      return '<div><img src="' + UI.asset(m.face) + '" alt=""><b>' + esc(m.name) + '</b>' +
+        '<em>练过啦</em></div>';
     }).join('');
     ks.insertBefore(wall, anchor);
   }

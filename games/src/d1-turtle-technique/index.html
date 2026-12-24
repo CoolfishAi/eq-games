@@ -5,133 +5,173 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>乌龟缩壳大挑战</title>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:var(--sp-1) 0 var(--sp-3)}
+  .tag14{
+    flex:none;display:inline-flex;align-items:center;min-height:38px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:0 12px;box-shadow:var(--sh-1);white-space:nowrap;
+  }
 
-  /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;align-items:flex-end;margin:2px 0}
-  .herowrap img.cat{width:126px;flex:none;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
+  .d1-pane{width:100%;display:flex;flex-direction:column;gap:10px}
+  .d1-title{margin:0;font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;color:var(--ink);text-align:center}
+  .d1-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6;text-align:center}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;margin:4px 0}
+  .herowrap img.cat{width:124px;flex:none;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
   .herowrap img.prop{width:76px;flex:none;margin-left:-6px;margin-bottom:4px}
-  .excard{display:flex;gap:7px;align-items:center;background:var(--c-blue-t);border:2px solid var(--c-blue);
-    border-radius:var(--r-md);padding:10px 12px;margin-top:9px;font-size:14px;font-weight:800;
-    color:var(--c-blue-d);line-height:1.45}
+
+  .excard{
+    width:100%;display:flex;gap:8px;align-items:center;background:var(--c-blue-t);
+    border:1.5px solid var(--c-blue);border-radius:var(--r-md);padding:10px 12px;
+    font-size:14px;font-weight:800;color:var(--c-blue-d);line-height:1.45;
+  }
   .excard span{flex:none;background:var(--c-blue);color:var(--ink-inv);border-radius:var(--r-pill);
-    padding:2px 8px;font-size:14px;font-weight:900}
-  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-  .t3{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-md);padding:10px 6px;text-align:center}
+    padding:2px 9px;font-size:14px;font-weight:900}
+  .three{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .t3{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:11px 6px;text-align:center;box-shadow:var(--sh-1);
+  }
   .t3 b{display:block;width:24px;height:24px;margin:0 auto 5px;border-radius:50%;background:var(--c-green);
     color:var(--ink-inv);font-size:14px;font-weight:900;line-height:24px}
   .t3 em{font-style:normal;display:block;font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px}
   .t3 span{display:block;font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.35}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;margin-top:10px;
-    font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6}
-  .pnote b{color:var(--ink);font-weight:900}
-  .coreline{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-md);
-    padding:10px 12px;margin-top:10px;font-size:15px;font-weight:900;color:var(--c-green-d);text-align:center}
+  .holdnote{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:11px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;
+  }
+  .holdnote b{color:var(--ink);font-weight:900}
+  .coreline{
+    width:100%;background:var(--c-green-t);border:1.5px solid var(--c-green);border-radius:var(--r-md);
+    padding:10px 12px;font-size:15px;font-weight:900;color:var(--ok-deep);text-align:center;
+  }
 
   /* ---- 步骤 ---- */
-  .scard{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
-    padding:11px 14px;margin-bottom:10px}
+  .scard{
+    width:100%;background:var(--c-yellow-t);border:1.5px solid var(--c-yellow);
+    border-radius:var(--r-lg);padding:11px 14px;
+  }
   .scard .st{font-size:16px;font-weight:900;color:var(--ink);line-height:1.35;margin-bottom:3px}
   .scard .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
-  .noise{background:var(--c-red-t);border:2px dashed var(--c-red);border-radius:var(--r-md);
-    padding:9px 12px;font-size:14px;font-weight:800;color:var(--c-red-d);line-height:1.5;margin-bottom:10px}
+  .noise{
+    width:100%;background:var(--c-red-t);border:1.5px dashed var(--c-red);border-radius:var(--r-md);
+    padding:9px 12px;font-size:14px;font-weight:800;color:var(--c-red-d);line-height:1.5;
+  }
 
-  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--line-d)}
-  .dot.on{background:var(--c-green);width:22px;border-radius:var(--r-pill)}
-  .dot.done{background:var(--c-green-t);border:2px solid var(--c-green)}
+  .d1-dots{width:100%;display:flex;justify-content:center;gap:6px}
+  .d1-dot{width:10px;height:10px;border-radius:50%;background:var(--line-d)}
+  .d1-dot.on{background:var(--c-green);width:22px;border-radius:var(--r-pill)}
+  .d1-dot.done{background:var(--c-green-t);border:2px solid var(--c-green)}
 
-  .posebox{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px 12px 12px;text-align:center;margin-bottom:8px}
-  .posebox img{width:200px;height:200px;object-fit:contain;display:block;margin:2px auto 6px}
-  .posebox img.head{width:150px;height:150px;margin:14px auto 18px}
-  .posebox .act{font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .posebox{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px 12px;text-align:center;box-shadow:var(--sh-1);
+  }
+  .posebox img{width:172px;height:172px;object-fit:contain;display:block;margin:0 auto 6px}
+  .posebox img.head{width:136px;height:136px;margin:10px auto 14px}
+  .posebox .act{font-size:24px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
   .posebox .act small{display:block;font-size:14px;font-weight:800;color:var(--ink-3);margin-bottom:4px;letter-spacing:0}
-  .posebox .body{font-size:16px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-top:8px}
+  .posebox .body{font-size:16px;font-weight:700;color:var(--ink-2);line-height:1.5;margin-top:6px}
 
-  .holdzone{flex:1;display:flex;flex-direction:column;justify-content:safe center;align-items:center;min-height:0}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .holdwrap{width:196px;height:196px;margin:0 auto 10px;border-radius:50%;padding:9px;
-    background:conic-gradient(var(--c-green) calc(var(--p,0) * 1%), var(--line) 0)}
-  .holdbtn{width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--surface);
+  .holdzone{width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px 0}
+  .holdwrap{
+    width:196px;height:196px;border-radius:50%;padding:9px;
+    background:conic-gradient(var(--c-green) calc(var(--p,0) * 1%), var(--line) 0);
+    box-shadow:var(--sh-2);
+  }
+  .holdbtn{
+    width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--surface);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    box-shadow:inset 0 -4px 0 var(--line)}
-  .holdbtn b{font-size:52px;font-weight:900;color:var(--c-green-d);line-height:1}
+    cursor:pointer;touch-action:none;user-select:none;
+  }
+  .holdbtn b{font-size:52px;font-weight:900;color:var(--ok-deep);line-height:1}
   .holdbtn em{font-style:normal;font-size:15px;font-weight:900;color:var(--ink-3)}
-  .holdhint{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center;margin-bottom:6px}
-  .skipbtn{background:none;border:0;font-family:inherit;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-3);padding:12px 18px;margin-top:16px;letter-spacing:.3px}
+  .holdhint{font-size:14px;font-weight:700;color:var(--ink-3);text-align:center}
+  .skipbtn{
+    min-height:48px;background:none;border:0;font-family:inherit;font-size:var(--fs-sm);font-weight:800;
+    color:var(--ink-3);padding:10px 18px;cursor:pointer;border-radius:var(--r-md);
+  }
 
   /* ---- 选办法引导 ---- */
-  .done3{display:flex;gap:8px;margin-bottom:14px}
-  .done3 span{flex:1;text-align:center;background:var(--c-green-t);border:2px solid var(--c-green);
-    border-radius:var(--r-pill);padding:8px 0;font-size:14px;font-weight:900;color:var(--c-green-d);
-    white-space:nowrap}
-  .osay{display:flex;gap:11px;align-items:center;background:var(--surface);border:2px solid var(--line);
-    border-bottom:5px solid var(--line-d);border-radius:var(--r-md);padding:12px 14px;margin-bottom:12px}
-  .osay img{width:64px;height:64px;flex:none;border-radius:50%;background:var(--c-blue-t);object-fit:cover;object-position:50% 22%}
+  .done3{width:100%;display:flex;gap:7px}
+  .done3 span{
+    flex:1;text-align:center;background:var(--c-green-t);border:1.5px solid var(--c-green);
+    border-radius:var(--r-pill);padding:7px 2px;font-size:14px;font-weight:900;color:var(--ok-deep);
+    white-space:nowrap;
+  }
+  .osay{
+    width:100%;display:flex;gap:11px;align-items:center;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-1);
+  }
+  .osay img{width:60px;height:60px;flex:none;border-radius:50%;background:var(--c-blue-t);object-fit:cover;object-position:50% 22%}
   .osay div{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
   .osay b{color:var(--ink);font-weight:900}
-  .tipcard{background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px;margin-top:12px;
-    font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;text-align:center}
-  .resface{display:flex;justify-content:center;margin:0 0 12px}
-  .resface img{width:152px;height:152px;flex:none;border-radius:50%;object-fit:cover;
-    object-position:50% 26%;background:var(--surface-2);border:3px solid var(--surface);
-    box-shadow:var(--sh-2)}
+  .kidtip{
+    width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:10px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;text-align:center;
+  }
+  .resface{display:flex;justify-content:center}
+  .resface img{
+    width:144px;height:144px;flex:none;border-radius:50%;object-fit:cover;
+    object-position:50% 26%;background:var(--surface);border:3px solid var(--surface);
+    box-shadow:var(--sh-2);
+  }
 
   /* ---- 选项 ---- */
-  .ot{font-size:22px;font-weight:900;color:var(--ink);margin:0 0 6px;letter-spacing:-.2px}
-  .osub{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.55;margin-bottom:12px}
-  .opts4{display:flex;flex-direction:column;gap:11px}
-  .obtn{width:100%;text-align:left;padding:16px 16px;border-radius:var(--r-md);font-family:inherit;
-    font-size:18px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);min-height:62px}
-  .obtn:active{transform:translateY(2px);border-bottom-width:3px}
+  .ot{font-size:22px;font-weight:900;color:var(--ink);margin:0;letter-spacing:-.2px}
+  .osub{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
+  .opts4{width:100%;display:flex;flex-direction:column;gap:10px}
+  .obtn{
+    width:100%;text-align:left;padding:14px 16px;border-radius:var(--r-md);font-family:inherit;
+    font-size:17px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);min-height:58px;
+    box-shadow:var(--sh-1);cursor:pointer;
+  }
+  .obtn:active{transform:translateY(2px);border-bottom-width:1.5px}
   .obtn.risky{background:var(--surface-2);color:var(--ink-2)}
   .obtn small{display:block;font-size:14px;font-weight:700;color:var(--c-orange-d);margin-top:4px}
 
   /* ---- 结果 ---- */
-  .rescard{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:16px;margin-bottom:12px}
-  .rescard .rt{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:8px}
-  .rescard .rx{font-size:16px;font-weight:700;color:var(--ink-2);line-height:1.65}
+  .rescard{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:15px;box-shadow:var(--sh-1);
+  }
+  .rescard .rt{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:6px}
+  .rescard .rx{font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.65}
   .rescard .rx.core{margin-top:10px;padding-top:10px;border-top:2px dashed var(--line-d);
     font-size:var(--fs-sm);color:var(--ink-3)}
   .rescard.alt{background:var(--c-green-t);border-color:var(--c-green)}
-  .rescard.alt .rt{color:var(--c-green-d)}
+  .rescard.alt .rt{color:var(--ok-deep)}
   .rescard.warn{background:var(--c-red-t);border-color:var(--c-red)}
   .rescard.warn .rt{color:var(--c-red-d)}
 
   /* ---- 结算 ---- */
-  .shellbox{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:6px 0 14px}
-  .shellbox img.scat{width:132px;flex:none}
-  .shellbox img.sp{width:118px;flex:none;margin-bottom:12px}
-  .segs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:252px;margin:0 auto 16px}
-  .seg{aspect-ratio:1;border-radius:var(--r-xs);background:var(--surface);border:2px solid var(--line-d);
-    border-bottom-width:4px}
+  .shellbox{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:0 0 10px}
+  .shellbox img.sp{width:112px;flex:none}
+  .segs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:252px;margin:0 auto 14px}
+  .seg{aspect-ratio:1;border-radius:var(--r-xs);background:var(--surface);border:1.5px solid var(--line-d);
+    border-bottom-width:3px}
   .seg.on{background:var(--c-green);border-color:var(--c-green-d)}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .d1-actions{width:100%;margin-top:auto;padding-top:6px}
+  .d1-actions .main{width:100%}
+
+  @media (min-width:768px){
+    #screen{justify-content:center}
+    .holdwrap{width:214px;height:214px}
+  }
 </style>
 </head>
 <body data-brand="d" data-ui="v2" data-need="cat-pose-stand,cat-calm,cat-shy,cat-pose-think,cat-pose-point,cat-pose-cheer,cat-pose-wave,cat-proud,cat-happy,prop-shell">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
-    <div class="pbar" id="barwrap"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext" style="display:none"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script>
@@ -143,7 +183,7 @@ const CONFIG = {
   stepMs: 3000,
   shellSegments: 6,
   coreLine: '生气不是错，动手之前有办法。',
-  parentTip: '家长引导语：陪孩子慢慢做完跟做，再一起聊聊「还有什么办法」。',
+  parentTip: '陪孩子慢慢做完跟做，再一起聊聊「还有什么办法」。',
   pose: { stop:'cat-pose-stand', shell:'cat-calm', think:'cat-pose-think',
           breath:'cat-calm', look:'cat-pose-point', plan:'cat-pose-cheer' },
   scenarios: [
@@ -196,17 +236,34 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+
+function syncParentTip(tipText){
+  const text = tipText || CONFIG.parentTip;
+  UI.parentTip({
+    title: '家长锦囊 · 乌龟缩壳法',
+    text: text,
+    items: [
+      text,
+      '“停 → 缩壳深呼吸 → 想办法”要在平时开心时就练熟，真正生气时孩子才能用得上。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = text; });
+}
+
 function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
+  const pt = $('ptext');
   if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    pt.style.display = 'inline-flex';
+    pt.textContent = txt || '';
+    $('bar').style.width = ((pct || 0) * 100) + '%';
+  } else {
+    pt.style.display = 'none';
+    $('bar').style.width = '0%';
   }
 }
 function savedLevel(){
@@ -217,24 +274,30 @@ function savedLevel(){
 function renderIntro(){
   head(false);
   screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>乌龟缩壳大挑战</h2>' +
-        '<div class="lead">遇到生气的事，先别急着动手。小乌龟有个办法。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
-          '<img class="prop" src="' + UI.asset('prop-shell') + '" alt=""></div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d1-pane">' +
+          '<h1 class="d1-title">乌龟缩壳大挑战</h1>' +
+          '<p class="d1-lead">遇到生气的事，先别急着动手。小乌龟有个办法。</p>' +
+          '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+            '<img class="prop" src="' + UI.asset('prop-shell') + '" alt=""></div>' +
+          '<div class="coreline">' + CONFIG.coreLine + '</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
         '<div class="three">' +
           '<div class="t3"><b>1</b><em>停</em><span>小手放腿上</span></div>' +
           '<div class="t3"><b>2</b><em>缩壳</em><span>抱住自己深呼吸</span></div>' +
           '<div class="t3"><b>3</b><em>想</em><span>我可以想办法</span></div>' +
         '</div>' +
         '<div class="excard"><span>举个例子</span>积木被撞翻 → 停 3 秒 → 缩壳深呼吸 → 想一个办法</div>' +
-        '<div class="pnote"><b>每一步按住圆形按钮 3 秒</b>，跟着做，做完才能解锁后面的办法。松开就暂停，不算错。</div>' +
-        '<div class="pnote" style="background:var(--c-yellow-t);color:var(--c-yellow-ink)">' + esc(CONFIG.parentTip) + '</div>' +
-        '<div class="coreline">' + CONFIG.coreLine + '</div>' +
+        '<div class="holdnote"><b>每一步按住圆形按钮 3 秒</b>，跟着做，做完才能解锁后面的办法。松开就暂停，不算错。</div>' +
+        '<div class="d1-actions"><button type="button" class="btn btn--primary main" id="start">开始挑战</button></div>' +
       '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary" id="start">开始挑战</button></div>' +
     '</div>';
+  syncParentTip();
+  UI.setNarrate('乌龟缩壳大挑战。遇到生气的事，先停一停，缩进壳里深呼吸，再想一个办法。');
   document.getElementById('start').onclick = function(){
     track('start', { level: 1 });
     SFX.play('click');
@@ -247,34 +310,45 @@ function startGame(){
   renderStep();
 }
 
-/* ---------- ② 跟做步骤 ---------- */
+/* ---------- ② 跟做步骤（静默长按动作步：豁免页眉朗读，按下时自动读动作引导） ---------- */
 function renderStep(){
   const sc = CONFIG.scenarios[state.scenario], step = sc.steps[state.step];
   const total = CONFIG.scenarios.length;
   head(true, '第 ' + (state.scenario + 1) + ' / ' + total + ' 关',
     (state.scenario + state.step / sc.steps.length) / total);
+  UI.setNarrate(null);
   const dots = sc.steps.map(function(s, i){
-    return '<span class="dot' + (i === state.step ? ' on' : (i < state.step ? ' done' : '')) + '"></span>';
+    return '<span class="d1-dot' + (i === state.step ? ' on' : (i < state.step ? ' done' : '')) + '"></span>';
   }).join('');
+  const pk = CONFIG.pose[step.key] || 'cat-pose-stand';
+  const cls = pk.indexOf('cat-pose-') === 0 ? '' : ' class="head"';
+
   screen.innerHTML =
-    '<div class="scard"><div class="st">' + esc(sc.title) + '</div><div class="sd">' + esc(sc.text) + '</div></div>' +
-    (sc.noise ? '<div class="noise">' + esc(sc.noise) + '</div>' : '') +
-    '<div class="dots">' + dots + '</div>' +
-    '<div class="posebox">' +
-      (function(){
-        const pk = CONFIG.pose[step.key] || 'cat-pose-stand';
-        const cls = pk.indexOf('cat-pose-') === 0 ? '' : ' class="head"';
-        return '<img' + cls + ' src="' + UI.asset(pk) + '" alt="">';
-      })() +
-      '<div class="act"><small>第 ' + (state.step + 1) + ' / ' + sc.steps.length + ' 步</small>' + esc(step.label) + '</div>' +
-      '<div class="body">' + esc(step.body) + '</div>' +
-    '</div>' +
-    '<div class="holdzone">' +
-      '<div class="holdwrap" id="holdWrap"><button class="holdbtn" id="holdBtn" aria-label="按住跟做">' +
-        '<b id="count">3</b><em>按住</em></button></div>' +
-      '<div class="holdhint">松开就暂停，慢慢来，不算错</div>' +
-      '<button class="skipbtn" id="skipBtn">这一关先跳过</button>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d1-pane">' +
+          '<div class="scard"><div class="st">' + esc(sc.title) + '</div><div class="sd">' + esc(sc.text) + '</div></div>' +
+          (sc.noise ? '<div class="noise">' + esc(sc.noise) + '</div>' : '') +
+          '<div class="d1-dots">' + dots + '</div>' +
+          '<div class="posebox">' +
+            '<img' + cls + ' src="' + UI.asset(pk) + '" alt="">' +
+            '<div class="act"><small>第 ' + (state.step + 1) + ' / ' + sc.steps.length + ' 步</small>' + esc(step.label) + '</div>' +
+            '<div class="body">' + esc(step.body) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="holdzone">' +
+          '<div class="holdwrap" id="holdWrap"><button type="button" class="holdbtn" id="holdBtn" aria-label="按住跟做 3 秒">' +
+            '<b id="count">3</b><em>按住 3 秒</em></button></div>' +
+          '<div class="holdhint">松开就暂停，慢慢来，不算错</div>' +
+          '<button type="button" class="skipbtn" id="skipBtn">这一关先跳过</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
+
+  syncParentTip('第 ' + (state.scenario + 1) + ' 关「' + sc.title + '」：和孩子一起按住按钮深呼吸，感受身体慢慢松下来。');
 
   const btn = $('holdBtn'), wrap = $('holdWrap');
   function begin(e){
@@ -292,7 +366,8 @@ function renderStep(){
     cancelAnimationFrame(state.raf);
     state.holding = false;
     wrap.style.setProperty('--p', 0);
-    $('count').textContent = '3';
+    const cnt = $('count');
+    if (cnt) cnt.textContent = '3';
     SFX.play('gentle');
     notify('慢慢来，再试一次就好', 'gentle');
   }
@@ -300,7 +375,8 @@ function renderStep(){
     if (!state.holding) return;
     const p = Math.min(1, (now - state.start) / CONFIG.stepMs);
     wrap.style.setProperty('--p', (p * 100).toFixed(1));
-    $('count').textContent = Math.max(1, Math.ceil((CONFIG.stepMs - (now - state.start)) / 1000));
+    const cnt = $('count');
+    if (cnt) cnt.textContent = Math.max(1, Math.ceil((CONFIG.stepMs - (now - state.start)) / 1000));
     if (p >= 1){ state.holding = false; stepDone(); return; }
     state.raf = requestAnimationFrame(tick);
   }
@@ -348,18 +424,27 @@ function showOptions(){
   head(true, '第 ' + (state.scenario + 1) + ' / ' + CONFIG.scenarios.length + ' 关',
     (state.scenario + 0.92) / CONFIG.scenarios.length);
   screen.innerHTML =
-    '<div class="midwrap">' +
-    '<div class="done3"><span>停 做好了</span><span>缩壳 做好了</span><span>想 做好了</span></div>' +
-    '<div class="ot">现在可以选办法啦</div>' +
-    '<div class="osub">你刚才已经做完「停 · 缩壳 · 想」，火气应该小一点了。</div>' +
-    '<div class="osay"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
-      '<div><b>选一个你觉得舒服的办法。</b>有的让事情变好，有的让自己心里松一点，都值得试。</div></div>' +
-    '<div class="opts4">' + sc.options.map(function(o, i){
-      return '<button class="obtn' + (o.kind === 'risky' ? ' risky' : '') + '" data-i="' + i + '">' +
-        esc(o.text) + (o.flag ? '<small>' + esc(o.flag) + '</small>' : '') + '</button>';
-    }).join('') + '</div>' +
-    '<div class="tipcard">灰色那一张也可以点，我们一起看看会发生什么。</div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d1-pane">' +
+          '<div class="done3"><span>停 做好了</span><span>缩壳 做好了</span><span>想 做好了</span></div>' +
+          '<div class="ot">现在可以选办法啦</div>' +
+          '<div class="osub">你刚才已经做完「停 · 缩壳 · 想」，火气应该小一点了。</div>' +
+          '<div class="osay"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+            '<div><b>选一个你觉得舒服的办法。</b>有的让事情变好，有的让自己心里松一点，都值得试。</div></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="opts4">' + sc.options.map(function(o, i){
+          return '<button type="button" class="obtn' + (o.kind === 'risky' ? ' risky' : '') + '" data-i="' + i + '">' +
+            esc(o.text) + (o.flag ? '<small>' + esc(o.flag) + '</small>' : '') + '</button>';
+        }).join('') + '</div>' +
+        '<div class="kidtip">灰色那一张也可以点，我们一起看看会发生什么。</div>' +
+      '</div>' +
     '</div>';
+  syncParentTip('让孩子自由点选办法；如果他好奇点了灰色那一张，正好一起预演结果，不批评。');
+  UI.setNarrate('停、缩壳、想都做好啦！现在选一个你觉得舒服的办法，看看会发生什么。');
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
     b.onclick = function(){
       const o = sc.options[Number(b.dataset.i)];
@@ -375,19 +460,28 @@ function showScene(o){
   const risky = o.kind === 'risky';
   head(true, '第 ' + (state.scenario + 1) + ' / ' + CONFIG.scenarios.length + ' 关', (state.scenario + 0.98) / CONFIG.scenarios.length);
   screen.innerHTML =
-    '<div class="midwrap">' +
-    '<div class="resface"><img src="' + UI.asset(risky ? 'cat-shy' : 'cat-happy') + '" alt=""></div>' +
-    '<div class="rescard' + (risky ? ' warn' : '') + '">' +
-      '<div class="rt">' + (risky ? '我们看一看会发生什么' : '这个小办法的结果') + '</div>' +
-      '<div class="rx">' + esc(o.outcome) + '</div>' +
-    '</div>' +
-    (risky ? '<div class="rescard alt"><div class="rt">换个办法试试</div><div class="rx">' + esc(o.alt) + '</div></div>' : '') +
-    '<div class="rescard"><div class="rt">为什么</div><div class="rx">' + esc(o.explain) +
-      '<div class="rx core">' + esc(CONFIG.coreLine) + '</div></div>' +
-    '</div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="btn btn--primary main" id="nextBtn">' +
-      (state.scenario + 1 < CONFIG.scenarios.length ? '下一关' : '看看我的乌龟壳') + '</button></div>';
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="d1-pane">' +
+          '<div class="resface"><img src="' + UI.asset(risky ? 'cat-shy' : 'cat-happy') + '" alt=""></div>' +
+          '<div class="rescard' + (risky ? ' warn' : '') + '">' +
+            '<div class="rt">' + (risky ? '我们看一看会发生什么' : '这个小办法的结果') + '</div>' +
+            '<div class="rx">' + esc(o.outcome) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        (risky ? '<div class="rescard alt"><div class="rt">换个办法试试</div><div class="rx">' + esc(o.alt) + '</div></div>' : '') +
+        '<div class="rescard"><div class="rt">为什么</div><div class="rx">' + esc(o.explain) +
+          '<div class="rx core">' + esc(CONFIG.coreLine) + '</div></div>' +
+        '</div>' +
+        '<div class="d1-actions"><button type="button" class="btn btn--primary main" id="nextBtn">' +
+          (state.scenario + 1 < CONFIG.scenarios.length ? '下一关' : '看看我的乌龟壳') + '</button></div>' +
+      '</div>' +
+    '</div>';
+  syncParentTip();
+  UI.setNarrate(o.outcome + ' ' + o.explain);
   if (risky) notify('没有对错的办法，我们一起看看会发生什么', 'gentle');
   else UI.confetti();
   UI.speak(o.outcome);
@@ -412,7 +506,8 @@ function finish(){
       level: lit, updated: new Date().toISOString().slice(0, 10)
     })));
   } catch(e){}
-  head(false);
+  head(true, '我的乌龟壳', 1);
+  UI.setNarrate('缩壳挑战完成啦！生气不是错，动手之前有办法。');
   SFX.play('celebrate');
   let segs = '';
   for (let i = 0; i < CONFIG.shellSegments; i++){
@@ -425,7 +520,7 @@ function finish(){
     title: '缩壳挑战完成啦！',
     sub: '乌龟壳亮起了 ' + lit + ' 片。每一次停下来想办法，都是很棒的一步。',
     gains: [{ icon: 'check', text: '停 · 缩壳 · 想' }, { icon: 'sticker', text: '点亮 ' + lit + ' 片龟壳' }],
-    parentChat: CONFIG.parentTip.replace(/^家长引导语：/, ''),
+    parentChat: CONFIG.parentTip,
     nextText: '放进贴纸本 · 回画册',
     retryText: '再玩一次',
     onNext: function(){ location.href = '../index.html'; },
@@ -437,9 +532,9 @@ function finish(){
     const extra = document.createElement('div');
     extra.style.margin = '0 0 16px';
     extra.innerHTML =
-      '<div class="shellbox" style="margin:0 0 10px"><img class="sp" src="' + UI.asset('prop-shell') + '" alt="" style="margin:0"></div>' +
+      '<div class="shellbox"><img class="sp" src="' + UI.asset('prop-shell') + '" alt=""></div>' +
       '<div class="segs">' + segs + '</div>' +
-      '<div class="coreline" style="margin-top:0">' + CONFIG.coreLine + '</div>';
+      '<div class="coreline">' + CONFIG.coreLine + '</div>';
     ks.insertBefore(extra, anchor);
   }
 }

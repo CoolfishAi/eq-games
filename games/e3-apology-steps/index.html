@@ -917,62 +917,80 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 }
 </style>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:var(--sp-1) 0 var(--sp-3)}
+  .tag14{
+    flex:none;display:inline-flex;align-items:center;min-height:38px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:0 12px;box-shadow:var(--sh-1);white-space:nowrap;
+  }
 
-  /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 2px}
-  .herowrap img.cat{width:118px;flex:none}
-  .herowrap img.prop{width:86px;flex:none;margin-left:-4px;margin-bottom:10px}
-  .four{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .f4{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);
-    border-radius:var(--r-md);padding:10px 12px}
-  .f4 b{width:24px;height:24px;flex:none;border-radius:50%;background:var(--c-green);color:var(--ink-inv);
-    font-size:14px;font-weight:900;line-height:24px;text-align:center}
+  .e3-pane{width:100%;display:flex;flex-direction:column;gap:10px}
+  .e3-title{margin:0;font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;color:var(--ink);text-align:center}
+  .e3-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6;text-align:center}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:4px 0 2px}
+  .herowrap img.cat{width:116px;flex:none}
+  .herowrap img.prop{width:84px;flex:none;margin-left:-4px;margin-bottom:8px}
+  .four{width:100%;display:flex;flex-direction:column;gap:8px}
+  .f4{
+    display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--sh-1);
+  }
+  .f4 b{
+    width:24px;height:24px;flex:none;border-radius:50%;background:var(--c-green);color:var(--ink-inv);
+    font-size:14px;font-weight:900;line-height:24px;text-align:center;
+  }
   .f4 .fx{font-size:15px;font-weight:900;color:var(--ink);line-height:1.3}
   .f4 .fs{font-size:14px;font-weight:700;color:var(--ink-3);margin-top:1px}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .pnote b{color:var(--ink);font-weight:900}
 
   /* ---- 四步条 ---- */
-  .steps4{display:flex;align-items:flex-start;margin:0 0 12px}
+  .steps4{width:100%;display:flex;align-items:flex-start;margin:0 0 12px}
   .s4{flex:1;text-align:center;position:relative;min-width:0}
-  .s4 .n{position:relative;z-index:1;width:32px;height:32px;margin:0 auto;border-radius:50%;
+  .s4 .n{
+    position:relative;z-index:1;width:34px;height:34px;margin:0 auto;border-radius:50%;
     display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--ink-3);
-    background:var(--surface-2);border:2px solid var(--line-d);transition:.25s}
+    background:var(--surface);border:1.5px solid var(--line-d);transition:.25s;
+  }
   .s4 .n svg{width:16px;height:16px}
   .s4 em{font-style:normal;display:block;font-size:14px;font-weight:800;color:var(--ink-3);
     margin-top:4px;line-height:1.2;padding:0 1px}
   .s4.done .n{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
-  .s4.done em{color:var(--c-green-d)}
-  .s4.now .n{background:var(--c-blue);border-color:var(--c-blue-d);color:var(--ink-inv);transform:scale(1.1)}
-  .s4.now em{color:var(--c-blue-d);font-weight:900}
-  .s4 .ln{display:block;position:absolute;top:16px;left:calc(50% + 16px);width:calc(100% - 32px);
+  .s4.done em{color:var(--ok-deep)}
+  .s4.now .n{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv);transform:scale(1.1)}
+  .s4.now em{color:var(--brand-deep);font-weight:900}
+  .s4 .ln{display:block;position:absolute;top:17px;left:calc(50% + 17px);width:calc(100% - 34px);
     height:4px;background:var(--line-d);border-radius:var(--r-pill);z-index:0}
   .s4.done .ln{background:var(--c-green)}
   .s4 .ln.last{display:none}
 
   /* ---- 情境 ---- */
-  .scard{background:var(--c-yellow-t);border:2px solid var(--c-yellow);border-radius:var(--r-lg);
-    padding:12px 14px;margin-bottom:10px}
+  .scard{
+    width:100%;background:var(--c-yellow-t);border:1.5px solid var(--c-yellow);
+    border-radius:var(--r-lg);padding:12px 14px;
+  }
   .scard .st{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:6px}
-  .scard .st img{width:74px;height:74px;flex:none;border-radius:50%;background:var(--surface);
-    object-fit:cover;object-position:50% 16%;border:2px solid var(--surface);transition:.2s}
-  .scard .st span{flex:1;min-width:0;line-height:1.3}
+  .scard .st img{
+    width:68px;height:68px;flex:none;border-radius:50%;background:var(--surface);
+    object-fit:cover;object-position:50% 16%;border:2px solid var(--surface);transition:.2s;
+  }
+  .scard .st span{flex:1;min-width:0;line-height:1.35}
   .scard .sd{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
 
-  .qtxt{font-size:18px;font-weight:900;color:var(--ink);margin:0 0 2px;line-height:1.4}
-  .qsub{font-size:14px;font-weight:700;color:var(--ink-3);margin-bottom:10px}
-  .obtn{position:relative;width:100%;text-align:left;padding:21px 16px 21px 48px;border-radius:var(--r-md);
-    font-family:inherit;font-size:15px;font-weight:800;line-height:1.5;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);margin-bottom:10px}
-  .obtn .lb{position:absolute;left:13px;top:16px;width:22px;height:22px;border-radius:50%;
-    background:var(--surface-2);color:var(--ink-3);font-size:14px;font-weight:900;line-height:22px;text-align:center}
-  .obtn.hit{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--c-green-d)}
+  .qtxt{font-size:19px;font-weight:900;color:var(--ink);margin:0;line-height:1.4}
+  .qsub{font-size:14px;font-weight:700;color:var(--ink-3)}
+  #optbox{width:100%;display:flex;flex-direction:column;gap:9px}
+  .obtn{
+    position:relative;width:100%;min-height:60px;text-align:left;padding:16px 15px 16px 46px;
+    border-radius:var(--r-md);font-family:inherit;font-size:15px;font-weight:800;line-height:1.5;
+    color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    box-shadow:var(--sh-1);cursor:pointer;
+  }
+  .obtn .lb{
+    position:absolute;left:13px;top:16px;width:24px;height:24px;border-radius:50%;
+    background:var(--surface-2);color:var(--ink-3);font-size:14px;font-weight:900;line-height:24px;text-align:center;
+  }
+  .obtn.hit{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--ok-deep)}
   .obtn.hit .lb{background:var(--c-green);color:var(--ink-inv)}
   .obtn.sel{border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);background:var(--c-blue-t)}
   .obtn.sel .lb{background:var(--c-blue);color:var(--ink-inv)}
@@ -982,55 +1000,53 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .pop{animation:pop .45s}
   @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1)}}
 
-  .fbcard{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);padding:13px 14px;margin-top:4px}
-  .fbcard .fh{display:flex;align-items:center;gap:7px;margin-bottom:6px}
-  .fbcard .sth{font-size:17px;font-weight:900;color:var(--c-yellow-ink);letter-spacing:2px}
-  .fbcard .fx{font-size:14px;font-weight:800;color:var(--c-blue-d);line-height:1.55}
-
   /* 已写好的句子 */
-  .sofar{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);
-    padding:9px 12px;margin-bottom:10px}
+  .sofar{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:10px 12px;box-shadow:var(--sh-1);
+  }
   .sofar .sl{font-size:14px;font-weight:900;color:var(--ink-3);margin-bottom:3px}
-  .sofar .sr{display:flex;gap:7px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.45;
-    padding:2px 0}
-  .sofar .sr b{flex:none;color:var(--c-green-d);font-weight:900}
-  .sofar.empty .sl{color:var(--line-d);margin-bottom:0}
-  .sofar .sr .ph{color:var(--ink-3)}
+  .sofar .sr{display:flex;gap:7px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.45;padding:2px 0}
+  .sofar .sr b{flex:none;color:var(--ok-deep);font-weight:900}
+  .sofar.empty .sl{color:var(--ink-3);margin-bottom:0}
 
   /* 本步提示 */
-  .steptip{display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);
-    border-radius:var(--r-md);padding:10px 12px;margin-top:2px}
+  .steptip{
+    width:100%;display:flex;gap:8px;align-items:flex-start;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:var(--r-md);padding:10px 12px;
+  }
   .steptip img{width:28px;flex:none;margin-top:1px}
   .steptip span{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.5}
 
   /* ---- 结算 ---- */
-  .letter{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:14px;margin-bottom:10px}
+  .letter{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px;margin-bottom:10px;
+  }
   .letter .lh{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;color:var(--ink);margin-bottom:10px}
   .letter .lh img{width:30px;flex:none}
   .lrow{padding:10px 0;border-top:2px dashed var(--line)}
   .lrow:first-of-type{border-top:0}
-  .lrow b{display:block;font-size:14px;font-weight:900;color:var(--c-green-d);margin-bottom:3px}
+  .lrow b{display:block;font-size:14px;font-weight:900;color:var(--ok-deep);margin-bottom:3px}
   .lrow span{font-size:15px;font-weight:700;color:var(--ink);line-height:1.5}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:12px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
-  .midwrap{flex:1;display:flex;flex-direction:column;justify-content:safe center;min-height:0;
-    gap:2px;padding-top:2px}
+  .e3-actions{width:100%;margin-top:auto;padding-top:6px}
+  .e3-actions .main{width:100%}
+
+  @media (min-width:768px){
+    #screen{justify-content:center}
+  }
 </style>
 </head>
 <body data-brand="e" data-ui="v2" data-need="cat-pose-stand,cat-wronged,cat-calm,cat-pose-cheer,cat-happy,cat-proud,prop-card,prop-bulb">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
-    <div class="pbar" id="barwrap"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext" style="display:none"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script id="eq-sfx">
@@ -1928,23 +1944,40 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+
+function syncParentTip(tipText){
+  const text = tipText || '3 个情境 × 4 步：真正有温度的道歉不是被迫说“对不起”，而是说清事实、看见对方、承担责任、提出弥补。';
+  UI.parentTip({
+    title: '家长锦囊 · 真诚道歉四步',
+    text: text,
+    items: [
+      text,
+      '大人偶尔做错事时，也可以当着孩子的面用这四步示范一次真诚道歉。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = text; });
+}
+
 function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
+  const pt = $('ptext');
   if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    pt.style.display = 'inline-flex';
+    pt.textContent = txt || '';
+    $('bar').style.width = ((pct || 0) * 100) + '%';
+  } else {
+    pt.style.display = 'none';
+    $('bar').style.width = '0%';
   }
 }
 function heads(){
   const total = CONFIG.scenes.length * CONFIG.stepNames.length;
   const done = state.sIdx * CONFIG.stepNames.length + state.step;
-  head(true, '情境 ' + (state.sIdx + 1) + '/' + CONFIG.scenes.length + ' · ' + state.stars + ' 星', done / total);
+  head(true, '情境 ' + (state.sIdx + 1) + '/' + CONFIG.scenes.length, done / total);
 }
 
 /* ---------- ① 开场 ---------- */
@@ -1953,20 +1986,26 @@ function showRule(){
   state = { sIdx:0, step:0, stars:0, answered:false, tried:false, lines:[], cur:null, ended:false };
   const sub = ['我做了什么', '他有多难受', '错在我这儿', '我来做点什么'];
   screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>道歉四步闯关</h2>' +
-        '<div class="lead">道歉不是一句「对不起」就完了。它分四步，一步一句，最后拼成一封道歉卡。</div>' +
-        '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
-          '<img class="prop" src="' + UI.asset('prop-card') + '" alt=""></div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="e3-pane">' +
+          '<h1 class="e3-title">道歉四步闯关</h1>' +
+          '<p class="e3-lead">道歉不是一句「对不起」就完了。它分四步，一步一句，最后拼成一封道歉卡。</p>' +
+          '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
+            '<img class="prop" src="' + UI.asset('prop-card') + '" alt=""></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
         '<div class="four">' + CONFIG.stepNames.map(function(n, i){
           return '<div class="f4"><b>' + (i + 1) + '</b><div><div class="fx">' + n + '</div>' +
             '<div class="fs">' + sub[i] + '</div></div></div>';
         }).join('') + '</div>' +
-        '<div class="pnote"><b>3 个情境 × 4 步。</b>每关选一句最合适的话，一次选对得 2 颗星，想一想再对得 1 颗星。</div>' +
+        '<div class="e3-actions"><button type="button" class="btn btn--primary main" id="start">开始闯关</button></div>' +
       '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary" id="start">开始闯关</button></div>' +
     '</div>';
+  syncParentTip();
+  UI.setNarrate('道歉四步闯关。说清事实、承认感受、承担责任、提出弥补，一步一句，拼成一封真诚的道歉卡。');
   document.getElementById('start').onclick = function(){
     SFX.play('click');
     startGame();
@@ -2008,24 +2047,34 @@ function renderStep(){
 
   screen.innerHTML =
     stepsHTML() +
-    '<div class="midwrap">' +
-      '<div class="scard"><div class="st">' +
-        '<img id="scenePose" src="' + UI.asset(CONFIG.poses[state.step]) + '" alt="">' +
-        '<span>' + esc(sc.title) + '</span></div>' +
-        '<div class="sd">' + esc(sc.desc) + '</div></div>' +
-      sofar +
-      '<div class="qtxt">第 ' + (state.step + 1) + ' 步 · ' + esc(CONFIG.stepNames[state.step]) + '</div>' +
-      '<div class="qsub">你会怎么说？</div>' +
-      '<div id="optbox">' + st.opts.map(function(o, i){
-        return '<button class="obtn" data-i="' + i + '"><span class="lb">' + 'ABC'[i] + '</span>' + esc(o) + '</button>';
-      }).join('') + '</div>' +
-      '<div class="steptip">' +
-        '<img src="' + UI.asset('prop-bulb') + '" alt=""><span>' + CONFIG.stepTips[state.step] + '</span>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="e3-pane">' +
+          '<div class="scard"><div class="st">' +
+            '<img id="scenePose" src="' + UI.asset(CONFIG.poses[state.step]) + '" alt="">' +
+            '<span>' + esc(sc.title) + '</span></div>' +
+            '<div class="sd">' + esc(sc.desc) + '</div></div>' +
+          sofar +
+          '<div class="steptip">' +
+            '<img src="' + UI.asset('prop-bulb') + '" alt=""><span>' + CONFIG.stepTips[state.step] + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="okBtn" disabled>先选一句</button>' +
+      '<div class="book-right">' +
+        '<div class="qtxt">第 ' + (state.step + 1) + ' 步 · ' + esc(CONFIG.stepNames[state.step]) + '</div>' +
+        '<div class="qsub">你会怎么说？</div>' +
+        '<div id="optbox">' + st.opts.map(function(o, i){
+          return '<button type="button" class="obtn" data-i="' + i + '"><span class="lb">' + 'ABC'[i] + '</span>' + esc(o) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="e3-actions">' +
+          '<button type="button" class="btn btn--primary main" id="okBtn" disabled>先选一句</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
+
+  syncParentTip('第 ' + (state.step + 1) + ' 步「' + CONFIG.stepNames[state.step] + '」：' + CONFIG.stepTips[state.step]);
+  UI.setNarrate(sc.title + '。第' + (state.step + 1) + '步，' + CONFIG.stepNames[state.step] + '，你会怎么说？');
 
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
     b.onclick = function(){ pick(Number(b.dataset.i)); };
@@ -2093,7 +2142,7 @@ function choose(i){
   const last = (state.sIdx === CONFIG.scenes.length - 1 && state.step === CONFIG.stepNames.length - 1);
   UI.feedback({
     kind: 'good',
-    title: (stars === 2 ? '★★ ' : '★ ') + '这样说的道理',
+    title: '这样说的道理',
     sub: esc(st.why),
     cta: last ? '看看我的道歉卡' : (state.step < CONFIG.stepNames.length - 1 ? '下一步' : '下一个情境'),
     onAction: function(){
@@ -2111,6 +2160,8 @@ function endGame(){
   track('end', { scenes: CONFIG.scenes.length, stars: state.stars });
   try { localStorage.setItem('eq_e3', JSON.stringify(window.__telemetry)); } catch(e){}
   head(true, '我的道歉卡', 1);
+  const fullSpeech = state.lines.join('。');
+  UI.setNarrate(fullSpeech || '我的道歉卡写好啦！');
   SFX.play('celebrate');
   UI.mountResult(screen, {
     stars: 3,
@@ -2118,7 +2169,7 @@ function endGame(){
     stamp: '点亮道歉贴纸',
     title: '我的道歉卡写好啦！',
     sub: '四步连起来，道歉就不再只是「我错了」，而是「我看见了你，并且我愿意做点什么」。',
-    speakText: state.lines.join('。'),
+    speakText: fullSpeech,
     gains: [{ icon: 'heart', text: '四步真诚道歉' }],
     parentChat: '可以和孩子一起把这张道歉卡大声读一遍，感受「说清事实 + 承认感受 + 承担责任 + 提出弥补」的力量。',
     nextText: '放进贴纸本 · 回画册',

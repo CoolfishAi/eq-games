@@ -917,108 +917,126 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 }
 </style>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:var(--sp-1) 0 var(--sp-3)}
+  .tag14{
+    flex:none;display:inline-flex;align-items:center;min-height:38px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:0 12px;box-shadow:var(--sh-1);white-space:nowrap;
+  }
 
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;margin:2px 0 0}
-  .herowrap img{width:158px;filter:drop-shadow(0 12px 18px rgba(74,59,51,.16))}
-  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:12px 15px;margin-top:6px}
-  .howto div{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
-    color:var(--ink-2);line-height:1.5;padding:3px 0}
-  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+  .a4-pane{width:100%;display:flex;flex-direction:column;gap:12px}
+  .a4-title{margin:0;font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;color:var(--ink);text-align:center}
+  .a4-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6;text-align:center}
+  .herowrap{display:flex;justify-content:center;margin:4px 0 0}
+  .herowrap img{width:152px;height:auto;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
+
+  .howto{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-1);
+  }
+  .howto div{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
+    color:var(--ink-2);line-height:1.55;padding:4px 0}
+  .howto b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
     font-size:14px;display:grid;place-items:center;margin-top:1px}
-  .sample{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-lg);padding:11px 13px;margin-top:10px}
+  .sample{
+    width:100%;background:var(--c-blue-t);border:1.5px solid var(--c-blue);
+    border-radius:var(--r-lg);padding:12px 14px;
+  }
   .sample .sttl{font-size:14px;font-weight:900;color:var(--c-blue-d);margin-bottom:6px}
   .sample .srow{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:800;color:var(--ink-2);padding:3px 0}
-  .sample .sdot{width:10px;height:10px;border-radius:50%;background:var(--c-red);flex:none}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
-  .pnote b{color:var(--ink);font-weight:900}
+  .sample .sdot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
 
   /* ---- 场景 ---- */
-  .scene{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
-  .sbody{flex:none;display:flex;flex-direction:column;justify-content:center;padding:4px 0 2px}
-  .shead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-  .scat{flex:none;font-size:14px;font-weight:900;color:var(--c-blue-d);background:var(--c-blue-t);
-    border-radius:var(--r-pill);padding:5px 11px}
-  .sttl{font-size:17px;font-weight:900;line-height:1.3;color:var(--ink);flex:1}
+  .shead{width:100%;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .scat{flex:none;font-size:14px;font-weight:900;color:var(--brand-deep);background:var(--surface);
+    border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);padding:4px 12px}
+  .sttl{font-size:18px;font-weight:900;line-height:1.38;color:var(--ink);flex:1;min-width:180px}
 
-  .bodystage{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1/1;
+  .bodystage{
+    position:relative;width:100%;max-width:296px;margin:0 auto;aspect-ratio:1/1;
     background:radial-gradient(58% 52% at 50% 44%,var(--tone,transparent),transparent 74%);
-    transition:max-width .35s var(--ease-pop)}
-  .scene.asking .bodystage{max-width:196px}
+    transition:max-width .35s var(--ease-pop);
+  }
   .bodystage img{width:100%;display:block;pointer-events:none;user-select:none}
-  .hot{position:absolute;width:52px;height:52px;padding:0;transform:translate(-50%,-50%);
-    background:transparent;border:0;cursor:pointer;display:grid;place-items:center}
-  .hot span{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.42);
-    border:2px dashed rgba(255,255,255,.95);display:grid;place-items:center;animation:pulse 2s infinite}
-  .hot span::after{content:"";width:9px;height:9px;border-radius:50%;background:rgba(58,74,96,.5)}
-  .hot i{display:none;font-style:normal;font-size:16px;font-weight:900;color:var(--ink-inv)}
+  .hot{
+    position:absolute;width:52px;height:52px;min-height:48px;padding:0;transform:translate(-50%,-50%);
+    background:transparent;border:0;cursor:pointer;display:grid;place-items:center;border-radius:50%;
+  }
+  .hot span{
+    width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);
+    border:2px dashed var(--brand-deep);display:grid;place-items:center;animation:pulse 2s infinite;
+  }
+  .hot span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--brand-deep)}
+  .hot i{display:none;font-style:normal;font-size:15px;font-weight:900;color:var(--ink-inv)}
   .hot.found span{border:2px solid var(--ink-inv);background:var(--c-green);animation:none}
   .hot.found span::after{display:none}
   .hot.found i{display:block}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-  .pin{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:900;color:var(--c-green-d);
-    background:var(--surface);border:2px solid var(--c-green);border-radius:var(--r-pill);
-    padding:3px 10px;pointer-events:none;white-space:nowrap;box-shadow:var(--sh-1);animation:pop .3s var(--ease-pop)}
-  @keyframes pop{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 
-  .clues{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .clues{width:100%;display:flex;flex-direction:column;gap:8px}
   .clues.compact{gap:6px}
   .clues.compact .ctxt{display:none}
   .clues.compact .clue{padding:8px 11px;align-items:center}
   .clues.compact .clue b{margin-bottom:0}
   .cnhead{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900;
     color:var(--ink-3);margin:0 0 2px}
-  .cnhead b{color:var(--c-blue-d);font-size:15px}
-  .cluehint{font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);text-align:center;padding:10px 8px;
-    background:var(--surface-2);border-radius:var(--r-md);line-height:1.5}
-  .coachtip{display:flex;align-items:center;gap:10px;padding:10px 2px 0}
-  .coachtip img{width:92px;flex:none;margin:-6px 0 -10px -4px}
-  .coachtip p{font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);line-height:1.55;margin:0}
-  .clue{display:flex;gap:10px;align-items:flex-start;background:var(--surface);
-    border:2px solid var(--line);border-left:5px solid var(--c-blue);border-radius:var(--r-md);
-    padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5}
-  .clue .n{width:24px;height:24px;border-radius:50%;background:var(--c-blue);color:var(--ink-inv);
+  .cnhead b{color:var(--brand-deep);font-size:15px}
+  .cluehint{font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);text-align:center;padding:12px 10px;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);line-height:1.5}
+  .coachtip{display:flex;align-items:center;gap:10px;padding:6px 2px 0}
+  .coachtip img{width:84px;flex:none}
+  .coachtip p{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin:0}
+  .clue{
+    display:flex;gap:10px;align-items:flex-start;background:var(--surface);
+    border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r-md);
+    padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.5;
+    box-shadow:var(--sh-1);
+  }
+  .clue .n{width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
     font-size:14px;font-weight:900;display:grid;place-items:center;flex:none}
   .clue b{display:block;font-size:15px;color:var(--ink);font-weight:900;margin-bottom:2px}
   .clue .ctxt{display:block}
 
-  .askbox{margin-top:14px}
+  .askbox{width:100%;margin-top:6px}
   .askttl{font-size:var(--fs-body);font-weight:900;color:var(--ink);margin-bottom:10px;line-height:1.4}
   .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .mbtn{min-height:58px;padding:12px 8px;border-radius:var(--r-md);font-family:inherit;font-size:17px;font-weight:900;
-    color:var(--ink-2);background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d)}
+  .mbtn{
+    min-height:56px;padding:12px 8px;border-radius:var(--r-md);font-family:inherit;font-size:17px;font-weight:900;
+    color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    box-shadow:var(--sh-1);cursor:pointer;touch-action:manipulation;
+  }
   .mbtn.hit{color:var(--ink-inv);background:var(--c-green);border-color:var(--c-green-d);border-bottom-color:var(--c-green-d)}
-  .mbtn.no{opacity:.4}
-  .mbtn.unsure{grid-column:1/-1;color:var(--ink-3);font-size:15px;min-height:48px;border-bottom-width:4px}
+  .mbtn.no{opacity:.42}
+  .mbtn.unsure{grid-column:1/-1;color:var(--ink-3);font-size:15px;min-height:48px}
 
-  .fbcard{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-md);
-    padding:13px 14px;font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.6;margin-top:12px}
-  .fbcard b{display:block;font-size:16px;font-weight:900;color:var(--c-green-d);margin-bottom:4px}
+  .fbcard{
+    background:var(--c-green-t);border:1.5px solid var(--c-green);border-radius:var(--r-md);
+    padding:13px 14px;font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.6;margin-top:12px;
+  }
+  .fbcard b{display:block;font-size:16px;font-weight:900;color:var(--ok-deep);margin-bottom:4px}
   .fbcard.soft{background:var(--c-yellow-t);border-color:var(--c-yellow)}
   .fbcard.soft b{color:var(--c-yellow-ink)}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .a4-actions{width:100%;margin-top:auto;padding-top:8px}
+  .a4-actions .main{width:100%}
+
+  @media (min-width:768px){
+    #screen{justify-content:center}
+    .herowrap img{width:176px}
+    .bodystage{max-width:320px}
+  }
 </style>
 </head>
 <body data-brand="a" data-ui="v2" data-need="cat-pose-stand,cat-pose-think,cat-proud,cat-calm,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <span class="tag14" id="ptext" style="display:none"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script id="eq-sfx">
@@ -1870,7 +1888,7 @@ window.addEventListener('pagehide', function(){ track('exit'); });
 const CONFIG = {
   minClues: 2,
   scenarios: [
-    { title:'明天要在全班面前讲故事', tag:'上台之前', tone:'rgba(196,232,255,1)',
+    { title:'明天要在全班面前讲故事', tag:'上台之前', tone:'rgba(232,138,107,.16)',
       spots:[
         { x:.49, y:.50, label:'心跳变快', clue:'心跳比平时快，胸口有点紧。身体在说：这件事我很在意。' },
         { x:.19, y:.58, label:'手心出汗', clue:'手心湿湿的，手指想搓一搓。身体在说：我需要稳一稳。' },
@@ -1878,7 +1896,7 @@ const CONFIG = {
       ],
       words:['紧张','兴奋','生气','无聊'], answers:['紧张','兴奋'],
       tip:'紧张和兴奋常常用同一套身体信号，区别在于你心里想的是「怕出错」还是「等不及想试试」。' },
-    { title:'弟弟把你搭好的城堡推倒了', tag:'东西被弄坏', tone:'rgba(255,206,206,1)',
+    { title:'弟弟把你搭好的城堡推倒了', tag:'东西被弄坏', tone:'rgba(217,107,92,.18)',
       spots:[
         { x:.81, y:.58, label:'拳头握紧', clue:'拳头握得紧紧的。身体在说：我很用力，也很生气。' },
         { x:.24, y:.36, label:'脸发烫', clue:'脸和耳朵都热热的。身体在说：我的火气上来了。' },
@@ -1886,7 +1904,7 @@ const CONFIG = {
       ],
       words:['生气','难过','害怕','骄傲'], answers:['生气'],
       tip:'生气时身体会先「备战」：心跳快、拳头紧、声音大。先看见这些信号，才有机会选择怎么做。' },
-    { title:'好朋友突然不理你了', tag:'关系里的小裂缝', tone:'rgba(206,224,255,1)',
+    { title:'好朋友突然不理你了', tag:'关系里的小裂缝', tone:'rgba(91,151,201,.16)',
       spots:[
         { x:.37, y:.13, label:'耳朵垮下来', clue:'耳朵和肩膀都往下掉，整个人像矮了一点。身体在说：我有点没力气。' },
         { x:.36, y:.26, label:'眼睛发酸', clue:'眼睛酸酸的，看东西有点模糊。身体在说：我很难受。' },
@@ -1894,7 +1912,7 @@ const CONFIG = {
       ],
       words:['难过','委屈','开心','紧张'], answers:['难过','委屈'],
       tip:'难过和委屈都会让喉咙发紧。委屈里通常还多一句没说出口的话：「我明明没有做错。」' },
-    { title:'第一次去同学家做客，一开门都是陌生人', tag:'陌生环境', tone:'rgba(226,214,255,1)',
+    { title:'第一次去同学家做客，一开门都是陌生人', tag:'陌生环境', tone:'rgba(149,120,198,.16)',
       spots:[
         { x:.19, y:.58, label:'抓住衣角', clue:'爪子抓着自己的衣角不放。身体在说：我需要一点安全感。' },
         { x:.49, y:.50, label:'心跳加快', clue:'心跳快，呼吸也变浅了。身体在说：我在警惕周围。' },
@@ -1902,7 +1920,7 @@ const CONFIG = {
       ],
       words:['害怕','兴奋','生气','平静'], answers:['害怕'],
       tip:'害怕不丢人，它是身体在保护你。可以先站在门口看一会儿，等身体觉得安全了再进去。' },
-    { title:'老师在全班面前表扬你进步很大', tag:'被看见的时候', tone:'rgba(255,238,186,1)',
+    { title:'老师在全班面前表扬你进步很大', tag:'被看见的时候', tone:'rgba(221,162,59,.18)',
       spots:[
         { x:.24, y:.36, label:'脸发烫', clue:'脸有点发烫，耳朵也热。身体在说：我被很多人看见了。' },
         { x:.49, y:.50, label:'心跳轻快', clue:'心跳快，但是轻快的，不难受。身体在说：我很高兴。' },
@@ -1910,7 +1928,7 @@ const CONFIG = {
       ],
       words:['自豪','开心','嫉妒','难过'], answers:['自豪','开心'],
       tip:'被表扬时心跳也会快，这和紧张很像。可以问问自己：这份心跳是「我做到了」的踏实，还是「怕做不好」的紧绷？' },
-    { title:'妈妈一直忙着照顾妹妹，没回应你', tag:'被忽略的时刻', tone:'rgba(206,238,232,1)',
+    { title:'妈妈一直忙着照顾妹妹，没回应你', tag:'被忽略的时刻', tone:'rgba(78,154,138,.16)',
       spots:[
         { x:.49, y:.52, label:'胸口闷闷的', clue:'胸口闷闷的，像压着一块小石头。身体在说：我有点难受。' },
         { x:.36, y:.26, label:'眼睛发热', clue:'眼睛热热的，但还没哭出来。身体在说：我很想被听见。' },
@@ -1922,17 +1940,34 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+
+function syncParentTip(tipText){
+  const text = tipText || '线索不是越多越好，先找到最确定的那个。玩完可以问孩子：你生气或紧张的时候，身体哪里最先有感觉？';
+  UI.parentTip({
+    title: '家长锦囊 · 身体信号侦探',
+    text: text,
+    items: [
+      text,
+      '平时孩子发脾气或紧张前，可以一起玩“身体扫描”：摸摸心跳、看看拳头有没有握紧。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = text; });
+}
+
 function head(show, txt, pct){
-  phead.style.display = 'flex';   /* 退出入口常显，封面也要能回大厅 */
+  const pt = $('ptext');
   if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('bar').style.width = (pct * 100) + '%';
+    pt.style.display = 'inline-flex';
+    pt.textContent = txt || '';
+    $('bar').style.width = ((pct || 0) * 100) + '%';
+  } else {
+    pt.style.display = 'none';
+    $('bar').style.width = '0%';
   }
 }
 
@@ -1940,24 +1975,30 @@ function head(show, txt, pct){
 function renderIntro(){
   head(false);
   screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>身体信号侦探</h2>' +
-        '<div class="lead">情绪上来之前，身体往往先有信号：心跳、爪子、耳朵、肚子……</div>' +
-        '<div class="herowrap"><img src="' + UI.asset('cat-pose-stand') + '" alt=""></div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="a4-pane">' +
+          '<h1 class="a4-title">身体信号侦探</h1>' +
+          '<p class="a4-lead">情绪上来之前，身体往往先有信号：心跳、爪子、耳朵、肚子……</p>' +
+          '<div class="herowrap"><img src="' + UI.asset('cat-pose-stand') + '" alt=""></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
         '<div class="howto">' +
-          '<div><b>1</b>点一点自己身上发紧的地方</div>' +
+          '<div><b>1</b>点一点小猫身上发紧的地方</div>' +
           '<div><b>2</b>找够 2 个线索，听听身体在说什么</div>' +
-          '<div><b>3</b>再猜猜自己此刻的心情</div>' +
+          '<div><b>3</b>再猜猜此刻的心情</div>' +
         '</div>' +
         '<div class="sample"><div class="sttl">线索长这样</div>' +
           '<div class="srow"><span class="sdot"></span>心跳变快 · 胸口有点紧</div>' +
           '<div class="srow"><span class="sdot"></span>耳朵垮下来 · 整个人没力气</div>' +
         '</div>' +
-        '<div class="pnote"><b>线索不是越多越好</b>，先找到你最确定的那个。玩完可以问孩子：你生气的时候，身体哪里最先有感觉？</div>' +
+        '<div class="a4-actions"><button type="button" class="btn btn--primary main" id="start">开始当侦探</button></div>' +
       '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary" id="start">开始当侦探</button></div>' +
     '</div>';
+  syncParentTip();
+  UI.setNarrate('身体信号侦探。情绪上来之前，身体往往先有信号。点一点小猫身上发紧的地方，找够两个线索，再猜猜此刻的心情。');
   document.getElementById('start').onclick = function(){
     track('start', { scenarios: CONFIG.scenarios.length });
     SFX.play('click');
@@ -1974,23 +2015,28 @@ function startGame(){
 function renderScene(){
   const sc = CONFIG.scenarios[state.idx];
   state.found = {}; state.clues = 0; state.answered = false; state.cur = sc;
-  head(true, '第 ' + (state.idx + 1) + ' / ' + CONFIG.scenarios.length + ' 个情境', state.idx / CONFIG.scenarios.length);
+  head(true, (state.idx + 1) + ' / ' + CONFIG.scenarios.length, state.idx / CONFIG.scenarios.length);
   screen.innerHTML =
-    '<div class="scene">' +
-      '<div class="shead"><span class="scat">' + esc(sc.tag) + '</span>' +
-        '<div class="sttl">' + esc(sc.title) + '</div></div>' +
-      '<div class="sbody">' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="shead"><span class="scat">' + esc(sc.tag) + '</span>' +
+          '<div class="sttl">' + esc(sc.title) + '</div></div>' +
         '<div class="bodystage" id="stage" style="--tone:' + sc.tone + '">' +
           '<img src="' + UI.asset('cat-pose-stand') + '" alt="">' +
           sc.spots.map(function(sp, i){
-            return '<button class="hot" data-i="' + i + '" style="left:' + (sp.x * 100) + '%;top:' + (sp.y * 100) + '%" aria-label="身体线索 ' + (i + 1) + '"><span><i>' + (i + 1) + '</i></span></button>';
+            return '<button type="button" class="hot" data-i="' + i + '" style="left:' + (sp.x * 100) + '%;top:' + (sp.y * 100) + '%" aria-label="身体线索 ' + (i + 1) + '"><span><i>' + (i + 1) + '</i></span></button>';
           }).join('') +
         '</div>' +
+        '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="clues" id="clueList"></div>' +
-      '<div id="askSlot"></div>' +
-    '</div>' +
-    '<div class="bottomact" id="footArea"></div>';
+      '<div class="book-right">' +
+        '<div class="clues" id="clueList"></div>' +
+        '<div id="askSlot"></div>' +
+        '<div class="a4-actions" id="footArea"></div>' +
+      '</div>' +
+    '</div>';
+  syncParentTip('情境「' + sc.title + '」：鼓励孩子先点身体上的小圆圈，再一起联想到自己遇到类似事情时的身体感觉。');
+  UI.setNarrate(sc.tag + '：' + sc.title + '。先点小猫身上的圆圈，找出至少两条身体线索。');
   Array.prototype.forEach.call(document.querySelectorAll('.hot'), function(el){
     el.onclick = function(){ findSpot(Number(el.dataset.i)); };
   });
@@ -2003,7 +2049,7 @@ function renderFoot(){
   if (!foot) return;
   if (state.answered){
     const last = state.idx >= CONFIG.scenarios.length - 1;
-    foot.innerHTML = '<button class="btn btn--primary main" id="nextBtn">' +
+    foot.innerHTML = '<button type="button" class="btn btn--primary main" id="nextBtn">' +
       (last ? '看看我的侦探记录' : '下一个情境') + '</button>';
     document.getElementById('nextBtn').onclick = function(){
       SFX.play('click');
@@ -2011,7 +2057,7 @@ function renderFoot(){
       if (state.idx >= CONFIG.scenarios.length) endGame(); else renderScene();
     };
   } else {
-    foot.innerHTML = '<button class="btn btn--ghost main" id="skipBtn">先跳过这个情境</button>';
+    foot.innerHTML = '<button type="button" class="btn btn--ghost main" id="skipBtn">先跳过这个情境</button>';
     document.getElementById('skipBtn').onclick = function(){
       SFX.play('click');
       state.idx++;
@@ -2023,7 +2069,7 @@ function renderFoot(){
 function focusFeedback(){
   setTimeout(function(){
     const f = $('fbSlot');
-    if (f && f.scrollIntoView) f.scrollIntoView({ block:'center', behavior:'smooth' });
+    if (f && f.scrollIntoView) f.scrollIntoView({ block:'nearest', behavior:'smooth' });
   }, 160);
 }
 
@@ -2047,7 +2093,7 @@ function renderClues(){
   const found = Object.keys(state.found).length;
   let h = '<div class="cnhead"><span>侦探笔记</span><b>已找到 ' + found + ' / ' + sc.spots.length + '</b></div>';
   if (!found){
-    h += '<div class="cluehint">点猫身上的白圈，看看身体在说什么</div>' +
+    h += '<div class="cluehint">点小猫身上的圆圈，看看身体在说什么</div>' +
       '<div class="coachtip"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
       '<p>先看脸和手：哪里绷着、哪里在动？从上往下，一处处点。</p></div>';
   } else {
@@ -2064,15 +2110,13 @@ function renderAsk(){
   const sc = state.cur;
   const cl = $('clueList');
   if (cl) cl.classList.add('compact');
-  const sceneEl = document.querySelector('.scene');
-  if (sceneEl) sceneEl.classList.add('asking');
   $('askSlot').innerHTML =
     '<div class="askbox">' +
-      '<div class="askttl">线索够了。你此刻更可能是哪种心情？</div>' +
+      '<div class="askttl">线索够了。此刻更可能是哪种心情？</div>' +
       '<div class="mgrid" id="mgrid">' + sc.words.map(function(w, i){
-        return '<button class="mbtn" data-i="' + i + '">' + w + '</button>';
+        return '<button type="button" class="mbtn" data-i="' + i + '">' + esc(w) + '</button>';
       }).join('') +
-        '<button class="mbtn unsure" data-i="-1">我还不太确定</button>' +
+        '<button type="button" class="mbtn unsure" data-i="-1">我还不太确定</button>' +
       '</div>' +
       '<div id="fbSlot"></div>' +
     '</div>';
@@ -2126,13 +2170,18 @@ function endGame(){
   track('end', { scenarios: CONFIG.scenarios.length, clues: state.totalClues });
   try { localStorage.setItem('eq_a4', JSON.stringify(window.__telemetry)); } catch(e){}
   SFX.play('celebrate');
-  head(false);
+  head(true, '侦探记录', 1);
+  UI.setNarrate('侦探任务完成！下次心里乱糟糟的时候，先找找身体在说什么。');
   UI.mountResult(screen, {
     title: '侦探任务完成',
     sub: '你观察了 ' + CONFIG.scenarios.length + ' 个情境。下次心里乱糟糟的时候，先找找身体在说什么。',
     gains: [{ icon: 'check', text: '找到 ' + state.totalClues + ' 条线索' },
       { icon: 'map', text: '看了 ' + CONFIG.scenarios.length + ' 个情境' }],
-    stars: state.totalClues >= 12 ? 3 : (state.totalClues >= 8 ? 2 : 1)
+    stars: state.totalClues >= 12 ? 3 : (state.totalClues >= 8 ? 2 : 1),
+    nextText: '放进贴纸本 · 回画册',
+    retryText: '再当一次侦探',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); startGame(); }
   });
   track('feedback', { result: 'complete', clues: state.totalClues });
 }

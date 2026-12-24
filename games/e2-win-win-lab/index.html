@@ -917,115 +917,152 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 }
 </style>
 <style>
-  #screen{display:flex;flex-direction:column;flex:1;min-height:0}
-  .midwrap{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;
-    justify-content:flex-start;padding-bottom:4px}
+  #screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:var(--sp-1) 0 var(--sp-3)}
+  .tag14{
+    flex:none;display:inline-flex;align-items:center;min-height:38px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-pill);padding:0 12px;box-shadow:var(--sh-1);white-space:nowrap;
+  }
 
-  /* ---- 开场 ---- */
-  .intro{display:flex;flex-direction:column;flex:1}
-  .introbody{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .intro h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 6px}
-  .lead{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55}
-  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:10px 0 4px}
-  .herowrap img{width:118px;filter:drop-shadow(0 10px 16px rgba(74,59,51,.14))}
-  .herowrap img.prop{width:96px;margin-left:-14px}
-  .howto{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:13px 15px;margin-top:8px}
-  .howto div{display:flex;gap:9px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
-    color:var(--ink-2);line-height:1.5;padding:4px 0}
-  .howto b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
+  .e2-pane{width:100%;display:flex;flex-direction:column;gap:10px}
+  .e2-title{margin:0;font-size:var(--fs-h1);font-weight:900;letter-spacing:-.4px;color:var(--ink);text-align:center}
+  .e2-lead{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6;text-align:center}
+  .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 4px}
+  .herowrap img{width:118px;filter:drop-shadow(0 10px 14px rgba(74,59,51,.14))}
+  .herowrap img.prop{width:94px;margin-left:-12px}
+  .howto{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--sh-1);
+  }
+  .howto div{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-sm);font-weight:700;
+    color:var(--ink-2);line-height:1.55;padding:4px 0}
+  .howto b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--ink-inv);
     font-size:14px;display:grid;place-items:center;margin-top:1px}
-  .pnote{background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;
-    font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
-  .pnote b{color:var(--ink);font-weight:900}
 
   /* ---- 三步条 ---- */
-  .stp3{display:flex;gap:6px;margin-bottom:10px}
-  .stp{flex:1;position:relative;background:var(--surface-2);border:2px solid var(--line);
+  .stp3{width:100%;display:flex;gap:6px;margin-bottom:10px}
+  .stp{
+    flex:1;position:relative;background:var(--surface);border:1.5px solid var(--line);
     border-radius:var(--r-sm);padding:8px 4px;text-align:center;font-size:14px;font-weight:900;
-    color:var(--ink-3);line-height:1.25}
-  .stp i{display:block;font-style:normal;font-size:14px;opacity:.7;margin-bottom:1px}
-  .stp.done{background:var(--c-blue-t);border-color:var(--c-blue);color:var(--c-blue-d)}
-  .stp.now{background:var(--brand);border-color:var(--brand-deep);border-bottom-width:4px;color:var(--ink-inv)}
-  .stp.now i{opacity:.9}
+    color:var(--ink-3);line-height:1.25;
+  }
+  .stp i{display:block;font-style:normal;font-size:14px;opacity:.75;margin-bottom:1px}
+  .stp.done{background:var(--c-green-t);border-color:var(--c-green);color:var(--ok-deep)}
+  .stp.now{background:var(--brand);border-color:var(--brand-deep);border-bottom-width:3px;color:var(--ink-inv)}
+  .stp.now i{opacity:.95}
 
   /* ---- 情境卡 ---- */
-  .scard{position:relative;background:var(--c-yellow-t);border:2px solid var(--c-yellow);
-    border-radius:var(--r-lg);padding:12px 14px 13px;margin-bottom:12px}
+  .scard{
+    width:100%;position:relative;background:var(--c-yellow-t);border:1.5px solid var(--c-yellow);
+    border-radius:var(--r-lg);padding:14px;margin-top:6px;
+  }
   .sinner{display:flex;gap:10px;align-items:flex-start}
   .sface{width:62px;flex:none;margin-top:-2px}
   .scard .sttl{font-size:17px;font-weight:900;color:var(--ink);line-height:1.35;margin-bottom:3px}
   .scard .sdesc{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55}
-  .scard .sidx{position:absolute;right:12px;top:-11px;background:var(--c-yellow-d);color:var(--ink-inv);
-    font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:3px 10px}
+  .scard .sidx{
+    position:absolute;right:12px;top:-11px;background:var(--c-yellow-d);color:var(--ink-inv);
+    font-size:14px;font-weight:900;border-radius:var(--r-pill);padding:2px 10px;
+  }
 
-  .qtxt{font-size:16px;font-weight:900;color:var(--ink);line-height:1.45;margin:0 0 9px;display:flex;gap:8px}
-  .qtxt em{flex:none;font-style:normal;width:24px;height:24px;border-radius:var(--r-xs);
-    background:var(--brand);color:var(--ink-inv);font-size:14px;display:grid;place-items:center}
+  .qtxt{font-size:17px;font-weight:900;color:var(--ink);line-height:1.45;margin:0;display:flex;gap:8px;align-items:flex-start}
+  .qtxt em{
+    flex:none;font-style:normal;width:24px;height:24px;border-radius:var(--r-xs);
+    background:var(--brand);color:var(--ink-inv);font-size:14px;display:grid;place-items:center;margin-top:1px;
+  }
 
-  .opts3{display:flex;flex-direction:column;gap:10px}
-  .obtn{width:100%;text-align:left;padding:15px 14px;min-height:64px;border-radius:var(--r-md);font-family:inherit;
+  .opts3{width:100%;display:flex;flex-direction:column;gap:9px}
+  .obtn{
+    width:100%;text-align:left;padding:14px;min-height:60px;border-radius:var(--r-md);font-family:inherit;
     font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--surface);
-    border:2px solid var(--line);border-bottom:5px solid var(--line-d);display:flex;gap:10px;align-items:flex-start}
-  .obtn .oi{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);
-    font-size:14px;font-weight:900;display:grid;place-items:center;margin-top:1px}
-  .obtn.hit{color:var(--c-green-d);background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);font-weight:900}
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);box-shadow:var(--sh-1);
+    display:flex;gap:10px;align-items:flex-start;cursor:pointer;
+  }
+  .obtn .oi{
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);
+    font-size:14px;font-weight:900;display:grid;place-items:center;margin-top:1px;
+  }
+  .obtn.hit{color:var(--ok-deep);background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);font-weight:900}
   .obtn.hit .oi{background:var(--c-green);color:var(--ink-inv)}
   .obtn.no{opacity:.42}
 
-  .why{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
-    padding:12px 13px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.6}
+  .why{
+    width:100%;background:var(--c-blue-t);border:1.5px solid var(--c-blue);border-radius:var(--r-md);
+    padding:12px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.6;
+  }
   .why b{display:flex;align-items:center;gap:6px;color:var(--c-blue-d);font-size:15px;font-weight:900;margin-bottom:4px}
   .why b svg{width:17px;height:17px}
   .starline{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:900;color:var(--c-orange-d);margin-bottom:6px}
   .starline svg{width:16px;height:16px;color:var(--c-yellow)}
+
   .stances{display:flex;flex-direction:column;gap:5px;margin-top:9px;padding-top:9px;border-top:2px dashed var(--c-yellow)}
   .strow{display:flex;align-items:center;gap:7px}
-  .who{width:22px;height:22px;border-radius:50%;background:var(--c-yellow-d);color:var(--ink-inv);
-    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none}
+  .who{
+    width:24px;height:24px;border-radius:50%;background:var(--c-yellow-d);color:var(--ink-inv);
+    font-size:14px;font-weight:900;display:grid;place-items:center;flex:none;
+  }
   .who.me{background:var(--brand)}
   .say{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.4}
-  .kbtip{background:var(--c-blue-t);border:2px solid var(--c-blue);border-radius:var(--r-md);
-    padding:11px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:11px}
-  .kbtip b{color:var(--c-blue-d);font-weight:900}
-  .starrule{display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;font-weight:800;
-    color:var(--ink-3);padding:10px 0 0}
+
+  .kbtip{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:11px 13px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1);
+  }
+  .kbtip b{color:var(--brand-deep);font-weight:900}
+  .starrule{
+    display:flex;align-items:center;gap:6px;justify-content:center;font-size:14px;font-weight:800;
+    color:var(--ink-3);
+  }
   .starrule svg{width:15px;height:15px;color:var(--c-yellow)}
 
   /* ---- 结算公式 ---- */
-  .formula{background:var(--c-green-t);border:2px solid var(--c-green);border-radius:var(--r-lg);
-    padding:14px;margin:10px 0;text-align:center}
+  .formula{
+    background:var(--c-green-t);border:1.5px solid var(--c-green);border-radius:var(--r-lg);
+    padding:14px;margin:0 0 12px;text-align:center;
+  }
   .formula .frow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
     font-size:15px;font-weight:900;color:var(--ink)}
-  .formula .fx{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-pill);padding:5px 11px}
-  .formula .fo{color:var(--c-green-d);font-size:18px}
+  .formula .fx{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-pill);padding:5px 11px}
+  .formula .fo{color:var(--ok-deep);font-size:18px}
   .formula .fnote{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:9px}
-  .formula .fex{font-size:14px;font-weight:800;color:var(--c-green-d);background:var(--surface);
+  .formula .fex{font-size:14px;font-weight:800;color:var(--ok-deep);background:var(--surface);
     border-radius:var(--r-sm);padding:9px 11px;margin-top:9px;line-height:1.5;text-align:left}
-  .revlist{background:var(--surface);border:2px solid var(--line);border-bottom:5px solid var(--line-d);
-    border-radius:var(--r-lg);padding:9px 13px;margin-top:12px}
+  .revlist{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);padding:9px 13px;text-align:left;
+  }
   .revrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink-2);padding:6px 0}
-  .revrow .rn{width:20px;height:20px;border-radius:50%;background:var(--c-blue-t);color:var(--c-blue-d);
-    font-size:14px;display:grid;place-items:center;flex:none;font-weight:900}
-  .revrow .rs{margin-left:auto;display:flex;align-items:center;gap:3px;color:var(--c-orange-d);font-weight:900}
-  .revrow .rs svg{width:14px;height:14px;color:var(--c-yellow)}
+  .revrow .rn{
+    width:22px;height:22px;border-radius:50%;background:var(--brand-tint);color:var(--brand-deep);
+    font-size:14px;display:grid;place-items:center;flex:none;font-weight:900;
+  }
+  /* 修正 Task 5 遗留小项：绿色对勾 icon 与文字统一为 var(--ok-deep) */
+  .revrow .rs{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--ok-deep);font-weight:900}
+  .revrow .rs svg{width:15px;height:15px;color:var(--ok-deep)}
 
-  .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
-  .bottomact .main{width:100%}
-  .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
+  .e2-actions{width:100%;margin-top:auto;padding-top:6px}
+  .e2-actions .main{width:100%}
+  .e2-actions .side{
+    width:100%;min-height:48px;background:none;border:0;font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:10px;cursor:pointer;
+    border-radius:var(--r-md);
+  }
+
+  @media (min-width:768px){
+    #screen{justify-content:center}
+  }
 </style>
 </head>
 <body data-brand="e" data-ui="v2" data-need="cat-pose-think,cat-proud,cat-calm,cat-shy,cat-pose-stand,prop-scale,prop-bulb,cat-pose-cheer">
 
 <div class="app">
-  <div class="play-head" id="phead" style="display:none">
+  <div class="play-head" id="phead">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
-    <div class="pbar" id="barwrap"><i id="bar"></i></div>
-    <span class="tag14" id="ptext"></span>
+    <div class="pbar"><i id="bar"></i></div>
+    <span class="tag14" id="ptext" style="display:none"></span>
   </div>
-  <div id="screen"></div>
+  <main id="screen"></main>
 </div>
 
 <script id="eq-sfx">
@@ -1924,19 +1961,34 @@ const CONFIG = {
 };
 
 const screen = document.getElementById('screen');
-const phead = document.getElementById('phead');
 let state = {};
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function notify(msg, tone){ UI.toast(msg, tone); UI.speak(msg); }
+
+function syncParentTip(tipText){
+  const text = tipText || '可以拿家里最近的一次争执来练，先不急着评判谁对；做完再问一句：我们各自真正需要的是什么？';
+  UI.parentTip({
+    title: '家长锦囊 · 双赢实验室',
+    text: text,
+    items: [
+      text,
+      '区分“立场（我要什么）”和“需要（我为什么想要）”，能帮孩子跳出非输即赢的拉锯战。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = text; });
+}
+
 function head(show, txt, pct){
-  phead.style.display = 'flex';
-  document.getElementById('barwrap').style.visibility = show ? 'visible' : 'hidden';
-  document.getElementById('ptext').style.visibility = show ? 'visible' : 'hidden';
+  const pt = $('ptext');
   if (show){
-    document.getElementById('ptext').textContent = txt || '';
-    document.getElementById('barwrap').innerHTML = UI.progress(pct || 0, 1);
+    pt.style.display = 'inline-flex';
+    pt.textContent = txt || '';
+    $('bar').style.width = ((pct || 0) * 100) + '%';
+  } else {
+    pt.style.display = 'none';
+    $('bar').style.width = '0%';
   }
 }
 
@@ -1944,21 +1996,27 @@ function head(show, txt, pct){
 function renderIntro(){
   head(false);
   screen.innerHTML =
-    '<div class="intro">' +
-      '<div class="introbody">' +
-        '<h2>双赢实验室</h2>' +
-        '<div class="lead">吵架时，我们常盯着「我要什么」，却忘了问「我为什么想要」。</div>' +
-        '<div class="herowrap"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
-          '<img class="prop" src="' + UI.asset('prop-scale') + '" alt=""></div>' +
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="e2-pane">' +
+          '<h1 class="e2-title">双赢实验室</h1>' +
+          '<p class="e2-lead">吵架时，我们常盯着「我要什么」，却忘了问「我为什么想要」。</p>' +
+          '<div class="herowrap"><img src="' + UI.asset('cat-pose-think') + '" alt="">' +
+            '<img class="prop" src="' + UI.asset('prop-scale') + '" alt=""></div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
         '<div class="howto">' +
           '<div><b>1</b>先找我的需要</div>' +
           '<div><b>2</b>再猜对方的需要</div>' +
           '<div><b>3</b>找两边都能接受的做法</div>' +
         '</div>' +
-        '<div class="pnote"><b>可以拿家里最近的一次争执来练</b>，先不急着评判谁对。做完再问：我们各自真正需要的是什么？</div>' +
+        '<div class="e2-actions"><button type="button" class="btn btn--primary main" id="start">进入实验室</button></div>' +
       '</div>' +
-      '<div class="bottomact"><button class="btn btn--primary" id="start">进入实验室</button></div>' +
     '</div>';
+  syncParentTip();
+  UI.setNarrate('双赢实验室。先找到我的需要，再猜猜对方的需要，一起寻找两边都能接受的第三种做法。');
   document.getElementById('start').onclick = function(){
     track('start', { scenes: CONFIG.scenes.length });
     SFX.play('click');
@@ -1978,28 +2036,38 @@ function renderStep(){
   const total = CONFIG.scenes.length * 3;
   head(true, '情境 ' + (state.sIdx + 1) + ' / ' + CONFIG.scenes.length, (state.sIdx * 3 + state.step) / total);
   screen.innerHTML =
-    '<div class="midwrap">' +
     '<div class="stp3">' + CONFIG.stepNames.map(function(n, i){
       const cls = i === state.step ? 'stp now' : (i < state.step ? 'stp done' : 'stp');
       return '<div class="' + cls + '"><i>' + (i < state.step ? '✓' : (i + 1)) + '</i>' + n + '</div>';
     }).join('') + '</div>' +
-    '<div class="scard"><span class="sidx">第 ' + (state.sIdx + 1) + ' 场</span>' +
-      '<div class="sinner"><img class="sface" src="' + UI.asset(sc.face) + '" alt="">' +
-        '<div><div class="sttl">' + esc(sc.title) + '</div>' +
-        '<div class="sdesc">' + esc(sc.desc) + '</div></div></div>' +
-      '<div class="stances">' + sc.stances.map(function(st, i){
-        return '<div class="strow"><span class="who' + (i === 0 ? ' me' : '') + '">' + esc(st[0]) + '</span>' +
-          '<span class="say">「' + esc(st[1]) + '」</span></div>';
-      }).join('') + '</div></div>' +
-    '<div class="qtxt"><em>' + (state.step + 1) + '</em><span>' + esc(st.q) + '</span></div>' +
-    '<div class="opts3" id="opts">' + st.opts.map(function(o, i){
-      return '<button class="obtn" data-i="' + i + '"><span class="oi">' + 'ABC'.charAt(i) + '</span><span>' + esc(o) + '</span></button>';
-    }).join('') + '</div>' +
-    '<div class="kbtip"><b>分清楚两件事：</b>立场是「我要什么」，需要是「我为什么想要」。先说出需要，才找得到第三种做法。</div>' +
-    '<div class="starrule">' + UI.icon('star') + '一次答对 2 星，试错后答对 1 星</div>' +
-    '<div id="fbSlot"></div>' +
-    '</div>' +
-    '<div class="bottomact"><button class="side" id="skipBtn">先跳过这一题</button></div>';
+    '<div class="book-spread">' +
+      '<div class="book-left">' +
+        '<div class="e2-pane">' +
+          '<div class="scard"><span class="sidx">第 ' + (state.sIdx + 1) + ' 场</span>' +
+            '<div class="sinner"><img class="sface" src="' + UI.asset(sc.face) + '" alt="">' +
+              '<div><div class="sttl">' + esc(sc.title) + '</div>' +
+              '<div class="sdesc">' + esc(sc.desc) + '</div></div></div>' +
+            '<div class="stances">' + sc.stances.map(function(stItem, i){
+              return '<div class="strow"><span class="who' + (i === 0 ? ' me' : '') + '">' + esc(stItem[0]) + '</span>' +
+                '<span class="say">「' + esc(stItem[1]) + '」</span></div>';
+            }).join('') + '</div></div>' +
+          '<div class="kbtip"><b>分清楚两件事：</b>立场是「我要什么」，需要是「我为什么想要」。先说出需要，才找得到第三种做法。</div>' +
+        '</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right">' +
+        '<div class="qtxt"><em>' + (state.step + 1) + '</em><span>' + esc(st.q) + '</span></div>' +
+        '<div class="opts3" id="opts">' + st.opts.map(function(o, i){
+          return '<button type="button" class="obtn" data-i="' + i + '"><span class="oi">' + 'ABC'.charAt(i) + '</span><span>' + esc(o) + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="starrule" id="starRule">' + UI.icon('star') + '一次答对 2 星，试错后答对 1 星</div>' +
+        '<div id="fbSlot"></div>' +
+        '<div class="e2-actions" id="footArea"><button type="button" class="side" id="skipBtn">先跳过这一题</button></div>' +
+      '</div>' +
+    '</div>';
+
+  syncParentTip('第 ' + (state.sIdx + 1) + ' 场「' + sc.title + '」：和孩子一起分辨，哪一句在讲立场，哪一句在讲需要。');
+  UI.setNarrate(sc.title + '。' + sc.desc + ' ' + st.q);
 
   Array.prototype.forEach.call(document.querySelectorAll('.obtn'), function(b){
     b.onclick = function(){ choose(Number(b.dataset.i)); };
@@ -2050,13 +2118,14 @@ function choose(i){
       '<div class="starline">' + UI.icon('star') + (stars === 2 ? '又找到一个需要，+2 星' : '答对了，+1 星') + '</div>' +
       '<b>' + UI.icon('bulb') + '为什么</b>' + esc(st.why) +
     '</div>';
-  const kb = document.querySelector('.kbtip'), sr = document.querySelector('.starrule');
-  if (kb) kb.style.display = 'none';
+  const sr = $('starRule');
   if (sr) sr.style.display = 'none';
-  const foot = document.querySelector('.bottomact');
-  foot.innerHTML = '<button class="btn btn--primary main" id="nextBtn">' +
-    (last ? '看看双赢公式' : (state.step < 2 ? '下一步' : '下一个情境')) + '</button>';
-  document.getElementById('nextBtn').onclick = function(){ SFX.play('click'); advance(); };
+  const foot = $('footArea');
+  if (foot){
+    foot.innerHTML = '<button type="button" class="btn btn--primary main" id="nextBtn">' +
+      (last ? '看看双赢公式' : (state.step < 2 ? '下一步' : '下一个情境')) + '</button>';
+    document.getElementById('nextBtn').onclick = function(){ SFX.play('click'); advance(); };
+  }
 }
 
 /* ---------- ③ 结算 ---------- */
@@ -2064,7 +2133,8 @@ function endGame(){
   track('end', { scenes: CONFIG.scenes.length, stars: state.stars });
   try { localStorage.setItem('eq_e2', JSON.stringify(window.__telemetry)); } catch(e){}
   SFX.play('celebrate');
-  head(false);
+  head(true, '双赢公式', 1);
+  UI.setNarrate('双赢公式收进贴纸本啦！我的需要加上对方的需要，就能找到两边都能接受的第三种做法。');
   UI.mountResult(screen, {
     stars: 3,
     stickerKey: 'cat-pose-cheer',
@@ -2084,16 +2154,16 @@ function endGame(){
     const extra = document.createElement('div');
     extra.style.margin = '0 0 16px';
     extra.innerHTML =
-      '<div class="formula" style="margin-top:0">' +
+      '<div class="formula">' +
         '<div class="frow"><span class="fx">我的需要</span><span class="fo">+</span>' +
           '<span class="fx">对方的需要</span><span class="fo">→</span>' +
           '<span class="fx">第三种做法</span></div>' +
         '<div class="fnote">不是「你输我赢」，也不是「各退一半」，而是找一个两边都能说「行」的办法。</div>' +
         '<div class="fex">例：先各看 20 分钟 → 一起看精彩片段 → 再陪弟弟看一集动画</div>' +
       '</div>' +
-      '<div class="revlist" style="text-align:left">' + CONFIG.scenes.map(function(sc, i){
+      '<div class="revlist">' + CONFIG.scenes.map(function(sc, i){
         return '<div class="revrow"><span class="rn">' + (i + 1) + '</span>' + esc(sc.title) +
-          '<span class="rs" style="color:var(--ok-deep)">' + UI.icon('check') + '已练过</span></div>';
+          '<span class="rs">' + UI.icon('check') + '已练过</span></div>';
       }).join('') + '</div>';
     ks.insertBefore(extra, anchor);
   }
