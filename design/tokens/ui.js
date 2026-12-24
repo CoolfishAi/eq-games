@@ -1,5 +1,5 @@
 /* ============================================================
-   eq-games 舞台运行时 · UI
+   eq-games 舞台运行时 · UI（v3 奶油绘本）
    tools/src/ui.js  —— 由 sync.mjs 注入到 data-ui="v2" 的页面
 
    分工：页面只写"内容与判定"，这个文件负责"长什么样、怎么动"。
@@ -28,7 +28,21 @@ window.UI = (function () {
     book: '<path fill="currentColor" d="M4 4h6a3 3 0 0 1 2 .8A3 3 0 0 1 14 4h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4V4Zm2 2v11h4c.7 0 1.4.2 2 .5V6.5A1 1 0 0 0 11 6H6Zm12 0h-5a1 1 0 0 0-1 .5v10.5c.6-.3 1.3-.5 2-.5h4V6Z"/>',
     left: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/>',
     right: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/>',
-    bulb: '<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-2.5 18h5v1a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 21v-1Z"/>'
+    bulb: '<path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-2.5 18h5v1a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 21v-1Z"/>',
+    /* 思考气泡：大厅「专业审校中」节点用 */
+    think: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 3.2a8.2 8.2 0 0 0-4.9 14.8L6.4 21l3.2-1.4A8.2 8.2 0 1 0 12 3.2Z"/><circle cx="8.7" cy="11.7" r="1.25" fill="currentColor"/><circle cx="12" cy="11.7" r="1.25" fill="currentColor"/><circle cx="15.3" cy="11.7" r="1.25" fill="currentColor"/>',
+    /* 问号：g20 未点亮的勇气星位用 */
+    question: '<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 9.3a3.1 3.1 0 1 1 4.7 2.7c-1 .6-1.7 1.2-1.7 2.4v.4"/><circle cx="12" cy="18.3" r="1.5" fill="currentColor"/>',
+    sticker: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M14.5 20H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7.5L14.5 20Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M14 20v-4a2 2 0 0 1 2-2h4"/><path fill="currentColor" d="m11.5 8 .9 2 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3.9-2Z"/>',
+    parent: '<circle cx="8.5" cy="7.5" r="2.8" fill="currentColor"/><path fill="currentColor" d="M3.5 18.5c0-2.8 2.2-5 5-5s5 2.2 5 5v1h-10v-1Z"/><circle cx="16.5" cy="10.2" r="2.1" fill="currentColor"/><path fill="currentColor" d="M13 18.8c0-2.1 1.6-3.8 3.6-3.8s3.6 1.7 3.6 3.8v.7H13v-.7Z"/>',
+    tools: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5l-2.3-2.3 1.4-1.4 2.3 2.3a4 4 0 0 0-5.4-5.4l-9.4 9.4a2.4 2.4 0 0 0 3.4 3.4l5-5Z"/>',
+    home: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.8 12 3.8l8.5 7"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5.8 9.8v9.4a1.2 1.2 0 0 0 1.2 1.2h3.2v-5.2h3.6v5.2H17a1.2 1.2 0 0 0 1.2-1.2V9.8"/>',
+    eye: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.6-6.2 9.5-6.2S21.5 12 21.5 12s-3.6 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/>',
+    chat: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3H4.5A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M8 10h8M8 13.5h5"/>',
+    leaf: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5C11.5 4.5 6 8.5 5 16.5c0 1.2.8 2 2 2 8-.5 12.5-6 12.5-14Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 19.5c2.2-3 5.5-5.8 9.8-8"/>',
+    sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/>',
+    walk: '<ellipse cx="8.2" cy="8" rx="2.1" ry="3.2" transform="rotate(-12 8.2 8)" fill="currentColor"/><circle cx="8.9" cy="13.2" r="1.3" fill="currentColor"/><ellipse cx="15.8" cy="13.6" rx="2.1" ry="3.2" transform="rotate(12 15.8 13.6)" fill="currentColor"/><circle cx="15.1" cy="18.8" r="1.3" fill="currentColor"/>',
+    bookopen: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 6.5A4.8 4.8 0 0 0 8.5 5H3v12.8h5.5a3.5 3.5 0 0 1 3.5 2 3.5 3.5 0 0 1 3.5-2H21V5h-5.5A4.8 4.8 0 0 0 12 6.5Z"/><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 6.5v13.3"/>'
   };
   var spriteReady = false;
   function sprite() {
@@ -37,6 +51,30 @@ window.UI = (function () {
     var s = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';
     for (var k in SYM) s += '<symbol id="i-' + k + '" viewBox="0 0 24 24">' + SYM[k] + '</symbol>';
     document.body.insertAdjacentHTML('afterbegin', s + '</defs></svg>');
+  }
+
+  /* ---------------- 通用工具 ---------------- */
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------------- 角色模式（孩子 / 家长） ---------------- */
+  function role(nextRole) {
+    var val = 'child';
+    if (nextRole === 'parent' || nextRole === 'child') {
+      val = nextRole;
+      try { localStorage.setItem('eq_role', val); } catch (e) {}
+    } else {
+      try {
+        if (localStorage.getItem('eq_role') === 'parent') val = 'parent';
+      } catch (e) { val = 'child'; }
+    }
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.dataset.role = val;
+    }
+    return val;
   }
 
   /* ---------------- 素材字典 ---------------- */
@@ -73,14 +111,10 @@ window.UI = (function () {
     if (!src) return '';
     return '<img class="' + (cls || '') + '" src="' + src + '" alt="' + (alt || '') + '" draggable="false">';
   }
-  /* 小头像徽章（章节卡、家长卡用） */
   function avatar(emo) { return img(mascot(emo || 'happy'), '', ''); }
 
   function icon(name, cls) {
     sprite();
-    /* 默认按字宽给尺寸，并带上 viewBox：这样没写 CSS 尺寸的容器里
-       图标也不会按 SVG 默认的 300x150 撑开（g17 的 chip、g18 的存折
-       都踩过这个坑）。页面/组件里显式写的 width/height 仍然优先。 */
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" width="1em" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>';
   }
 
@@ -117,10 +151,7 @@ window.UI = (function () {
     return h + '</div>';
   }
 
-  /* ---------------- 关卡预告（半屏 sheet） ---------------- */
-  /* ---------------- 弹层：Esc 关闭 + 焦点进入/归还 ----------------
-     role="dialog" aria-modal="true" 声称了模态行为，就得真的给：打开时焦点进弹层，
-     Esc 能关，关掉把焦点还给触发它的那个按钮。 */
+  /* ---------------- 弹层：Esc 关闭 + 焦点进入/归还 ---------------- */
   var _prevFocus = null;
   function _onSheetEsc(e) { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } }
   function _bindSheetA11y() {
@@ -146,6 +177,7 @@ window.UI = (function () {
       mask.className = 'sheet-mask';
       document.body.appendChild(mask);
     }
+    if (_sheetClearTimer) { clearTimeout(_sheetClearTimer); _sheetClearTimer = null; }
     mask.innerHTML =
       '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + (o.title || '关卡') + '">' +
       '<button class="close" id="eqSheetX" aria-label="关闭">' + icon('close') + '</button>' +
@@ -164,12 +196,17 @@ window.UI = (function () {
     };
     return mask;
   }
+  var _sheetClearTimer = null;
   function closeSheet() {
     var m = document.getElementById('eq-sheet');
-    if (m) { m.classList.remove('show'); setTimeout(function () { m.innerHTML = ''; }, 320); }
+    if (m) {
+      m.classList.remove('show');
+      if (_sheetClearTimer) { clearTimeout(_sheetClearTimer); _sheetClearTimer = null; }
+      _sheetClearTimer = setTimeout(function () { m.innerHTML = ''; }, 320);
+    }
     _unbindSheetA11y();
   }
-  /* 通用半屏弹层：内容自己拼，外壳与动画走这里 */
+  /* 通用半屏弹层 */
   function sheet(html) {
     var mask = document.getElementById('eq-sheet');
     if (!mask) {
@@ -178,6 +215,7 @@ window.UI = (function () {
       mask.className = 'sheet-mask';
       document.body.appendChild(mask);
     }
+    if (_sheetClearTimer) { clearTimeout(_sheetClearTimer); _sheetClearTimer = null; }
     mask.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' +
       '<button class="close" id="eqSheetX" aria-label="关闭">' + icon('close') + '</button>' +
       html + '</div>';
@@ -187,7 +225,131 @@ window.UI = (function () {
     return mask;
   }
 
-  /* ---------------- 反馈条 ---------------- */
+  /* ---------------- 家长锦囊抽屉 & 页眉朗读 ---------------- */
+  var _parentTipState = { title: '家长锦囊', items: [] };
+  function openParentDrawer() {
+    var items = _parentTipState.items && _parentTipState.items.length
+      ? _parentTipState.items
+      : ['玩的时候先听孩子自己怎么选，不急着纠正答案；结束时可以一起聊聊最像今天的一刻。'];
+    var html = '<div class="parent-drawer">' +
+      '<div class="pd-lead">' + icon('parent') + esc(_parentTipState.title || '家长锦囊') + '</div>';
+    for (var i = 0; i < items.length; i++) {
+      html += '<div class="pd-item">' + esc(items[i]) + '</div>';
+    }
+    html += '</div>';
+    return sheet(html);
+  }
+
+  function parentTip(opts) {
+    if (typeof opts === 'string') opts = { text: opts };
+    opts = opts || {};
+    var items = [];
+    function addText(t) {
+      var s = String(t || '').replace(/\s+/g, ' ').trim();
+      if (s && items.indexOf(s) < 0) items.push(s);
+    }
+    if (opts.text) addText(opts.text);
+    if (opts.items && opts.items.length) {
+      for (var i = 0; i < opts.items.length; i++) addText(opts.items[i]);
+    }
+    if (opts.autoCollect !== false && typeof document !== 'undefined') {
+      var nodes = document.querySelectorAll('.parent, .pnote, .parentnote, .tipcard');
+      for (var j = 0; j < nodes.length; j++) {
+        var elNode = nodes[j];
+        if (elNode.closest && elNode.closest('#eq-sheet')) continue;
+        if (elNode.closest && elNode.closest('[data-keep-visible="true"]')) continue;
+        if (elNode.getAttribute && elNode.getAttribute('data-keep-visible') === 'true') continue;
+        addText(elNode.textContent);
+        elNode.classList.add('is-tucked');
+      }
+    }
+    if (!items.length) {
+      addText('玩的时候先听孩子自己怎么选，不急着纠正答案；结束时可以一起聊聊最像今天的一刻。');
+    }
+    _parentTipState = { title: opts.title || '家长锦囊', items: items };
+
+    if (typeof document === 'undefined') return null;
+    var whisper = document.querySelector('.pc-whisper');
+    if (!whisper) {
+      var leftPane = document.querySelector('.book-left');
+      if (leftPane) {
+        whisper = document.createElement('div');
+        whisper.className = 'pc-whisper';
+        leftPane.appendChild(whisper);
+      }
+    }
+    if (whisper) whisper.textContent = items[0];
+
+    var head = document.querySelector('.play-head');
+    if (!head) return null;
+    var btn = head.querySelector('.head-parent');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'head-parent';
+      btn.setAttribute('aria-label', '家长锦囊');
+      head.appendChild(btn);
+    }
+    btn.innerHTML = icon('parent') + '家长锦囊';
+    btn.onclick = function () {
+      try { if (document.activeElement !== btn) btn.focus(); } catch (e) {}
+      openParentDrawer();
+    };
+    return btn;
+  }
+
+  function setNarrate(textOrFn) {
+    if (typeof document === 'undefined') return null;
+    var head = document.querySelector('.play-head');
+    if (!head) return null;
+    var btn = head.querySelector('.head-narrate');
+    if (!textOrFn) {
+      if (btn) btn.remove();
+      return null;
+    }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'head-narrate';
+      btn.setAttribute('aria-label', '朗读提示');
+      var parentBtn = head.querySelector('.head-parent');
+      if (parentBtn) head.insertBefore(btn, parentBtn);
+      else head.appendChild(btn);
+    }
+    btn.innerHTML = icon('sound') + '听一听';
+    btn.onclick = function () {
+      if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+      if (typeof textOrFn === 'function') textOrFn();
+      else speak(String(textOrFn));
+    };
+    return btn;
+  }
+
+  /* ---------------- 原地故事回响 ---------------- */
+  function echo(host, opts) {
+    var target = typeof host === 'string' ? document.querySelector(host) : host;
+    if (!target) return null;
+    opts = opts || {};
+    var kind = opts.kind === 'soft' ? 'soft' : 'good';
+    var box = target.querySelector('.echo-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.setAttribute('aria-live', 'polite');
+      target.appendChild(box);
+    }
+    box.className = 'echo-box show' + (kind === 'soft' ? ' warm' : '');
+    var art = opts.emo && mascot(opts.emo)
+      ? '<img class="echo-art" src="' + mascot(opts.emo) + '" alt="" draggable="false">'
+      : '';
+    box.innerHTML = art +
+      '<div class="echo-body">' +
+        (opts.title ? '<h4>' + esc(opts.title) + '</h4>' : '') +
+        (opts.text ? '<p>' + esc(opts.text) + '</p>' : '') +
+      '</div>';
+    return box;
+  }
+
+  /* ---------------- 反馈条（旧兼容，已转暖绘本柔卡） ---------------- */
   var fbEl = null, fbCb = null;
   function feedback(o) {
     o = o || {};
@@ -217,36 +379,54 @@ window.UI = (function () {
     return fbEl;
   }
 
-  /* ---------------- 结算 ---------------- */
+  /* ---------------- 贴纸收集结算卡 ---------------- */
+  var PARENT_CHATS = {
+    a: '睡前可以一起猜猜：今天哪个时刻，你和故事里的小橘猫有一样的感觉？',
+    b: '下次听到不一样的声音或语气时，不妨问问孩子：它让你想到什么心情？',
+    c: '如果明天遇到有点难的小事，你觉得哪个小办法能陪你先稳住一下？',
+    d: '今晚可以一起试一次小呼吸或安静抱抱，感受身体慢慢松下来的感觉。',
+    e: '可以请孩子说说：刚才如果换一个角度看，会不会有新的发现？',
+    f: '餐桌上可以轮流讲一句“今天最想谢谢或分享的小瞬间”。',
+    g: '可以一起回想：最近有没有一次勇敢尝试，让你觉得自己长大了？'
+  };
+
   function result(o) {
     o = o || {};
-    var stars = o.stars == null ? 3 : o.stars;
-    var s = '<div class="result view-enter">';
-    var cheer = pose('cheer');
-    if (cheer) s += '<img class="mascot" src="' + cheer + '" alt="" draggable="false">';
-    s += '<div class="stars">';
-    for (var i = 0; i < 3; i++) s += icon('star', i < stars ? '' : 'dim');
-    s += '</div>';
-    s += '<h1>' + (o.title || '过关啦！') + '</h1>';
+    var isTool = o.mode === 'tool';
+    var stickerSrc = (o.stickerKey && asset(o.stickerKey)) || pose('cheer') || asset('cat-proud') || mascot();
+    var stampText = isTool ? (o.stamp || '收好小工具') : (o.stamp || '点亮新贴纸');
+    var stampIcon = isTool ? 'tools' : 'sticker';
+    var brand = (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-brand')) || '';
+    var chatText = o.parentChat === false
+      ? ''
+      : (o.parentChat || PARENT_CHATS[brand] || PARENT_CHATS.a);
+
+    var s = '<div class="result view-enter"><div class="keepsake' + (isTool ? ' is-tool' : '') + '">';
+    if (stickerSrc) s += '<div class="sticker-badge"><img class="mascot" src="' + stickerSrc + '" alt="" draggable="false"></div>';
+    s += '<span class="sticker-stamp">' + icon(stampIcon) + stampText + '</span>';
+    s += '<h1>' + (o.title || (isTool ? '小工具收好啦' : '故事读完啦！')) + '</h1>';
     if (o.sub) s += '<p>' + o.sub + '</p>';
-    /* 可选：结算页朗读。只有传了 speakText 的页面才出现这个按钮，
-       其余页面渲染结果与之前完全一致。 */
-    if (o.speakText) s += '<button type="button" class="speak" id="eqSpeak">' + icon('sound') + '读给我听</button>';
+    if (o.speakText) s += '<button type="button" class="speak" id="eqSpeak" style="margin:0 0 16px">' + icon('sound') + '读给我听</button>';
     if (o.gains && o.gains.length) {
       s += '<div class="score">';
       for (var j = 0; j < o.gains.length; j++) {
-        s += '<span>' + icon(o.gains[j].icon || 'star') + o.gains[j].text + '</span>';
+        s += '<span>' + icon(o.gains[j].icon || 'sticker') + o.gains[j].text + '</span>';
       }
       s += '</div>';
     }
+    if (chatText) {
+      s += '<div class="parent-chat-card"><div class="pc-label">' + icon('chat') + '亲子延伸聊聊</div><p>' + chatText + '</p></div>';
+    }
     s += '<div class="actions">';
-    s += '<button class="btn" id="eqNext">' + (o.nextText || '继续下一关') + '</button>';
+    s += '<button class="btn" id="eqNext">' + (o.nextText || (isTool ? '回到画册' : '放进贴纸本 · 回画册')) + '</button>';
     s += '<button class="btn btn--ghost" id="eqRetry">' + (o.retryText || '再玩一次') + '</button>';
-    s += '</div></div>';
+    s += '</div></div></div>';
     return s;
   }
-  /* 结算页挂载 + 撒花（页面拿 HTML 之后调一次） */
+
+  /* 结算页挂载 + 撒花（工具模式不撒花保持安静） */
   function mountResult(host, o) {
+    o = o || {};
     var _fb = document.querySelector('.feedback');
     if (_fb) _fb.classList.remove('show');
     host.innerHTML = result(o);
@@ -258,12 +438,11 @@ window.UI = (function () {
       speak(o.speakText);
       if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
     };
-    confetti();
+    if (o.mode !== 'tool') confetti();
     recordStars(o);
   }
 
-  /* 连续天数：只在结算时写。
-     今天第一次结算 → 昨天结算过就 +1，否则从 1 重新起算；今天我算过了就不再动。 */
+  /* 连续天数：只在结算时写，兼容既有键 eq_streak */
   function recordStreak() {
     try {
       var today = new Date().toDateString();
@@ -276,25 +455,24 @@ window.UI = (function () {
     } catch (e) {}
   }
 
-  /* 记星级：大厅/成就页靠它算真实星星数。
-     页面不必自己存，只要走 mountResult 就会写一条 eq_stars_<当前页目录>。 */
+  /* 记星级：兼容既有键 eq_stars_<当前页目录> */
   function recordStars(o) {
     recordStreak();
     try {
       var seg = (location.pathname.split('/').filter(Boolean).slice(-2)[0]) || '';
       if (!seg || seg === 'games' || seg === 'src') return;
-      var st = Math.max(1, Math.min(3, parseInt(o.stars, 10) || 3));
+      var st = Math.max(1, Math.min(3, parseInt(o && o.stars, 10) || 3));
       var key = 'eq_stars_' + seg;
       var prev = parseInt(localStorage.getItem(key), 10) || 0;
       if (st > prev) localStorage.setItem(key, String(st));
     } catch (e) {}
   }
 
-  /* ---------------- 撒花 ---------------- */
+  /* ---------------- 撒花（柔和绘本配色） ---------------- */
   function confetti() {
     var box = document.createElement('div');
     box.className = 'confetti';
-    var colors = ['#58CC02', '#1CB0F6', '#FFC800', '#CE82FF', '#FF6FA5', '#FF9600'];
+    var colors = ['#5B9F6E', '#5B97C9', '#DDA23B', '#9578C6', '#E88A6B', '#DE8B4B'];
     for (var i = 0; i < 22; i++) {
       var s = document.createElement('i');
       s.style.left = (Math.random() < 0.5 ? Math.random() * 26 : 74 + Math.random() * 24) + 'vw';
@@ -312,8 +490,6 @@ window.UI = (function () {
   /* ---------------- 朗读 / toast ---------------- */
   function speak(text) {
     try { if (localStorage.getItem('eq_tts') === '0') return; } catch (e) {}
-    /* 判值不判键：有些 WebView 里 speechSynthesis 存在但为 null，
-       'in window' 会放过它，下一行 cancel() 就抛了 */
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       if (!speak._warned) { speak._warned = 1; toast('这台设备不支持朗读'); }
       return;
@@ -355,10 +531,7 @@ window.UI = (function () {
     return e;
   }
 
-  /* ---------------- 封面朗读 ----------------
-     g 族 11 页的 .lead 是「头像 + 标题 + 为什么玩」的纵向块，结构一致；
-     其余页的 .lead 只是一个说明段落（<p>），不能动。
-     只处理「不是 <p>、且含 <h2>」的封面块，挂一个「听一听」读整块文字。 */
+  /* ---------------- 封面朗读 ---------------- */
   function coverNarrate() {
     var lead = document.querySelector('.lead');
     if (!lead || lead.tagName === 'P' || lead.querySelector('.speak')) return;
@@ -375,9 +548,9 @@ window.UI = (function () {
     lead.appendChild(b);
   }
 
-  /* 挂载时补齐精灵 */
+  /* 挂载时补齐精灵、角色状态与封面朗读 */
   if (typeof document !== 'undefined') {
-    var ready = function () { sprite(); coverNarrate(); };
+    var ready = function () { sprite(); role(); coverNarrate(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
     else ready();
   }
@@ -386,6 +559,7 @@ window.UI = (function () {
     icon: icon, sprite: sprite,
     asset: asset, mascot: mascot, pose: pose, avatar: avatar, img: img,
     EMO_LABEL: EMO_LABEL,
+    role: role, parentTip: parentTip, openParentDrawer: openParentDrawer, setNarrate: setNarrate, echo: echo,
     screen: screen, hud: hud, progress: progress, hearts: hearts,
     stage: stage, closeSheet: closeSheet, sheet: sheet,
     feedback: feedback, result: result, mountResult: mountResult, confetti: confetti,

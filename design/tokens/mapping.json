@@ -9,55 +9,62 @@
     "note": "派生快照；真源为母版 CSS。brand-* 为作用域别名，取值随分组切换；unresolved 为组件引用但未进 tokens.json 的令牌（多为局部硬编码或旧名），需回查 components.css。"
   },
   "summary": {
-    "components": 96,
-    "referencedTokens": 60,
+    "components": 112,
+    "referencedTokens": 74,
     "unresolvedTokens": 0
   },
   "brandGroups": {
     "a": {
-      "face": "#FF6FA5",
-      "deep": "#C0396E",
-      "soft": "#FFC2D8"
+      "face": "#E88A6B",
+      "deep": "#A64B2A",
+      "soft": "#F3C4B4",
+      "tint": "#FDEEE8"
     },
     "b": {
-      "face": "#FFC800",
-      "deep": "#9A6B00",
-      "soft": "#FFE79B"
+      "face": "#DDA23B",
+      "deep": "#8A5E14",
+      "soft": "#F0D69B",
+      "tint": "#FDF4DF"
     },
     "c": {
-      "face": "#14C4B0",
-      "deep": "#0A7469",
-      "soft": "#9EEBE2"
+      "face": "#4E9A8A",
+      "deep": "#256B5D",
+      "soft": "#A9DCD1",
+      "tint": "#E7F5F1"
     },
     "d": {
-      "face": "#1CB0F6",
-      "deep": "#0B6E9E",
-      "soft": "#B3E4FB"
+      "face": "#5B97C9",
+      "deep": "#2E6491",
+      "soft": "#B4D3EC",
+      "tint": "#EAF3FA"
     },
     "e": {
-      "face": "#A45CF5",
-      "deep": "#6A2BB0",
-      "soft": "#DCC0FB"
+      "face": "#9578C6",
+      "deep": "#5E438E",
+      "soft": "#CEBFE8",
+      "tint": "#F2ECFA"
     },
     "f": {
-      "face": "#FF9600",
-      "deep": "#A85E00",
-      "soft": "#FFD79B"
+      "face": "#DE8B4B",
+      "deep": "#9A5520",
+      "soft": "#F0C6A3",
+      "tint": "#FBF0E4"
     },
     "g": {
-      "face": "#2FA36B",
-      "deep": "#166534",
-      "soft": "#A7E8C4"
+      "face": "#5E9B62",
+      "deep": "#2F6A35",
+      "soft": "#B3D9B6",
+      "tint": "#EBF5EC"
     }
   },
   "groupDots": {
-    "a": "#FF6FA5",
-    "b": "#FFC800",
-    "c": "#14C4B0",
-    "d": "#1CB0F6",
-    "e": "#A45CF5",
-    "f": "#FF9600",
-    "g": "#2FA36B"
+    "a": "#E88A6B",
+    "b": "#DDA23B",
+    "c": "#4E9A8A",
+    "d": "#5B97C9",
+    "e": "#9578C6",
+    "f": "#DE8B4B",
+    "g": "#5E9B62"
   },
   "unresolved": [],
   "components": [
@@ -104,17 +111,17 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-pill",
@@ -122,9 +129,19 @@
           "value": "999px"
         },
         {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -148,17 +165,17 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-pill",
@@ -166,9 +183,19 @@
           "value": "999px"
         },
         {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -195,7 +222,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "lh-body",
@@ -219,7 +246,7 @@
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         }
       ],
       "unresolved": []
@@ -256,7 +283,7 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "sp-3",
@@ -280,7 +307,7 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "sp-3",
@@ -332,42 +359,52 @@
         {
           "name": "btn",
           "bucket": "button",
-          "value": "var(--c-green)"
+          "value": "#5B9F6E"
         },
         {
           "name": "btn-d",
           "bucket": "button",
-          "value": "var(--c-green-d)"
+          "value": "#447E54"
         },
         {
           "name": "c-blue",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#5B97C9"
         },
         {
           "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#3F76A6"
         },
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "c-orange",
           "bucket": "candy",
-          "value": "#FF9600"
+          "value": "#DE8B4B"
         },
         {
           "name": "c-orange-d",
           "bucket": "candy",
-          "value": "#D97C00"
+          "value": "#9A5520"
+        },
+        {
+          "name": "c-yellow",
+          "bucket": "candy",
+          "value": "#DDA23B"
+        },
+        {
+          "name": "c-yellow-d",
+          "bucket": "candy",
+          "value": "#B57E20"
         },
         {
           "name": "dur-1",
@@ -380,19 +417,29 @@
           "value": "220ms"
         },
         {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
+        },
+        {
+          "name": "ink-3",
+          "bucket": "ink",
+          "value": "#8D7B6E"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "on-brand",
@@ -400,9 +447,14 @@
           "value": "#FFFFFF"
         },
         {
+          "name": "paper-edge",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
         },
         {
           "name": "sp-4",
@@ -417,7 +469,7 @@
         {
           "name": "surface-2",
           "bucket": "neutral",
-          "value": "#F2F6FA"
+          "value": "#FAF4EA"
         }
       ],
       "unresolved": []
@@ -448,24 +500,39 @@
           "value": "90ms"
         },
         {
-          "name": "ink-3",
+          "name": "ink-2",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -482,24 +549,39 @@
           "value": "90ms"
         },
         {
-          "name": "ink-3",
+          "name": "ink-2",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -515,19 +597,24 @@
       "states": [],
       "tokens": [
         {
-          "name": "c-orange",
+          "name": "c-orange-d",
           "bucket": "candy",
-          "value": "#FF9600"
+          "value": "#9A5520"
         },
         {
           "name": "c-pink-d",
           "bucket": "candy",
-          "value": "#E05086"
+          "value": "#A64B2A"
+        },
+        {
+          "name": "c-pink-t",
+          "bucket": "candy",
+          "value": "#FDEEE8"
         },
         {
           "name": "c-yellow-ink",
           "bucket": "candy",
-          "value": "#8A6A00"
+          "value": "#8A5E14"
         },
         {
           "name": "fs-sm",
@@ -542,22 +629,27 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-pill",
           "bucket": "radius",
           "value": "999px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
@@ -576,8 +668,13 @@
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         }
       ],
       "unresolved": []
@@ -591,13 +688,13 @@
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -608,22 +705,27 @@
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-lg",
           "bucket": "radius",
-          "value": "24px"
+          "value": "20px"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
         }
       ],
       "unresolved": []
@@ -642,7 +744,7 @@
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         }
       ],
       "unresolved": []
@@ -656,7 +758,7 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "dur-3",
@@ -667,6 +769,11 @@
           "name": "ease-pop",
           "bucket": "motion",
           "value": "cubic-bezier(.2,1.5,.42,1)"
+        },
+        {
+          "name": "paper-edge",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
         },
         {
           "name": "r-pill",
@@ -695,13 +802,13 @@
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#3F76A6"
         },
         {
           "name": "fs-sm",
@@ -716,22 +823,27 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
@@ -773,12 +885,22 @@
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "r-lg",
           "bucket": "radius",
-          "value": "24px"
+          "value": "20px"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
+        },
+        {
+          "name": "sh-3",
+          "bucket": "shadow",
+          "value": "0 16px 36px -18px rgba(61,48,40,.30)"
         },
         {
           "name": "sp-3",
@@ -810,17 +932,17 @@
         {
           "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#3F76A6"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         }
       ],
       "unresolved": []
@@ -831,6 +953,25 @@
       "variants": [],
       "states": [],
       "tokens": [],
+      "unresolved": []
+    },
+    {
+      "base": "nm",
+      "section": "05",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "fs-micro",
+          "bucket": "font",
+          "value": "13px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        }
+      ],
       "unresolved": []
     },
     {
@@ -846,22 +987,22 @@
         {
           "name": "c-blue",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#5B97C9"
         },
         {
           "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#3F76A6"
         },
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "ease-pop",
@@ -869,29 +1010,49 @@
           "value": "cubic-bezier(.2,1.5,.42,1)"
         },
         {
+          "name": "fs-micro",
+          "bucket": "font",
+          "value": "13px"
+        },
+        {
           "name": "fs-sm",
           "bucket": "font",
           "value": "15px"
         },
         {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
         },
         {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "surface-2",
+          "bucket": "neutral",
+          "value": "#FAF4EA"
         }
       ],
       "unresolved": []
@@ -931,14 +1092,175 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         }
       ],
+      "unresolved": []
+    },
+    {
+      "base": "book-left",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-lg",
+          "bucket": "radius",
+          "value": "20px"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "book-right",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [],
+      "unresolved": []
+    },
+    {
+      "base": "book-spread",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-xl",
+          "bucket": "radius",
+          "value": "26px"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "ccard",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "c-green",
+          "bucket": "candy",
+          "value": "#5B9F6E"
+        },
+        {
+          "name": "c-green-d",
+          "bucket": "candy",
+          "value": "#447E54"
+        },
+        {
+          "name": "c-green-t",
+          "bucket": "candy",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "c-yellow",
+          "bucket": "candy",
+          "value": "#DDA23B"
+        },
+        {
+          "name": "c-yellow-d",
+          "bucket": "candy",
+          "value": "#B57E20"
+        },
+        {
+          "name": "c-yellow-t",
+          "bucket": "candy",
+          "value": "#FDF4DF"
+        },
+        {
+          "name": "dur-1",
+          "bucket": "motion",
+          "value": "90ms"
+        },
+        {
+          "name": "dur-2",
+          "bucket": "motion",
+          "value": "220ms"
+        },
+        {
+          "name": "fs-sm",
+          "bucket": "font",
+          "value": "15px"
+        },
+        {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "choice-cards",
+      "section": "06",
+      "variants": [
+        "choice-cards--stack"
+      ],
+      "states": [],
+      "tokens": [],
       "unresolved": []
     },
     {
@@ -946,7 +1268,48 @@
       "section": "06",
       "variants": [],
       "states": [],
-      "tokens": [],
+      "tokens": [
+        {
+          "name": "dur-1",
+          "bucket": "motion",
+          "value": "90ms"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "surface",
+          "bucket": "neutral",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "surface-2",
+          "bucket": "neutral",
+          "value": "#FAF4EA"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
+        }
+      ],
       "unresolved": []
     },
     {
@@ -962,6 +1325,142 @@
       "unresolved": []
     },
     {
+      "base": "head-narrate",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "dur-1",
+          "bucket": "motion",
+          "value": "90ms"
+        },
+        {
+          "name": "dur-2",
+          "bucket": "motion",
+          "value": "220ms"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-pill",
+          "bucket": "radius",
+          "value": "999px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "surface",
+          "bucket": "neutral",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "head-parent",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-deep",
+          "bucket": "brand-scope",
+          "value": "#A64B2A",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "brand-tint",
+          "bucket": "brand-scope",
+          "value": "#FDEEE8",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "dur-1",
+          "bucket": "motion",
+          "value": "90ms"
+        },
+        {
+          "name": "dur-2",
+          "bucket": "motion",
+          "value": "220ms"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-pill",
+          "bucket": "radius",
+          "value": "999px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "surface",
+          "bucket": "neutral",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
+        }
+      ],
+      "unresolved": []
+    },
+    {
       "base": "hearts",
       "section": "06",
       "variants": [],
@@ -972,7 +1471,12 @@
         {
           "name": "c-red",
           "bucket": "candy",
-          "value": "#FF4B4B"
+          "value": "#D96B5C"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
         }
       ],
       "unresolved": []
@@ -986,7 +1490,7 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "ease-pop",
@@ -994,9 +1498,83 @@
           "value": "cubic-bezier(.2,1.5,.42,1)"
         },
         {
+          "name": "paper-edge",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
           "name": "r-pill",
           "bucket": "radius",
           "value": "999px"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "pc-whisper",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-sm",
+          "bucket": "radius",
+          "value": "12px"
+        },
+        {
+          "name": "surface",
+          "bucket": "neutral",
+          "value": "#FFFFFF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "picked",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "c-green",
+          "bucket": "candy",
+          "value": "#5B9F6E"
+        },
+        {
+          "name": "c-green-d",
+          "bucket": "candy",
+          "value": "#447E54"
+        },
+        {
+          "name": "c-green-t",
+          "bucket": "candy",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
         }
       ],
       "unresolved": []
@@ -1010,20 +1588,59 @@
       "unresolved": []
     },
     {
+      "base": "soft",
+      "section": "06",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "c-yellow",
+          "bucket": "candy",
+          "value": "#DDA23B"
+        },
+        {
+          "name": "c-yellow-d",
+          "bucket": "candy",
+          "value": "#B57E20"
+        },
+        {
+          "name": "c-yellow-t",
+          "bucket": "candy",
+          "value": "#FDF4DF"
+        },
+        {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
       "base": "speak",
       "section": "06",
       "variants": [],
       "states": [],
       "tokens": [
         {
-          "name": "c-blue-d",
+          "name": "c-blue",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#5B97C9"
         },
         {
-          "name": "c-blue-t",
+          "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#E2F4FE"
+          "value": "#3F76A6"
         },
         {
           "name": "fs-xs",
@@ -1034,6 +1651,21 @@
           "name": "r-pill",
           "bucket": "radius",
           "value": "999px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "surface",
+          "bucket": "neutral",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -1047,7 +1679,12 @@
         {
           "name": "bg-a",
           "bucket": "neutral",
-          "value": "#F3FBFF"
+          "value": "#FFFBF4"
+        },
+        {
+          "name": "bg-fade",
+          "bucket": "neutral",
+          "value": "rgba(247,239,226,.94)"
         }
       ],
       "unresolved": []
@@ -1066,7 +1703,7 @@
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         }
       ],
       "unresolved": []
@@ -1080,9 +1717,9 @@
       ],
       "tokens": [
         {
-          "name": "c-blue",
+          "name": "c-green-d",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#447E54"
         },
         {
           "name": "fs-xs",
@@ -1092,22 +1729,37 @@
         {
           "name": "ink-3",
           "bucket": "ink",
-          "value": "#8C9AA8"
+          "value": "#8D7B6E"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-lg",
+          "bucket": "radius",
+          "value": "20px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
           "bucket": "neutral",
           "value": "#FFFFFF"
+        },
+        {
+          "name": "tap-min",
+          "bucket": "spacing",
+          "value": "48px"
         }
       ],
       "unresolved": []
@@ -1124,24 +1776,44 @@
       ],
       "tokens": [
         {
+          "name": "c-blue",
+          "bucket": "candy",
+          "value": "#5B97C9"
+        },
+        {
+          "name": "c-blue-d",
+          "bucket": "candy",
+          "value": "#3F76A6"
+        },
+        {
           "name": "c-blue-t",
           "bucket": "candy",
-          "value": "#E2F4FE"
+          "value": "#EAF3FA"
+        },
+        {
+          "name": "c-green",
+          "bucket": "candy",
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "c-green-t",
           "bucket": "candy",
-          "value": "#E8F8DC"
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "c-red",
+          "bucket": "candy",
+          "value": "#D96B5C"
         },
         {
           "name": "c-red-d",
           "bucket": "candy",
-          "value": "#DC3A3A"
+          "value": "#A6463A"
         },
         {
           "name": "ease-pop",
@@ -1151,12 +1823,22 @@
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "r-lg",
+          "bucket": "radius",
+          "value": "20px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
@@ -1167,11 +1849,103 @@
       "unresolved": []
     },
     {
-      "base": "em",
+      "base": "echo-art",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "echo-body",
       "section": "07",
       "variants": [],
       "states": [],
       "tokens": [],
+      "unresolved": []
+    },
+    {
+      "base": "echo-box",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "dur-2",
+          "bucket": "motion",
+          "value": "220ms"
+        },
+        {
+          "name": "ease-out",
+          "bucket": "motion",
+          "value": "cubic-bezier(.22,.61,.36,1)"
+        },
+        {
+          "name": "fs-sm",
+          "bucket": "font",
+          "value": "15px"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
+        },
+        {
+          "name": "ok-tint",
+          "bucket": "semantic",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "r-lg",
+          "bucket": "radius",
+          "value": "20px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "em",
+      "section": "07",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        }
+      ],
       "unresolved": []
     },
     {
@@ -1183,12 +1957,22 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
+        },
+        {
+          "name": "c-yellow",
+          "bucket": "candy",
+          "value": "#DDA23B"
+        },
+        {
+          "name": "c-yellow-d",
+          "bucket": "candy",
+          "value": "#B57E20"
         },
         {
           "name": "ease-pop",
@@ -1204,6 +1988,51 @@
           "name": "gutter",
           "bucket": "spacing",
           "value": "16px"
+        },
+        {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
+        },
+        {
+          "name": "ok-tint",
+          "bucket": "semantic",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "on-brand",
+          "bucket": "button",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "r-xl",
+          "bucket": "radius",
+          "value": "26px"
+        },
+        {
+          "name": "sh-3",
+          "bucket": "shadow",
+          "value": "0 16px 36px -18px rgba(61,48,40,.30)"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
         },
         {
           "name": "wrap-max",
@@ -1222,12 +2051,27 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
+        },
+        {
+          "name": "ok-tint",
+          "bucket": "semantic",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "on-brand",
+          "bucket": "button",
+          "value": "#FFFFFF"
         }
       ],
       "unresolved": []
@@ -1245,15 +2089,37 @@
       "section": "07",
       "variants": [],
       "states": [],
-      "tokens": [],
+      "tokens": [
+        {
+          "name": "dur-2",
+          "bucket": "motion",
+          "value": "220ms"
+        },
+        {
+          "name": "ease-out",
+          "bucket": "motion",
+          "value": "cubic-bezier(.22,.61,.36,1)"
+        }
+      ],
       "unresolved": []
     },
     {
-      "base": "soft",
+      "base": "warm",
       "section": "07",
       "variants": [],
       "states": [],
-      "tokens": [],
+      "tokens": [
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
       "unresolved": []
     },
     {
@@ -1273,15 +2139,125 @@
       "unresolved": []
     },
     {
-      "base": "mascot",
+      "base": "is-tool",
       "section": "08",
       "variants": [],
       "states": [],
       "tokens": [
         {
-          "name": "ease-pop",
-          "bucket": "motion",
-          "value": "cubic-bezier(.2,1.5,.42,1)"
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "keepsake",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-xl",
+          "bucket": "radius",
+          "value": "26px"
+        },
+        {
+          "name": "sh-2",
+          "bucket": "shadow",
+          "value": "0 8px 22px -16px rgba(92,68,46,.24)"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "mascot",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "tokens": [],
+      "unresolved": []
+    },
+    {
+      "base": "parent-chat-card",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "c-yellow",
+          "bucket": "candy",
+          "value": "#DDA23B"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "surface-2",
+          "bucket": "neutral",
+          "value": "#FAF4EA"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "pc-label",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
         }
       ],
       "unresolved": []
@@ -1293,16 +2269,6 @@
       "states": [],
       "tokens": [
         {
-          "name": "c-green-d",
-          "bucket": "candy",
-          "value": "#46A302"
-        },
-        {
-          "name": "ease-pop",
-          "bucket": "motion",
-          "value": "cubic-bezier(.2,1.5,.42,1)"
-        },
-        {
           "name": "fs-display",
           "bucket": "font",
           "value": "28px"
@@ -1313,9 +2279,14 @@
           "value": "15px"
         },
         {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         }
       ],
       "unresolved": []
@@ -1329,7 +2300,7 @@
         {
           "name": "c-yellow",
           "bucket": "candy",
-          "value": "#FFC800"
+          "value": "#DDA23B"
         },
         {
           "name": "fs-xs",
@@ -1339,17 +2310,12 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
-        },
-        {
-          "name": "line-d",
-          "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#EDE2D3"
         },
         {
           "name": "r-pill",
@@ -1357,30 +2323,72 @@
           "value": "999px"
         },
         {
-          "name": "surface",
+          "name": "surface-2",
           "bucket": "neutral",
-          "value": "#FFFFFF"
+          "value": "#FAF4EA"
         }
       ],
       "unresolved": []
     },
     {
-      "base": "stars",
+      "base": "sticker-badge",
       "section": "08",
       "variants": [],
-      "states": [
-        "dim"
-      ],
+      "states": [],
       "tokens": [
         {
           "name": "c-yellow",
           "bucket": "candy",
-          "value": "#FFC800"
+          "value": "#DDA23B"
         },
         {
-          "name": "ease-pop",
-          "bucket": "motion",
-          "value": "cubic-bezier(.2,1.5,.42,1)"
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "sticker-stamp",
+      "section": "08",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "c-green-t",
+          "bucket": "candy",
+          "value": "#EEF7F0"
+        },
+        {
+          "name": "fs-xs",
+          "bucket": "font",
+          "value": "14px"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
+        },
+        {
+          "name": "r-pill",
+          "bucket": "radius",
+          "value": "999px"
+        },
+        {
+          "name": "warm-deep",
+          "bucket": "other",
+          "value": "#8A5E14"
+        },
+        {
+          "name": "warm-tint",
+          "bucket": "semantic",
+          "value": "#FDF4DF"
         }
       ],
       "unresolved": []
@@ -1392,9 +2400,15 @@
       "states": [],
       "tokens": [
         {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1405,12 +2419,141 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "is-tucked",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "tokens": [],
+      "unresolved": []
+    },
+    {
+      "base": "parent-drawer",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-deep",
+          "bucket": "brand-scope",
+          "value": "#A64B2A",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "fs-h2",
+          "bucket": "font",
+          "value": "21px"
+        },
+        {
+          "name": "fs-sm",
+          "bucket": "font",
+          "value": "15px"
+        },
+        {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "surface-2",
+          "bucket": "neutral",
+          "value": "#FAF4EA"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "pd-item",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "fs-sm",
+          "bucket": "font",
+          "value": "15px"
+        },
+        {
+          "name": "ink-2",
+          "bucket": "ink",
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
+        },
+        {
+          "name": "r-md",
+          "bucket": "radius",
+          "value": "16px"
+        },
+        {
+          "name": "surface-2",
+          "bucket": "neutral",
+          "value": "#FAF4EA"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "base": "pd-lead",
+      "section": "09",
+      "variants": [],
+      "states": [],
+      "tokens": [
+        {
+          "name": "brand-deep",
+          "bucket": "brand-scope",
+          "value": "#A64B2A",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "fs-h2",
+          "bucket": "font",
+          "value": "21px"
+        },
+        {
+          "name": "ink",
+          "bucket": "ink",
+          "value": "#3D3028"
         }
       ],
       "unresolved": []
@@ -1422,9 +2565,15 @@
       "states": [],
       "tokens": [
         {
+          "name": "brand-soft",
+          "bucket": "brand-scope",
+          "value": "#F3C4B4",
+          "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1450,22 +2599,37 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
+        },
+        {
+          "name": "line",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
         },
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
         },
         {
-          "name": "surface",
+          "name": "r-xl",
+          "bucket": "radius",
+          "value": "26px"
+        },
+        {
+          "name": "sh-3",
+          "bucket": "shadow",
+          "value": "0 16px 36px -18px rgba(61,48,40,.30)"
+        },
+        {
+          "name": "surface-2",
           "bucket": "neutral",
-          "value": "#FFFFFF"
+          "value": "#FAF4EA"
         },
         {
           "name": "wrap-max",
@@ -1503,7 +2667,7 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "dur-3",
@@ -1514,6 +2678,11 @@
           "name": "ease-out",
           "bucket": "motion",
           "value": "cubic-bezier(.22,.61,.36,1)"
+        },
+        {
+          "name": "paper-edge",
+          "bucket": "neutral",
+          "value": "#EDE2D3"
         },
         {
           "name": "r-pill",
@@ -1532,7 +2701,7 @@
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1555,17 +2724,17 @@
         {
           "name": "c-blue",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#5B97C9"
         },
         {
           "name": "c-blue-d",
           "bucket": "candy",
-          "value": "#1490C9"
+          "value": "#3F76A6"
         },
         {
           "name": "c-blue-t",
           "bucket": "candy",
-          "value": "#E2F4FE"
+          "value": "#EAF3FA"
         },
         {
           "name": "dur-1",
@@ -1585,22 +2754,27 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-pill",
           "bucket": "radius",
           "value": "999px"
+        },
+        {
+          "name": "sh-1",
+          "bucket": "shadow",
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
@@ -1624,7 +2798,7 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "fs-sm",
@@ -1634,7 +2808,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "tap-min",
@@ -1655,7 +2829,12 @@
         {
           "name": "c-blue",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#5B97C9"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
         }
       ],
       "unresolved": []
@@ -1669,19 +2848,19 @@
         {
           "name": "brand",
           "bucket": "brand-scope",
-          "value": "#FF6FA5",
+          "value": "#E88A6B",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1692,7 +2871,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "lh-body",
@@ -1702,7 +2881,7 @@
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
         },
         {
           "name": "sp-3",
@@ -1740,19 +2919,19 @@
       ],
       "tokens": [
         {
-          "name": "c-blue",
+          "name": "c-green-t",
           "bucket": "candy",
-          "value": "#1CB0F6"
-        },
-        {
-          "name": "c-blue-t",
-          "bucket": "candy",
-          "value": "#E2F4FE"
+          "value": "#EEF7F0"
         },
         {
           "name": "dur-2",
           "bucket": "motion",
           "value": "220ms"
+        },
+        {
+          "name": "focus",
+          "bucket": "ink",
+          "value": "#3F7D56"
         },
         {
           "name": "fs-body",
@@ -1762,22 +2941,22 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
         },
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
         },
         {
           "name": "surface",
@@ -1808,50 +2987,50 @@
         {
           "name": "brand",
           "bucket": "brand-scope",
-          "value": "#FF6FA5",
+          "value": "#E88A6B",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-soft",
           "bucket": "brand-scope",
-          "value": "#FFC2D8",
+          "value": "#F3C4B4",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "c-green-t",
           "bucket": "candy",
-          "value": "#E8F8DC"
+          "value": "#EEF7F0"
         },
         {
           "name": "c-red",
           "bucket": "candy",
-          "value": "#FF4B4B"
+          "value": "#D96B5C"
         },
         {
           "name": "c-red-d",
           "bucket": "candy",
-          "value": "#DC3A3A"
+          "value": "#A6463A"
         },
         {
           "name": "c-red-t",
           "bucket": "candy",
-          "value": "#FFE9E9"
+          "value": "#FCECE9"
         },
         {
           "name": "dur-1",
@@ -1871,27 +3050,37 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
+        },
+        {
+          "name": "ink-inv",
+          "bucket": "ink",
+          "value": "#FFFFFF"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "line-d",
           "bucket": "neutral",
-          "value": "#CFD9E4"
+          "value": "#DFD0BC"
+        },
+        {
+          "name": "ok-deep",
+          "bucket": "semantic",
+          "value": "#2E6B42"
         },
         {
           "name": "r-md",
           "bucket": "radius",
-          "value": "18px"
+          "value": "16px"
         },
         {
           "name": "surface-2",
           "bucket": "neutral",
-          "value": "#F2F6FA"
+          "value": "#FAF4EA"
         },
         {
           "name": "tap-min",
@@ -1924,13 +3113,13 @@
         {
           "name": "brand-soft",
           "bucket": "brand-scope",
-          "value": "#FFC2D8",
+          "value": "#F3C4B4",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1941,7 +3130,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "lh-body",
@@ -1965,13 +3154,13 @@
         {
           "name": "brand-soft",
           "bucket": "brand-scope",
-          "value": "#FFC2D8",
+          "value": "#F3C4B4",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -1982,7 +3171,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "lh-body",
@@ -2009,12 +3198,12 @@
         {
           "name": "c-blue",
           "bucket": "candy",
-          "value": "#1CB0F6"
+          "value": "#5B97C9"
         },
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         },
         {
           "name": "dur-2",
@@ -2025,6 +3214,11 @@
           "name": "ease-spring",
           "bucket": "motion",
           "value": "cubic-bezier(.34,1.4,.64,1)"
+        },
+        {
+          "name": "line-d",
+          "bucket": "neutral",
+          "value": "#DFD0BC"
         },
         {
           "name": "sp-3",
@@ -2045,13 +3239,13 @@
         {
           "name": "brand-deep",
           "bucket": "brand-scope",
-          "value": "#C0396E",
+          "value": "#A64B2A",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -2062,7 +3256,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "r-xs",
@@ -2072,7 +3266,7 @@
         {
           "name": "surface-2",
           "bucket": "neutral",
-          "value": "#F2F6FA"
+          "value": "#FAF4EA"
         }
       ],
       "unresolved": []
@@ -2086,13 +3280,13 @@
         {
           "name": "brand-soft",
           "bucket": "brand-scope",
-          "value": "#FFC2D8",
+          "value": "#F3C4B4",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
         },
         {
@@ -2103,7 +3297,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "lh-body",
@@ -2132,7 +3326,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "sp-3",
@@ -2201,8 +3395,18 @@
         {
           "name": "brand-tint",
           "bucket": "brand-scope",
-          "value": null,
+          "value": "#FDEEE8",
           "note": "随 body[data-brand] 切换，取值见 brandGroups"
+        },
+        {
+          "name": "r-lg",
+          "bucket": "radius",
+          "value": "20px"
+        },
+        {
+          "name": "r-xl",
+          "bucket": "radius",
+          "value": "26px"
         },
         {
           "name": "sp-2",
@@ -2267,7 +3471,7 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "sp-4",
@@ -2292,62 +3496,6 @@
       "unresolved": []
     },
     {
-      "base": "g-a",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-b",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-c",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-d",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-e",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-f",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
-      "base": "g-g",
-      "section": "11",
-      "variants": [],
-      "states": [],
-      "tokens": [],
-      "unresolved": []
-    },
-    {
       "base": "hidden",
       "section": "11",
       "variants": [],
@@ -2364,7 +3512,7 @@
         {
           "name": "c-green",
           "bucket": "candy",
-          "value": "#58CC02"
+          "value": "#5B9F6E"
         }
       ],
       "unresolved": []
@@ -2405,7 +3553,7 @@
         {
           "name": "c-green-d",
           "bucket": "candy",
-          "value": "#46A302"
+          "value": "#447E54"
         },
         {
           "name": "dur-2",
@@ -2425,12 +3573,12 @@
         {
           "name": "ink",
           "bucket": "ink",
-          "value": "#2B3A4A"
+          "value": "#3D3028"
         },
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "r-pill",
@@ -2440,7 +3588,7 @@
         {
           "name": "sh-3",
           "bucket": "shadow",
-          "value": "0 16px 34px -18px rgba(43,58,74,.34)"
+          "value": "0 16px 36px -18px rgba(61,48,40,.30)"
         }
       ],
       "unresolved": []
@@ -2483,17 +3631,17 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "r-lg",
           "bucket": "radius",
-          "value": "24px"
+          "value": "20px"
         },
         {
           "name": "r-xs",
@@ -2503,7 +3651,7 @@
         {
           "name": "sh-1",
           "bucket": "shadow",
-          "value": "0 2px 6px -2px rgba(43,58,74,.10)"
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "surface",
@@ -2532,17 +3680,17 @@
         {
           "name": "ink-2",
           "bucket": "ink",
-          "value": "#5B6B7C"
+          "value": "#756458"
         },
         {
           "name": "line",
           "bucket": "neutral",
-          "value": "#E3E9F0"
+          "value": "#EDE2D3"
         },
         {
           "name": "r-lg",
           "bucket": "radius",
-          "value": "24px"
+          "value": "20px"
         },
         {
           "name": "r-xs",
@@ -2552,7 +3700,7 @@
         {
           "name": "sh-1",
           "bucket": "shadow",
-          "value": "0 2px 6px -2px rgba(43,58,74,.10)"
+          "value": "0 2px 8px -3px rgba(92,68,46,.12)"
         },
         {
           "name": "sp-3",

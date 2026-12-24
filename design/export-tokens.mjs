@@ -45,10 +45,10 @@ for (const [name, value] of decls) {
 
 /* 七组品牌色：body[data-brand="x"]{--brand:..;--brand-deep:..;--brand-soft:..;--brand-tint:..} */
 const brandGroups = {};
-for (const m of css.matchAll(/body\[data-brand="([a-g])"\]\{([^}]*)\}/g)) {
+for (const m of css.matchAll(/body\[data-brand="([a-g])"\](?:,\s*\.g-[a-g])?\{([^}]*)\}/g)) {
   const g = m[1];
   const body = m[2];
-  const get = (k) => (body.match(new RegExp(`--${k}:([^;]+);`)) || [])[1]?.trim();
+  const get = (k) => (body.match(new RegExp(`--${k}:([^;}]+)(?:;|$)`)) || [])[1]?.trim();
   brandGroups[g] = { face: get('brand'), deep: get('brand-deep'), soft: get('brand-soft'), tint: get('brand-tint') };
 }
 
