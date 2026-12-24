@@ -979,16 +979,18 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .ghead .st{margin-left:auto;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
   .gcard.on .ghead .st{color:var(--c-blue-d)}
   .slotq{
-    display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px dashed var(--line-d);
-    border-radius:var(--r-md);padding:4px 8px 4px 10px;margin-top:8px;
+    display:flex;align-items:center;gap:8px;min-height:var(--tap-min);border:1.5px dashed var(--line-d);
+    border-radius:var(--r-md);padding:0 4px 0 10px;margin-top:8px;
     font-size:var(--fs-sm);font-weight:700;color:var(--ink-3);background:var(--surface);
+    transition:border-color var(--dur-2),box-shadow var(--dur-2);
   }
   .slotq.filled{border-style:solid;border-color:var(--c-blue);color:var(--ink)}
+  .slotq:focus-within{border-style:solid;border-color:var(--focus);box-shadow:0 0 0 3px var(--c-green-t)}
   .slotq .q{color:var(--line-d);font-weight:900;flex:none}
   .slotq.filled .q{color:var(--c-blue)}
   .slotq input{
     flex:1;border:0;background:transparent;font-family:inherit;font-size:var(--fs-sm);font-weight:700;
-    color:inherit;min-width:0;min-height:40px;padding:4px 0;box-shadow:none;
+    color:inherit;min-width:0;min-height:var(--tap-min);padding:10px 0;box-shadow:none;
   }
   .slotq input:focus{box-shadow:none;border:0}
   .c1-clear{
