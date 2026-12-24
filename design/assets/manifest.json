@@ -9,7 +9,7 @@
     "file": "cat-sad.webp",
     "w": 240,
     "h": 240,
-    "bytes": 10600
+    "bytes": 9268
   },
   "cat-angry": {
     "file": "cat-angry.webp",
@@ -33,25 +33,25 @@
     "file": "cat-wronged.webp",
     "w": 240,
     "h": 240,
-    "bytes": 11348
+    "bytes": 8396
   },
   "cat-proud": {
     "file": "cat-proud.webp",
     "w": 240,
     "h": 240,
-    "bytes": 10000
+    "bytes": 8574
   },
   "cat-shy": {
     "file": "cat-shy.webp",
     "w": 240,
     "h": 240,
-    "bytes": 10660
+    "bytes": 8330
   },
   "cat-calm": {
     "file": "cat-calm.webp",
     "w": 240,
     "h": 240,
-    "bytes": 11454
+    "bytes": 8008
   },
   "cat-excited": {
     "file": "cat-excited.webp",
@@ -75,37 +75,37 @@
     "file": "cat-pose-stand.webp",
     "w": 480,
     "h": 480,
-    "bytes": 22406
+    "bytes": 18370
   },
   "cat-pose-wave": {
     "file": "cat-pose-wave.webp",
     "w": 480,
     "h": 480,
-    "bytes": 23426
+    "bytes": 20862
   },
   "cat-pose-think": {
     "file": "cat-pose-think.webp",
     "w": 480,
     "h": 480,
-    "bytes": 21152
+    "bytes": 17546
   },
   "cat-pose-point": {
     "file": "cat-pose-point.webp",
     "w": 480,
     "h": 480,
-    "bytes": 23486
+    "bytes": 19002
   },
   "cat-pose-cheer": {
     "file": "cat-pose-cheer.webp",
     "w": 480,
     "h": 480,
-    "bytes": 22598
+    "bytes": 18802
   },
   "cat-pose-sad": {
     "file": "cat-pose-sad.webp",
     "w": 480,
     "h": 480,
-    "bytes": 22048
+    "bytes": 18672
   },
   "prop-bulb": {
     "file": "prop-bulb.webp",
@@ -129,25 +129,25 @@
     "file": "prop-sun.webp",
     "w": 200,
     "h": 200,
-    "bytes": 8244
+    "bytes": 8314
   },
   "prop-rain": {
     "file": "prop-rain.webp",
     "w": 200,
     "h": 200,
-    "bytes": 10046
+    "bytes": 5368
   },
   "prop-bolt": {
     "file": "prop-bolt.webp",
     "w": 200,
     "h": 200,
-    "bytes": 6164
+    "bytes": 4416
   },
   "prop-cloud": {
     "file": "prop-cloud.webp",
     "w": 200,
     "h": 200,
-    "bytes": 5634
+    "bytes": 3124
   },
   "prop-extinguisher": {
     "file": "prop-extinguisher.webp",
@@ -165,19 +165,19 @@
     "file": "prop-thermometer.webp",
     "w": 200,
     "h": 200,
-    "bytes": 6622
+    "bytes": 5532
   },
   "prop-jar": {
     "file": "prop-jar.webp",
     "w": 200,
     "h": 200,
-    "bytes": 10402
+    "bytes": 5180
   },
   "prop-note": {
     "file": "prop-note.webp",
     "w": 200,
     "h": 200,
-    "bytes": 5474
+    "bytes": 6220
   },
   "prop-blocks": {
     "file": "prop-blocks.webp",
@@ -225,7 +225,7 @@
     "file": "prop-mic.webp",
     "w": 200,
     "h": 200,
-    "bytes": 5086
+    "bytes": 4778
   },
   "prop-house": {
     "file": "prop-house.webp",
@@ -237,7 +237,7 @@
     "file": "prop-calendar.webp",
     "w": 200,
     "h": 200,
-    "bytes": 7802
+    "bytes": 5414
   },
   "prop-frame": {
     "file": "prop-frame.webp",
@@ -255,24 +255,24 @@
     "file": "prop-rainbow-v2.webp",
     "w": 200,
     "h": 200,
-    "bytes": 7892
+    "bytes": 5356
   },
   "prop-snow": {
     "file": "prop-snow-v2.webp",
     "w": 200,
     "h": 200,
-    "bytes": 8402
+    "bytes": 10350
   },
   "prop-fog": {
     "file": "prop-fog-v2.webp",
     "w": 200,
     "h": 200,
-    "bytes": 7558
+    "bytes": 3946
   },
   "prop-wind": {
     "file": "prop-wind.webp",
     "w": 200,
     "h": 200,
-    "bytes": 9788
+    "bytes": 6710
   }
 }
