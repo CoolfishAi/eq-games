@@ -3,716 +3,1410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>心情小乐园 · 儿童情商小游戏</title>
+<title>心情小乐园 · 儿童情商绘本画册</title>
 <style>
-  /* 大厅只写"排布"，组件的长相全部来自母版 */
-  .chapter-band{margin:20px 0 4px;scroll-margin-top:8px}
-  .chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-  .chip-row::-webkit-scrollbar{display:none}
-  .chip-row>*{flex:none}
-  /* 右侧渐隐，提示还能往右滑 */
-  .chip-row{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
-    mask-image:linear-gradient(90deg,#000 88%,transparent)}
-  .intro{padding:2px 0 4px}
-  .intro p{margin:0 0 8px;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.65;font-weight:800}
-  .intro .lockline{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);color:var(--ink-3);font-weight:800}
-  .intro .lockline svg{width:15px;height:15px;flex:none}
-  #cta{width:100%}
-  #cta[hidden]{display:none}
-  /* ===== 情绪签到 ===== */
-  .moodbar{display:flex;align-items:center;gap:11px;flex-wrap:wrap;width:100%;
-    padding:10px 12px;margin:0 0 10px;border-radius:var(--r-lg);
-    background:var(--surface-2);border:2px solid var(--line);
-    font-family:inherit;text-align:left;cursor:pointer}
-  .moodbar img{width:46px;aspect-ratio:1;flex:none;object-fit:contain}
-  .moodbar .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 100px}
-  .moodbar .tx b{font-size:var(--fs-sm);font-weight:900;color:var(--ink-1)}
-  .moodbar .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.45}
-  /* 状态条里的按钮不能继承通用按钮的 width:100%，否则会把整条撑成三行 */
-  .moodbar .acts{display:flex;gap:8px;flex:1 1 100%;justify-content:flex-start}
-  .moodbar .go,.moodbar .re{width:auto;flex:none;height:48px;padding:0 16px;
-    font-size:var(--fs-sm);box-shadow:0 4px 0 var(--c-blue-d)}
-  .moodbar .re{box-shadow:0 4px 0 var(--line-d)}
-  .moodbar .go{padding:0 18px}
-  .mood-opt img{width:42px;aspect-ratio:1;flex:none;object-fit:contain}
-  .mood-q{margin:2px 40px 4px 0;font-size:var(--fs-h2);font-weight:900;color:var(--ink-1)}
-  .mood-sub{margin:0 0 14px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+  /* ============================================================
+     大厅专属排版与三端适配（1A 奶油绘本）
+     所有色值、圆角、阴影严格使用母版令牌，不重定义母版系统类
+     ============================================================ */
+  .lobby-shell{
+    position:relative;z-index:1;
+    width:100%;max-width:100%;margin:0 auto;
+    padding:calc(var(--safe-t) + 12px) var(--gutter) calc(96px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .lobby-main{min-width:0;display:flex;flex-direction:column;gap:16px}
 
-  /* ===== 成就页 ===== */
-  .ach-wrap{display:flex;flex-direction:column;gap:16px;padding:4px 0 8px}
-  .ach-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .ach-nums > div{display:flex;flex-direction:column;align-items:center;gap:2px;
-    padding:14px 6px;border-radius:var(--r-lg);background:var(--surface);
-    border:2px solid var(--line);border-bottom:4px solid var(--line-d)}
-  .ach-nums b{font-size:var(--fs-h1);font-weight:900;color:var(--ink-1);line-height:1.1}
-  .ach-nums span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .ach-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .ach-badge{display:flex;align-items:center;gap:11px;padding:12px 13px;
-    border-radius:var(--r-lg);background:var(--surface);border:2px solid var(--line);
-    border-bottom:4px solid var(--line-d)}
-  .ach-badge .em{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
-    background:var(--surface-2);color:var(--ink-3)}
-  .ach-badge .em svg{width:22px;height:22px}
-  .ach-badge.is-on .em{color:var(--ink-inv)}
-  .ach-badge .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .ach-badge .tx b{font-size:var(--fs-sm);font-weight:900;color:var(--ink-1)}
-  .ach-badge .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .ach-badge.is-off{opacity:.6}
-  .ach-tip{display:flex;align-items:center;gap:11px;padding:14px 15px;border-radius:var(--r-lg);
-    background:var(--brand-tint);border:2px solid var(--brand-soft);
-    font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.5}
-  .ach-tip img{width:56px;height:56px;flex:none;object-fit:contain}
-  .ach-tip > svg{width:28px;height:28px;flex:none;color:var(--ink-3)}
+  /* ===== 左侧固定目录栏（PC ≥1024px 显示） ===== */
+  .pc-sidebar{
+    display:none;
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    border-radius:var(--r-xl);
+    padding:18px 14px;
+    box-shadow:var(--sh-2);
+  }
+  .side-brand{
+    display:flex;align-items:center;gap:10px;
+    padding:4px 6px 12px;border-bottom:1.5px solid var(--line);
+  }
+  .side-brand img{
+    width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 26%;
+    background:var(--brand-tint);border:1.5px solid var(--line);flex:none;
+  }
+  .side-brand-tx{min-width:0}
+  .side-brand-tx strong{display:block;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.25}
+  .side-brand-tx span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3)}
+
+  .side-sec-title{
+    margin:10px 6px 4px;font-size:var(--fs-xs);font-weight:900;
+    color:var(--ink-3);letter-spacing:.6px;
+  }
+  .side-list{display:flex;flex-direction:column;gap:4px}
+  .side-btn{
+    display:flex;align-items:center;gap:10px;width:100%;
+    min-height:var(--tap-min);padding:8px 12px;
+    border:1.5px solid transparent;border-radius:var(--r-md);
+    background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:var(--fs-sm);font-weight:800;text-align:left;
+    cursor:pointer;touch-action:manipulation;
+    transition:background var(--dur-2),border-color var(--dur-2),color var(--dur-2);
+  }
+  .side-btn svg{width:19px;height:19px;flex:none}
+  .side-btn .s-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--brand)}
+  .side-btn .s-label{flex:1;min-width:0;line-height:1.3}
+  .side-btn .s-cnt{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);flex:none}
+  .side-btn.on{
+    background:var(--c-green-t);border-color:var(--c-green);color:var(--ok-deep);
+  }
+  .side-btn.on .s-cnt{color:var(--ok-deep)}
+  .side-divider{height:1.5px;background:var(--line);margin:8px 4px}
+
+  /* ===== 顶栏（品牌 + iPad横向主导航 + 双视角切换 + 工具键） ===== */
+  .lobby-top{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;flex-wrap:wrap;
+  }
+  .brand-head{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-head img{
+    width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 26%;
+    background:var(--brand-tint);border:1.5px solid var(--line);box-shadow:var(--sh-1);flex:none;
+  }
+  .brand-head-tx{min-width:0}
+  .brand-head-tx h1{
+    margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);
+    line-height:1.25;letter-spacing:-.2px;
+  }
+  .brand-head-tx p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35}
+
+  .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .role-seg{
+    display:inline-flex;align-items:center;padding:3px;gap:3px;
+    background:var(--surface-2);border:1.5px solid var(--line);
+    border-radius:var(--r-pill);box-shadow:var(--sh-1);
+  }
+  .role-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:var(--tap-min);padding:0 12px;border:none;border-radius:var(--r-pill);
+    background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:800;white-space:nowrap;
+    cursor:pointer;touch-action:manipulation;
+    transition:background var(--dur-2),color var(--dur-2),box-shadow var(--dur-2);
+  }
+  .role-btn svg{width:17px;height:17px;flex:none}
+  .role-btn.on{background:var(--surface);color:var(--ok-deep);box-shadow:var(--sh-1)}
+
+  .top-icbtn{
+    display:grid;place-items:center;width:48px;min-height:var(--tap-min);height:48px;flex:none;
+    border-radius:var(--r-md);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    color:var(--ink-2);box-shadow:var(--sh-1);cursor:pointer;touch-action:manipulation;
+  }
+  .top-icbtn svg{width:20px;height:20px}
+  .top-icbtn:active{transform:translateY(2px);border-bottom-width:1.5px}
+
+  /* iPad 顶栏横向主导航（768-1023px 显示） */
+  .tablet-topnav{
+    display:none;align-items:center;gap:8px;
+    padding:6px;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--sh-1);
+  }
+  .tnav-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;
+    min-height:var(--tap-min);padding:0 14px;border:1.5px solid transparent;
+    border-radius:var(--r-md);background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:var(--fs-sm);font-weight:800;
+    cursor:pointer;touch-action:manipulation;
+  }
+  .tnav-btn svg{width:19px;height:19px;flex:none}
+  .tnav-btn.on{background:var(--c-green-t);border-color:var(--c-green);color:var(--ok-deep)}
+
+  /* ===== 英雄区：今日心情台 + 随时能用的小工具 ===== */
+  .hero-band{display:flex;flex-direction:column;gap:14px}
+
+  .mood-panel,.tools-panel{
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-xl);padding:16px;box-shadow:var(--sh-2);
+    min-width:0;display:flex;flex-direction:column;gap:12px;
+  }
+  .mood-panel{background:linear-gradient(160deg,var(--surface) 0%,var(--surface-2) 100%)}
+  .panel-hd{display:flex;align-items:center;gap:10px}
+  .panel-hd img{
+    width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 26%;
+    background:var(--brand-tint);border:1.5px solid var(--line);flex:none;
+  }
+  .panel-hd-ic{
+    width:44px;height:44px;border-radius:var(--r-md);flex:none;
+    display:grid;place-items:center;background:var(--warm-tint);color:var(--warm-deep);
+    border:1.5px solid var(--line);
+  }
+  .panel-hd-ic svg{width:22px;height:22px}
+  .panel-hd-tx{min-width:0;flex:1}
+  .panel-hd-tx h2{margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.3}
+  .panel-hd-tx p{margin:2px 0 0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.45}
+
+  .mood-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  }
+  .mood-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:74px;padding:8px 6px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;box-shadow:var(--sh-1);
+    transition:transform var(--dur-1) linear,border-color var(--dur-2),background var(--dur-2);
+  }
+  .mood-btn img{width:38px;height:38px;object-fit:contain;flex:none}
+  .mood-btn:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .mood-btn.on{
+    background:var(--c-green-t);border-color:var(--c-green);border-bottom-color:var(--c-green-d);
+    color:var(--ok-deep);
+  }
+
+  /* 心情台原地推荐区（3 张直达卡） */
+  .mood-recs{
+    display:flex;flex-direction:column;gap:8px;
+    padding-top:10px;border-top:1.5px dashed var(--line-d);
+  }
+  .mood-recs[hidden]{display:none}
+  .mood-recs-tip{
+    margin:0;font-size:var(--fs-xs);font-weight:800;color:var(--ok-deep);
+    display:flex;align-items:center;gap:6px;line-height:1.45;
+  }
+  .mood-recs-tip svg{width:17px;height:17px;flex:none}
+  .mood-recs-list{display:grid;grid-template-columns:1fr;gap:8px}
+  .mood-rec-card{
+    display:flex;align-items:center;gap:10px;min-height:60px;padding:9px 12px;
+    border-radius:var(--r-md);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);
+    transition:transform var(--dur-1) linear,border-color var(--dur-2);
+  }
+  .mood-rec-card:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .mood-rec-card img{
+    width:40px;height:40px;border-radius:var(--r-sm);object-fit:contain;
+    background:var(--brand-tint);padding:3px;flex:none;
+  }
+  .mood-rec-tx{flex:1;min-width:0}
+  .mood-rec-tx strong{display:block;font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.3}
+  .mood-rec-tx span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.4}
+  .mood-rec-go{
+    display:inline-flex;align-items:center;gap:2px;flex:none;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ok-deep);
+  }
+  .mood-rec-go svg{width:16px;height:16px}
+
+  /* 随时能用的小工具 */
+  .tools-list{
+    display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;
+    scrollbar-width:none;
+  }
+  .tools-list::-webkit-scrollbar{display:none}
+  .tool-card{
+    display:flex;align-items:center;gap:10px;flex:none;min-width:172px;
+    min-height:62px;padding:9px 12px;border-radius:var(--r-md);
+    background:var(--surface-2);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);
+    transition:transform var(--dur-1) linear,border-color var(--dur-2);
+  }
+  .tool-card:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .tool-card img{
+    width:40px;height:40px;object-fit:contain;flex:none;
+    background:var(--surface);border-radius:var(--r-sm);padding:3px;border:1.5px solid var(--line);
+  }
+  .tool-tx{min-width:0;flex:1}
+  .tool-tx strong{display:block;font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.3}
+  .tool-tx span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35}
+
+  /* ===== 分册切换条（手机 & iPad 横滑）+ 筛选胶囊 ===== */
+  .album-controls{display:flex;flex-direction:column;gap:10px}
+  .shelf-strip{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;
+    scrollbar-width:none;
+  }
+  .shelf-strip::-webkit-scrollbar{display:none}
+  .shelf-btn{
+    display:inline-flex;align-items:center;gap:7px;flex:none;
+    min-height:var(--tap-min);padding:0 14px;border-radius:var(--r-pill);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;box-shadow:var(--sh-1);white-space:nowrap;
+  }
+  .shelf-btn:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .shelf-btn .s-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--brand)}
+  .shelf-btn.on{
+    background:var(--brand-tint);border-color:var(--brand);border-bottom-color:var(--brand-deep);
+    color:var(--brand-deep);
+  }
+
+  .filter-bar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .filter-label{
+    font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-right:2px;
+  }
+  .filter-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:var(--tap-min);padding:0 14px;border-radius:var(--r-pill);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
+    cursor:pointer;touch-action:manipulation;box-shadow:var(--sh-1);
+  }
+  .filter-btn:active{transform:translateY(2px);border-bottom-width:1.5px}
+  .filter-btn.on{
+    background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);
+    color:var(--c-blue-d);
+  }
+
+  /* 当前分册导语条 */
+  .shelf-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 16px;border-radius:var(--r-lg);
+    background:linear-gradient(135deg,var(--surface) 0%,var(--brand-tint) 100%);
+    border:1.5px solid var(--line);box-shadow:var(--sh-1);
+  }
+  .shelf-banner-tx{flex:1;min-width:180px}
+  .shelf-banner-tx h2{
+    margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);
+    display:flex;align-items:center;gap:8px;line-height:1.3;
+  }
+  .shelf-banner-tx h2 svg{width:22px;height:22px;color:var(--brand-deep);flex:none}
+  .shelf-banner-tx p{margin:3px 0 0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.45}
+  .shelf-banner-prog{min-width:120px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+  .shelf-banner-prog span{font-size:var(--fs-xs);font-weight:800;color:var(--brand-deep)}
+  .shelf-prog-slot{width:128px}
+
+  /* ===== 画册卡片墙 ===== */
+  .card-wall{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  }
+  .filter-groups{display:flex;flex-direction:column;gap:18px}
+  .filter-group{display:flex;flex-direction:column;gap:10px}
+  .filter-group-hd{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:4px 2px;border-bottom:1.5px solid var(--line);
+  }
+  .filter-group-hd h3{
+    margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);
+    display:flex;align-items:center;gap:8px;
+  }
+  .filter-group-hd .s-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
+  .filter-group-hd span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+
+  .gcard{
+    display:flex;flex-direction:column;min-width:0;
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--sh-2);
+    overflow:hidden;
+    transition:transform var(--dur-2) var(--ease-out),border-color var(--dur-2),box-shadow var(--dur-2);
+  }
+  .gcard-link{
+    display:flex;flex-direction:column;gap:8px;flex:1;
+    padding:12px 12px 8px;text-decoration:none;color:var(--ink);min-width:0;
+  }
+  .gcard-art{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    height:92px;border-radius:var(--r-md);background:var(--brand-tint);
+    border:1.5px solid var(--brand-soft);padding:8px;
+  }
+  .gcard-art img{width:68px;height:68px;object-fit:contain;display:block}
+  .gcard-no{
+    position:absolute;left:8px;top:8px;
+    padding:2px 8px;border-radius:var(--r-pill);
+    background:var(--surface);border:1.5px solid var(--line);
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);line-height:1.3;
+  }
+  .gcard-done{
+    position:absolute;right:8px;top:8px;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:2px 8px;border-radius:var(--r-pill);
+    background:var(--c-green-t);border:1.5px solid var(--c-green);
+    font-size:var(--fs-xs);font-weight:900;color:var(--ok-deep);line-height:1.3;
+  }
+  .gcard-done svg{width:14px;height:14px}
+  .gcard-review{
+    position:absolute;right:8px;top:8px;
+    padding:2px 8px;border-radius:var(--r-pill);
+    background:var(--warm-tint);border:1.5px solid var(--warm);
+    font-size:var(--fs-xs);font-weight:900;color:var(--warm-deep);
+  }
+  .gcard-title{
+    margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.3;
+    word-break:break-word;
+  }
+  .gcard-desc{
+    margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5;
+    flex:1;
+  }
+
+  /* 家长视角专属伴读卡：默认隐藏，body[data-role="parent"] 展开 */
+  .parent-note{
+    display:none;flex-direction:column;gap:4px;
+    margin-top:4px;padding:9px 10px;border-radius:var(--r-sm);
+    background:var(--surface-2);border:1.5px solid var(--line);
+    border-left:4px solid var(--brand);
+    font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5;
+  }
+  .parent-note strong{color:var(--brand-deep);font-weight:900}
+  body[data-role="parent"] .parent-note{display:flex}
+
+  .gcard-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:4px 12px 10px;flex-wrap:wrap;
+  }
+  .gcard-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .gcard-age{
+    display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-pill);
+    background:var(--surface-2);border:1.5px solid var(--line);
+    font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
+  }
+  .gcard-go-txt{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--ok-deep);
+  }
+  .gcard-go-txt svg{width:15px;height:15px}
+  .card-speak{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:48px;min-height:var(--tap-min);padding:0 10px;
+    border-radius:var(--r-pill);background:var(--c-blue-t);
+    border:1.5px solid var(--c-blue);border-bottom:3px solid var(--c-blue-d);
+    color:var(--c-blue-d);font-family:inherit;font-size:var(--fs-xs);font-weight:800;
+    cursor:pointer;touch-action:manipulation;flex:none;
+  }
+  .card-speak svg{width:17px;height:17px;flex:none}
+  .card-speak:active{transform:translateY(2px);border-bottom-width:1.5px}
+  body[data-role="parent"] .card-speak{display:none}
+
+  /* ===== 心情贴纸本视图 ===== */
+  .view-panel[hidden]{display:none}
+  .stk-wrap,.pguide-wrap,.set-wrap{display:flex;flex-direction:column;gap:16px}
+  .stk-hero{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:18px;border-radius:var(--r-xl);
+    background:linear-gradient(135deg,var(--surface) 0%,var(--warm-tint) 100%);
+    border:1.5px solid var(--line);box-shadow:var(--sh-2);
+  }
+  .stk-hero img{width:84px;height:84px;object-fit:contain;flex:none}
+  .stk-hero-tx{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}
+  .stk-hero-tx h2{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink)}
+  .stk-hero-tx p{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2)}
+  .stk-stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stk-stat{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 14px;
+    border-radius:var(--r-pill);background:var(--surface);border:1.5px solid var(--line);
+    font-size:var(--fs-sm);font-weight:900;color:var(--ink);
+  }
+  .stk-stat svg{width:18px;height:18px;color:var(--c-green)}
+
+  .stk-group{
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-1);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .stk-group-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .stk-group-hd h3{margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .stk-group-hd .s-dot{width:10px;height:10px;border-radius:50%;background:var(--brand)}
+  .stk-group-hd span{font-size:var(--fs-xs);font-weight:800;color:var(--brand-deep)}
+  .stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+  .stk-item{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+    padding:10px 8px;border-radius:var(--r-md);text-decoration:none;
+    background:var(--surface-2);border:1.5px dashed var(--line-d);color:var(--ink-3);
+    min-height:112px;justify-content:center;
+  }
+  .stk-item img{width:48px;height:48px;object-fit:contain;filter:grayscale(1);opacity:.38}
+  .stk-item strong{font-size:var(--fs-xs);font-weight:800;line-height:1.35}
+  .stk-item span{font-size:var(--fs-xs);font-weight:700}
+  .stk-item.is-lit{
+    background:var(--brand-tint);border-style:solid;border-color:var(--brand);
+    color:var(--ink);box-shadow:var(--sh-1);
+  }
+  .stk-item.is-lit img{filter:none;opacity:1}
+  .stk-item.is-lit span{color:var(--ok-deep);font-weight:900}
+
+  /* ===== 家长伴读角 ===== */
+  .pguide-hero{
+    display:flex;align-items:center;gap:14px;padding:16px;
+    border-radius:var(--r-xl);background:var(--surface);
+    border:1.5px solid var(--line);box-shadow:var(--sh-2);
+  }
+  .pguide-hero img{width:68px;height:68px;object-fit:contain;flex:none}
+  .pguide-hero p{margin:0;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.6}
+  .pguide-list{display:grid;grid-template-columns:1fr;gap:12px}
+  .pguide-card{
+    display:flex;align-items:flex-start;gap:12px;padding:15px 16px;
+    border-radius:var(--r-lg);background:var(--surface);
+    border:1.5px solid var(--line);box-shadow:var(--sh-1);
+  }
+  .pguide-ic{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    display:grid;place-items:center;background:var(--brand-tint);color:var(--brand-deep);
+  }
+  .pguide-ic svg{width:22px;height:22px}
+  .pguide-tx{min-width:0;flex:1}
+  .pguide-tx h3{margin:0 0 4px;font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+  .pguide-tx p{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.6}
+  .privacy-box{
+    display:flex;align-items:center;gap:10px;padding:14px 16px;
+    border-radius:var(--r-lg);background:var(--surface-2);border:1.5px solid var(--line);
+    font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;
+  }
+  .privacy-box svg{width:22px;height:22px;flex:none;color:var(--ink-3)}
 
   /* ===== 设置页 ===== */
   .set-group{display:flex;flex-direction:column;gap:10px}
-  .set-group > h3{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);padding-left:4px}
-  .set-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:11px 14px;
-    border-radius:var(--r-lg);background:var(--surface);border:2px solid var(--line);
-    border-bottom:4px solid var(--line-d);text-align:left;width:100%}
-  .set-row .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
-  .set-row .tx b{font-size:var(--fs-body);font-weight:900;color:var(--ink-1)}
-  .set-row .tx span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.4}
-  .set-row .sw{width:56px;height:32px;flex:none;border-radius:var(--r-pill);background:var(--line-d);
-    position:relative;transition:background .18s ease}
-  .set-row .sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;
-    border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s ease}
+  .set-group h3{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--ink-3);padding-left:4px}
+  .set-row{
+    display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;width:100%;
+    border-radius:var(--r-lg);background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;text-align:left;cursor:pointer;box-shadow:var(--sh-1);
+  }
+  .set-row .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+  .set-row .tx strong{font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+  .set-row .tx span{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.45}
+  .set-row .sw{
+    width:56px;height:32px;flex:none;border-radius:var(--r-pill);
+    background:var(--line-d);position:relative;transition:background var(--dur-2);
+  }
+  .set-row .sw::after{
+    content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;
+    border-radius:50%;background:var(--surface);box-shadow:var(--sh-1);
+    transition:transform var(--dur-2);
+  }
   .set-row[aria-pressed="true"] .sw{background:var(--c-green)}
   .set-row[aria-pressed="true"] .sw::after{transform:translateX(24px)}
-  .set-danger .tx b{color:var(--c-red)}
+  .set-danger .tx strong{color:var(--c-red-d)}
+
+  .back-album-row{display:flex;justify-content:center;padding-top:4px}
+  .back-album-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:var(--tap-min);padding:0 24px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    font-family:inherit;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);
+    cursor:pointer;box-shadow:var(--sh-1);
+  }
+
+  /* ===== 手机底部三键导航（<768px 显示） ===== */
+  .mobile-tabbar{
+    position:fixed;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;
+    max-width:460px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-around;gap:4px;
+    padding:6px;background:var(--surface);
+    border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);box-shadow:var(--sh-3);
+  }
+  .mnav-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    flex:1;min-height:var(--tap-min);padding:4px 6px;border:none;border-radius:var(--r-md);
+    background:transparent;color:var(--ink-3);
+    font-family:inherit;font-size:var(--fs-xs);font-weight:800;
+    cursor:pointer;touch-action:manipulation;
+  }
+  .mnav-btn svg{width:21px;height:21px;flex:none}
+  .mnav-btn.on{background:var(--c-green-t);color:var(--ok-deep)}
+
+  .lobby-foot-note{
+    display:flex;align-items:center;gap:7px;padding:4px 2px 8px;
+    font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);
+  }
+  .lobby-foot-note svg{width:16px;height:16px;flex:none}
+
+  /* ===== 极窄屏（≤360px，如 320px） ===== */
+  @media (max-width:360px){
+    .lobby-shell{padding-left:10px;padding-right:10px}
+    .card-wall{grid-template-columns:1fr}
+    .mood-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .mood-btn{padding:6px 4px}
+    .role-btn{padding:0 9px}
+  }
+
+  /* ===== iPad / 平板端（768px - 1023px） ===== */
+  @media (min-width:768px){
+    .lobby-shell{max-width:820px;padding:18px 20px 36px}
+    .mobile-tabbar{display:none}
+    .tablet-topnav{display:flex}
+    .hero-band{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}
+    .mood-recs-list{grid-template-columns:1fr}
+    .tools-list{display:grid;grid-template-columns:1fr;gap:8px;overflow:visible;padding:0}
+    .tool-card{min-width:0;width:100%}
+    .card-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .pguide-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* ===== PC 宽屏（≥1024px） ===== */
+  @media (min-width:1024px){
+    .lobby-shell{
+      max-width:1280px;padding:22px 24px 44px;
+      display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start;
+    }
+    .pc-sidebar{display:flex;flex-direction:column;gap:6px;position:sticky;top:20px;width:260px}
+    .tablet-topnav{display:none}
+    .shelf-strip{display:none}
+    .hero-band{grid-template-columns:1.35fr 1fr;gap:18px}
+    .mood-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .mood-recs-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .mood-rec-card{flex-direction:column;align-items:flex-start;gap:6px}
+    .card-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  }
+  @media (min-width:1360px){
+    .card-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+
+  /* ===== 桌面端悬停（仅精细指针生效，避免触屏粘滞） ===== */
+  @media (hover:hover) and (pointer:fine){
+    .side-btn:hover{background:var(--surface-2);color:var(--ink)}
+    .side-btn.on:hover{background:var(--c-green-t);color:var(--ok-deep)}
+    .tnav-btn:hover{background:var(--surface-2)}
+    .mood-btn:hover{border-color:var(--c-green)}
+    .mood-rec-card:hover,.tool-card:hover{border-color:var(--brand-soft);transform:translateY(-2px);box-shadow:var(--sh-2)}
+    .shelf-btn:hover,.filter-btn:hover{border-color:var(--c-blue)}
+    .gcard:hover{border-color:var(--brand-soft);transform:translateY(-2px);box-shadow:var(--sh-3)}
+    .card-speak:hover{filter:brightness(.97)}
+    .set-row:hover,.back-album-btn:hover,.top-icbtn:hover{border-color:var(--brand-soft)}
+  }
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="happy,excited,surprise,calm,proud,touched,sad,angry,fear,cat-pose-cheer">
+<body data-brand="a" data-ui="v2" data-need="happy,angry,sad,fear,wronged,calm,cat-pose-cheer,prop-thermometer,prop-extinguisher,prop-sun,prop-jar,prop-table,prop-bulb,prop-mic,prop-heart">
 
-<div class="app">
+<div class="lobby-shell">
+  <!-- PC 左侧 260px 绘本目录栏 -->
+  <aside class="pc-sidebar" aria-label="绘本分册目录">
+    <div class="side-brand" id="sideBrand"></div>
+    <div class="side-sec-title">9 本心情分册</div>
+    <nav class="side-list" id="sideShelves" aria-label="分册列表"></nav>
+    <div class="side-divider"></div>
+    <nav class="side-list" id="sideViews" aria-label="视图切换"></nav>
+  </aside>
 
-  <div id="hud"></div>
+  <!-- 主内容区 -->
+  <main class="lobby-main">
+    <!-- 顶栏 -->
+    <header class="lobby-top">
+      <div class="brand-head" id="brandHead"></div>
+      <div class="top-actions">
+        <div class="role-seg" role="group" aria-label="浏览视角切换">
+          <button type="button" class="role-btn" data-role-btn="child" aria-pressed="true"></button>
+          <button type="button" class="role-btn" data-role-btn="parent" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="top-icbtn" id="soundBtn" aria-label="音效开关" aria-pressed="true"></button>
+        <button type="button" class="top-icbtn" id="settingsBtn" data-view-btn="settings" aria-label="打开设置"></button>
+      </div>
+    </header>
 
-  <div class="intro">
-    <p>每个小练习都开放着，想练哪个点哪个，一次两三分钟。</p>
-    <div id="moodbar"></div>
-    <div class="lockline" id="lockline"></div>
-  </div>
+    <!-- iPad 横向主导航 -->
+    <nav class="tablet-topnav" id="tabletNav" aria-label="平板主导航"></nav>
 
-  <nav class="chapter-band" id="nav" aria-label="游戏分组">
-    <div class="chip-row" id="chipRow"></div>
-  </nav>
+    <!-- 视图 1：绘本画册 -->
+    <section class="view-panel" id="albumView" aria-label="心情画册">
+      <div class="hero-band">
+        <section class="mood-panel" aria-label="今日心情台">
+          <div class="panel-hd" id="moodHead"></div>
+          <div class="mood-grid" id="moodGrid" role="group" aria-label="选一个现在的心情"></div>
+          <div class="mood-recs" id="moodRecs" hidden></div>
+        </section>
 
-  <div id="board"></div>
+        <section class="tools-panel" aria-label="随时能用的小工具">
+          <div class="panel-hd" id="toolsHead"></div>
+          <div class="tools-list" id="toolsList"></div>
+        </section>
+      </div>
 
-  <div id="achView" hidden></div>
+      <div class="album-controls">
+        <nav class="shelf-strip" id="shelfStrip" aria-label="九本绘本分册"></nav>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="按年龄和亲子场景筛选"></div>
+        <div class="shelf-banner" id="shelfBanner"></div>
+      </div>
 
-  <div class="sticky">
-    <button class="btn btn--blue" id="cta">继续练习</button>
-    <nav class="tabbar" aria-label="主导航">
-      <a href="#top" class="on" id="tabMap" aria-current="page"></a>
-      <a href="#" id="tabStar"></a>
-      <a href="#" id="tabParent"></a>
-    </nav>
-  </div>
+      <div id="albumContent"></div>
 
+      <div class="lobby-foot-note" id="lockline"></div>
+    </section>
+
+    <!-- 视图 2：心情贴纸本 -->
+    <section class="view-panel" id="stickersView" aria-label="心情贴纸本" hidden></section>
+
+    <!-- 视图 3：家长伴读角 -->
+    <section class="view-panel" id="parentView" aria-label="家长伴读角" hidden></section>
+
+    <!-- 视图 4：设置 -->
+    <section class="view-panel" id="settingsView" aria-label="设置" hidden></section>
+  </main>
 </div>
 
+<!-- 手机底部三键导航 -->
+<nav class="mobile-tabbar" id="mobileNav" aria-label="主导航"></nav>
+
 <script>
-/* ===== 统一埋点（口径不变）===== */
+/* ===== 统一埋点（口径不变） ===== */
 window.__telemetry = { gameId: 'lobby', version: 1, events: [] };
 function track(type, data){
-  window.__telemetry.events.push(Object.assign({ type, t: Date.now() }, data || {}));
+  window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, data || {}));
 }
 track('start');
 
-/* ===== 全部参数集中在此 ===== */
-const CONFIG = {
-  gameName: '心情小乐园',
-  /* 每组一个情绪脸作为章节头像，让"这一章学什么"一眼可见 */
-  chapterEmo: { a:'happy', b:'excited', c:'surprise', d:'calm', e:'proud', f:'touched', g:'proud' },
-  /* 节点横向摆动幅度（百分比），做蜿蜒路径 */
-  wave: [50, 27, 70, 31, 68, 48, 40],
-  rowGap: 122,
-  topPad: 76
-};
-
-/* ===== 审校闸门：敏感主题须专业签署后才上架 =====
- * 机制说明（2026-12-09 起数组为空，当前没有锁定页；以下描述的是挂进名单后的行为）：
- * （普通节点样式 + 「审校」标签 + aria-label「专业审校中，暂未开放」+ 点击 toast），
- * 位置可预期；章节进度/成就/章节完成度则一律走 liveItems，按可玩关数算。
- * 注意：闯关式解锁已于 2026-12-11 移除，51 个练习全部开放；本数组只是内容安全闸门，
- * 与"按进度解锁"无关。
- * 解除方法：把对应 id 从 PENDING_REVIEW 删除（或清空数组），重跑 node tools/sync.mjs 即自动上架。
- *
- * 2026-12-09：项目负责人自行确认 24 项风险点的工程侧处置全部可接受，G14-1 选用 C 方案
- * （标题留白、正文直说），并决定放开三页闸门，责任自负。
- * 本次解除**未经外部心理／教育专业人士审校**，清单第六节签署栏仍为空。
- * 机制保留：如日后取得专业结论需回退，把 id 填回本数组重跑 sync 即可重新锁定。
- */
+/* ===== 审校闸门：敏感主题内容安全闸门机制保留（当前为空数组） ===== */
 const PENDING_REVIEW = [];
 function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
 function liveItems(grp){ return grp.items.filter(function(it){ return !isReview(it.id); }); }
 
+/* ===== 9 分册 × 50 款游戏清单（仅游戏条目使用 id / dir；分册使用 shelf） ===== */
 const GAMES = [
-  { g:'A', brand:'a', title:'认识情绪', desc:'说出“我现在是什么感觉”', items:[
-    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', dir:'a1-emotion-match' },
-    { id:'a2', no:'A2', name:'情绪星球词汇收集', age:'7-10岁', desc:'收集情绪词，把说不清的感受说清楚', dir:'a2-emotion-words' },
-    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', dir:'a3-mood-quadrant' },
-    { id:'a4', no:'A4', name:'身体信号侦探', age:'6-9岁', desc:'从心跳、拳头、肩膀找到情绪的身体线索', dir:'a4-body-signals' },
-    { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', desc:'没有表情图，只凭文字情境和证据猜心情', dir:'a5-situation-guess' },
-    { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', desc:'照着示范做表情，用镜子看见自己的脸', dir:'a6-emotion-mirror' }
+  { shelf:'a', g:'A', brand:'a', title:'认识情绪', desc:'说出“我现在是什么感觉”', icon:'eye', items:[
+    { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', ages:['5-7','8-12'], desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', pain:'孩子分不清开心、委屈、害怕的区别', tip:'陪他一起模仿卡片表情，再问今天哪个最像自己。', art:'cat-happy', dir:'a1-emotion-match' },
+    { id:'a2', no:'A2', name:'情绪星球词汇收集', age:'7-10岁', ages:['5-7','8-12'], desc:'收集情绪词，把说不清的感受说清楚', pain:'心里不舒服却只会说“烦死了”', tip:'多给孩子提供细腻的词，比如“有点失望”或“有点紧张”。', art:'prop-bulb', dir:'a2-emotion-words' },
+    { id:'a3', no:'A3', name:'心情象限仪', age:'7-12岁', ages:['5-7','8-12','family'], desc:'在“愉悦度-能量”四象限上给今天的心情定位打卡', pain:'睡前聊今天过得怎么样总是答“还行”', tip:'和孩子各点一个位置，聊聊为什么今天落在那里。', art:'prop-sun', dir:'a3-mood-quadrant' },
+    { id:'a4', no:'A4', name:'身体信号侦探', age:'6-9岁', ages:['5-7','8-12'], desc:'从心跳、拳头、肩膀找到情绪的身体线索', pain:'发脾气前没察觉身体已经紧绷', tip:'平时可以轻轻问：“现在肚子或手心是什么感觉？”', art:'prop-heart', dir:'a4-body-signals' },
+    { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', ages:['8-12'], desc:'没有表情图，只凭文字情境和证据猜心情', pain:'读懂故事或同学话里的情绪线索偏难', tip:'请孩子指出哪句话是线索，听听他的推理。', art:'prop-bulb', dir:'a5-situation-guess' },
+    { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', ages:['5-7','8-12','family'], desc:'照着示范做表情，用镜子看见自己的脸', pain:'不太习惯在镜子前观察自己的表情', tip:'家长和孩子轮流扮表情互相猜，轻松又好玩。', art:'cat-happy', dir:'a6-emotion-mirror' }
   ]},
-  { g:'B', brand:'b', title:'表达沟通', desc:'把心里的感受说出来', items:[
-    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', desc:'把“你总是…”改写成“我感到…我希望…”', dir:'b1-i-message' },
-    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', desc:'用天气符号播报心情，攒出一周家庭情绪周报', dir:'b2-emotion-weather' },
-    { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', desc:'分角色读剧本，再互换角色体会对方', dir:'b3-story-theater' },
-    { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', desc:'把一件小事画成起因到结果的五格漫画', dir:'b4-five-panel-comic' },
-    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', desc:'同一句“我回来了”，听出不同的语气', dir:'b5-voice-theater' }
+  { shelf:'b', g:'B', brand:'b', title:'表达沟通', desc:'把心里的感受说出来', icon:'chat', items:[
+    { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', ages:['5-7','8-12'], desc:'把“你总是…”改写成“我感到…我希望…”', pain:'一开口就指责别人，越说越吵', tip:'大人先示范一句“我感到…因为…我希望…”。', art:'prop-mic', dir:'b1-i-message' },
+    { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', ages:['5-7','8-12','family'], desc:'用天气符号播报心情，攒出一周家庭情绪周报', pain:'放学回家闷闷不乐不愿开口', tip:'晚饭时轮流播报今天的“心情天气”，不追问对错。', art:'prop-sun', dir:'b2-emotion-weather' },
+    { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', ages:['5-7','8-12','family'], desc:'分角色读剧本，再互换角色体会对方', pain:'演完一次总觉得自己最有理', tip:'读完一遍互换角色再念一次，问问换位后的感受。', art:'cat-happy', dir:'b3-story-theater' },
+    { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', ages:['8-12'], desc:'把一件小事画成起因到结果的五格漫画', pain:'事情发生后一团乱，说不清经过', tip:'先欣赏孩子画的画面，再听他按格子讲完。', art:'prop-bulb', dir:'b4-five-panel-comic' },
+    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', ages:['5-7','8-12'], desc:'同一句“我回来了”，听出不同的语气', pain:'容易误解大人的语气或说话太冲', tip:'和孩子一起试着用温柔和着急两种语气说同一句话。', art:'prop-mic', dir:'b5-voice-theater' }
   ]},
-  { g:'C', brand:'c', title:'换位思考', desc:'站到别人角度想一想', items:[
-    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', desc:'同一个冲突，写出双方的内心独白', dir:'c1-perspective' },
-    { id:'c2', no:'C2', name:'表情竞猜小侦探', age:'6-9岁', desc:'看表情猜心情，并说出关键线索', dir:'c2-face-detective' },
-    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', desc:'先复述、再说感受、最后才轮到自己回应', dir:'c3-active-listening' },
-    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', desc:'每天抽一个善意小任务，点亮你的善意地图', dir:'c4-kindness-box' },
-    { id:'c5', no:'C5', name:'心理理论故事接龙', age:'7-11岁', desc:'猜故事里的人知道什么、接下来会怎么做', dir:'c5-tom-story' },
-    { id:'c6', no:'C6', name:'安慰话术实验室', age:'6-10岁', desc:'练习先接住感受，而不是急着给建议', dir:'c6-comfort-lab' }
+  { shelf:'c', g:'C', brand:'c', title:'换位思考', desc:'站到别人角度想一想', icon:'heart', items:[
+    { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', ages:['8-12'], desc:'同一个冲突，写出双方的内心独白', pain:'发生矛盾只看到自己委屈', tip:'先听完孩子的角度，再轻轻问：“另一边可能在想什么？”', art:'cat-wronged', dir:'c1-perspective' },
+    { id:'c2', no:'C2', name:'表情竞猜小侦探', age:'6-9岁', ages:['5-7','8-12'], desc:'看表情猜心情，并说出关键线索', pain:'容易忽略眉毛、嘴角等细微表情', tip:'一起观察画里的眼睛和嘴巴，猜错也没关系。', art:'cat-calm', dir:'c2-face-detective' },
+    { id:'c3', no:'C3', name:'三只耳朵倾听局', age:'7-12岁', ages:['5-7','8-12'], desc:'先复述、再说感受、最后才轮到自己回应', pain:'听人说话总急着打断或插话', tip:'在家聊天时练习先复述一句对方刚才的话。', art:'prop-mic', dir:'c3-active-listening' },
+    { id:'c4', no:'C4', name:'善意任务盲盒', age:'6-12岁', ages:['5-7','8-12','family'], desc:'每天抽一个善意小任务，点亮你的善意地图', pain:'想帮别人却不知道从哪件小事做起', tip:'和孩子各抽一张善意小卡，晚上一起分享做到的瞬间。', art:'prop-heart', dir:'c4-kindness-box' },
+    { id:'c5', no:'C5', name:'心理理论故事接龙', age:'7-11岁', ages:['5-7','8-12'], desc:'猜故事里的人知道什么、接下来会怎么做', pain:'默认别人都知道自己心里想的', tip:'读故事时停一下，问：“故事里的人现在知道这件事吗？”', art:'prop-bulb', dir:'c5-tom-story' },
+    { id:'c6', no:'C6', name:'安慰话术实验室', age:'6-10岁', ages:['5-7','8-12'], desc:'练习先接住感受，而不是急着给建议', pain:'朋友难过时不知怎么安慰', tip:'记住先陪着说“你一定很难过”，比急着讲道理更暖。', art:'cat-sad', dir:'c6-comfort-lab' }
   ]},
-  { g:'D', brand:'d', title:'调节冷静', desc:'生气着急时，有办法慢下来', items:[
-    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', desc:'先停、再缩壳、然后想办法，再做选择', dir:'d1-turtle-technique' },
-    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', dir:'d2-breathing-bottle' },
-    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', desc:'给生气情景配上合适的“灭火”办法', dir:'d3-emotion-extinguisher' },
-    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', desc:'同一件坏事，试着想出第二种解释', dir:'d4-reframe' },
-    { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', desc:'给情绪标 1-10 级，按温度选降温做法', dir:'d5-emotion-thermometer' }
+  { shelf:'d', g:'D', brand:'d', title:'调节冷静', desc:'生气着急时，有办法慢下来', icon:'leaf', items:[
+    { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', ages:['5-7','8-12'], desc:'先停、再缩壳、然后想办法，再做选择', pain:'一冲动就动手或大喊大叫', tip:'平时把“先缩壳停一停”练熟，着急时才用得上。', art:'cat-angry', dir:'d1-turtle-technique' },
+    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', ages:['5-7','8-12','family'], desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', pain:'情绪上头、喘不过气或睡前静不下心', tip:'大人跟着一起慢吸慢呼，不催促“快冷静”。', art:'cat-calm', dir:'d2-breathing-bottle' },
+    { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', ages:['5-7','8-12'], desc:'给生气情景配上合适的“灭火”办法', pain:'生气后不知除了发火还能做什么', tip:'一起挑出 2 个孩子最喜欢的降温小办法记下来。', art:'prop-extinguisher', dir:'d3-emotion-extinguisher' },
+    { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', ages:['8-12'], desc:'同一件坏事，试着想出第二种解释', pain:'遇到小挫折就往最坏处想', tip:'先接住原本的担心，再一起找第二种可能的解释。', art:'prop-bulb', dir:'d4-reframe' },
+    { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', ages:['5-7','8-12','family'], desc:'给情绪标 1-10 级，按温度选降温做法', pain:'很难形容自己现在有多生气', tip:'平时就可以问：“现在心里的温度大概在几格？”', art:'prop-thermometer', dir:'d5-emotion-thermometer' }
   ]},
-  { g:'E', brand:'e', title:'冲突合作', desc:'吵架之后，一步步和好', items:[
-    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', desc:'冷静·说感受·听对方·想办法·和好，走完五步', dir:'e1-peace-table' },
-    { id:'e2', no:'E2', name:'双赢实验室', age:'8-12岁', desc:'找到双方真正需要，想出第三种办法', dir:'e2-win-win-lab' },
-    { id:'e3', no:'E3', name:'道歉四步闯关', age:'7-12岁', desc:'事实·感受·责任·弥补，拼出一张道歉卡', dir:'e3-apology-steps' },
-    { id:'e4', no:'E4', name:'合作搭塔挑战', age:'6-12岁', desc:'轮流放积木，把重心一直留在中间', dir:'e4-tower-challenge' }
+  { shelf:'e', g:'E', brand:'e', title:'冲突合作', desc:'吵架之后，一步步和好', icon:'walk', items:[
+    { id:'e1', no:'E1', name:'和平桌五步棋', age:'7-12岁', ages:['5-7','8-12','family'], desc:'冷静·说感受·听对方·想办法·和好，走完五步', pain:'吵架后僵持不下，不知怎么开口和好', tip:'家里也可以约一张“和平桌”，按五步轮流说话。', art:'prop-table', dir:'e1-peace-table' },
+    { id:'e2', no:'E2', name:'双赢实验室', age:'8-12岁', ages:['8-12'], desc:'找到双方真正需要，想出第三种办法', pain:'两人意见不同总要争个输赢', tip:'先问彼此各自想要什么，再一起想第三个点子。', art:'prop-bulb', dir:'e2-win-win-lab' },
+    { id:'e3', no:'E3', name:'道歉四步闯关', age:'7-12岁', ages:['5-7','8-12'], desc:'事实·感受·责任·弥补，拼出一张道歉卡', pain:'只会敷衍说对不起，或拉不下脸道歉', tip:'帮孩子看清“我做了什么”和“下次怎么补上”。', art:'prop-heart', dir:'e3-apology-steps' },
+    { id:'e4', no:'E4', name:'合作搭塔挑战', age:'6-12岁', ages:['5-7','8-12','family'], desc:'轮流放积木，把重心一直留在中间', pain:'一起合作时容易埋怨队友', tip:'每放一块前先商量一句，倒了也能笑着再来。', art:'prop-table', dir:'e4-tower-challenge' }
   ]},
-  { g:'F', brand:'f', title:'家里一起练', desc:'把好的表达带回家', items:[
-    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', desc:'写张感谢纸条投进罐子，周末一起开罐读', dir:'f1-gratitude-jar' },
-    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', desc:'当一次主持人，带全家开 15 分钟家庭会议', dir:'f2-family-meeting' },
-    { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', desc:'九张访谈卡，收藏长辈的童年与现在', dir:'f3-grandparent-memory' },
-    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', desc:'认领家务、认真完成，家人互相点亮感谢星', dir:'f4-chores-quest' }
+  { shelf:'f', g:'F', brand:'f', title:'家里一起练', desc:'把好的表达带回家', icon:'home', items:[
+    { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', ages:['5-7','8-12','family'], desc:'写张感谢纸条投进罐子，周末一起开罐读', pain:'家人之间习惯了付出，很少说谢谢', tip:'周末一起打开罐子读纸条，留出几分钟温暖时光。', art:'prop-jar', dir:'f1-gratitude-jar' },
+    { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', ages:['5-7','8-12','family'], desc:'当一次主持人，带全家开 15 分钟家庭会议', pain:'家里立规矩总变成大人单向说教', tip:'真的让孩子主持 15 分钟，大人也举手轮流发言。', art:'prop-table', dir:'f2-family-meeting' },
+    { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', ages:['5-7','8-12','family'], desc:'九张访谈卡，收藏长辈的童年与现在', pain:'和爷爷奶奶、外公外婆聊天少话题', tip:'选 2 张问题卡，让孩子当小记者采访长辈。', art:'prop-heart', dir:'f3-grandparent-memory' },
+    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', ages:['5-7','8-12','family'], desc:'认领家务、认真完成，家人互相点亮感谢星', pain:'一提做家务就推托，觉得是帮大人忙', tip:'少说“帮妈妈做”，改说“这是我们家一起分工的事”。', art:'prop-sun', dir:'f4-chores-quest' }
   ]},
-  { g:'G', brand:'g', title:'社交与自我成长', desc:'交朋友、面对失败，长出自己的力量', items:[
-    { id:'g1', no:'G1', name:'交朋友闯关站', age:'6-9岁', desc:'学会加入大家，被拒绝也有办法', dir:'g1-friend-quest' },
-    { id:'g2', no:'G2', name:'失败也没关系', age:'6-10岁', desc:'把跌倒变成台阶，再试一次', dir:'g2-try-again' },
-    { id:'g3', no:'G3', name:'我只跟自己比', age:'7-11岁', desc:'别人家的孩子之外，看见自己的闪光', dir:'g3-me-yesterday' },
-    { id:'g4', no:'G4', name:'焦虑安抚小站', age:'5-9岁', desc:'怕黑、和大人分开，勇气一小步一小步长', dir:'g4-brave-steps' },
-    { id:'g5', no:'G5', name:'幼小衔接第一课', age:'5-7岁', desc:'举手、下课十分钟、整理书包，做准备好了的小学生', dir:'g5-school-ready' },
-    { id:'g6', no:'G6', name:'手足嫉妒变形记', age:'5-10岁', desc:'酸酸的变成甜甜的，手足也能好好说', dir:'g6-sibling-feelings' },
-    { id:'g7', no:'G7', name:'真朋友探测器', age:'8-12岁', desc:'看清真朋友的样子，遇到伤害敢说出来', dir:'g7-friend-detector' },
-    { id:'g8', no:'G8', name:'等待与自控大师', age:'5-9岁', desc:'等得住、停得下，屏幕上也能好好说再见', dir:'g8-wait-master' },
-    { id:'g9', no:'G9', name:'后果预演机', age:'8-12岁', desc:'选之前先想想，对每个选择心里有数', dir:'g9-choice-forecast' },
-    { id:'g10', no:'G10', name:'承认错误的勇气', age:'6-10岁', desc:'说出来，事情就变小了', dir:'g10-say-truth' },
-    { id:'g11', no:'G11', name:'隔代的爱', age:'7-12岁', desc:'谢谢爷爷奶奶，也说出"我长大了"', dir:'g11-grandparent-love' },
-    { id:'g12', no:'G12', name:'值日生与班干部', age:'7-11岁', desc:'竞选、值日、小组合作，班级里的成长课', dir:'g12-class-duty' },
-    { id:'g13', no:'G13', name:'春节走亲戚大冒险', age:'6-11岁', desc:'被问成绩被逗弄，勇敢又礼貌地回应', dir:'g13-newyear-visits' },
-    { id:'g14', no:'G14', name:'变化适应营', age:'6-11岁', desc:'搬家、转学、告别，心里装着旧朋友', dir:'g14-big-changes' },
-    { id:'g15', no:'G15', name:'身体的小主人', age:'5-9岁', desc:'我的身体我做主，不舒服就说不', dir:'g15-body-owner' },
-    { id:'g16', no:'G16', name:'身体活力释放', age:'5-10岁', desc:'跳一跳、伸一伸，让心里松开', dir:'g16-energy-dance' },
-    { id:'g17', no:'G17', name:'输得起训练营', age:'6-10岁', desc:'输了会难过，难过之后还想再来', dir:'g17-good-sport' },
-    { id:'g18', no:'G18', name:'承诺小管家', age:'6-10岁', desc:'拉钩约定，没做到也有办法补上', dir:'g18-promise-keeper' },
-    { id:'g19', no:'G19', name:'坚持小火苗', age:'6-10岁', desc:'一步一步来，休息和求助也算坚持', dir:'g19-grit-flame' },
-    { id:'g20', no:'G20', name:'停一下好好说', age:'5-9岁', desc:'哭可以，哭完我们再试试好好说', dir:'g20-stop-and-say' }
+  { shelf:'g1', g:'G', brand:'g', title:'交友与边界', desc:'交朋友、处关系、守住舒服的边界', icon:'parent', items:[
+    { id:'g1', no:'G1', name:'交朋友闯关站', age:'6-9岁', ages:['5-7','8-12'], desc:'学会加入大家，被拒绝也有办法', pain:'想一起玩不敢开口，或被拒绝很失落', tip:'帮孩子区分“现在不一起玩”不等于“不喜欢我”。', art:'cat-happy', dir:'g1-friend-quest' },
+    { id:'g6', no:'G6', name:'手足嫉妒变形记', age:'5-10岁', ages:['5-7','8-12','family'], desc:'酸酸的变成甜甜的，手足也能好好说', pain:'二胎争玩具、觉得爸妈偏心', tip:'先承认“你也想要妈妈多陪陪你”，再约专属时间。', art:'cat-wronged', dir:'g6-sibling-feelings' },
+    { id:'g7', no:'G7', name:'真朋友探测器', age:'8-12岁', ages:['8-12'], desc:'看清真朋友的样子，遇到伤害敢说出来', pain:'遇到让人不舒服的玩笑、孤立或保密要求', tip:'陪孩子辨别舒服和不舒服的相处，告诉他求助不是打小报告。', art:'cat-calm', dir:'g7-friend-detector' },
+    { id:'g11', no:'G11', name:'隔代的爱', age:'7-12岁', ages:['5-7','8-12'], desc:'谢谢爷爷奶奶，也说出“我长大了”', pain:'长辈过度照顾，孩子不知怎么礼貌拒绝', tip:'练习先说谢谢，再温和说出自己想尝试自己做。', art:'prop-heart', dir:'g11-grandparent-love' },
+    { id:'g12', no:'G12', name:'值日生与班干部', age:'7-11岁', ages:['5-7','8-12'], desc:'竞选、值日、小组合作，班级里的成长课', pain:'班里竞选落选或小组分工闹别扭', tip:'肯定孩子愿意尝试和承担，结果之外还有收获。', art:'prop-table', dir:'g12-class-duty' },
+    { id:'g15', no:'G15', name:'身体的小主人', age:'5-9岁', ages:['5-7','8-12','family'], desc:'我的身体我做主，不舒服就说不', pain:'认识身体界限，不舒服的接触敢说不', tip:'一起确认信任名单，告诉孩子说“不”不是不礼貌，若对方继续需要大人直接出面。', art:'cat-calm', dir:'g15-body-owner' }
+  ]},
+  { shelf:'g2', g:'G', brand:'g', title:'抗挫与自信', desc:'面对害怕和失败，长出自己的力量', icon:'sun', items:[
+    { id:'g2', no:'G2', name:'失败也没关系', age:'6-10岁', ages:['5-7','8-12'], desc:'把跌倒变成台阶，再试一次', pain:'做错题、没做好就气馁想放弃', tip:'把“我不会”换成“我还没学会”，陪他找下一步。', art:'cat-pose-cheer', dir:'g2-try-again' },
+    { id:'g3', no:'G3', name:'我只跟自己比', age:'7-11岁', ages:['5-7','8-12'], desc:'别人家的孩子之外，看见自己的闪光', pain:'常被拿来比较，容易怀疑自己不够好', tip:'多跟孩子聊“你比昨天多做到了哪一小步”。', art:'prop-sun', dir:'g3-me-yesterday' },
+    { id:'g4', no:'G4', name:'焦虑安抚小站', age:'5-9岁', ages:['5-7','8-12'], desc:'怕黑、和大人分开，勇气一小步一小步长', pain:'怕黑、怕分离或遇到新环境很紧张', tip:'接纳害怕的感觉，把大目标拆成今天能做到的一小步。', art:'cat-fear', dir:'g4-brave-steps' },
+    { id:'g14', no:'G14', name:'变化适应营', age:'6-11岁', ages:['5-7','8-12','family'], desc:'搬家、转学、告别，心里装着旧朋友', pain:'面对搬家、转学或宠物离开等变化', tip:'陪在旁边听他慢慢说，不用催着开心；涉及亲人离世请先由成人陪同或寻求专业支持。', art:'cat-sad', dir:'g14-big-changes' },
+    { id:'g16', no:'G16', name:'身体活力释放', age:'5-10岁', ages:['5-7','8-12'], desc:'跳一跳、伸一伸，让心里松开', pain:'烦躁坐不住，静态冷静不起作用', tip:'跟着动一动、伸展一下，用身体帮情绪找个出口。', art:'cat-pose-cheer', dir:'g16-energy-dance' },
+    { id:'g17', no:'G17', name:'输得起训练营', age:'6-10岁', ages:['5-7','8-12'], desc:'输了会难过，难过之后还想再来', pain:'玩游戏或比赛一输就哭闹掀桌', tip:'允许输了难过十秒，再示范一句“虽然失望，我还想再来”。', art:'cat-angry', dir:'g17-good-sport' },
+    { id:'g19', no:'G19', name:'坚持小火苗', age:'6-10岁', ages:['5-7','8-12'], desc:'一步一步来，休息和求助也算坚持', pain:'长一点的任务做到一半就想丢下', tip:'把任务拆成小格，歇一会儿再继续也值得鼓励。', art:'prop-bulb', dir:'g19-grit-flame' }
+  ]},
+  { shelf:'g3', g:'G', brand:'g', title:'成长与日常', desc:'守约、等待、认错、好好说话', icon:'bookopen', items:[
+    { id:'g5', no:'G5', name:'幼小衔接第一课', age:'5-7岁', ages:['5-7'], desc:'举手、下课十分钟、整理书包，做准备好了的小学生', pain:'快上小学，对课堂规则和节奏心里没底', tip:'在家模拟一次下课十分钟，熟悉了就不紧张。', art:'prop-sun', dir:'g5-school-ready' },
+    { id:'g8', no:'G8', name:'等待与自控大师', age:'5-9岁', ages:['5-7','8-12','family'], desc:'等得住、停得下，屏幕上也能好好说再见', pain:'排队等不及，或看动画到点不愿关机', tip:'提前说好倒计时和收尾动作，停下来时及时肯定。', art:'prop-thermometer', dir:'g8-wait-master' },
+    { id:'g9', no:'G9', name:'后果预演机', age:'8-12岁', ages:['8-12'], desc:'选之前先想想，对每个选择心里有数', pain:'做事不计后果，过后才后悔', tip:'遇事前多问一句：“如果这样选，接下来可能会发生什么？”', art:'prop-bulb', dir:'g9-choice-forecast' },
+    { id:'g10', no:'G10', name:'承认错误的勇气', age:'6-10岁', ages:['5-7','8-12'], desc:'说出来，事情就变小了', pain:'闯祸怕挨骂，习惯隐瞒或推给别人', tip:'孩子愿意说真话时，先肯定他的诚实，再一起修补。', art:'cat-wronged', dir:'g10-say-truth' },
+    { id:'g13', no:'G13', name:'春节走亲戚大冒险', age:'6-11岁', ages:['5-7','8-12','family'], desc:'被问成绩被逗弄，勇敢又礼貌地回应', pain:'过年被追问成绩或被逗弄觉得尴尬', tip:'提前和孩子约好礼貌挡箭牌，必要时大人替他解围。', art:'prop-mic', dir:'g13-newyear-visits' },
+    { id:'g18', no:'G18', name:'承诺小管家', age:'6-10岁', ages:['5-7','8-12','family'], desc:'拉钩约定，没做到也有办法补上', pain:'答应好的事常忘记，做不到就躲开', tip:'大人也一起守约，做不到时认真说明并重新约定。', art:'prop-jar', dir:'g18-promise-keeper' },
+    { id:'g20', no:'G20', name:'停一下好好说', age:'5-9岁', ages:['5-7','8-12'], desc:'哭可以，哭完我们再试试好好说', pain:'一有需求就用哭闹代替表达', tip:'先陪孩子把眼泪流完，再帮他用短句说出想要什么。', art:'cat-sad', dir:'g20-stop-and-say' }
   ]}
 ];
 
-/* ===== 进度：本机记录即完成凭证 ===== */
-function isDone(id){ try { return !!localStorage.getItem('eq_' + id); } catch(e){ return false; } }
-const FLAT = [];
-GAMES.forEach(grp => liveItems(grp).forEach(it => FLAT.push(it)));
-let currentId = (FLAT.find(it => !isDone(it.id)) || FLAT[FLAT.length - 1]).id;
-const doneCount = FLAT.filter(it => isDone(it.id)).length;
+const PARENT_TIPS = {
+  A: ['他说“我很生气”时，先别急着讲道理，接一句“是因为……吗”，把原因猜出来给他听。',
+      '每天睡前问一句“今天哪件事让你有点不舒服”，不用追问细节。'],
+  B: ['孩子说“我不高兴”，帮他把话说完整：“我生气，是因为他先拿了我的东西”。',
+      '你示范一次“我句式”：我看到……我感觉……我希望……'],
+  C: ['看完动画问“你觉得他为什么哭”，再补一句“如果是你呢”。',
+      '他抢着下结论时，轻轻问“有没有别的可能”。'],
+  D: ['他要发火时，带他一起吸气 4 秒、呼气 6 秒，做三轮。',
+      '事后复盘：“刚才你停下来那一下，很不容易。”'],
+  E: ['兄弟姐妹抢东西，先各说一遍要什么，再一起想第三种办法。',
+      '道歉时教他说清楚“我做了什么”和“下次怎么做”。'],
+  F: ['家务别说“帮妈妈做”，说“这是我们家的事”。',
+      '让老人讲讲他小时候的事，孩子会记很久。'],
+  G: ['变化来的时候，先承认“这确实很难”，别急着说“没事的”。',
+      '答应孩子的事做不到，认真说清楚原因，再约一个新时间。']
+};
 
-/* ===== HUD ===== */
+const MOODS = [
+  { k:'happy',   label:'开心',   tip:'把开心多存一点，和家人一起分享这份好心情', recs:['b2','f1','c4'] },
+  { k:'angry',   label:'生气',   tip:'先给身体降降温，慢慢把火气呼出去',         recs:['d2','d1','d3'] },
+  { k:'sad',     label:'难过',   tip:'难过也没关系，小猫陪你慢慢说出来',         recs:['g20','c6','g2'] },
+  { k:'fear',    label:'有点怕', tip:'先让呼吸稳下来，勇气一小步一小步长',       recs:['g4','d2','g14'] },
+  { k:'wronged', label:'委屈',   tip:'把心里的委屈好好说出来，让对方听见',       recs:['b1','c1','e1'] },
+  { k:'calm',    label:'平静',   tip:'状态刚刚好，挑一本喜欢的画册翻一翻',       recs:['a1','g1','e2'] }
+];
+
+const TOOL_IDS = ['d2', 'd5', 'a3', 'f1', 'f2'];
+const FILTERS = [
+  { k:'all',    label:'全部' },
+  { k:'5-7',    label:'5-7岁' },
+  { k:'8-12',   label:'8-12岁' },
+  { k:'family', label:'亲子共玩' }
+];
+
+/* ===== 索引与安全存储工具 ===== */
+const FLAT = [];
+const ITEM_BY_ID = {};
+const SHELF_BY_KEY = {};
+GAMES.forEach(function(grp){
+  SHELF_BY_KEY[grp.shelf] = grp;
+  liveItems(grp).forEach(function(it){
+    FLAT.push(it);
+    ITEM_BY_ID[it.id] = { item: it, shelf: grp };
+  });
+});
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function isDone(id){ return !!safeGet('eq_' + id); }
+function ttsOn(){ return safeGet('eq_tts') !== '0'; }
+
 function streak(){
   try {
-    const d = JSON.parse(localStorage.getItem('eq_streak') || 'null');
+    var d = JSON.parse(safeGet('eq_streak') || 'null');
     if (d) {
-      /* 旧格式存的是 day(时间戳)，新格式存 date(日期串)，两种都认 */
-      const key = d.date || (d.day ? new Date(d.day).toDateString() : null);
+      var key = d.date || (d.day ? new Date(d.day).toDateString() : null);
       if (key) {
-        const today = new Date().toDateString();
-        const yest = new Date(Date.now() - 86400000).toDateString();
-        /* 今天还没玩，但昨天玩过 —— 连续没断，照旧显示 */
+        var today = new Date().toDateString();
+        var yest = new Date(Date.now() - 86400000).toDateString();
         if (key === today || key === yest) return d.n || 1;
       }
     }
   } catch(e){}
   return 0;
 }
-/* 星级：母版 mountResult 每关会写 eq_stars_<目录>；老进度没有记录时保底 1 星 */
-function starsOf(dir){
-  try { const v = parseInt(localStorage.getItem('eq_stars_' + dir), 10); return isNaN(v) ? 0 : v; } catch(e){ return 0; }
-}
-function totalStars(){
-  return FLAT.reduce((s, it) => {
-    let v = starsOf(it.dir);
-    if (!v && isDone(it.id)) v = 1;
-    return s + v;
-  }, 0);
-}
 
-document.getElementById('hud').innerHTML = UI.hud({
-  streak: streak(),
-  stars: totalStars(),
-  extra: '<span class="pill pill--char">' + UI.avatar('happy') + '小猫</span>',
-  onSettings: 'showSettings()'
-});
-
-document.getElementById('lockline').innerHTML =
-  UI.icon('lock') + '进度只存在这台设备上，换设备不会同步';
-
-/* ===== 情绪签到：每天选一个最像的心情，顺手推荐一个对应的小练习 =====
- * 状态：localStorage['eq_mood'] = { date:'YYYY-MM-DD', mood:'angry' }，当天有效。
- * 选心情没有对错，不计分、不打星；推荐只做入口，不强制。 */
-const MOODS = [
-  { k:'happy', label:'开心', tip:'把开心多存一点，去播报给全家听', rec:'b2' },
-  { k:'angry', label:'生气', tip:'先给身体降降温，做几次慢慢的深呼吸', rec:'d2' },
-  { k:'sad',   label:'难过', tip:'难过可以说出来，走走"好好说"的路', rec:'g20' },
-  { k:'fear',  label:'有点怕', tip:'勇气一小步一小步长，点亮一级勇气阶梯', rec:'g4' }
-];
 function moodToday(){
   try {
-    const d = JSON.parse(localStorage.getItem('eq_mood') || 'null');
-    return (d && d.date === new Date().toDateString()) ? d : null;
-  } catch(e){ return null; }
+    var d = JSON.parse(safeGet('eq_mood') || 'null');
+    if (d && d.date === new Date().toDateString() && MOODS.some(function(m){ return m.k === d.mood; })) {
+      return d;
+    }
+  } catch(e){}
+  return null;
 }
-function moodOf(k){ return MOODS.find(m => m.k === k) || MOODS[0]; }
-function moodRec(m){
-  const it = FLAT.find(x => x.id === m.rec);
-  return it ? { it: it } : null;
+
+function artSrc(key){
+  return UI.asset(key) || UI.mascot('happy');
 }
-function renderMoodbar(){
-  const host = document.getElementById('moodbar');
-  const d = moodToday();
-  if (!d) {
-    host.innerHTML = '';
-    const btn = document.createElement('button');
-    btn.className = 'moodbar';
-    btn.id = 'moodBtn';
-    btn.setAttribute('aria-label', '情绪签到，选一个今天的心情');
-    btn.innerHTML = UI.avatar('happy') +
-      '<span class="tx"><b>今天心情怎么样？</b><span>点一点，选一个最像的，告诉小猫</span></span>';
-    btn.onclick = function(){ SFX.play('click'); openMoodSheet(false); };
-    host.appendChild(btn);
-    return;
-  }
-  const m = moodOf(d.mood);
-  const rec = moodRec(m);
-  host.innerHTML = '';
-  const bar = document.createElement('div');
-  bar.className = 'moodbar';
-  bar.style.cursor = 'default';
-  bar.innerHTML = UI.avatar(m.k) +
-    '<span class="tx"><b>今天的心情：' + m.label + '</b><span>' + m.tip + '</span></span>' +
-    '<span class="acts">' +
-      (rec ? '<button class="btn btn--blue go" id="moodGo">去练习</button>' : '') +
-      '<button class="btn btn--ghost re" id="moodRe">换一个</button>' +
-    '</span>';
-  host.appendChild(bar);
-  const go = document.getElementById('moodGo');
-  if (go && rec) go.onclick = function(){ SFX.play('click'); openNode(rec.it); };
-  document.getElementById('moodRe').onclick = function(){ SFX.play('click'); openMoodSheet(false); };
-}
-function openMoodSheet(auto){
-  if (document.getElementById('eq-sheet') && document.getElementById('eq-sheet').classList.contains('show')) return;
-  track(auto ? 'mood_checkin_auto' : 'mood_checkin_open');
-  let h = '<h3 class="mood-q">今天心情怎么样？</h3><p class="mood-sub">选一个最像的，没有对错，也可以明天再换</p><div class="opts">';
-  MOODS.forEach(m => {
-    h += '<button class="opt mood-opt" data-mood="' + m.k + '">' + UI.avatar(m.k) + '<span>' + m.label + '</span></button>';
-  });
-  h += '</div>';
-  UI.sheet(h);
-  [...document.querySelectorAll('.mood-opt')].forEach(btn => {
+
+/* ===== 状态 ===== */
+var state = {
+  view: 'album',
+  shelf: 'a',
+  filter: 'all',
+  mood: (moodToday() || {}).mood || null
+};
+
+/* ===== 静态壳与顶栏初始化 ===== */
+function initChrome(){
+  var catHead = UI.mascot('happy');
+  document.getElementById('sideBrand').innerHTML =
+    '<img src="' + catHead + '" alt="" draggable="false">' +
+    '<div class="side-brand-tx"><strong>心情小乐园</strong><span>50 本儿童情商画册</span></div>';
+
+  document.getElementById('brandHead').innerHTML =
+    '<img src="' + catHead + '" alt="" draggable="false">' +
+    '<div class="brand-head-tx"><h1>心情小乐园</h1><p>像翻绘本一样，每天练 3 分钟</p></div>';
+
+  document.getElementById('toolsHead').innerHTML =
+    '<span class="panel-hd-ic">' + UI.icon('tools') + '</span>' +
+    '<div class="panel-hd-tx"><h2>随时能用的小工具</h2><p>不闯关不打分，需要时随手点开</p></div>';
+
+  document.getElementById('lockline').innerHTML =
+    UI.icon('lock') + '所有贴纸和记录只保存在这台设备上，不上传、不联网、不需要账号。';
+
+  /* 视角按钮 */
+  document.querySelectorAll('[data-role-btn]').forEach(function(btn){
+    var r = btn.getAttribute('data-role-btn');
+    btn.innerHTML = UI.icon(r === 'parent' ? 'parent' : 'user') +
+      (r === 'parent' ? '家长视角' : '孩子视角');
     btn.onclick = function(){
-      const m = moodOf(this.getAttribute('data-mood'));
-      try { localStorage.setItem('eq_mood', JSON.stringify({ date: new Date().toDateString(), mood: m.k })); } catch(e){}
-      track('mood_checkin', { mood: m.k });
-      SFX.play('lamp');
-      UI.closeSheet();
-      renderMoodbar();
-      UI.toast('好，记下啦：今天' + m.label, 'ok');
+      SFX.play('click');
+      applyRole(r);
+    };
+  });
+
+  /* 声音键 & 设置键 */
+  var sBtn = document.getElementById('soundBtn');
+  function syncSoundBtn(){
+    var on = SFX.isOn();
+    sBtn.innerHTML = UI.icon(on ? 'sound' : 'mute');
+    sBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sBtn.setAttribute('aria-label', on ? '关闭音效' : '打开音效');
+  }
+  syncSoundBtn();
+  sBtn.onclick = function(){
+    var on = SFX.toggle();
+    safeSet('eq_sound', JSON.stringify(on));
+    syncSoundBtn();
+    if (on) SFX.play('click');
+  };
+
+  var setBtn = document.getElementById('settingsBtn');
+  setBtn.innerHTML = UI.icon('gear');
+  setBtn.onclick = function(){
+    SFX.play('click');
+    setActiveView('settings');
+  };
+
+  /* 手机底栏、iPad 顶栏、PC 侧栏视图入口 */
+  var navItems = [
+    { v:'album',    ic:'bookopen', label:'画册' },
+    { v:'stickers', ic:'sticker',  label:'贴纸本' },
+    { v:'parent',   ic:'parent',   label:'家长角' }
+  ];
+  document.getElementById('mobileNav').innerHTML = navItems.map(function(n){
+    return '<button type="button" class="mnav-btn" data-view-btn="' + n.v + '">' + UI.icon(n.ic) + '<span>' + n.label + '</span></button>';
+  }).join('');
+
+  document.getElementById('tabletNav').innerHTML = navItems.concat([{ v:'settings', ic:'gear', label:'设置' }]).map(function(n){
+    return '<button type="button" class="tnav-btn" data-view-btn="' + n.v + '">' + UI.icon(n.ic) + '<span>' + n.label + '</span></button>';
+  }).join('');
+
+  document.getElementById('sideViews').innerHTML = [
+    { v:'stickers', ic:'sticker', label:'心情贴纸本' },
+    { v:'parent',   ic:'parent',  label:'家长伴读角' },
+    { v:'settings', ic:'gear',    label:'声音与进度设置' }
+  ].map(function(n){
+    return '<button type="button" class="side-btn" data-view-btn="' + n.v + '">' + UI.icon(n.ic) + '<span class="s-label">' + n.label + '</span></button>';
+  }).join('');
+
+  document.querySelectorAll('[data-view-btn]').forEach(function(btn){
+    if (btn.id === 'settingsBtn') return;
+    btn.onclick = function(){
+      SFX.play('click');
+      setActiveView(btn.getAttribute('data-view-btn'));
     };
   });
 }
-/* 开场自动弹一次：今天还没签到就先问问心情，关掉也不勉强，入口一直在 */
-renderMoodbar();
-setTimeout(function(){
-  if (!moodToday() && !document.getElementById('eq-sheet')) openMoodSheet(true);
-}, 600);
 
-/* ===== 组导航 ===== */
-const chipRow = document.getElementById('chipRow');
-GAMES.forEach(grp => {
-  const a = document.createElement('a');
-  a.className = 'chip' + (grp.g === 'A' ? ' on' : '');
-  a.href = '#ch-' + grp.g;
-  a.textContent = grp.g + ' · ' + grp.title;
-  chipRow.appendChild(a);
-});
+function applyRole(nextRole){
+  var r = UI.role(nextRole);
+  document.querySelectorAll('[data-role-btn]').forEach(function(btn){
+    var on = btn.getAttribute('data-role-btn') === r;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 
-/* ===== 关卡地图 ===== */
-const board = document.getElementById('board');
-let nowEl = null;
+/* ===== 统一视图切换：同步手机底栏 / iPad 顶栏 / PC 侧栏 ===== */
+function setActiveView(view){
+  state.view = view;
+  var map = {
+    album: document.getElementById('albumView'),
+    stickers: document.getElementById('stickersView'),
+    parent: document.getElementById('parentView'),
+    settings: document.getElementById('settingsView')
+  };
+  Object.keys(map).forEach(function(k){
+    if (map[k]) map[k].hidden = (k !== view);
+  });
 
-GAMES.forEach((grp, gi) => {
-  const live = liveItems(grp);
-  const done = live.filter(it => isDone(it.id)).length;
-  const band = document.createElement('section');
-  band.className = 'chapter-band';
-  band.id = 'ch-' + grp.g;
+  document.querySelectorAll('[data-view-btn]').forEach(function(btn){
+    var on = btn.getAttribute('data-view-btn') === view;
+    btn.classList.toggle('on', on);
+    if (on) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
 
-  /* 章节卡 */
-  const ch = document.createElement('div');
-  ch.className = 'chapter g-' + grp.brand;
-  ch.innerHTML =
-    '<div class="txt">' +
-      '<h2>第 ' + (gi + 1) + ' 章</h2>' +
-      '<p>' + grp.title + '</p>' +
-      '<div class="progress"><i style="width:' + Math.round(done / live.length * 100) + '%"></i></div>' +
-      '<div class="meta"><span>' + grp.desc + '</span><span>' + done + ' / ' + live.length + '</span></div>' +
-    '</div>' +
-    '<span class="avatar">' + UI.avatar(CONFIG.chapterEmo[grp.brand]) + '</span>';
-  band.appendChild(ch);
+  /* 切到非画册视图时清除侧栏分册高亮，回到画册时恢复 */
+  syncShelfButtons();
 
-  /* 地图 */
-  const h = CONFIG.topPad + (grp.items.length - 1) * CONFIG.rowGap + 62;
-  const wrap = document.createElement('div');
-  wrap.className = 'map g-' + grp.brand;
-  wrap.style.height = h + 'px';
-  wrap.innerHTML = '<svg class="road" aria-hidden="true"></svg>';
-  band.appendChild(wrap);
-  board.appendChild(band);
+  if (view === 'stickers') renderStickers();
+  else if (view === 'parent') renderParent();
+  else if (view === 'settings') renderSettings();
+  window.scrollTo({ top: 0 });
+}
 
-  const pts = grp.items.map((it, i) => ({
-    x: CONFIG.wave[i % CONFIG.wave.length],
-    y: CONFIG.topPad + i * CONFIG.rowGap,
-    it: it
-  }));
+/* ===== 今日心情台 ===== */
+function renderMoodPanel(){
+  var mObj = MOODS.find(function(m){ return m.k === state.mood; }) || null;
+  var headImg = mObj ? UI.mascot(mObj.k) : UI.mascot('happy');
+  document.getElementById('moodHead').innerHTML =
+    '<img src="' + headImg + '" alt="" draggable="false">' +
+    '<div class="panel-hd-tx">' +
+      '<h2>' + (mObj ? '此刻心情：' + mObj.label : '今天心情怎么样？') + '</h2>' +
+      '<p>' + (mObj ? mObj.tip : '点一个最像的小猫，下面直接推荐 3 个应景小练习') + '</p>' +
+    '</div>';
 
-  const W = wrap.clientWidth || 398;
-  const svg = wrap.querySelector('svg');
-  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + h);
-  const px = pts.map(p => ({ x: p.x / 100 * W, y: p.y }));
-  let d = '';
-  for (let i = 0; i < px.length - 1; i++) {
-    const a = px[i], b = px[i + 1];
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, bow = 24;
-    d += (i === 0 ? 'M' + a.x + ',' + a.y : '') +
-      ' Q' + (mx - dy / len * bow) + ',' + (my + dx / len * bow) + ' ' + b.x + ',' + b.y;
+  var grid = document.getElementById('moodGrid');
+  grid.innerHTML = MOODS.map(function(m){
+    var on = state.mood === m.k;
+    return '<button type="button" class="mood-btn' + (on ? ' on' : '') + '" data-mood="' + m.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<img src="' + UI.mascot(m.k) + '" alt="" draggable="false">' +
+      '<span>' + m.label + '</span>' +
+    '</button>';
+  }).join('');
+
+  grid.querySelectorAll('.mood-btn').forEach(function(btn){
+    btn.onclick = function(){
+      var k = btn.getAttribute('data-mood');
+      state.mood = k;
+      safeSet('eq_mood', JSON.stringify({ date: new Date().toDateString(), mood: k }));
+      track('mood_checkin', { mood: k });
+      SFX.play('click');
+      renderMoodPanel();
+    };
+  });
+
+  var recsEl = document.getElementById('moodRecs');
+  if (!mObj) {
+    recsEl.hidden = true;
+    recsEl.innerHTML = '';
+    return;
   }
-  svg.innerHTML =
-    '<path d="' + d + '" fill="none" stroke="#DCE6EF" stroke-width="14" stroke-linecap="round"/>' +
-    '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>';
+  recsEl.hidden = false;
+  var cardsHtml = mObj.recs.map(function(id){
+    var entry = ITEM_BY_ID[id];
+    if (!entry) return '';
+    var it = entry.item;
+    var brand = entry.shelf.brand;
+    return '<a class="mood-rec-card g-' + brand + '" data-mood-rec="' + it.id + '" href="./' + it.dir + '/index.html">' +
+      '<img src="' + artSrc(it.art) + '" alt="" draggable="false">' +
+      '<div class="mood-rec-tx"><strong>' + it.name + '</strong><span>' + it.desc + '</span></div>' +
+      '<span class="mood-rec-go">去玩' + UI.icon('right') + '</span>' +
+    '</a>';
+  }).join('');
+  recsEl.innerHTML =
+    '<p class="mood-recs-tip">' + UI.icon('sparkle') + '为你挑好的 3 个应景小练习（点一下直接开始）</p>' +
+    '<div class="mood-recs-list">' + cardsHtml + '</div>';
 
-  pts.forEach(p => {
-    const review = isReview(p.it.id);
-    const st = isDone(p.it.id) ? 'done' : (p.it.id === currentId ? 'now' : 'wait');
-    const el = document.createElement('div');
-    el.className = 'node ' + (st === 'wait' ? '' : st);
-    el.style.left = p.x + '%';
-    el.style.top = p.y + 'px';
-    el.setAttribute('role', 'button');
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('aria-label', p.it.no + ' ' + p.it.name +
-      (review ? '，专业审校中，暂未开放' : st === 'done' ? '，已练过，可再玩' : st === 'now' ? '，推荐先玩这个' : ''));
-    el.innerHTML = (review ? UI.icon('think') : st === 'done' ? UI.icon('check') : st === 'now' ? UI.icon('star') : UI.icon('play')) +
-      '<span class="lb">' + (review ? '审校' : p.it.no) + '</span>' +
-      '<span class="nm">' + p.it.name + '</span>';
-    el.onclick = () => openNode(p.it);
-    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNode(p.it); } };
-    wrap.appendChild(el);
-    if (st === 'now') {
-      nowEl = el;
-      const b = document.createElement('div');
-      b.className = 'bubble';
-      b.textContent = '开始';
-      b.style.left = p.x + '%';
-      b.style.top = (p.y - 56) + 'px';
-      wrap.appendChild(b);
+  recsEl.querySelectorAll('a[data-mood-rec]').forEach(function(a){
+    a.onclick = function(e){
+      var id = a.getAttribute('data-mood-rec');
+      if (isReview(id)) {
+        e.preventDefault();
+        SFX.play('gentle');
+        UI.toast('这一关正在做专业审校，通过后会开放');
+        return;
+      }
+      SFX.play('click');
+      track('open_game', { gameId: id, from: 'mood_rec', mood: mObj.k });
+    };
+  });
+}
+
+/* ===== 随时能用的小工具条 ===== */
+function renderToolsStrip(){
+  var host = document.getElementById('toolsList');
+  host.innerHTML = TOOL_IDS.map(function(id){
+    var entry = ITEM_BY_ID[id];
+    if (!entry) return '';
+    var it = entry.item;
+    return '<a class="tool-card g-' + entry.shelf.brand + '" data-tool-id="' + it.id + '" href="./' + it.dir + '/index.html">' +
+      '<img src="' + artSrc(it.art) + '" alt="" draggable="false">' +
+      '<div class="tool-tx"><strong>' + it.name + '</strong><span>' + it.no + ' · 随时可用</span></div>' +
+    '</a>';
+  }).join('');
+
+  host.querySelectorAll('a[data-tool-id]').forEach(function(a){
+    a.onclick = function(){
+      SFX.play('click');
+      track('open_game', { gameId: a.getAttribute('data-tool-id'), from: 'tools' });
+    };
+  });
+}
+
+/* ===== 分册目录（手机/iPad横滑条 + PC侧栏）与筛选条 ===== */
+function renderShelfNavs(){
+  document.getElementById('shelfStrip').innerHTML = GAMES.map(function(grp){
+    var cnt = liveItems(grp).length;
+    return '<button type="button" class="shelf-btn g-' + grp.brand + '" data-shelf="' + grp.shelf + '">' +
+      '<i class="s-dot" aria-hidden="true"></i>' +
+      '<span>' + grp.title + '（' + cnt + '）</span>' +
+    '</button>';
+  }).join('');
+
+  document.getElementById('sideShelves').innerHTML = GAMES.map(function(grp){
+    var live = liveItems(grp);
+    var done = live.filter(function(it){ return isDone(it.id); }).length;
+    return '<button type="button" class="side-btn g-' + grp.brand + '" data-shelf="' + grp.shelf + '">' +
+      '<i class="s-dot" aria-hidden="true"></i>' +
+      '<span class="s-label">' + grp.title + '</span>' +
+      '<span class="s-cnt">' + done + '/' + live.length + '</span>' +
+    '</button>';
+  }).join('');
+
+  document.querySelectorAll('[data-shelf]').forEach(function(btn){
+    btn.onclick = function(){
+      SFX.play('click');
+      state.shelf = btn.getAttribute('data-shelf');
+      state.filter = 'all';
+      if (state.view !== 'album') setActiveView('album');
+      renderAlbum();
+    };
+  });
+
+  document.getElementById('filterBar').innerHTML =
+    '<span class="filter-label">筛选：</span>' +
+    FILTERS.map(function(f){
+      return '<button type="button" class="filter-btn" data-filter="' + f.k + '">' + f.label + '</button>';
+    }).join('');
+
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.onclick = function(){
+      SFX.play('click');
+      state.filter = btn.getAttribute('data-filter');
+      if (state.view !== 'album') setActiveView('album');
+      renderAlbum();
+    };
+  });
+}
+
+function syncShelfButtons(){
+  var showShelfOn = state.view === 'album' && state.filter === 'all';
+  document.querySelectorAll('[data-shelf]').forEach(function(btn){
+    var on = showShelfOn && btn.getAttribute('data-shelf') === state.shelf;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    var on = btn.getAttribute('data-filter') === state.filter;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* ===== 单张画册卡 ===== */
+function cardHtml(it, grp){
+  var done = isDone(it.id);
+  var review = isReview(it.id);
+  var href = review ? '#' : ('./' + it.dir + '/index.html');
+  var aria = it.no + ' ' + it.name + '，' + it.age +
+    (review ? '，专业审校中，暂未开放' : (done ? '，已收集贴纸，可再玩' : '，点这里开始玩'));
+
+  return '<article class="gcard g-' + grp.brand + '" data-game-id="' + it.id + '">' +
+    '<a class="gcard-link" href="' + href + '" data-open-id="' + it.id + '" aria-label="' + aria + '">' +
+      '<div class="gcard-art">' +
+        '<span class="gcard-no">' + it.no + '</span>' +
+        (review ? '<span class="gcard-review">审校</span>'
+          : (done ? '<span class="gcard-done">' + UI.icon('check') + '已收集</span>' : '')) +
+        '<img src="' + artSrc(it.art) + '" alt="" draggable="false">' +
+      '</div>' +
+      '<h3 class="gcard-title">' + it.name + '</h3>' +
+      '<p class="gcard-desc">' + it.desc + '</p>' +
+      '<div class="parent-note">' +
+        '<div><strong>适用场景：</strong>' + it.pain + '</div>' +
+        '<div><strong>在家接话：</strong>' + it.tip + '</div>' +
+      '</div>' +
+    '</a>' +
+    '<div class="gcard-foot">' +
+      '<div class="gcard-meta">' +
+        '<span class="gcard-age">' + it.age + '</span>' +
+        '<span class="gcard-go-txt" aria-hidden="true">开始玩' + UI.icon('right') + '</span>' +
+      '</div>' +
+      '<button type="button" class="card-speak" data-speak-id="' + it.id + '" aria-label="朗读 ' + it.name + '">' +
+        UI.icon('sound') + '听' +
+      '</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function bindCardEvents(container){
+  container.querySelectorAll('a[data-open-id]').forEach(function(a){
+    a.onclick = function(e){
+      var id = a.getAttribute('data-open-id');
+      if (isReview(id)) {
+        e.preventDefault();
+        SFX.play('gentle');
+        UI.toast('这一关正在做专业审校，通过后会开放');
+        return;
+      }
+      SFX.play('click');
+      track('open_game', { gameId: id, from: state.filter === 'all' ? 'shelf_' + state.shelf : 'filter_' + state.filter });
+    };
+  });
+
+  container.querySelectorAll('button[data-speak-id]').forEach(function(btn){
+    btn.onclick = function(){
+      var entry = ITEM_BY_ID[btn.getAttribute('data-speak-id')];
+      if (!entry) return;
+      SFX.play('click');
+      UI.speak(entry.item.name + '。' + entry.item.desc);
+    };
+  });
+}
+
+/* ===== 画册主渲染（单分册视图 / 跨全站筛选视图） ===== */
+function renderAlbum(){
+  syncShelfButtons();
+  var banner = document.getElementById('shelfBanner');
+  var host = document.getElementById('albumContent');
+
+  if (state.filter === 'all') {
+    var grp = SHELF_BY_KEY[state.shelf] || GAMES[0];
+    var live = liveItems(grp);
+    var done = live.filter(function(it){ return isDone(it.id); }).length;
+
+    banner.className = 'shelf-banner g-' + grp.brand;
+    banner.innerHTML =
+      '<div class="shelf-banner-tx">' +
+        '<h2>' + UI.icon(grp.icon) + grp.title + '</h2>' +
+        '<p>' + grp.desc + '（共 ' + live.length + ' 本，想翻哪本点哪本）</p>' +
+      '</div>' +
+      '<div class="shelf-banner-prog">' +
+        '<span>本册已点亮 ' + done + ' / ' + live.length + '</span>' +
+        '<div class="shelf-prog-slot">' + UI.progress(done, live.length) + '</div>' +
+      '</div>';
+
+    host.innerHTML = '<div class="card-wall">' + grp.items.map(function(it){ return cardHtml(it, grp); }).join('') + '</div>';
+    bindCardEvents(host);
+    return;
+  }
+
+  /* 跨全站 50 项筛选（按分册轻标题分组，零空屏） */
+  var fObj = FILTERS.find(function(f){ return f.k === state.filter; }) || FILTERS[0];
+  var matchedGroups = [];
+  var totalMatched = 0;
+  GAMES.forEach(function(grp){
+    var hits = grp.items.filter(function(it){
+      return Array.isArray(it.ages) && it.ages.indexOf(state.filter) >= 0;
+    });
+    if (hits.length) {
+      matchedGroups.push({ grp: grp, items: hits });
+      totalMatched += hits.length;
     }
   });
-});
 
-/* ===== 节点点击：半屏关卡预告 ===== */
-function openNode(it){
-  if (isReview(it.id)) { SFX.play('gentle'); UI.toast('这一关正在做专业审校，通过后会开放'); return; }
-  SFX.play('click');
-  track('open_game_peek', { gameId: it.id });
-  UI.stage({
-    title: it.no + ' · ' + it.name,
-    goal: it.desc + '（' + it.age + '）',
-    emo: 'happy',
-    cta: isDone(it.id) ? '再玩一次' : '开始这一关',
-    onStart: function(){
-      track('open_game', { gameId: it.id });
-      location.href = './' + it.dir + '/index.html';
-    }
-  });
-}
-
-/* ===== 底部 CTA ===== */
-const cur = FLAT.find(it => it.id === currentId) || FLAT[0];
-document.getElementById('cta').textContent = (doneCount ? '继续 ' : '开始 ') + cur.no;
-document.getElementById('cta').onclick = function(){
-  if (nowEl) { nowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-  setTimeout(function(){ openNode(cur); }, 260);
-};
-
-/* ===== 成就页 ===== */
-const achView = document.getElementById('achView');
-const mapOnly = [document.querySelector('.intro'), document.getElementById('nav'), board, document.getElementById('cta')];
-
-function showAchieve(){
-  mapOnly.forEach(el => { if (el) el.hidden = true; });
-  achView.hidden = false;
-  setActiveTab('tabStar');
-
-  const stars = totalStars();
-  const doneN = FLAT.filter(it => isDone(it.id)).length;
-
-  /* 三个数字 */
-  let h = '<div class="ach-wrap">' +
-    '<div class="ach-nums">' +
-      '<div><b>' + doneN + '</b><span>练过 / ' + FLAT.length + '</span></div>' +
-      '<div><b>' + stars + '</b><span>星星</span></div>' +
-      '<div><b>' + streak() + '</b><span>连续天数</span></div>' +
+  banner.className = 'shelf-banner g-c';
+  banner.innerHTML =
+    '<div class="shelf-banner-tx">' +
+      '<h2>' + UI.icon('sparkle') + '全站筛选：' + fObj.label + '</h2>' +
+      '<p>跨全部 9 个分册共找到 ' + totalMatched + ' 个小练习，点回“全部”或任意分册可返回单册画册</p>' +
+    '</div>' +
+    '<div class="shelf-banner-prog">' +
+      '<span>命中 ' + totalMatched + ' / ' + FLAT.length + '</span>' +
+      '<div class="shelf-prog-slot">' + UI.progress(totalMatched, FLAT.length) + '</div>' +
     '</div>';
 
-  /* 章节徽章 */
-  h += '<div class="ach-badges">';
-  GAMES.forEach((grp, gi) => {
-    const live = liveItems(grp);
-    const d = live.filter(it => isDone(it.id)).length;
-    const full = d === live.length;
-    const on = d > 0;
-    h += '<div class="ach-badge ' + (full ? 'is-on' : (on ? '' : 'is-off')) + ' g-' + grp.brand + '">' +
-      '<span class="em" style="' + (full ? 'background:var(--group-' + grp.brand + ')' : '') + '">' + UI.icon(full ? 'trophy' : 'star') + '</span>' +
-      '<span class="tx"><b>' + grp.title + '</b><span>' + d + ' / ' + live.length + ' 个</span></span>' +
+  host.innerHTML = '<div class="filter-groups">' + matchedGroups.map(function(mg){
+    return '<section class="filter-group g-' + mg.grp.brand + '">' +
+      '<div class="filter-group-hd">' +
+        '<h3><i class="s-dot" aria-hidden="true"></i>' + mg.grp.title + '</h3>' +
+        '<span>' + mg.items.length + ' 项</span>' +
+      '</div>' +
+      '<div class="card-wall">' + mg.items.map(function(it){ return cardHtml(it, mg.grp); }).join('') + '</div>' +
+    '</section>';
+  }).join('') + '</div>';
+  bindCardEvents(host);
+}
+
+/* ===== 心情贴纸本（只读推导 eq_<id>，老进度无缝点亮） ===== */
+function renderStickers(){
+  var host = document.getElementById('stickersView');
+  var doneN = FLAT.filter(function(it){ return isDone(it.id); }).length;
+  var days = streak();
+  var cheerSrc = UI.pose('cheer') || UI.mascot('happy');
+
+  var html = '<div class="stk-wrap">' +
+    '<div class="stk-hero">' +
+      '<img src="' + cheerSrc + '" alt="" draggable="false">' +
+      '<div class="stk-hero-tx">' +
+        '<h2>心情贴纸本</h2>' +
+        '<p>' + (doneN ? '每完成一个练习，就会自动点亮对应的 3D 小贴纸，之前的练习也都好好留着。' : '翻开任意一本小画册，点亮你的第一张小贴纸吧。') + '</p>' +
+        '<div class="stk-stats">' +
+          '<span class="stk-stat">' + UI.icon('sticker') + '已收集贴纸 ' + doneN + ' / ' + FLAT.length + '</span>' +
+          (days > 0 ? '<span class="stk-stat">' + UI.icon('sun') + '陪伴 ' + days + ' 天</span>' : '') +
+        '</div>' +
+        UI.progress(doneN, FLAT.length) +
+      '</div>' +
     '</div>';
+
+  /* 按 7 大主题（A..F + G 合并）或 9 分册展示贴纸墙 */
+  GAMES.forEach(function(grp){
+    var live = liveItems(grp);
+    var lit = live.filter(function(it){ return isDone(it.id); }).length;
+    html += '<section class="stk-group g-' + grp.brand + '">' +
+      '<div class="stk-group-hd">' +
+        '<h3><i class="s-dot" aria-hidden="true"></i>' + grp.title + '</h3>' +
+        '<span>' + lit + ' / ' + live.length + '</span>' +
+      '</div>' +
+      '<div class="stk-grid">' +
+        live.map(function(it){
+          var on = isDone(it.id);
+          return '<a class="stk-item' + (on ? ' is-lit' : '') + '" data-sticker-id="' + it.id + '" href="./' + it.dir + '/index.html">' +
+            '<img src="' + artSrc(it.art) + '" alt="" draggable="false">' +
+            '<strong>' + it.name + '</strong>' +
+            '<span>' + (on ? '已点亮' : '去收集') + '</span>' +
+          '</a>';
+        }).join('') +
+      '</div>' +
+    '</section>';
   });
-  h += '</div>';
 
-  /* 下一步提示 */
-  const nextIt = FLAT.find(it => !isDone(it.id));
-  h += '<div class="ach-tip">' + UI.img(UI.mascot(doneN ? 'proud' : 'happy'), '', '') +
-    '<span>' + (nextIt ? '还有 ' + (FLAT.length - doneN) + ' 个练习没试过，可以先玩 ' + nextIt.no + '。' :
-      '全部 ' + FLAT.length + ' 个练习都练过了，可以挑喜欢的再玩一次。') + '</span></div>';
+  html += '<div class="back-album-row"><button type="button" class="back-album-btn" id="stkBack">' + UI.icon('left') + '回到心情画册</button></div></div>';
+  host.innerHTML = html;
 
-  h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
-
-  achView.innerHTML = h;
-  document.getElementById('achBack').onclick = backToMap;
-  window.scrollTo({ top: 0 });
-}
-
-/* ===== 家长页 ===== */
-const PARENT_TIPS = {
-  A: ['他说「我很生气」时，先别急着讲道理，接一句「是因为……吗」，把原因猜出来给他听。',
-      '每天睡前问一句「今天哪件事让你有点不舒服」，不用追问细节。'],
-  B: ['孩子说「我不高兴」，帮他把话说完整：「我生气，是因为他先拿了我的东西」。',
-      '你示范一次「我句式」：我看到……我感觉……我希望……'],
-  C: ['看完动画问「你觉得他为什么哭」，再补一句「如果是你呢」。',
-      '他抢着下结论时，轻轻问「有没有别的可能」。'],
-  D: ['他要发火时，带他一起吸气 4 秒、呼气 6 秒，做三轮。',
-      '事后复盘：「刚才你停下来那一下，很不容易。」'],
-  E: ['兄弟姐妹抢东西，先各说一遍要什么，再一起想第三种办法。',
-      '道歉时教他说清楚「我做了什么」和「下次怎么做」。'],
-  F: ['家务别说「帮妈妈做」，说「这是我们家的事」。',
-      '让老人讲讲他小时候的事，孩子会记很久。'],
-  G: ['变化来的时候，先承认「这确实很难」，别急着说「没事的」。',
-      '答应孩子的事做不到，认真说清楚原因，再约一个新时间。']
-};
-
-function showParent(){
-  mapOnly.forEach(el => { if (el) el.hidden = true; });
-  achView.hidden = false;
-  setActiveTab('tabParent');
-
-  const doneN = FLAT.filter(it => isDone(it.id)).length;
-  /* 玩得最多的那一章，用来挑建议 */
-  let best = null, bestD = 0;
-  GAMES.forEach((grp, gi) => {
-    const d = liveItems(grp).filter(it => isDone(it.id)).length;
-    if (d > bestD) { bestD = d; best = { g: grp.g, gi: gi + 1, title: grp.title }; }
+  host.querySelectorAll('a[data-sticker-id]').forEach(function(a){
+    a.onclick = function(){
+      SFX.play('click');
+      track('open_game', { gameId: a.getAttribute('data-sticker-id'), from: 'stickers' });
+    };
   });
-  const tips = (best && PARENT_TIPS[best.g]) || PARENT_TIPS.A;
-
-  let h = '<div class="ach-wrap">' +
-    '<div class="ach-tip">' + UI.img(UI.mascot('calm'), '', '') +
-      '<span>' + (doneN ? '孩子已经练过 ' + doneN + ' 个练习，练得最多的是「' + best.title + '」。' :
-        '还没开始也别急，从第 1 章「认识情绪」开始最顺。') + '</span></div>';
-
-  h += '<div class="ach-badges" style="grid-template-columns:1fr">';
-  h += '<div class="ach-badge" style="align-items:flex-start;padding:15px 16px">' +
-    '<span class="em" style="background:var(--brand-tint);color:var(--brand-deep)">' + UI.icon('bulb') + '</span>' +
-    '<span class="tx"><b>在家可以这样接</b><span style="line-height:1.6">' + tips[0] + '</span></span></div>';
-  h += '<div class="ach-badge" style="align-items:flex-start;padding:15px 16px">' +
-    '<span class="em" style="background:var(--brand-tint);color:var(--brand-deep)">' + UI.icon('heart') + '</span>' +
-    '<span class="tx"><b>再说一句</b><span style="line-height:1.6">' + tips[1] + '</span></span></div>';
-  h += '</div>';
-
-  h += '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
-    UI.icon('lock') + '<span>所有记录只存在这台设备上，不上传、不联网、不需要账号。</span></div>';
-
-  h += '<button class="btn btn--ghost" id="achBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
-
-  achView.innerHTML = h;
-  document.getElementById('achBack').onclick = backToMap;
-  window.scrollTo({ top: 0 });
+  document.getElementById('stkBack').onclick = function(){
+    SFX.play('click');
+    setActiveView('album');
+  };
 }
 
-function backToMap(){
-  SFX.play('click');
-  achView.hidden = true;
-  mapOnly.forEach(el => { if (el) el.hidden = false; });
-  setActiveTab('tabMap');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+/* ===== 家长伴读角 ===== */
+function renderParent(){
+  var host = document.getElementById('parentView');
+  var doneN = FLAT.filter(function(it){ return isDone(it.id); }).length;
+  var counts = {};
+  GAMES.forEach(function(grp){
+    var d = liveItems(grp).filter(function(it){ return isDone(it.id); }).length;
+    counts[grp.g] = (counts[grp.g] || 0) + d;
+  });
+  var bestG = 'A', bestD = 0;
+  Object.keys(counts).forEach(function(g){
+    if (counts[g] > bestD) { bestD = counts[g]; bestG = g; }
+  });
+  var bestTitle = (GAMES.find(function(x){ return x.g === bestG; }) || GAMES[0]).title;
+  var tips = PARENT_TIPS[bestG] || PARENT_TIPS.A;
+
+  var html = '<div class="pguide-wrap">' +
+    '<div class="pguide-hero">' +
+      '<img src="' + UI.mascot('calm') + '" alt="" draggable="false">' +
+      '<p>' + (doneN
+        ? '孩子已经体验过 ' + doneN + ' 个小练习，玩得最多的是「' + bestTitle + '」方向。打开顶部“家长视角”，还能在每张画册卡上直接看到适用场景与一句接话示范。'
+        : '还没开始也不用急，可以先让孩子在首页心情台选一只小猫，或切到顶部“家长视角”按生活场景挑一本一起翻。') + '</p>' +
+    '</div>' +
+    '<div class="pguide-list">' +
+      '<article class="pguide-card g-a">' +
+        '<span class="pguide-ic">' + UI.icon('bulb') + '</span>' +
+        '<div class="pguide-tx"><h3>在家可以这样接</h3><p>' + tips[0] + '</p></div>' +
+      '</article>' +
+      '<article class="pguide-card g-c">' +
+        '<span class="pguide-ic">' + UI.icon('heart') + '</span>' +
+        '<div class="pguide-tx"><h3>再多聊一句</h3><p>' + tips[1] + '</p></div>' +
+      '</article>' +
+    '</div>' +
+    '<div class="privacy-box">' + UI.icon('lock') + '<span>全部 50 本画册与贴纸记录均保存在本机浏览器内，不上传、不联网、不建账号，也不设排行榜和分数惩罚。</span></div>' +
+    '<div class="back-album-row"><button type="button" class="back-album-btn" id="parentBack">' + UI.icon('left') + '回到心情画册</button></div>' +
+  '</div>';
+
+  host.innerHTML = html;
+  document.getElementById('parentBack').onclick = function(){
+    SFX.play('click');
+    setActiveView('album');
+  };
 }
 
-/* ===== 设置页 ===== */
-function ttsOn(){
-  try { return localStorage.getItem('eq_tts') !== '0'; } catch(e){ return true; }
-}
-function showSettings(){
-  mapOnly.forEach(el => { if (el) el.hidden = true; });
-  achView.hidden = false;
+/* ===== 设置页（音效 / 朗读 / 二次确认清空进度） ===== */
+function renderSettings(){
+  var host = document.getElementById('settingsView');
+  var sound = SFX.isOn();
+  var tts = ttsOn();
+  var doneN = FLAT.filter(function(it){ return isDone(it.id); }).length;
 
-  const sound = SFX.isOn();
-  const tts = ttsOn();
-
-  let h = '<div class="ach-wrap">' +
-    '<div class="set-group"><h3>声音</h3>' +
-      '<button class="set-row" id="setSound" aria-pressed="' + (sound ? 'true' : 'false') + '">' +
-        '<span class="tx"><b>游戏音效</b><span>点击、答对、过关的提示音</span></span><span class="sw"></span></button>' +
-      '<button class="set-row" id="setTts" aria-pressed="' + (tts ? 'true' : 'false') + '">' +
-        '<span class="tx"><b>朗读题目</b><span>用系统语音把题干念出来，孩子不认字也能玩</span></span><span class="sw"></span></button>' +
+  host.innerHTML = '<div class="set-wrap">' +
+    '<div class="set-group"><h3>声音与朗读</h3>' +
+      '<button type="button" class="set-row" id="setSound" aria-pressed="' + (sound ? 'true' : 'false') + '">' +
+        '<span class="tx"><strong>游戏音效</strong><span>点击、翻牌与点亮贴纸的柔和提示音</span></span><span class="sw" aria-hidden="true"></span>' +
+      '</button>' +
+      '<button type="button" class="set-row" id="setTts" aria-pressed="' + (tts ? 'true' : 'false') + '">' +
+        '<span class="tx"><strong>朗读题目</strong><span>用系统语音把故事念出来，不认字也能玩</span></span><span class="sw" aria-hidden="true"></span>' +
+      '</button>' +
     '</div>' +
-    '<div class="set-group"><h3>进度</h3>' +
-      '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
-        UI.icon('map') + '<span>已练过 ' + FLAT.filter(it => isDone(it.id)).length + ' / ' + FLAT.length +
-        ' 个练习。清空后全部回到未开始，不能撤销。</span></div>' +
-      '<button class="set-row set-danger" id="setClear">' +
-        '<span class="tx"><b id="clearLabel">清空全部进度</b><span>练习记录和星星都会一起清掉</span></span></button>' +
+    '<div class="set-group"><h3>本机贴纸进度</h3>' +
+      '<div class="privacy-box">' + UI.icon('sticker') + '<span>已收集 ' + doneN + ' / ' + FLAT.length + ' 张心情贴纸。清空后全部回到未开始，不能撤销。</span></div>' +
+      '<button type="button" class="set-row set-danger" id="setClear">' +
+        '<span class="tx"><strong id="clearLabel">清空全部进度</strong><span>练习记录、贴纸和连续陪伴天数都会一起清掉</span></span>' +
+      '</button>' +
     '</div>' +
-    '<div class="set-group"><h3>关于</h3>' +
-      '<div class="ach-tip" style="background:var(--surface-2);border-color:var(--line)">' +
-        UI.icon('lock') + '<span>所有数据只存在这台设备上，不上传、不联网、不需要账号。卸载浏览器数据就没了。</span></div>' +
+    '<div class="set-group"><h3>隐私说明</h3>' +
+      '<div class="privacy-box">' + UI.icon('lock') + '<span>所有数据只存在这台设备上，不上传、不联网、不需要账号。清理浏览器数据后记录会同步清空。</span></div>' +
     '</div>' +
-    '<button class="btn btn--ghost" id="setBack" style="max-width:240px;margin:4px auto 0">回到地图</button></div>';
-
-  achView.innerHTML = h;
+    '<div class="back-album-row"><button type="button" class="back-album-btn" id="setBack">' + UI.icon('left') + '回到心情画册</button></div>' +
+  '</div>';
 
   document.getElementById('setSound').onclick = function(){
-    const on = SFX.toggle();
-    try { localStorage.setItem('eq_sound', JSON.stringify(on)); } catch(e){}
+    var on = SFX.toggle();
+    safeSet('eq_sound', JSON.stringify(on));
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var sBtn = document.getElementById('soundBtn');
+    if (sBtn) {
+      sBtn.innerHTML = UI.icon(on ? 'sound' : 'mute');
+      sBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     if (on) SFX.play('click');
   };
 
   document.getElementById('setTts').onclick = function(){
-    const on = this.getAttribute('aria-pressed') !== 'true';
-    try { localStorage.setItem('eq_tts', on ? '1' : '0'); } catch(e){}
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    safeSet('eq_tts', on ? '1' : '0');
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
     SFX.play('click');
   };
 
-  /* 清空进度：点两次才执行 */
-  let armed = false;
+  var armed = false;
+  var armTimer = null;
   document.getElementById('setClear').onclick = function(){
-    const label = document.getElementById('clearLabel');
+    var label = document.getElementById('clearLabel');
     if (!armed) {
       armed = true;
-      label.textContent = '再点一次，确认清空';
+      if (label) label.textContent = '再点一次，确认清空';
       SFX.play('gentle');
-      setTimeout(() => { armed = false; label.textContent = '清空全部进度'; }, 4000);
+      clearTimeout(armTimer);
+      armTimer = setTimeout(function(){
+        armed = false;
+        var lb = document.getElementById('clearLabel');
+        if (lb) lb.textContent = '清空全部进度';
+      }, 4000);
       return;
     }
-    const kill = [];
+    clearTimeout(armTimer);
+    var kill = [];
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.indexOf('eq_') === 0) && k !== 'eq_sound' && k !== 'eq_tts') kill.push(k);
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('eq_') === 0 && k !== 'eq_sound' && k !== 'eq_tts' && k !== 'eq_role') {
+          kill.push(k);
+        }
       }
-      kill.forEach(k => localStorage.removeItem(k));
+      kill.forEach(function(k){ localStorage.removeItem(k); });
     } catch(e){}
     armed = false;
     SFX.play('correct');
-    UI.toast('进度已清空');
-    setTimeout(() => location.reload(), 700);
+    UI.toast('进度已清空', 'ok');
+    setTimeout(function(){ location.reload(); }, 600);
   };
 
-  document.getElementById('setBack').onclick = backToMap;
-  window.scrollTo({ top: 0 });
-}
-
-/* ===== Tab 栏 ===== */
-const tabs = [
-  ['tabMap', 'map', '练习'],
-  ['tabStar', 'trophy', '成就'],
-  ['tabParent', 'user', '家长']
-];
-tabs.forEach(([id, ic, tx]) => {
-  document.getElementById(id).innerHTML = UI.icon(ic) + tx;
-});
-function setActiveTab(id){
-  ['tabMap','tabStar','tabParent'].forEach(t => {
-    const el = document.getElementById(t);
-    const on = t === id;
-    el.classList.toggle('on', on);
-    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
-  });
-}
-document.getElementById('tabMap').onclick = e => {
-  e.preventDefault();
-  backToMap();
-};
-document.getElementById('tabStar').onclick = e => {
-  e.preventDefault(); SFX.play('click'); showAchieve();
-};
-document.getElementById('tabParent').onclick = e => {
-  e.preventDefault(); SFX.play('click'); showParent();
-};
-
-/* ===== 芯片高亮跟随滚动 ===== */
-const chips = [...chipRow.querySelectorAll('.chip')];
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => {
-    es.forEach(en => {
-      if (!en.isIntersecting) return;
-      const g = en.target.id.replace('ch-', '');
-      chips.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#ch-' + g));
-    });
-  }, { rootMargin: '-20% 0px -65% 0px' });
-  document.querySelectorAll('.chapter-band').forEach(s => io.observe(s));
-}
-
-/* ===== 声音开关：沿用 eq_sound 偏好键 ===== */
-(function(){
-  const hud = document.querySelector('.hud');
-  if (!hud) return;
-  const btn = document.createElement('button');
-  btn.className = 'icon-btn';
-  btn.setAttribute('aria-label', '声音');
-  btn.innerHTML = UI.icon(SFX.isOn() ? 'sound' : 'mute');
-  btn.onclick = function(){
-    const on = SFX.toggle();
-    try { localStorage.setItem('eq_sound', JSON.stringify(on)); } catch(e){}
-    btn.innerHTML = UI.icon(on ? 'sound' : 'mute');
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on) SFX.play('click');
+  document.getElementById('setBack').onclick = function(){
+    SFX.play('click');
+    setActiveView('album');
   };
-  btn.setAttribute('aria-pressed', SFX.isOn() ? 'true' : 'false');
-  const gear = hud.querySelector('.icon-btn');
-  hud.insertBefore(btn, gear);
-})();
+}
+
+/* ===== 启动 ===== */
+initChrome();
+applyRole();
+renderMoodPanel();
+renderToolsStrip();
+renderShelfNavs();
+renderAlbum();
+setActiveView('album');
 
 window.addEventListener('pagehide', function(){
   track('exit');
   try { localStorage.setItem('eq_lobby', JSON.stringify(window.__telemetry)); } catch(e){}
 });
-track('end', { done: doneCount, total: FLAT.length });
+track('end', { done: FLAT.filter(function(it){ return isDone(it.id); }).length, total: FLAT.length });
 </script>
 </body>
 </html>
