@@ -5,104 +5,180 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>身体的小主人</title>
 <style>
-  .sc{display:none}.sc.on{display:flex}
-  #app{height:100vh;min-height:0;overflow:hidden}
-  @supports (height:100dvh){#app{height:100dvh}}
-  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
-  #app > .sc{min-height:0}
-  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) 0;overflow-y:auto;justify-content:safe center}
-  .lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2)}
-  .lead .txt{flex:none;min-width:0}
-  .lead h2{margin:0;font-size:var(--fs-h1);font-weight:900;line-height:1.3;letter-spacing:-.3px}
-  .lead p{margin:5px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
-  .lead .av{width:172px;aspect-ratio:1;flex:none}
-  .lead .av img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-  .rules{display:flex;gap:var(--sp-2);justify-content:center}
-  .rules i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-    background:var(--surface-2);border:2px solid var(--line);font-style:normal;font-weight:900;color:var(--ink-3)}
-  .rules i.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
-  .rules i svg{width:20px;height:20px}
-  .qtitle{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);margin:2px 0}
-  .choices{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .choices > button{min-height:64px;text-align:left;font-weight:800;padding:var(--sp-3)}
-  .whybox{padding:var(--sp-3);background:var(--brand-tint);border-radius:var(--r-md);
-    font-size:var(--fs-sm);font-weight:800;line-height:1.7}
-  .trust{display:flex;flex-direction:column;gap:var(--sp-2)}
-  .trust input{width:100%;min-height:48px}
-  .cardrule{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .parentnote{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
-  .saybox{padding:var(--sp-3)}
-  .float{animation:fl 2.6s var(--ease-soft) infinite}
-  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .introbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);justify-content:safe center}
-.coach{flex:1;min-height:104px;display:flex;align-items:center;padding-bottom:var(--sp-3);gap:11px;padding-top:var(--sp-4)}
-  .coach img{width:96px;height:96px;flex:none;object-fit:contain}
-  .coach .cb{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);
-    border-bottom-left-radius:var(--r-xs);padding:12px 14px;font-size:var(--fs-sm);font-weight:800;
-    color:var(--ink-2);line-height:1.55;box-shadow:var(--sh-1)}
+  .g15-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--sp-3);padding:var(--sp-2) 0 var(--sp-4)}
+  .g15-result{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:var(--sp-2) 0 var(--sp-4)}
+  .g15-stagebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+  .g15-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 12px;
+  }
+  .g15-rules{display:flex;gap:8px;justify-content:center}
+  .g15-rules i{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-2);border:2px solid var(--line);
+    font-style:normal;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+  }
+  .g15-rules i.on{background:var(--brand);border-color:var(--brand-deep);color:var(--ink-inv)}
+  .g15-rules i svg{width:18px;height:18px}
+  .g15-hero{
+    width:116px;height:116px;border-radius:50%;overflow:hidden;flex:none;
+    background:var(--brand-tint);border:3px solid var(--surface);
+    box-shadow:var(--sh-1);display:grid;place-items:center;
+  }
+  .g15-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+  .g15-hero.is-pose img{object-fit:contain;object-position:center;padding:6px}
+  .g15-title{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink);line-height:1.3;text-align:center}
+  .g15-sub{margin:4px 0 0;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);line-height:1.55;text-align:center}
+  .g15-scene-box{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:14px 16px;text-align:left;box-shadow:var(--sh-1);
+  }
+  .g15-scene-title{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g15-scene-text{margin:6px 0 0;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);line-height:1.6}
+  .g15-safe-note{
+    padding:10px 14px;background:var(--brand-tint);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-md);font-size:var(--fs-xs);font-weight:800;color:var(--brand-deep);line-height:1.55;
+  }
+  .g15-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}
+  .g15-whybox{
+    padding:12px 14px;background:var(--brand-tint);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.65;
+  }
+  .g15-echo{width:100%}
+  .g15-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%;display:flex;flex-direction:column;gap:8px}
+  .g15-trust{display:flex;flex-direction:column;gap:10px;width:100%}
+  .g15-trust-item{
+    padding:6px 8px;border-radius:var(--r-md);
+    background:var(--surface);border:1.5px solid var(--line);
+    transition:border-color var(--dur-2),box-shadow var(--dur-2);
+  }
+  .g15-trust-item:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--c-green-t)}
+  .g15-trust-item input{width:100%;min-height:var(--tap-min);border:none;border-bottom:none;box-shadow:none;background:transparent}
+  .g15-trust-item input:focus{box-shadow:none;border-color:transparent}
+  .g15-cardrule{
+    width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
+    box-shadow:var(--sh-2);display:flex;flex-direction:column;gap:10px;
+  }
+  .g15-clinical{
+    width:100%;max-width:520px;margin:0 auto;
+    background:var(--warm-tint);border:1.5px solid var(--c-yellow);
+    border-left:4px solid var(--c-yellow-d);border-radius:var(--r-md);
+    padding:14px 16px;font-size:var(--fs-xs);font-weight:800;
+    line-height:1.7;color:var(--ink);box-shadow:var(--sh-1);
+  }
+  .g15-clinical b{color:var(--warm-deep)}
+  .g15-read-wrap{width:100%;max-width:520px;margin:0 auto}
+  @media (min-width:768px){
+    .g15-hero{width:160px;height:160px}
+  }
+  @media (max-width:360px){
+    .g15-hero{width:100px;height:100px}
+  }
 </style>
 </head>
-<body data-brand="g" data-ui="v2" data-need="happy,calm,proud,cat-pose-cheer,cat-pose-stand,cat-pose-sad">
+<body data-brand="g" data-ui="v2" data-need="calm,proud,cat-pose-stand,cat-pose-cheer">
 
 <div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
 
-  <section class="screen sc on" id="s0">
-    <div class="play-head"><a class="close" id="q0" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="introbody">
-      <div class="lead">
-        <span class="av float" id="leadAv"></span>
-        <div class="txt"><h2>身体的小主人</h2>
-          <p>为什么玩：你的身体属于你自己。任何让你不舒服的接触，你都可以说不。</p></div>
+  <main class="g15-main" id="s0">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g15-stagebar">
+          <span class="g15-badge">身体界限 · 四条守则</span>
+        </div>
+        <div class="g15-hero is-pose">
+          <img id="leadImg" alt="小橘猫">
+        </div>
+        <div>
+          <h1 class="g15-title">身体的小主人</h1>
+          <p class="g15-sub">为什么玩：你的身体属于你自己。任何让你不舒服的接触，你都可以说不。</p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <div class="card card--art" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2)">
+
+      <div class="book-right">
         <div class="bubble bubble--flat">四条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密、保护自己的照片和视频。</div>
         <div class="bubble bubble--flat">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
+        <div class="g15-safe-note">这里没有吓人的画面，只有保护自己的办法。</div>
+        <div class="g15-actbar">
+          <button type="button" class="btn btn--primary" id="start">学四条守则</button>
+        </div>
       </div>
-      <div class="hint">这里没有吓人的画面，只有保护自己的办法。</div>
+    </div>
+  </main>
+
+  <main class="g15-main" id="s1" style="display:none">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g15-stagebar">
+          <span class="g15-badge">安全守则</span>
+          <div class="g15-rules" id="rules"></div>
+        </div>
+        <div class="g15-hero">
+          <img id="coachImg" alt="小橘猫">
+        </div>
+        <div class="g15-scene-box">
+          <p class="g15-scene-title" id="ruleTitle"></p>
+          <p class="g15-scene-text" id="ruleHint"></p>
+        </div>
+        <div class="pc-whisper"></div>
       </div>
-      <button class="btn btn--primary" id="start">学四条守则</button>
-    </div>
-  </section>
 
-  <section class="screen sc" id="s1">
-    <div class="play-head">
-      <a class="close" id="q1" href="../index.html" aria-label="退出"></a>
-      <div class="pbar"><i id="bar"></i></div>
+      <div class="book-right">
+        <div id="stage"></div>
+        <div class="g15-echo" id="fb"></div>
+        <div class="g15-actbar">
+          <button type="button" class="btn btn--primary" id="next" style="display:none">下一步</button>
+        </div>
+      </div>
     </div>
-    <div class="wrap">
-      <div class="rules" id="rules"></div>
-      <div id="stage"></div>
-      <div class="coach"><img id="coachImg" alt=""><div class="cb">你的身体，你说了算。</div></div>
-      <div class="saybox" id="fb"></div>
-      <button class="btn btn--primary" id="next" style="display:none">下一步</button>
-    </div>
-  </section>
+  </main>
 
-  <section class="screen sc" id="s2">
-    <div class="play-head"><a class="close" id="q2" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="qtitle">写下你的信任名单</div>
-      <div class="hint">遇到不舒服的事，可以找这些人帮忙。写 3 到 5 个。</div>
-      <div class="trust" id="trust"></div>
-      <button class="btn btn--primary" id="makeCard">生成我的守则卡</button>
-    </div>
-  </section>
+  <main class="g15-main" id="s2" style="display:none">
+    <div class="book-spread">
+      <div class="book-left">
+        <div class="g15-stagebar">
+          <span class="g15-badge">最后一步 · 信任名单</span>
+        </div>
+        <div class="g15-hero is-pose">
+          <img id="trustCat" alt="小橘猫">
+        </div>
+        <div class="g15-scene-box">
+          <p class="g15-scene-title">写下你的信任名单</p>
+          <p class="g15-scene-text">遇到不舒服的事，可以找这些人帮忙。写 3 到 5 个。</p>
+        </div>
+        <div class="pc-whisper"></div>
+      </div>
 
-  <section class="screen sc" id="s3">
-    <div class="play-head"><a class="close" id="q3" href="../index.html" aria-label="退出"></a></div>
-    <div class="wrap">
-      <div class="card cardrule" id="card"></div>
-      <div class="parentnote" id="parentNote"></div>
-      <button class="btn" id="readCard">读给我听</button>
-      <div id="resultHost"></div>
+      <div class="book-right">
+        <div class="g15-trust" id="trust"></div>
+        <div class="g15-actbar">
+          <button type="button" class="btn btn--primary" id="makeCard">生成我的守则卡</button>
+        </div>
+      </div>
     </div>
-  </section>
+  </main>
+
+  <main class="g15-result" id="s3" style="display:none">
+    <div class="g15-cardrule" id="card"></div>
+    <div class="parentnote g15-clinical" id="parentNote" data-keep-visible="true"></div>
+    <div class="g15-read-wrap">
+      <button type="button" class="btn btn--ghost" id="readCard">读给我听</button>
+    </div>
+    <div id="resultHost"></div>
+  </main>
 </div>
 
 <script>
 window.__telemetry = { gameId: 'g15_body_owner', version: 1, events: [] };
-function track(type,data){ window.__telemetry.events.push(Object.assign({type:type,t:Date.now()},data||{})); }
+function track(type, data){ window.__telemetry.events.push(Object.assign({ type:type, t:Date.now() }, data || {})); }
 track('start');
 
 const CONFIG = {
@@ -140,109 +216,181 @@ const CONFIG = {
     ]
   }
 };
-const RULE_COUNT=4;
-const state={ step:0, q:0, ok:0, names:['','','','',''], rules:[] };
+
+const RULE_COUNT = 4;
+const state = { step:0, q:0, ok:0, names:['','','','',''], rules:[], page:'s0' };
 function $(id){ return document.getElementById(id); }
-function show(id){ ['s0','s1','s2','s3'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); }
-function R(){ return [CONFIG.rule1,CONFIG.rule2,CONFIG.rule3,CONFIG.rule4][state.step]; }
-function bars(){
-  var h=''; for(var i=0;i<RULE_COUNT;i++) h+='<i class="'+(i<state.rules.length?'on':'')+'">'+
-    (i<state.rules.length?UI.icon('check'):(i+1))+'</i>';
-  $('rules').innerHTML=h;
+function show(id){
+  state.page = id;
+  ['s0','s1','s2','s3'].forEach(function(k){ $(k).style.display = k === id ? '' : 'none'; });
+}
+function R(){ return [CONFIG.rule1, CONFIG.rule2, CONFIG.rule3, CONFIG.rule4][state.step]; }
+function esc(str){
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-$('q0').innerHTML=UI.icon('close'); $('q1').innerHTML=UI.icon('close');
-$('q2').innerHTML=UI.icon('close'); $('q3').innerHTML=UI.icon('close');
-$('leadAv').innerHTML=UI.img(UI.pose('stand'));
+function bars(){
+  var h = '';
+  for (var i = 0; i < RULE_COUNT; i++){
+    h += '<i class="' + (i < state.rules.length ? 'on' : '') + '">' +
+      (i < state.rules.length ? UI.icon('check') : (i + 1)) + '</i>';
+  }
+  $('rules').innerHTML = h;
+}
+
+function syncParentTip(stage){
+  var tipText = stage === 's2'
+    ? '和孩子一起确认 3 到 5 位不同场景下可求助的大人（家里、学校各至少一位），名单只停留在当前画面，不会存入本地。'
+    : '和孩子平静地练习这四条身体安全守则，并反复告诉他：就算对方是熟人，说“不”也完全没关系。';
+  UI.parentTip({
+    title: '家长锦囊 · 身体的小主人',
+    text: tipText,
+    items: [
+      tipText,
+      '为保护隐私与避免公共场合尴尬，本页不会自动朗读，需主动点击朗读按钮才会出声。'
+    ]
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-whisper'), function(w){ w.textContent = tipText; });
+}
+
+$('quit').innerHTML = UI.icon('close');
+$('quit').addEventListener('click', function(){ track('exit', { from: state.page }); });
+window.addEventListener('pagehide', function(){ track('exit', { from: state.page }); });
+
+$('leadImg').src = UI.pose('stand');
 $('coachImg').src = UI.mascot('calm');
-$('start').onclick=function(){ SFX.play('tap'); track('answer',{stage:'start'}); show('s1'); render(); };
+$('trustCat').src = UI.pose('stand');
+syncParentTip('s0');
+/* G15-3 安全豁免：绝不自动调用 UI.speak()，仅手动点击朗读按钮时出声 */
+
+$('start').onclick = function(){
+  SFX.play('tap');
+  track('answer', { stage:'start' });
+  show('s1');
+  render();
+};
 
 function render(){
-  state.q=0; state.ok=0; bars();
-  $('bar').style.width=Math.round(state.step/RULE_COUNT*100)+'%';
-  $('stage').innerHTML='<div class="qtitle">'+R().title+'</div>'+
-    '<div class="hint">'+R().hint+'</div>'+
-    '<div class="qtitle">看看这句话对不对</div>'+
-    '<div class="choices" id="qs"></div><div id="why"></div>';
-  $('fb').innerHTML=''; $('next').style.display='none';
+  state.q = 0; state.ok = 0; bars();
+  $('bar').style.width = Math.round(state.step / RULE_COUNT * 100) + '%';
+  $('ruleTitle').textContent = R().title;
+  $('ruleHint').textContent = R().hint;
+  $('stage').innerHTML = '<p class="g15-q">看看这句话对不对</p>' +
+    '<div class="choice-cards choice-cards--stack" id="qs"></div>' +
+    '<div id="why"></div>';
+  $('fb').innerHTML = '';
+  $('next').style.display = 'none';
+  syncParentTip('s1');
   renderQ();
 }
+
 function renderQ(){
-  var q=R().quiz[state.q];
-  $('qs').innerHTML='<button class="opt" data-v="true">'+q.t+'</button>'+
-    '<button class="opt" data-v="false">这句话不对</button>';
-  Array.prototype.forEach.call($('qs').querySelectorAll('button'),function(b){
-    b.onclick=function(){
-      var v=b.getAttribute('data-v')==='true';
-      if(v===q.ok){
-        SFX.play('correct'); if(window.buzz) buzz(HAP.ok);
+  var q = R().quiz[state.q];
+  $('why').innerHTML = '';
+  $('fb').innerHTML = '';
+  $('next').style.display = 'none';
+  $('qs').innerHTML =
+    '<button type="button" class="ccard" data-v="true">' + q.t + '</button>' +
+    '<button type="button" class="ccard" data-v="false">这句话不对</button>';
+  Array.prototype.forEach.call($('qs').querySelectorAll('button'), function(b){
+    b.onclick = function(){
+      var v = b.getAttribute('data-v') === 'true';
+      if (v === q.ok){
+        SFX.play('correct'); if (window.buzz) buzz(HAP.ok);
         state.ok++;
-        Array.prototype.forEach.call($('qs').querySelectorAll('button'),function(y){ y.disabled=true; });
-        b.classList.add('on');
-        $('why').innerHTML='<div class="whybox">'+q.why+'</div>';
-        $('fb').innerHTML='<div class="bubble bubble--flat">记住这条守则，你就多了一个保护自己的办法。</div>';
-        $('next').style.display='';
-        track('feedback',{stage:'quiz',ok:true,step:state.step,q:state.q});
-      }else{
+        Array.prototype.forEach.call($('qs').querySelectorAll('button'), function(y){ y.disabled = true; });
+        b.classList.add('picked');
+        $('why').innerHTML = '<div class="g15-whybox">' + q.why + '</div>';
+        UI.echo($('fb'), {
+          kind: 'good',
+          emo: 'proud',
+          title: '你的身体，你说了算',
+          text: '记住这条守则，你就多了一个保护自己的办法。'
+        });
+        $('next').style.display = '';
+        track('feedback', { stage:'quiz', ok:true, step:state.step, q:state.q });
+      } else {
         /* 判断错不打叉：温和解释后引导重判 */
         SFX.play('gentle');
-        $('why').innerHTML='<div class="whybox">再想想：'+q.why+'</div>';
-        track('feedback',{stage:'quiz',ok:false,step:state.step,q:state.q});
+        b.classList.add('soft');
+        $('why').innerHTML = '<div class="g15-whybox">再想想：' + q.why + '</div>';
+        track('feedback', { stage:'quiz', ok:false, step:state.step, q:state.q });
       }
     };
   });
 }
-$('next').onclick=function(){
+
+$('next').onclick = function(){
   SFX.play('tap');
-  if(state.q<R().quiz.length-1){ state.q++; renderQ(); }
-  else{
-    if(state.rules.indexOf(state.step)<0) state.rules.push(state.step);
+  if (state.q < R().quiz.length - 1){
+    state.q++;
+    renderQ();
+  } else {
+    if (state.rules.indexOf(state.step) < 0) state.rules.push(state.step);
     state.step++;
-    if(state.step<RULE_COUNT){ render(); }
-    else{
-      $('bar').style.width='100%'; bars();
+    if (state.step < RULE_COUNT){
+      render();
+    } else {
+      $('bar').style.width = '90%';
+      bars();
       show('s2');
-      $('trust').innerHTML=state.names.map(function(n,i){
-        return '<input class="inp" id="n'+i+'" maxlength="20" placeholder="第 '+(i+1)+' 位信任的大人" value="'+n.replace(/"/g,'&quot;')+'">';
+      syncParentTip('s2');
+      $('trust').innerHTML = state.names.map(function(n, i){
+        return '<div class="g15-trust-item"><input class="inp" id="n' + i + '" maxlength="20" placeholder="第 ' + (i + 1) + ' 位信任的大人" aria-label="第 ' + (i + 1) + ' 位信任的大人" value="' + esc(n) + '"></div>';
       }).join('');
     }
   }
 };
-$('makeCard').onclick=function(){
-  SFX.play('tap'); track('answer',{stage:'trust'});
-  state.names=state.names.map(function(_,i){ var el=document.getElementById('n'+i); return el?el.value.trim():''; });
-  var names=state.names.filter(Boolean);
-  $('card').innerHTML='<div class="qtitle">我的身体守则卡</div>'+
-    '<div class="bubble bubble--flat">背心裤衩盖住的地方，不随便让人看或碰。</div>'+
-    '<div class="bubble bubble--flat">不舒服就说不——认识的人也一样。说不不是不礼貌。</div>'+
-    '<div class="bubble bubble--flat">让你害怕还要保密的，是坏秘密，要告诉大人。</div>'+
-    '<div class="bubble bubble--flat">没经过你同意，不能拍你；照片发到哪儿，你有权问。</div>'+
-    (names.length?'<div class="hint">我的信任名单：'+names.join('、')+'</div>':'<div class="hint">信任名单可以以后再填。</div>');
-  $('parentNote').innerHTML='<b>给家长：</b>回家和孩子一起确认这份信任名单，聊聊每个人什么情况下可以帮忙。'+
-    '告诉孩子：任何时候说“不”，都不会让你生气。'+
+
+$('makeCard').onclick = function(){
+  SFX.play('tap');
+  track('answer', { stage:'trust' });
+  state.names = state.names.map(function(_, i){
+    var el = document.getElementById('n' + i);
+    return el ? el.value.trim() : '';
+  });
+  var names = state.names.filter(Boolean);
+  $('bar').style.width = '100%';
+  $('card').innerHTML = '<p class="g15-scene-title">我的身体守则卡</p>' +
+    '<div class="bubble bubble--flat">背心裤衩盖住的地方，不随便让人看或碰。</div>' +
+    '<div class="bubble bubble--flat">不舒服就说不——认识的人也一样。说不不是不礼貌。</div>' +
+    '<div class="bubble bubble--flat">让你害怕还要保密的，是坏秘密，要告诉大人。</div>' +
+    '<div class="bubble bubble--flat">没经过你同意，不能拍你；照片发到哪儿，你有权问。</div>' +
+    (names.length
+      ? '<div class="hint">我的信任名单：' + names.map(esc).join('、') + '</div>'
+      : '<div class="hint">信任名单可以以后再填。</div>');
+  $('parentNote').innerHTML = '<b>给家长：</b>回家和孩子一起确认这份信任名单，聊聊每个人什么情况下可以帮忙。' +
+    '告诉孩子：任何时候说“不”，都不会让你生气。' +
     '如果孩子说了“不”，对方还是继续，那时候需要你直接出面，不该让孩子一个人扛。';
-  $('readCard').style.display='';
+  $('readCard').style.display = '';
   /* 不在生成时自动朗读：公共场合自动播放敏感内容会让孩子尴尬，改为主动点击"读给我听" */
   SFX.play('celebrate');
   show('s3');
-  UI.confetti();
-    UI.mountResult($('resultHost'),{
-    stars:3, title:'你是身体的小主人',
-    sub:'说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
-    speakText:'你是身体的小主人。说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
-    gains:[{icon:'lock',text:RULE_COUNT+' 条守则'},{icon:'heart',text:'信任名单'}],
-    nextText:'再学一遍', retryText:'回大厅',
-    onNext:function(){ state.step=0; state.rules=[]; show('s1'); render(); },
-    onRetry:function(){ location.href='../index.html'; }
+  syncParentTip('s3');
+  UI.mountResult($('resultHost'), {
+    stars: 3,
+    stickerKey: 'cat-pose-cheer',
+    stamp: '点亮守护贴纸',
+    title: '你是身体的小主人',
+    sub: '说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
+    speakText: '你是身体的小主人。说“不”不是不礼貌。你有权保护自己，让你不舒服的事，都不是你的错。',
+    gains: [{ icon:'lock', text:RULE_COUNT + ' 条守则' }, { icon:'heart', text:'信任名单' }],
+    parentChat: '今晚可以一起把这份信任名单贴在家里看得见的地方，并告诉孩子：任何时候说“不”，都不会惹爸爸妈妈生气。',
+    nextText: '再学一遍',
+    retryText: '回大厅',
+    onNext: function(){ state.step = 0; state.rules = []; show('s1'); render(); },
+    onRetry: function(){ location.href = '../index.html'; }
   });
   /* 隐私：信任名单的真实姓名不写入本地存储，只记录完成时间与非敏感的条数统计 */
-  try{ localStorage.setItem('eq_g15',JSON.stringify({completed:true,n:names.length,t:Date.now()})); }catch(e){}
-  track('end',{names:names.length});
+  try { localStorage.setItem('eq_g15', JSON.stringify({ completed:true, n:names.length, t:Date.now() })); } catch(e){}
+  track('end', { names:names.length });
 };
-$('readCard').onclick=function(){
+
+$('readCard').onclick = function(){
   UI.speak('背心裤衩盖住的地方，不随便让人看或碰。不舒服就说不。让你害怕还要保密的，是坏秘密，要告诉大人。没经过你同意，不能拍你。');
 };
-['q0','q1','q2','q3'].forEach(function(id){ $(id).addEventListener('click',function(){ track('exit',{from:id}); }); });
 </script>
 </body>
 </html>
