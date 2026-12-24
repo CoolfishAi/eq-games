@@ -1044,7 +1044,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .done1 span{font-size:14px;font-weight:800;color:var(--ink-2);line-height:1.45}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -2214,34 +2214,41 @@ function endGame(){
   track('end', { scenes: CONFIG.scenes.length, temps: state.temps });
   try { localStorage.setItem('eq_d5', JSON.stringify(window.__telemetry)); } catch(e){}
   head(true, '我的温度记录', 1);
-  SFX.play('celebrate');
-  UI.confetti();
+  SFX.play('gentle');
   const avg = state.temps.reduce(function(a, b){ return a + b; }, 0) / Math.max(state.temps.length, 1);
-  screen.innerHTML =
-    '<div class="midwrap">' +
-      '<div style="text-align:center;margin-bottom:2px">' +
-        '<img src="' + UI.asset('cat-proud') + '" alt="" style="width:92px;height:92px;flex:none;' +
-        'border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--c-blue-t)">' +
-      '</div>' +
-      '<div style="text-align:center;font-size:14px;font-weight:800;color:var(--ink-2);margin-top:6px">' +
-        CONFIG.scenes.length + ' 个情境的平均温度</div>' +
+  UI.mountResult(screen, {
+    mode: 'tool',
+    stickerKey: 'cat-proud',
+    stamp: '随时冷静工具 · 温度记录',
+    title: CONFIG.scenes.length + ' 个情境量完啦',
+    sub: '觉察此刻有几度，本身就是降温的第一步。',
+    gains: [
+      { icon: 'tools', text: '平均 ' + avg.toFixed(1) + ' 度' },
+      { icon: 'leaf', text: state.tools.length + ' 个降温做法' }
+    ],
+    parentChat: '下次觉得「要炸了」的时候，可以先和孩子对个暗号：现在几度？到了 8 度以上，先离开，再处理。',
+    nextText: '收好工具 · 回画册',
+    retryText: '再量一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); startGame(); }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
       '<div class="avgbox"><b>' + avg.toFixed(1) + '</b><small>度</small></div>' +
       '<div class="track">' + state.temps.map(function(v){
         const z = zoneOf(v);
         return '<span class="' + z.cls + '">' + v + ' 度</span>';
       }).join('') + '</div>' +
-      '<div style="font-size:14px;font-weight:900;color:var(--ink-3);margin:12px 0 7px">我选过的做法</div>' +
-      state.tools.map(function(t, i){
+      '<div style="text-align:left;font-size:14px;font-weight:900;color:var(--ink-3);margin:12px 0 7px">我选过的做法</div>' +
+      '<div style="text-align:left">' + state.tools.map(function(t, i){
         return '<div class="done1"><b>' + (i + 1) + '</b><span>' + esc(t) + '</span></div>';
-      }).join('') +
-      '<div class="pnote">下次觉得「要炸了」的时候，先问自己：现在几度？到了 8 度以上，先离开，再处理。</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="againBtn">再量一次</button>' +
-      '<button class="side" id="home">回大厅</button>' +
-    '</div>';
-  $('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
-  $('home').onclick = function(){ location.href = '../index.html'; };
+      }).join('') + '</div>';
+    ks.insertBefore(extra, anchor);
+  }
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');

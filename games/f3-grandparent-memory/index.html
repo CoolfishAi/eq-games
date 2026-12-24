@@ -1008,7 +1008,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .giftcard .gmsg{font-size:18px;font-weight:900;color:var(--brand-deep);line-height:1.6}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -2091,22 +2091,72 @@ function renderCompose(){
 }
 
 /* ---------- ⑤ 感谢卡 ---------- */
+function exportGiftCard(mem, msg){
+  const c = document.createElement('canvas');
+  c.width = 640; c.height = 460;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, c.height);
+  g.addColorStop(0, '#FFFBF4'); g.addColorStop(1, '#FDF4DF');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = '#DDA23B'; ctx.lineWidth = 4;
+  ctx.setLineDash([10, 8]); ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+  ctx.setLineDash([]);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8A5E14'; ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('给「' + mem.chapter + '」的记忆感谢卡', 320, 88);
+  ctx.fillStyle = '#3D3028'; ctx.font = '22px sans-serif';
+  const wrap = function(t, maxW){
+    const out = []; let cur = '';
+    for (let i = 0; i < t.length; i++){
+      if (ctx.measureText(cur + t[i]).width > maxW){ out.push(cur); cur = t[i]; }
+      else cur += t[i];
+    }
+    if (cur) out.push(cur);
+    return out;
+  };
+  let y = 152;
+  wrap('「' + mem.a + '」', 520).slice(0, 4).forEach(function(l){ ctx.fillText(l, 320, y); y += 34; });
+  ctx.fillStyle = '#DDA23B'; ctx.fillRect(190, y + 6, 260, 2);
+  y += 46;
+  ctx.fillStyle = '#2F6A35'; ctx.font = 'bold 24px sans-serif';
+  wrap(msg, 520).slice(0, 3).forEach(function(l){ ctx.fillText(l, 320, y); y += 34; });
+  const a = document.createElement('a');
+  a.download = '长辈感谢卡.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+  UI.toast('感谢卡已保存，记得读给长辈听', 'ok');
+}
+
 function renderGift(mem, msg){
   track('answer', { action:'make_card', chapter: mem.chapter });
   track('end', { action:'make_card', filled: filledCount() });
+  try { localStorage.setItem('eq_f3', JSON.stringify({ memories: state.memories, at: Date.now() })); } catch(e){}
   SFX.play('celebrate');
-  UI.confetti();
   head(true, '感谢卡', 1);
-  screen.innerHTML =
-    '<div class="midwrap">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;justify-content:center">' +
-        '<img src="' + UI.asset('cat-touched') + '" alt="" style="width:56px;height:56px;flex:none;' +
-        'border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--brand-tint)">' +
-        '<div style="text-align:left"><div style="font-size:20px;font-weight:900;color:var(--ink)">' +
-        '这张卡做好了</div>' +
-        '<div style="font-size:14px;font-weight:800;color:var(--ink-2);margin-top:2px">' +
-        '读给TA听，比截图更有分量</div></div>' +
-      '</div>' +
+  UI.mountResult(screen, {
+    mode: 'tool',
+    stickerKey: 'cat-touched',
+    stamp: '家庭工具 · 长辈感谢卡',
+    title: '这张感谢卡做好啦',
+    sub: '读给 TA 听，比截图更有分量。说出口的那一次，比卡片本身更珍贵。',
+    speakText: mem.a + '。' + msg,
+    gains: [{ icon: 'heart', text: '来自「' + mem.chapter + '」记忆' }],
+    parentChat: '可以和孩子一起把这张感谢卡读给长辈听，或者把长辈讲的老故事收进家里的纪念册。',
+    nextText: '收好工具 · 回画册',
+    retryText: '再做一张',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){
+      SFX.play('click');
+      try { localStorage.setItem('eq_f3', JSON.stringify({ memories: state.memories, at: Date.now() })); } catch(e){}
+      renderAlbum();
+    }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
       '<div class="giftcard">' +
         '<img class="gf" src="' + UI.asset('prop-gift') + '" alt="">' +
         '<div class="gto">给「' + mem.chapter + '」的记忆</div>' +
@@ -2114,17 +2164,12 @@ function renderGift(mem, msg){
         '<div class="gline"></div>' +
         '<div class="gmsg">' + esc(msg) + '</div>' +
       '</div>' +
-      '<div class="pnote">可以读给长辈听，也可以截图发给他。说出口的那一次，比卡片本身更珍贵。</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="readBtn">读给长辈听</button>' +
-      '<button class="side" id="againBtn">再做一张</button>' +
-    '</div>';
-  $('readBtn').onclick = function(){ SFX.play('tap'); UI.speak(mem.a + '。' + msg); };
-  $('againBtn').onclick = function(){
-    SFX.play('click');
-    try { localStorage.setItem('eq_f3', JSON.stringify({ memories: state.memories, at: Date.now() })); } catch(e){}
-    renderAlbum();
+      '<button class="btn btn--blue" id="exportCardBtn">导出感谢卡长图</button>';
+    ks.insertBefore(extra, anchor);
+  }
+  if ($('exportCardBtn')) $('exportCardBtn').onclick = function(){
+    SFX.play('draw');
+    exportGiftCard(mem, msg);
   };
 }
 

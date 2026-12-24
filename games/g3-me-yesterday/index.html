@@ -919,6 +919,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 <style>
   #app{height:100vh;min-height:0;overflow:hidden}
   @supports (height:100dvh){#app{height:100dvh}}
+  @media (min-width:768px){#app{height:auto;min-height:100vh;overflow:visible}}
   #app > .sc{min-height:0}
   .sc{display:none}.sc.on{display:flex}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);
@@ -947,7 +948,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .wrap.wmid{justify-content:safe center}
   .saybox{padding:0}
   .actbar{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:10px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.94) 34%,var(--bg-b) 100%)}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .actbar > button{width:100%}
   .shine{display:flex;flex-direction:column;gap:var(--sp-2)}
   .shine label{font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep)}

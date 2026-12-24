@@ -246,10 +246,10 @@ function checkFile({ key, file }) {
   report(key, 'token-only', v2Bad.length === 0,
     v2Bad.length ? `未令牌化: ${v2Bad.slice(0, 8).join(' ')}` : '全部走令牌', true);
 
-  /* E2. 冷蓝渐变残留（v3 迁移期内仅告警，Task 5 清零后转硬失败） */
+  /* E2. 冷蓝渐变残留（硬门禁） */
   const hasColdBlueFade = /228,\s*243,\s*255|243,\s*251,\s*255/.test(styleBlock);
   report(key, 'cold-blue-fade', !hasColdBlueFade,
-    hasColdBlueFade ? '页面 <style> 含冷蓝 rgba(228,243,255 / 243,251,255)' : '无冷蓝渐变', true, true);
+    hasColdBlueFade ? '页面 <style> 含冷蓝 rgba(228,243,255 / 243,251,255)' : '无冷蓝渐变');
 
   /* F. 圆角/阴影漂移 */
   const drift = [];

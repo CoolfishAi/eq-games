@@ -918,6 +918,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 </style>
 <style>
   .app{min-height:100vh;display:flex;flex-direction:column}
+  @media (min-width:768px){.app{height:auto;min-height:100vh;overflow:visible}.midwrap,.midwrap.top{overflow-y:visible}}
   #screen{display:flex;flex-direction:column;flex:1;min-height:0}
   .tag14{font-size:14px;font-weight:900;color:var(--ink-2);flex:none;text-align:right}
   .intro{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -926,7 +927,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     align-items:stretch;min-height:0}
   .midwrap.top{justify-content:safe center;overflow-y:auto;padding-bottom:4px}
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -2327,41 +2328,82 @@ function buildMinutes(){
   return c.toDataURL('image/png');
 }
 
+function minutesText(){
+  const lines = ['本周家庭会议纪要（' + new Date().toLocaleDateString('zh-CN') + '）'];
+  lines.push('主持人：' + state.host);
+  lines.push('本周议题：' + (state.data.topic || '（未定）'));
+  if (state.data.thanks.length) lines.push('感谢轮：' + state.data.thanks.join('；'));
+  if (state.data.charter.feeling) lines.push('我们家想要：' + state.data.charter.feeling);
+  if (state.data.charter.agreements.length) lines.push('家庭约定：' + state.data.charter.agreements.join('；'));
+  if (state.data.charter.sign) lines.push('签名：' + state.data.charter.sign);
+  if (state.mode === 'full' && state.data.votes.length){
+    const chosen = state.data.votes.map(function(i){ return state.data.ideas[i]; }).filter(Boolean);
+    if (chosen.length) lines.push('同意的办法：' + chosen.join('；'));
+  }
+  lines.push('周末决定：' + (state.data.fun || '（未定）'));
+  return lines.join('\n');
+}
+
 function showResult(){
   stopTimer();
   const url = buildMinutes();
+  const textSummary = minutesText();
   track('end', { mode: state.mode, phaseCount: CONFIG.modes[state.mode].phases.length });
   try{
     localStorage.setItem('eq_f2', JSON.stringify(window.__telemetry));
     localStorage.setItem('eq_f2_minutes', JSON.stringify(state.data));
   }catch(e){}
   SFX.play('celebrate');
-  UI.confetti();
   head(true, '会议结束', 1);
 
-  screenEl.innerHTML =
-    '<div class="midwrap top">' +
-      '<img class="endcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
-      '<div style="font-size:21px;font-weight:900;color:var(--ink);text-align:center;margin-top:8px">' +
-        '会议顺利结束啦</div>' +
-      '<div class="pnote">你认真主持、记录了每个人的想法，还带大家一起做了决定。<b>谢谢你，小主持人。</b></div>' +
-      '<img class="album" src="' + url + '" alt="本周家庭会议纪要">' +
-      '<div class="pn2" style="margin-top:10px">' + esc(CONFIG.rotationTip) + '</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="dlBtn">下载会议纪要</button>' +
-      '<div class="actrow2" style="margin-top:8px">' +
-        '<button class="btn btn--ghost" id="againBtn">再开一次</button>' +
-        '<a class="btn btn--ghost" href="../index.html" style="text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none">回大厅</a>' +
-      '</div>' +
-    '</div>';
+  UI.mountResult(screenEl, {
+    mode: 'tool',
+    stickerKey: 'cat-pose-cheer',
+    stamp: '家庭工具 · 会议纪要',
+    title: '家庭会议顺利结束啦',
+    sub: '你认真主持、记录了每个人的想法，还带大家一起做了决定。谢谢你，小主持人。',
+    gains: [
+      { icon: 'tools', text: '主持人：' + esc(state.host) },
+      { icon: 'book', text: CONFIG.modes[state.mode].phases.length + ' 个环节完成' }
+    ],
+    parentChat: CONFIG.rotationTip,
+    nextText: '收好工具 · 回画册',
+    retryText: '再开一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); showRules(); }
+  });
 
-  $('dlBtn').onclick = function(){
+  const ks = screenEl.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
+      '<img class="album" style="margin-top:0" src="' + url + '" alt="本周家庭会议纪要">' +
+      '<div class="actrow2" style="margin-top:12px">' +
+        '<button class="btn btn--ghost" id="copyBtn">复制纪要</button>' +
+        '<button class="btn btn--blue" id="dlBtn">下载会议纪要</button>' +
+      '</div>';
+    ks.insertBefore(extra, anchor);
+  }
+
+  if ($('dlBtn')) $('dlBtn').onclick = function(){
     SFX.play('draw');
     const a = document.createElement('a');
     a.href = url; a.download = '本周家庭会议纪要.png'; a.click();
   };
-  $('againBtn').onclick = function(){ SFX.play('click'); showRules(); };
+  if ($('copyBtn')) $('copyBtn').onclick = function(){
+    SFX.play('tap');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(textSummary).then(function(){
+        UI.toast('会议纪要已复制', 'ok');
+      }).catch(function(){
+        UI.toast('请点击右侧下载会议纪要长图', 'gentle');
+      });
+    } else {
+      UI.toast('请点击右侧下载会议纪要长图', 'gentle');
+    }
+  };
 }
 
 showRules();

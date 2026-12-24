@@ -81,7 +81,7 @@
   .bigstar small{font-size:16px;color:var(--ink-3);margin-left:4px}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -263,26 +263,31 @@ function endGame(){
   try { localStorage.setItem('eq_a6', JSON.stringify(window.__telemetry)); } catch(e){}
   head(true, '我的表情记录', 1);
   SFX.play('celebrate');
-  screen.innerHTML =
-    '<div class="midwrap">' +
-      '<div style="text-align:center">' +
-        '<img src="' + UI.asset('cat-pose-cheer') + '" alt="" style="width:96px;flex:none">' +
-      '</div>' +
-      '<div style="text-align:center;font-size:22px;font-weight:900;color:var(--ink);margin-top:2px">表情练习完成</div>' +
-      '<div class="bigstar">' + state.stars + '<small>颗星</small></div>' +
-      '<div class="wall">' + state.marks.map(function(m){
-        return '<div><img src="' + UI.asset(m.face) + '" alt=""><b>' + m.name + '</b>' +
-          '<em>' + (m.stars === 2 ? '★★' : '★') + '</em></div>';
-      }).join('') + '</div>' +
-      '<div class="pnote">表情是给别人看的信号，也是给自己看的信号。做表情的时候，心情也会跟着变一点点。</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="againBtn">再练一遍</button>' +
-      '<button class="side" id="home">回大厅</button>' +
-    '</div>';
-  $('againBtn').onclick = function(){ SFX.play('click'); startGame(false); };
-  $('home').onclick = function(){ location.href = '../index.html'; };
-  UI.confetti();
+  UI.mountResult(screen, {
+    stars: 3,
+    stickerKey: 'cat-pose-cheer',
+    stamp: '点亮表情贴纸',
+    title: '表情练习完成啦！',
+    sub: '表情是给别人看的信号，也是给自己看的信号。做表情的时候，心情也会跟着变一点点。',
+    gains: [{ icon: 'sticker', text: '练完 ' + state.marks.length + ' 种表情' }],
+    parentChat: '睡前可以对着镜子一起演两个今天出现过的心情表情，猜猜对方心里在想什么。',
+    nextText: '放进贴纸本 · 回画册',
+    retryText: '再练一遍',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); startGame(false); }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const wall = document.createElement('div');
+    wall.className = 'wall';
+    wall.style.margin = '0 0 16px';
+    wall.innerHTML = state.marks.map(function(m){
+      return '<div><img src="' + UI.asset(m.face) + '" alt=""><b>' + m.name + '</b>' +
+        '<em style="color:var(--ok-deep);letter-spacing:0">练过啦</em></div>';
+    }).join('');
+    ks.insertBefore(wall, anchor);
+  }
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');

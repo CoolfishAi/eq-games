@@ -1036,7 +1036,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .st{background:var(--surface);border-radius:var(--r-sm);padding:7px 10px;font-size:14px;font-weight:700;color:var(--ink-2)}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -2332,44 +2332,48 @@ function showReport(){
   head(false);
   const url = buildReport();
   SFX.play('celebrate');
-  UI.confetti();
-  screen.innerHTML =
-    '<div style="display:flex;flex-direction:column;flex:1">' +
-      '<div class="rephead">' +
-        '<img src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
-        '<div><h2>全家一起庆祝</h2>' +
-          '<div class="repsub">这一周的家务，全家一起扛下来了</div></div>' +
-      '</div>' +
+  UI.mountResult(screen, {
+    mode: 'tool',
+    stickerKey: 'cat-pose-cheer',
+    stamp: '家庭工具 · 劳动周报',
+    title: '全家一起庆祝！',
+    sub: '这一周的家务全家一起扛下来了。不设物质奖励，也不排名，长图可以保存下来贴到冰箱上。',
+    gains: [
+      { icon: 'check', text: done + ' 项已完成' },
+      { icon: 'heart', text: thanks + ' 份家人感谢' },
+      { icon: 'user', text: state.members.length + ' 位家人' }
+    ],
+    parentChat: '下周可以换一个人认领同一件家务，或者从任务库里挑一张没做过的新任务一起试试。',
+    nextText: '收好工具 · 回画册',
+    retryText: '开启新一周',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){
+      SFX.play('click');
+      state.assignments.forEach(function(a){ a.confirmed = false; a.stars = []; });
+      state.weekKey = new Date().toLocaleDateString('zh-CN');
+      save(); renderBoard();
+    }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
       '<div class="statrow">' +
         '<div class="stat"><b>' + done + '</b><span>项已完成</span></div>' +
-        '<div class="stat g"><b>' + thanks + '</b><span>颗感谢星</span></div>' +
+        '<div class="stat g"><b>' + thanks + '</b><span>份感谢</span></div>' +
         '<div class="stat b"><b>' + state.members.length + '</b><span>位家人</span></div>' +
       '</div>' +
-      '<div class="albumttl">' + UI.icon('trophy') + '长图预览</div>' +
       '<img class="albumimg" src="' + url + '" alt="本周家庭劳动周报">' +
-      '<div class="repnote">长图已生成，可以保存下来贴到冰箱上。</div>' +
-      '<div class="sec" style="margin-top:10px">' +
-        '<h3>' + UI.icon('bulb') + '下周可以试试</h3>' +
-        '<div class="nexttip">换一个人认领同一件家务</div>' +
-        '<div class="nexttip">从任务库里挑一张没做过的</div>' +
-        '<div class="nexttip">送感谢星时写一件具体的小事</div>' +
-      '</div>' +
-      '<div class="bottomact">' +
-        '<button class="btn btn--primary main" id="dl">下载周报</button>' +
-        '<button class="side" id="again">开启新一周</button>' +
-      '</div>' +
-    '</div>';
-  document.getElementById('dl').onclick = function(){
+      '<button class="btn btn--blue" id="dl" style="margin-top:12px">下载周报长图</button>';
+    ks.insertBefore(extra, anchor);
+  }
+  if ($('dl')) $('dl').onclick = function(){
     SFX.play('draw');
     const a = document.createElement('a');
     a.href = url; a.download = '本周家庭劳动周报.png'; a.click();
     track('answer', { kind: 'download' });
-  };
-  document.getElementById('again').onclick = function(){
-    SFX.play('click');
-    state.assignments.forEach(function(a){ a.confirmed = false; a.stars = []; });
-    state.weekKey = new Date().toLocaleDateString('zh-CN');
-    save(); renderBoard();
   };
 }
 

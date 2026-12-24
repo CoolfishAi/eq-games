@@ -86,7 +86,7 @@
   .bignum small{font-size:17px;color:var(--ink-3);font-weight:900;margin-left:4px}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -308,31 +308,33 @@ function showResult(kind){
   try { localStorage.setItem('eq_e4', JSON.stringify(window.__telemetry)); } catch(e){}
   head(true, kind === 'win' ? '塔搭成了' : '塔歪了', 1);
   SFX.play(kind === 'win' ? 'celebrate' : 'star');
-  if (kind === 'win') UI.confetti();
-  screen.innerHTML =
-    '<div class="midwrap">' +
-      '<div class="resbox"><img class="cat" src="' + UI.asset(kind === 'win' ? 'cat-pose-cheer' : 'cat-sad') + '" alt="">' +
-        '<img class="prop" src="' + UI.asset('prop-blocks') + '" alt=""></div>' +
-      '<div style="text-align:center;font-size:25px;font-weight:900;color:var(--ink)">' +
-        (kind === 'win' ? '塔搭成了' : '塔歪了，倒了') + '</div>' +
-      '<div style="text-align:center;font-size:var(--fs-sm);font-weight:800;color:var(--ink-2);margin-top:6px;line-height:1.5">' +
-        (kind === 'win' ? '两个人都往中间放，' + CONFIG.targetH + ' 层稳稳立住。' : '这次搭到第 ' + height + ' 层，重心偏出了绿区。') +
-      '</div>' +
-      '<div class="bignum">' + state.best + '<small>层最高纪录</small></div>' +
-      '<div class="pnote">' + (kind === 'win'
-        ? '合作不是各搭各的，是每一块都想着「我们」的中心。'
-        : '倒了不是谁的错。下一次，先商量好再放。') + '</div>' +
-      '<div class="whisper" style="margin-top:8px"><img src="' + UI.asset('cat-calm') + '" alt="">' +
+  UI.mountResult(screen, {
+    stars: kind === 'win' ? 3 : 2,
+    stickerKey: kind === 'win' ? 'cat-pose-cheer' : 'cat-calm',
+    stamp: kind === 'win' ? '点亮合作贴纸' : '收获搭塔心得',
+    title: kind === 'win' ? '塔搭成了！' : '塔歪了，但找到规律啦',
+    sub: kind === 'win'
+      ? '两个人都往中间放，' + CONFIG.targetH + ' 层稳稳立住。合作不是各搭各的，是每一块都想着「我们」的中心。'
+      : '这次搭到第 ' + height + ' 层，重心偏出了绿区。倒了不是谁的错，下一次先商量好再放。',
+    gains: [{ icon: 'trophy', text: '最高 ' + state.best + ' 层' }],
+    parentChat: '可以真的用积木陪孩子玩一次，体验「说清楚一起往中间放」和「各放各的」有什么不一样。',
+    nextText: '放进贴纸本 · 回画册',
+    retryText: '再搭一次',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); startGame(); }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
+      '<div class="bignum" style="margin-top:0">' + state.best + '<small>层最高纪录</small></div>' +
+      '<div class="whisper" style="text-align:left;margin-top:10px"><img src="' + UI.asset('cat-calm') + '" alt="">' +
         (kind === 'win' ? '换一句「你看着放吧」，看看塔还稳不稳。' : '试试点「我们一起往中间放」，重心会稳很多。') +
-      '</div>' +
-      '<div class="pnote" style="margin-top:8px"><b>给家长：</b>可以真的用积木陪孩子玩一次，体验「说清楚」和「各放各的」有什么不一样。</div>' +
-    '</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="againBtn">再搭一次</button>' +
-      '<button class="side" id="home">回大厅</button>' +
-    '</div>';
-  document.getElementById('againBtn').onclick = function(){ SFX.play('click'); startGame(); };
-  document.getElementById('home').onclick = function(){ location.href = '../index.html'; };
+      '</div>';
+    ks.insertBefore(extra, anchor);
+  }
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');

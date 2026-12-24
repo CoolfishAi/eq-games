@@ -90,7 +90,7 @@
   .jarhint b{color:var(--brand-deep);font-size:17px}
 
   .bottomact{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:14px 0 8px;
-    background:linear-gradient(180deg,rgba(228,243,255,0) 0%,rgba(228,243,255,.9) 44%,rgba(228,243,255,.96))}
+    background:linear-gradient(180deg, transparent 0%, var(--bg-fade) 44%, var(--bg-b) 100%)}
   .bottomact .main{width:100%}
   .bottomact .side{width:100%;margin-top:2px;background:none;border:0;font-family:inherit;
     font-size:var(--fs-sm);font-weight:800;color:var(--ink-3);padding:11px}
@@ -565,28 +565,43 @@ function showAlbum(){
   track('end', { notes: state.notes.length });
   try { localStorage.setItem('eq_f1', JSON.stringify(window.__telemetry)); } catch(e){}
   head(false);
-  screen.innerHTML =
-    '<div class="albtop">' +
-      '<img class="albcat" src="' + UI.asset('cat-pose-cheer') + '" alt="">' +
-      '<h2>本周感恩合集</h2>' +
-      '<div class="albmeta">' + state.notes.length + ' 张纸条 · 长图可保存或打印</div>' +
-    '</div>' +
-    '<img class="albumimg" src="' + albumUrl + '" alt="本周感恩合集长图">' +
-    '<div class="minis">' +
-      '<div class="mini"><b>' + state.notes.length + '</b><span>张纸条</span></div>' +
-      '<div class="mini"><b>' + new Set(state.notes.map(function(n){ return n.author; })).size + '</b><span>位家人</span></div>' +
-      '<div class="mini"><b>' + Math.min(100, Math.round(state.notes.length / 12 * 100)) + '%</b><span>罐子水位</span></div>' +
-    '</div>' +
-    '<div class="pnote" style="margin-top:10px"><div class="pn-t">读完之后</div>家长可以问一句：这周谁让你觉得暖暖的？你最想谢谢谁？</div>' +
-    '<div class="bottomact">' +
-      '<button class="btn btn--primary main" id="dl">下载长图</button>' +
-      '<div class="albrow">' +
-        '<button class="albmini" id="pr">打印</button>' +
-        '<button class="albmini" id="again">再写一轮</button>' +
-      '</div>' +
-    '</div>';
   SFX.play('celebrate');
-  document.getElementById('dl').onclick = function(){
+  const familyCount = new Set(state.notes.map(function(n){ return n.author; })).size;
+  UI.mountResult(screen, {
+    mode: 'tool',
+    stickerKey: 'cat-pose-cheer',
+    stamp: '家庭工具 · 感恩合集',
+    title: '本周感恩合集做好啦',
+    sub: state.notes.length + ' 张温暖纸条已整理成长图，可保存或打印贴在家里。',
+    gains: [
+      { icon: 'heart', text: state.notes.length + ' 张纸条' },
+      { icon: 'user', text: familyCount + ' 位家人' }
+    ],
+    parentChat: '读完合集后可以问一句：这周谁让你觉得暖暖的？你最想谢谢谁？',
+    nextText: '收好工具 · 回画册',
+    retryText: '再写一轮',
+    onNext: function(){ location.href = '../index.html'; },
+    onRetry: function(){ SFX.play('click'); renderSetup(); }
+  });
+  const ks = screen.querySelector('.keepsake');
+  const anchor = ks && (ks.querySelector('.parent-chat-card') || ks.querySelector('.actions'));
+  if (ks && anchor){
+    const extra = document.createElement('div');
+    extra.style.margin = '0 0 16px';
+    extra.innerHTML =
+      '<img class="albumimg" src="' + albumUrl + '" alt="本周感恩合集长图">' +
+      '<div class="minis">' +
+        '<div class="mini"><b>' + state.notes.length + '</b><span>张纸条</span></div>' +
+        '<div class="mini"><b>' + familyCount + '</b><span>位家人</span></div>' +
+        '<div class="mini"><b>' + Math.min(100, Math.round(state.notes.length / 12 * 100)) + '%</b><span>罐子水位</span></div>' +
+      '</div>' +
+      '<div class="albrow" style="margin-top:12px">' +
+        '<button class="btn btn--blue" id="dl">下载长图</button>' +
+        '<button class="btn btn--ghost" id="pr">打印</button>' +
+      '</div>';
+    ks.insertBefore(extra, anchor);
+  }
+  if ($('dl')) $('dl').onclick = function(){
     SFX.play('draw');
     document.getElementById('modalBox').innerHTML =
       '<h3>请家长确认</h3><p>长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>' +
@@ -605,7 +620,7 @@ function showAlbum(){
       document.getElementById('modal').classList.remove('show');
     };
   };
-  document.getElementById('pr').onclick = function(){
+  if ($('pr')) $('pr').onclick = function(){
     SFX.play('click');
     const p = document.getElementById('printArea');
     p.style.display = 'block';
@@ -613,7 +628,6 @@ function showAlbum(){
     try { window.print(); } catch(e){}
     setTimeout(function(){ p.style.display = 'none'; }, 800);
   };
-  document.getElementById('again').onclick = function(){ SFX.play('click'); renderSetup(); };
 }
 
 document.getElementById('quit').innerHTML = UI.icon('close');
