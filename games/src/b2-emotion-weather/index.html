@@ -330,7 +330,7 @@ function openSettings(){
   document.getElementById('mixBtn').onclick = function(){
     state.mixed = !state.mixed; if (!state.mixed) state.picked = state.picked.slice(0, 1); openSettings();
   };
-  document.getElementById('okBtn').onclick = function(){ UI.closeSheet(); renderGame(); };
+  document.getElementById('okBtn').onclick = function(){ state.saved = false; UI.closeSheet(); renderGame(); };
 }
 
 function endGame(){
