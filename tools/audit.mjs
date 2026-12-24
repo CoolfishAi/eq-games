@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * eq-games 窄屏审计（320 / 390 双档）
+ * eq-games 视口审计（默认 320 / 390 / 820 / 1280 四档）
  *
  * 用法：
- *   node tools/audit.mjs                 # 全部页面 × 两档
- *   node tools/audit.mjs <目录名>        # 只审计一页
- *   node tools/audit.mjs --shot          # 异常页出图到 tools/audit-shots/
+ *   node tools/audit.mjs                       # 全部页面 × 四档
+ *   node tools/audit.mjs <目录名>              # 只审计一页
+ *   node tools/audit.mjs --widths=320,390      # 自定义视口宽度列表
+ *   node tools/audit.mjs --shot                # 异常页出图到 tools/audit-shots/
  *
  * 检测项：
  *   1. 横向溢出：文档 scrollWidth 超过视口宽
@@ -24,6 +25,7 @@ const GAMES = path.join(ROOT, 'games');
    这里按候选路径动态加载，可用 EQ_PW 环境变量指定。 */
 const PW_CANDIDATES = [
   process.env.EQ_PW,
+  path.join(ROOT, 'tools', 'node_modules', 'playwright-core', 'index.js'),
   path.join(ROOT, 'node_modules', 'playwright-core', 'index.js'),
   'C:/Users/C5/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.sessions/38458805776659970/agents/m_0cwGWwV90AS/shots/node_modules/playwright-core/index.js',
 ].filter(Boolean);
@@ -40,13 +42,38 @@ if (!chromium) {
   console.error('找不到 playwright-core，请设置 EQ_PW 指向其 index.js');
   process.exit(2);
 }
-const CHROME = 'C:\\Users\\C5\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe';
+function findChrome() {
+  const candidates = [process.env.EQ_CHROME, chromium.executablePath()];
+  const pwCache = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'ms-playwright') : '';
+  if (pwCache && fs.existsSync(pwCache)) {
+    for (const d of fs.readdirSync(pwCache).sort().reverse()) {
+      if (d.startsWith('chromium-')) candidates.push(path.join(pwCache, d, 'chrome-win64', 'chrome.exe'));
+    }
+  }
+  candidates.push(
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  );
+  return candidates.find((p) => p && fs.existsSync(p)) || null;
+}
+const CHROME = findChrome();
+if (!CHROME) {
+  console.error('找不到 Chromium/Chrome 可执行文件，请设置 EQ_CHROME');
+  process.exit(2);
+}
 const SHOT_DIR = path.join(ROOT, 'tools', 'audit-shots');
-const WIDTHS = [320, 390];
 const HEIGHT = 780;
 
 const args = process.argv.slice(2);
 const wantShot = args.includes('--shot');
+const widthsArg = args.find((a) => a.startsWith('--widths='));
+const WIDTHS = widthsArg
+  ? widthsArg.slice('--widths='.length).split(',').map((n) => parseInt(n.trim(), 10)).filter((n) => n > 0)
+  : [320, 390, 820, 1280];
+if (!WIDTHS.length) {
+  console.error('无效的 --widths 参数，请提供正整数列表（如 --widths=320,390）');
+  process.exit(2);
+}
 const only = args.find((a) => !a.startsWith('--'));
 
 /* ---- 收集页面 ---- */
@@ -142,10 +169,10 @@ await browser.close();
 
 /* ---- 输出 ---- */
 if (!problems.length) {
-  console.log(`\n✓ ${pages.length} 个页面 × ${WIDTHS.join('/')} 两档，未发现横向溢出、越界或运行时错误`);
+  console.log(`\n✓ ${pages.length} 个页面 × ${WIDTHS.join('/')}（${WIDTHS.length} 档），未发现横向溢出、越界或运行时错误`);
 } else {
   const keys = [...new Set(problems.map((x) => x.key))];
-  console.log(`\n✗ ${keys.length} 个页面在窄屏下有问题（共 ${problems.length} 条）\n`);
+  console.log(`\n✗ ${keys.length} 个页面在视口审计下有问题（共 ${problems.length} 条）\n`);
   for (const k of keys) {
     console.log(`  ${k}`);
     for (const it of problems.filter((x) => x.key === k)) {

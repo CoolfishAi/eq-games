@@ -57,7 +57,9 @@ const SYSTEM_CLASSES = [
   'btn', 'card', 'opt', 'opts', 'chip', 'tile', 'grid', 'node', 'bubble',
   'feedback', 'progress', 'pbar', 'hud', 'pill', 'chapter', 'result',
   'avatar', 'tabbar', 'sheet', 'stars', 'score', 'close', 'speak', 'ask',
-  'hearts', 'sticky', 'confetti', 'toast', 'parent', 'fb', 'topline', 'tag'
+  'hearts', 'sticky', 'confetti', 'toast', 'parent', 'fb', 'topline', 'tag',
+  'book-spread', 'book-left', 'book-right', 'choice-cards', 'ccard',
+  'echo-box', 'keepsake', 'parent-drawer', 'pc-whisper'
 ];
 
 const ALLOWED_HEX = new Set([
@@ -80,13 +82,20 @@ const CANDY_HEX = new Set([
   '#ffe9c7', '#8a5a00', '#ffb020', '#d98c0c', '#fbd9e5', '#f2c2d5',
   '#a8e86a', '#ffb4b4', '#dce6ef', '#e8eef5', '#f2f6fa', '#2b3a4a'
 ]);
+/* v3 1A 奶油绘本色板（中性纸面 + 暖可可墨字 + 主按钮/语义 + 7 组主题色） */
+const STORYBOOK_HEX = new Set([
+  '#fffbf4', '#f7efe2', '#ffffff', '#faf4ea', '#ede2d3', '#dfd0bc',
+  '#3d3028', '#756458', '#8d7b6e', '#3f7d56',
+  '#5b9f6e', '#447e54', '#2e6b42', '#eef7f0', '#e8f4ec', '#dda23b', '#8a5e14', '#fdf4df', '#4e9a8a', '#5b97c9', '#3f76a6', '#eaf3fa',
+  '#e88a6b', '#fdeee8', '#a64b2a', '#e7f5f1', '#256b5d', '#2e6491', '#9578c6', '#f2ecfa', '#5e438e', '#de8b4b', '#fbf0e4', '#9a5520', '#5e9b62', '#ebf5ec', '#2f6a35'
+]);
 
 const MIN_BODY_FONT_PX = 14;
 
 /* ---------- 检查器 ---------- */
 const results = [];
-function report(key, name, pass, detail, soft) {
-  results.push({ key, name, pass, detail, soft: !!soft });
+function report(key, name, pass, detail, soft, warnOnly) {
+  results.push({ key, name, pass, detail, soft: !!soft, warnOnly: !!warnOnly });
 }
 
 const isV2 = src => /data-ui\s*=\s*["']v2["']/i.test(src);
@@ -145,7 +154,7 @@ function checkFile({ key, file }) {
 
   /* 4d. 硬编码色 */
   const hexes = [...new Set([...styleBlock.matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map(m => m[0].toLowerCase()))];
-  const badHex = hexes.filter(h => !ALLOWED_HEX.has(h));
+  const badHex = hexes.filter(h => !ALLOWED_HEX.has(h) && !STORYBOOK_HEX.has(h));
   const unexempt = badHex.filter(h => !EXEMPT_HEX.has(h));
   report(key, 'hard-color', unexempt.length === 0,
     unexempt.length ? `未归入令牌的硬编码色: ${unexempt.slice(0, 10).join(' ')}`
@@ -233,9 +242,14 @@ function checkFile({ key, file }) {
   report(key, 'asset-budget', kb <= 420, `${kb.toFixed(0)}KB / 420KB`, true);
 
   /* E. 色值令牌化 */
-  const v2Bad = hexes.filter(h => !CANDY_HEX.has(h) && !EXEMPT_HEX.has(h) && !ALLOWED_HEX.has(h));
+  const v2Bad = hexes.filter(h => !CANDY_HEX.has(h) && !STORYBOOK_HEX.has(h) && !EXEMPT_HEX.has(h) && !ALLOWED_HEX.has(h));
   report(key, 'token-only', v2Bad.length === 0,
     v2Bad.length ? `未令牌化: ${v2Bad.slice(0, 8).join(' ')}` : '全部走令牌', true);
+
+  /* E2. 冷蓝渐变残留（v3 迁移期内仅告警，Task 5 清零后转硬失败） */
+  const hasColdBlueFade = /228,\s*243,\s*255|243,\s*251,\s*255/.test(styleBlock);
+  report(key, 'cold-blue-fade', !hasColdBlueFade,
+    hasColdBlueFade ? '页面 <style> 含冷蓝 rgba(228,243,255 / 243,251,255)' : '无冷蓝渐变', true, true);
 
   /* F. 圆角/阴影漂移 */
   const drift = [];
@@ -313,28 +327,28 @@ let failed = 0, warned = 0;
 const ORDER = [
   'js-syntax', 'zero-dep', 'telemetry', 'emoji', 'deprecated-class', 'hard-color',
   'min-font', 'no-master', 'design', 'tap-target', 'icons',
-  'sys-class', 'stage', 'asset-manifest', 'asset-budget', 'token-only', 'shape-drift', 'timer-guard', 'need-cover'
+  'sys-class', 'stage', 'asset-manifest', 'asset-budget', 'token-only', 'cold-blue-fade', 'shape-drift', 'timer-guard', 'need-cover'
 ];
 const LABEL = {
   'js-syntax': 'JS语法', 'zero-dep': '零外部依赖', 'telemetry': '埋点口径', 'emoji': 'emoji清零',
   'deprecated-class': '废弃类名', 'hard-color': '硬编码色', 'min-font': '字号下限',
   'no-master': '源码无母版块', 'design': '设计系统', 'tap-target': '触区≥48px', 'icons': '图标覆盖',
   'sys-class': '系统类归属', 'stage': '运行时接入', 'asset-manifest': '素材清单',
-  'asset-budget': '体积预算', 'token-only': '色值令牌化', 'shape-drift': '形状令牌化', 'timer-guard': '延时回调判空', 'need-cover': '猫图覆盖'
+  'asset-budget': '体积预算', 'token-only': '色值令牌化', 'cold-blue-fade': '冷蓝渐变残留', 'shape-drift': '形状令牌化', 'timer-guard': '延时回调判空', 'need-cover': '猫图覆盖'
 };
 
 for (const name of ORDER) {
   const list = byName[name];
   if (!list) continue;
   const bad = list.filter(r => !r.pass);
-  const hard = bad.filter(r => !r.soft || STRICT);
+  const hard = bad.filter(r => !r.warnOnly && (!r.soft || STRICT));
   const soft = bad.length - hard.length;
   failed += hard.length;
   warned += soft;
   if (quiet && !bad.length) continue;
   console.log(`\n【${LABEL[name]}】 ${list.length - bad.length}/${list.length} 通过${soft ? `  (${soft} 项告警)` : ''}`);
   for (const r of list) {
-    if (!r.pass) console.log(`  ${r.soft && !STRICT ? '!' : '✗'} ${r.key.padEnd(24)} ${r.detail}`);
+    if (!r.pass) console.log(`  ${(r.warnOnly || (r.soft && !STRICT)) ? '!' : '✗'} ${r.key.padEnd(24)} ${r.detail}`);
   }
 }
 

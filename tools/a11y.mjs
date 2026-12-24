@@ -21,12 +21,13 @@ import url from 'node:url';
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const GAMES = path.join(ROOT, 'games');
-const ONLY = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : null;
+const ONLY = process.argv.slice(2).find(a => !a.startsWith('--')) || null;
 const SHOT = process.argv.includes('--shot');
 const SHOT_DIR = path.join(ROOT, 'tools', 'a11y-shots');
 
 const PW_CANDIDATES = [
   process.env.EQ_PW,
+  path.join(ROOT, 'tools', 'node_modules', 'playwright-core', 'index.js'),
   path.join(ROOT, 'node_modules', 'playwright-core', 'index.js'),
   'C:/Users/C5/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.sessions/38458805776659970/agents/m_0cwGWwV90AS/shots/node_modules/playwright-core/index.js',
 ].filter(Boolean);
@@ -41,10 +42,22 @@ for (const c of PW_CANDIDATES) {
 }
 if (!chromium) { console.error('找不到 playwright-core，请设置 EQ_PW 指向其 index.js'); process.exit(2); }
 
-const CHROME = [
-  process.env.EQ_CHROME,
-  'C:/Users/C5/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe',
-].filter(Boolean);
+function findChrome() {
+  const candidates = [process.env.EQ_CHROME, chromium.executablePath()];
+  const pwCache = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'ms-playwright') : '';
+  if (pwCache && fs.existsSync(pwCache)) {
+    for (const d of fs.readdirSync(pwCache).sort().reverse()) {
+      if (d.startsWith('chromium-')) candidates.push(path.join(pwCache, d, 'chrome-win64', 'chrome.exe'));
+    }
+  }
+  candidates.push(
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  );
+  return candidates.find(p => p && fs.existsSync(p)) || null;
+}
+const CHROME = findChrome();
+if (!CHROME) { console.error('找不到 Chromium/Chrome 可执行文件，请设置 EQ_CHROME'); process.exit(2); }
 
 function pages() {
   const out = [{ name: 'index', file: path.join(GAMES, 'index.html'), url: 'file:///' + path.join(GAMES, 'index.html').replace(/\\/g, '/') }];
@@ -56,7 +69,7 @@ function pages() {
   return ONLY ? out.filter(p => p.name === ONLY) : out;
 }
 
-const browser = await chromium.launch({ executablePath: CHROME[0] });
+const browser = await chromium.launch({ executablePath: CHROME });
 const ctx = await browser.newContext({ viewport: { width: 430, height: 932 } });
 const page = await ctx.newPage();
 if (SHOT) fs.mkdirSync(SHOT_DIR, { recursive: true });

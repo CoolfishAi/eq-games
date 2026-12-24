@@ -36,7 +36,7 @@ const targets = args.filter(a => !a.startsWith('--'));
 /* ---------- 母版模块 ---------- */
 const LEGACY_STYLE = [{ id: 'eq-tokens', file: 'design-tokens.css' }];
 const V2_STYLE = [{ id: 'eq-candy', file: 'tokens-candy.css' }, { id: 'eq-ui-css', file: 'components.css' }];
-const BASE_SCRIPT = [{ id: 'eq-sfx', file: 'sfx.js' }, { id: 'eq-art', file: 'art-core.js' }];
+const V2_BASE_SCRIPT = [{ id: 'eq-sfx', file: 'sfx.js' }];
 const V2_SCRIPT = [{ id: 'eq-ui', file: 'ui.js' }];
 
 const cache = new Map();
@@ -151,7 +151,7 @@ function injectV2(html) {
     return body ? `<style id="${m.id}">\n${body}\n</style>` : '';
   }).filter(Boolean).join('\n');
 
-  const scripts = BASE_SCRIPT.concat(V2_SCRIPT).map(m => {
+  const scripts = V2_BASE_SCRIPT.concat(V2_SCRIPT).map(m => {
     const body = readMaster(m.file);
     return body ? `<script id="${m.id}">\n${body}\n</script>` : '';
   }).filter(Boolean).join('\n');
