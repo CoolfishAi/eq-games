@@ -977,7 +977,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   /* ===== 顶栏（品牌 + iPad横向主导航 + 双视角切换 + 工具键） ===== */
   .lobby-top{
     display:flex;align-items:center;justify-content:space-between;
-    gap:10px;flex-wrap:wrap;
+    gap:10px;flex-wrap:wrap;margin:0;padding-top:0;
   }
   .brand-head{display:flex;align-items:center;gap:10px;min-width:0}
   .brand-head img{
@@ -1207,6 +1207,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .filter-group-hd span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
 
   .gcard{
+    position:relative;
     display:flex;flex-direction:column;min-width:0;
     background:var(--surface);border:1.5px solid var(--line);
     border-radius:var(--r-lg);box-shadow:var(--sh-2);
@@ -1216,6 +1217,9 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .gcard-link{
     display:flex;flex-direction:column;gap:8px;flex:1;
     padding:12px 12px 8px;text-decoration:none;color:var(--ink);min-width:0;
+  }
+  .gcard-link::after{
+    content:"";position:absolute;inset:0;z-index:1;
   }
   .gcard-art{
     position:relative;display:flex;align-items:center;justify-content:center;
@@ -1279,6 +1283,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   }
   .gcard-go-txt svg{width:15px;height:15px}
   .card-speak{
+    position:relative;z-index:2;
     display:inline-flex;align-items:center;justify-content:center;gap:4px;
     min-width:48px;min-height:var(--tap-min);padding:0 10px;
     border-radius:var(--r-pill);background:var(--c-blue-t);
@@ -1291,6 +1296,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   body[data-role="parent"] .card-speak{display:none}
 
   /* ===== 心情贴纸本视图 ===== */
+  .view-panel{display:flex;flex-direction:column;gap:16px}
   .view-panel[hidden]{display:none}
   .stk-wrap,.pguide-wrap,.set-wrap{display:flex;flex-direction:column;gap:16px}
   .stk-hero{
@@ -2594,17 +2600,11 @@ function initChrome(){
 
   /* 声音键 & 设置键 */
   var sBtn = document.getElementById('soundBtn');
-  function syncSoundBtn(){
-    var on = SFX.isOn();
-    sBtn.innerHTML = UI.icon(on ? 'sound' : 'mute');
-    sBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    sBtn.setAttribute('aria-label', on ? '关闭音效' : '打开音效');
-  }
-  syncSoundBtn();
+  syncSoundUI();
   sBtn.onclick = function(){
     var on = SFX.toggle();
     safeSet('eq_sound', JSON.stringify(on));
-    syncSoundBtn();
+    syncSoundUI();
     if (on) SFX.play('click');
   };
 
@@ -2644,6 +2644,20 @@ function initChrome(){
       setActiveView(btn.getAttribute('data-view-btn'));
     };
   });
+}
+
+function syncSoundUI(){
+  var on = SFX.isOn();
+  var sBtn = document.getElementById('soundBtn');
+  if (sBtn) {
+    sBtn.innerHTML = UI.icon(on ? 'sound' : 'mute');
+    sBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sBtn.setAttribute('aria-label', on ? '关闭音效' : '打开音效');
+  }
+  var setS = document.getElementById('setSound');
+  if (setS) {
+    setS.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
 }
 
 function applyRole(nextRole){
@@ -2859,7 +2873,7 @@ function cardHtml(it, grp){
     '<div class="gcard-foot">' +
       '<div class="gcard-meta">' +
         '<span class="gcard-age">' + it.age + '</span>' +
-        '<span class="gcard-go-txt" aria-hidden="true">开始玩' + UI.icon('right') + '</span>' +
+        '<span class="gcard-go-txt" aria-hidden="true">' + (review ? '专业审校中' : '开始玩' + UI.icon('right')) + '</span>' +
       '</div>' +
       '<button type="button" class="card-speak" data-speak-id="' + it.id + '" aria-label="朗读 ' + it.name + '">' +
         UI.icon('sound') + '听' +
@@ -3019,17 +3033,13 @@ function renderStickers(){
 function renderParent(){
   var host = document.getElementById('parentView');
   var doneN = FLAT.filter(function(it){ return isDone(it.id); }).length;
-  var counts = {};
+  var bestShelf = GAMES[0], bestD = 0;
   GAMES.forEach(function(grp){
     var d = liveItems(grp).filter(function(it){ return isDone(it.id); }).length;
-    counts[grp.g] = (counts[grp.g] || 0) + d;
+    if (d > bestD) { bestD = d; bestShelf = grp; }
   });
-  var bestG = 'A', bestD = 0;
-  Object.keys(counts).forEach(function(g){
-    if (counts[g] > bestD) { bestD = counts[g]; bestG = g; }
-  });
-  var bestTitle = (GAMES.find(function(x){ return x.g === bestG; }) || GAMES[0]).title;
-  var tips = PARENT_TIPS[bestG] || PARENT_TIPS.A;
+  var bestTitle = bestShelf.title;
+  var tips = PARENT_TIPS[bestShelf.g] || PARENT_TIPS.A;
 
   var html = '<div class="pguide-wrap">' +
     '<div class="pguide-hero">' +
@@ -3090,12 +3100,7 @@ function renderSettings(){
   document.getElementById('setSound').onclick = function(){
     var on = SFX.toggle();
     safeSet('eq_sound', JSON.stringify(on));
-    this.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var sBtn = document.getElementById('soundBtn');
-    if (sBtn) {
-      sBtn.innerHTML = UI.icon(on ? 'sound' : 'mute');
-      sBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
+    syncSoundUI();
     if (on) SFX.play('click');
   };
 

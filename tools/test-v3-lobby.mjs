@@ -389,6 +389,100 @@ try {
       errors.length === 0 && ok320 && ok390 && ok820 && ok1280,
       `320(ov=${vpReport[320].overflow},taps=${vpReport[320].smallTaps}) 390(ov=${vpReport[390].overflow},taps=${vpReport[390].smallTaps},mNav=${vpReport[390].mobileNav},side=${vpReport[390].pcSidebar}) 820(ov=${vpReport[820].overflow},taps=${vpReport[820].smallTaps},mNav=${vpReport[820].mobileNav},tNav=${vpReport[820].tabletTopNav},cols=${vpReport[820].cols}) 1280(ov=${vpReport[1280].overflow},taps=${vpReport[1280].smallTaps},mNav=${vpReport[1280].mobileNav},strip=${vpReport[1280].shelfStrip},side=${vpReport[1280].pcSidebar}/${vpReport[1280].sideW}px,cols=${vpReport[1280].cols})`,
     );
+
+    /* 9. 审阅修复回归：整卡热区（开始玩 >）可点击、#albumView 间距与顶栏重置、G2 家长角标题、音效双键同步 */
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(LOBBY_URL, { waitUntil: 'load' });
+    await page.waitForTimeout(160);
+
+    /* 9a & 9b: 整卡热区点击 .gcard-go-txt 命中 .gcard-link 并记 open_game，点 .card-speak 不跳转；#albumView gap>0 且 .lobby-top 无多余顶部 padding */
+    const cardAndLayout = await page.evaluate(() => {
+      const album = document.getElementById('albumView');
+      const albumCs = getComputedStyle(album);
+      const albumGap = parseFloat(albumCs.rowGap || albumCs.gap || '0') || 0;
+      const topCs = getComputedStyle(document.querySelector('.lobby-top'));
+      const topPad = parseFloat(topCs.paddingTop || '0') || 0;
+      const topMarginBottom = parseFloat(topCs.marginBottom || '0') || 0;
+
+      const card = document.querySelector('.gcard[data-game-id="a1"]');
+      const link = card.querySelector('a.gcard-link');
+      const goTxt = card.querySelector('.gcard-go-txt');
+      const speakBtn = card.querySelector('.card-speak');
+      goTxt.scrollIntoView({ block: 'center' });
+      const gr = goTxt.getBoundingClientRect();
+      const sr = speakBtn.getBoundingClientRect();
+      const hitGo = document.elementFromPoint(gr.left + gr.width / 2, gr.top + gr.height / 2);
+      const hitSpeak = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2);
+
+      let navigatedOnGo = false;
+      link.addEventListener('click', (e) => { navigatedOnGo = true; e.preventDefault(); }, { once: true });
+      hitGo.click();
+      const evtsAfterGo = ((window.__telemetry && window.__telemetry.events) || []).filter((e) => e.type === 'open_game' && e.gameId === 'a1').length;
+
+      let navigatedOnSpeak = false;
+      link.addEventListener('click', (e) => { navigatedOnSpeak = true; e.preventDefault(); }, { once: true });
+      hitSpeak.click();
+      const evtsAfterSpeak = ((window.__telemetry && window.__telemetry.events) || []).filter((e) => e.type === 'open_game' && e.gameId === 'a1').length;
+
+      return {
+        albumGap,
+        topPad,
+        topMarginBottom,
+        goHitsLink: hitGo === link,
+        speakHitsBtn: hitSpeak === speakBtn || speakBtn.contains(hitSpeak),
+        navigatedOnGo,
+        trackedGo: evtsAfterGo >= 1,
+        noNavOnSpeak: !navigatedOnSpeak && evtsAfterSpeak === evtsAfterGo,
+      };
+    });
+
+    /* 9c: 仅预置 eq_g2（属于 g2 抗挫与自信），家长角应显示「抗挫与自信」而非「交友与边界」 */
+    await page.evaluate(() => {
+      localStorage.clear();
+      localStorage.setItem('eq_g2', '1');
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(140);
+    await page.locator('[data-view-btn="parent"]:visible').first().click();
+    await page.waitForTimeout(100);
+    const parentG2 = await page.evaluate(() => {
+      const txt = (document.getElementById('parentView')?.textContent || '');
+      return { hasG2Title: txt.includes('抗挫与自信'), hasWrongG1: txt.includes('交友与边界') };
+    });
+
+    /* 9d: #soundBtn 与 #setSound 双向同步（aria-pressed + aria-label） */
+    await page.locator('#settingsBtn').click();
+    await page.waitForTimeout(100);
+    const soundSync = await page.evaluate(() => {
+      const topBtn = document.getElementById('soundBtn');
+      const setBtn = document.getElementById('setSound');
+      const snap = () => ({
+        topPressed: topBtn.getAttribute('aria-pressed'),
+        topLabel: topBtn.getAttribute('aria-label'),
+        setPressed: setBtn.getAttribute('aria-pressed'),
+      });
+      const s0 = snap();
+      setBtn.click();
+      const s1 = snap();
+      topBtn.click();
+      const s2 = snap();
+      return {
+        s0, s1, s2,
+        sync1: s1.topPressed === s1.setPressed && s1.topPressed !== s0.topPressed && s1.topLabel !== s0.topLabel,
+        sync2: s2.topPressed === s2.setPressed && s2.topPressed === s0.topPressed && s2.topLabel === s0.topLabel,
+      };
+    });
+
+    const pass9 = errors.length === 0
+      && cardAndLayout.goHitsLink && cardAndLayout.speakHitsBtn && cardAndLayout.navigatedOnGo && cardAndLayout.trackedGo && cardAndLayout.noNavOnSpeak
+      && cardAndLayout.albumGap >= 12 && cardAndLayout.topPad === 0 && cardAndLayout.topMarginBottom === 0
+      && parentG2.hasG2Title && !parentG2.hasWrongG1
+      && soundSync.sync1 && soundSync.sync2;
+    check(
+      '9. 审阅修复回归（整卡开始玩热区 / albumView间距 / G2家长角分册名 / 音效双键同步）',
+      pass9,
+      `goLink=${cardAndLayout.goHitsLink}/${cardAndLayout.navigatedOnGo}, speakNoNav=${cardAndLayout.noNavOnSpeak}, gap=${cardAndLayout.albumGap}px, topPad=${cardAndLayout.topPad}, g2Title=${parentG2.hasG2Title}/!g1=${!parentG2.hasWrongG1}, soundSync=${soundSync.sync1 && soundSync.sync2}`,
+    );
     await ctx.close();
   }
 } finally {
