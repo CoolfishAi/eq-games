@@ -296,6 +296,9 @@ try {
         const rightHasBoard = !!document.querySelector('.book-right #board');
         const board = document.getElementById('board');
         const boardCols = board ? getComputedStyle(board).gridTemplateColumns.trim().split(/\s+/).length : 0;
+        const bag = document.getElementById('bag');
+        const bagMaxW = bag ? getComputedStyle(bag).maxWidth : '';
+        const bagW = bag ? Math.round(bag.getBoundingClientRect().width) : 0;
         return {
           cnt,
           hasHeadParent: !!(hp && hp.offsetParent !== null),
@@ -304,6 +307,8 @@ try {
           leftHasBag,
           rightHasBoard,
           boardCols,
+          bagMaxW,
+          bagW,
         };
       });
       if (st.cnt !== '0 / 12') vpIssues.push(`${w}:#cnt=${st.cnt}`);
@@ -313,6 +318,8 @@ try {
       if (w >= 820 && !(m.spreadDisplay === 'grid' && m.spreadCols === 2)) {
         vpIssues.push(`${w}:.book-spread非2列(${m.spreadDisplay}/${m.spreadCols})`);
       }
+      if (w >= 820 && st.bagMaxW !== 'none') vpIssues.push(`${w}:.bag maxWidth=${st.bagMaxW}`);
+      if (w === 1280 && st.bagW <= 276) vpIssues.push(`1280:.bag宽度未展开(${st.bagW}px)`);
       if (w === 1280 && st.boardCols !== 3) vpIssues.push(`1280:#board非3列(${st.boardCols})`);
       if (m.overflow > 2) vpIssues.push(`${w}:溢出${m.overflow}px`);
       if (m.outOfBounds.length) vpIssues.push(`${w}:越界${m.outOfBounds.join(',')}`);
