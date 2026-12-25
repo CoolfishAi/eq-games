@@ -19,7 +19,9 @@
   #board{grid-template-columns:1fr 1fr;gap:10px;align-content:center;padding:2px 0}
   #board > *{aspect-ratio:16/10;font-family:inherit}
   .bagwrap{width:100%;margin-top:auto;padding-top:var(--sp-1)}
-  .bagwrap h2{margin:0 0 6px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px;text-align:left}
+  .bagwrap h2{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);letter-spacing:.5px;text-align:left}
+  .bag-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .bag-hd .cnt{min-height:30px;padding:0 10px;font-size:var(--fs-xs);border-bottom-width:2px}
   .bag{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:276px}
   @media (min-width:768px){
     .a1-head > span{width:64px;height:64px}
@@ -52,7 +54,6 @@
   <div class="play-head">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
-    <span class="cnt" id="cnt">0 / 12</span>
   </div>
 
   <main class="a1-main" id="stage">
@@ -67,7 +68,7 @@
         </div>
         <div class="a1-echo" id="echoHost"></div>
         <div class="bagwrap">
-          <h2 id="bagTitle">情绪收集袋 · 0 / 12</h2>
+          <div class="bag-hd"><h2 id="bagTitle">情绪收集袋</h2><span class="cnt" id="cnt">0 / 12</span></div>
           <div class="bag" id="bag"></div>
         </div>
         <div class="pc-whisper"></div>
@@ -128,7 +129,7 @@ const ALL = CONFIG.rounds.reduce(function(a, b){ return a.concat(b); }, []);
 const got = {};
 function renderBag(){
   const keys = Object.keys(got);
-  document.getElementById('bagTitle').textContent = '情绪收集袋 · ' + keys.length + ' / 12';
+  document.getElementById('bagTitle').textContent = '情绪收集袋';
   document.getElementById('bag').innerHTML = ALL.map(function(p){
     return got[p[0]]
       ? '<span class="slot got"><img src="' + UI.mascot(p[0]) + '" alt="' + p[1] + '"></span>'

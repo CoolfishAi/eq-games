@@ -200,24 +200,24 @@
   /* 随时能用的小工具 */
   .tools-list{
     display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;
-    scrollbar-width:none;
+    scrollbar-width:none;scroll-snap-type:x proximity;
   }
   .tools-list::-webkit-scrollbar{display:none}
   .tool-card{
-    display:flex;align-items:center;gap:10px;flex:none;min-width:172px;
-    min-height:62px;padding:9px 12px;border-radius:var(--r-md);
+    display:flex;align-items:center;gap:7px;flex:none;width:154px;scroll-snap-align:start;
+    min-height:62px;padding:9px 10px;border-radius:var(--r-md);
     background:var(--surface-2);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
     text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);
     transition:transform var(--dur-1) linear,border-color var(--dur-2);
   }
   .tool-card:active{transform:translateY(2px);border-bottom-width:1.5px}
   .tool-card img{
-    width:40px;height:40px;object-fit:contain;flex:none;
-    background:var(--surface);border-radius:var(--r-sm);padding:3px;border:1.5px solid var(--line);
+    width:36px;height:36px;object-fit:contain;flex:none;
+    background:var(--surface);border-radius:var(--r-sm);padding:2px;border:1.5px solid var(--line);
   }
   .tool-tx{min-width:0;flex:1}
-  .tool-tx strong{display:block;font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.3}
-  .tool-tx span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35}
+  .tool-tx strong{display:block;font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.3;white-space:nowrap}
+  .tool-tx span{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);line-height:1.35;white-space:nowrap}
 
   /* ===== 分册切换条（手机 & iPad 横滑）+ 筛选胶囊 ===== */
   .album-controls{display:flex;flex-direction:column;gap:10px}
@@ -241,22 +241,27 @@
   }
 
   .filter-bar{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    display:flex;align-items:center;gap:8px;flex-wrap:nowrap;
   }
   .filter-label{
-    font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-right:2px;
+    font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin-right:0;flex:none;white-space:nowrap;
   }
   .filter-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:5px;
-    min-height:var(--tap-min);padding:0 14px;border-radius:var(--r-pill);
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+    min-height:var(--tap-min);padding:0 12px;border-radius:var(--r-pill);
     background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
     font-family:inherit;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
-    cursor:pointer;touch-action:manipulation;box-shadow:var(--sh-1);
+    cursor:pointer;touch-action:manipulation;box-shadow:var(--sh-1);white-space:nowrap;
   }
   .filter-btn:active{transform:translateY(2px);border-bottom-width:1.5px}
   .filter-btn.on{
     background:var(--c-blue-t);border-color:var(--c-blue);border-bottom-color:var(--c-blue-d);
     color:var(--c-blue-d);
+  }
+  @media (max-width:360px){
+    .filter-bar{gap:6px}
+    .filter-label{display:none}
+    .filter-btn{padding:0 11px}
   }
 
   /* 当前分册导语条 */
@@ -302,6 +307,7 @@
     overflow:hidden;
     transition:transform var(--dur-2) var(--ease-out),border-color var(--dur-2),box-shadow var(--dur-2);
   }
+  .gcard.tip-flash{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-tint)}
   .gcard-link{
     display:flex;flex-direction:column;gap:8px;flex:1;
     padding:12px 12px 8px;text-decoration:none;color:var(--ink);min-width:0;
@@ -684,7 +690,7 @@ const GAMES = [
   ]},
   { shelf:'d', g:'D', brand:'d', title:'调节冷静', desc:'生气着急时，有办法慢下来', icon:'leaf', items:[
     { id:'d1', no:'D1', name:'乌龟缩壳大挑战', age:'6-9岁', ages:['5-7','8-12'], desc:'先停、再缩壳、然后想办法，再做选择', pain:'一冲动就动手或大喊大叫', tip:'平时把“先缩壳停一停”练熟，着急时才用得上。', art:'cat-angry', dir:'d1-turtle-technique' },
-    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', ages:['5-7','8-12','family'], desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', pain:'情绪上头、喘不过气或睡前静不下心', tip:'大人跟着一起慢吸慢呼，不催促“快冷静”。', art:'cat-calm', dir:'d2-breathing-bottle' },
+    { id:'d2', no:'D2', name:'呼吸魔法瓶', age:'6-9岁', ages:['5-7','8-12','family'], desc:'跟着呼吸瓶做几次深呼吸，让身体静下来', pain:'情绪上头、喘不过气或睡前静不下心', tip:'大人跟着一起慢吸慢呼，不催促“快冷静”。', art:'prop-jar', dir:'d2-breathing-bottle' },
     { id:'d3', no:'D3', name:'情绪灭火器', age:'7-12岁', ages:['5-7','8-12'], desc:'给生气情景配上合适的“灭火”办法', pain:'生气后不知除了发火还能做什么', tip:'一起挑出 2 个孩子最喜欢的降温小办法记下来。', art:'prop-extinguisher', dir:'d3-emotion-extinguisher' },
     { id:'d4', no:'D4', name:'想法变变变', age:'8-12岁', ages:['8-12'], desc:'同一件坏事，试着想出第二种解释', pain:'遇到小挫折就往最坏处想', tip:'先接住原本的担心，再一起找第二种可能的解释。', art:'prop-bulb', dir:'d4-reframe' },
     { id:'d5', no:'D5', name:'情绪温度计', age:'7-12岁', ages:['5-7','8-12','family'], desc:'给情绪标 1-10 级，按温度选降温做法', pain:'很难形容自己现在有多生气', tip:'平时就可以问：“现在心里的温度大概在几格？”', art:'prop-thermometer', dir:'d5-emotion-thermometer' }
@@ -915,6 +921,16 @@ function applyRole(nextRole){
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  renderMoodPanel();
+  if (r === 'parent' && nextRole) {
+    var firstCard = document.querySelector('#albumView .gcard');
+    if (firstCard) {
+      firstCard.classList.remove('tip-flash');
+      void firstCard.offsetWidth;
+      firstCard.classList.add('tip-flash');
+      setTimeout(function(){ firstCard.classList.remove('tip-flash'); }, 1800);
+    }
+  }
 }
 
 /* ===== 统一视图切换：同步手机底栏 / iPad 顶栏 / PC 侧栏 ===== */
@@ -950,11 +966,15 @@ function setActiveView(view){
 function renderMoodPanel(){
   var mObj = MOODS.find(function(m){ return m.k === state.mood; }) || null;
   var headImg = mObj ? UI.mascot(mObj.k) : UI.mascot('happy');
+  var isParentRole = document.body.getAttribute('data-role') === 'parent';
+  var moodSubText = isParentRole
+    ? (mObj ? '结合孩子此刻心情，下方画册卡已展开「适用场景」与接话示范' : '下方画册卡已展开「适用场景」与「接话示范」，可按生活场景挑选')
+    : (mObj ? mObj.tip : '点一个最像的小猫，下面直接推荐 3 个应景小练习');
   document.getElementById('moodHead').innerHTML =
     '<img src="' + headImg + '" alt="" draggable="false">' +
     '<div class="panel-hd-tx">' +
       '<h2>' + (mObj ? '此刻心情：' + mObj.label : '今天心情怎么样？') + '</h2>' +
-      '<p>' + (mObj ? mObj.tip : '点一个最像的小猫，下面直接推荐 3 个应景小练习') + '</p>' +
+      '<p>' + moodSubText + '</p>' +
     '</div>';
 
   var grid = document.getElementById('moodGrid');
