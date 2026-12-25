@@ -56,13 +56,13 @@ button,btn-d,#447E54
 button,on-brand,#FFFFFF
 semantic,calm,#4E9A8A
 semantic,warm,#DDA23B
+semantic,warm-deep,#8A5E14
 semantic,warm-tint,#FDF4DF
 semantic,warn,#DE8B4B
 semantic,miss,#9578C6
 semantic,ok,#5B9F6E
 semantic,ok-deep,#2E6B42
 semantic,ok-tint,#EEF7F0
-other,warm-deep,#8A5E14
 radius,r-xs,8px
 radius,r-sm,12px
 radius,r-md,16px

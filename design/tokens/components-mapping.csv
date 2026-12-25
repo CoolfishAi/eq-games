@@ -177,7 +177,7 @@
 06,游戏页与对开绘本舞台,ccard,,,r-md,radius,16px
 06,游戏页与对开绘本舞台,ccard,,,sh-1,shadow,"0 2px 8px -3px rgba(92,68,46,.12)"
 06,游戏页与对开绘本舞台,ccard,,,sh-2,shadow,"0 8px 22px -16px rgba(92,68,46,.24)"
-06,游戏页与对开绘本舞台,ccard,,,warm-deep,other,#8A5E14
+06,游戏页与对开绘本舞台,ccard,,,warm-deep,semantic,#8A5E14
 06,游戏页与对开绘本舞台,choice-cards,choice-cards--stack,,,,
 06,游戏页与对开绘本舞台,close,,,dur-1,motion,90ms
 06,游戏页与对开绘本舞台,close,,,ink-2,ink,#756458
@@ -232,7 +232,7 @@
 06,游戏页与对开绘本舞台,soft,,,c-yellow-d,candy,#B57E20
 06,游戏页与对开绘本舞台,soft,,,c-yellow-t,candy,#FDF4DF
 06,游戏页与对开绘本舞台,soft,,,ink,ink,#3D3028
-06,游戏页与对开绘本舞台,soft,,,warm-deep,other,#8A5E14
+06,游戏页与对开绘本舞台,soft,,,warm-deep,semantic,#8A5E14
 06,游戏页与对开绘本舞台,soft,,,warm-tint,semantic,#FDF4DF
 06,游戏页与对开绘本舞台,speak,,,c-blue,candy,#5B97C9
 06,游戏页与对开绘本舞台,speak,,,c-blue-d,candy,#3F76A6
@@ -279,7 +279,7 @@
 07,原地故事回响 & 反馈条,echo-box,,,ok-tint,semantic,#EEF7F0
 07,原地故事回响 & 反馈条,echo-box,,,r-lg,radius,20px
 07,原地故事回响 & 反馈条,echo-box,,,sh-1,shadow,"0 2px 8px -3px rgba(92,68,46,.12)"
-07,原地故事回响 & 反馈条,echo-box,,,warm-deep,other,#8A5E14
+07,原地故事回响 & 反馈条,echo-box,,,warm-deep,semantic,#8A5E14
 07,原地故事回响 & 反馈条,echo-box,,,warm-tint,semantic,#FDF4DF
 07,原地故事回响 & 反馈条,em,,,line,neutral,#EDE2D3
 07,原地故事回响 & 反馈条,feedback,,,c-green,candy,#5B9F6E
@@ -296,7 +296,7 @@
 07,原地故事回响 & 反馈条,feedback,,,on-brand,button,#FFFFFF
 07,原地故事回响 & 反馈条,feedback,,,r-xl,radius,26px
 07,原地故事回响 & 反馈条,feedback,,,sh-3,shadow,"0 16px 36px -18px rgba(61,48,40,.30)"
-07,原地故事回响 & 反馈条,feedback,,,warm-deep,other,#8A5E14
+07,原地故事回响 & 反馈条,feedback,,,warm-deep,semantic,#8A5E14
 07,原地故事回响 & 反馈条,feedback,,,warm-tint,semantic,#FDF4DF
 07,原地故事回响 & 反馈条,feedback,,,wrap-max,spacing,430px
 07,原地故事回响 & 反馈条,good,,,c-green,candy,#5B9F6E
@@ -307,16 +307,16 @@
 07,原地故事回响 & 反馈条,row,,,,,
 07,原地故事回响 & 反馈条,show,,,dur-2,motion,220ms
 07,原地故事回响 & 反馈条,show,,,ease-out,motion,"cubic-bezier(.22,.61,.36,1)"
-07,原地故事回响 & 反馈条,warm,,,warm-deep,other,#8A5E14
+07,原地故事回响 & 反馈条,warm,,,warm-deep,semantic,#8A5E14
 07,原地故事回响 & 反馈条,warm,,,warm-tint,semantic,#FDF4DF
 08,贴纸收集结算卡,actions,,,,,
 08,贴纸收集结算卡,confetti,,,,,
-08,贴纸收集结算卡,is-tool,,,warm-deep,other,#8A5E14
+08,贴纸收集结算卡,is-tool,,,warm-deep,semantic,#8A5E14
 08,贴纸收集结算卡,is-tool,,,warm-tint,semantic,#FDF4DF
 08,贴纸收集结算卡,keepsake,,,line,neutral,#EDE2D3
 08,贴纸收集结算卡,keepsake,,,r-xl,radius,26px
 08,贴纸收集结算卡,keepsake,,,sh-2,shadow,"0 8px 22px -16px rgba(92,68,46,.24)"
-08,贴纸收集结算卡,keepsake,,,warm-deep,other,#8A5E14
+08,贴纸收集结算卡,keepsake,,,warm-deep,semantic,#8A5E14
 08,贴纸收集结算卡,keepsake,,,warm-tint,semantic,#FDF4DF
 08,贴纸收集结算卡,mascot,,,,,
 08,贴纸收集结算卡,parent-chat-card,,,c-yellow,candy,#DDA23B
@@ -325,9 +325,9 @@
 08,贴纸收集结算卡,parent-chat-card,,,line,neutral,#EDE2D3
 08,贴纸收集结算卡,parent-chat-card,,,r-md,radius,16px
 08,贴纸收集结算卡,parent-chat-card,,,surface-2,neutral,#FAF4EA
-08,贴纸收集结算卡,parent-chat-card,,,warm-deep,other,#8A5E14
+08,贴纸收集结算卡,parent-chat-card,,,warm-deep,semantic,#8A5E14
 08,贴纸收集结算卡,pc-label,,,fs-xs,font,14px
-08,贴纸收集结算卡,pc-label,,,warm-deep,other,#8A5E14
+08,贴纸收集结算卡,pc-label,,,warm-deep,semantic,#8A5E14
 08,贴纸收集结算卡,result,,,fs-display,font,28px
 08,贴纸收集结算卡,result,,,fs-sm,font,15px
 08,贴纸收集结算卡,result,,,ink,ink,#3D3028
@@ -345,7 +345,7 @@
 08,贴纸收集结算卡,sticker-stamp,,,fs-xs,font,14px
 08,贴纸收集结算卡,sticker-stamp,,,ok-deep,semantic,#2E6B42
 08,贴纸收集结算卡,sticker-stamp,,,r-pill,radius,999px
-08,贴纸收集结算卡,sticker-stamp,,,warm-deep,other,#8A5E14
+08,贴纸收集结算卡,sticker-stamp,,,warm-deep,semantic,#8A5E14
 08,贴纸收集结算卡,sticker-stamp,,,warm-tint,semantic,#FDF4DF
 09,弹层与家长锦囊抽屉,goal,,,brand-soft,brand-scope,#F3C4B4
 09,弹层与家长锦囊抽屉,goal,,,brand-tint,brand-scope,#FDEEE8

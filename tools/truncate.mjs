@@ -10,32 +10,59 @@
  * 用法：node tools/truncate.mjs            全量
  *      node tools/truncate.mjs a1-emotion-match   单页
  */
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+const HERE = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const GAMES = path.join(ROOT, 'games');
 
-const CHROME = [
-  process.env.EQ_CHROME,
-  'C:/Users/C5/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe',
-].filter(Boolean).find(p => fs.existsSync(p));
-
-const PW = [
+const PW_CANDIDATES = [
   process.env.EQ_PW,
-  path.join(ROOT, 'tools/node_modules/playwright-core'),
+  path.join(ROOT, 'tools', 'node_modules', 'playwright-core', 'index.js'),
+  path.join(ROOT, 'tools', 'node_modules', 'playwright-core', 'index.mjs'),
+  path.join(ROOT, 'node_modules', 'playwright-core', 'index.js'),
 ].filter(Boolean);
 
-let chromium;
-for (const p of PW) {
-  try { ({ chromium } = await import('file://' + p.replace(/\\/g, '/') + '/index.mjs')); break; } catch (e) {}
+let chromium = null;
+for (const c of PW_CANDIDATES) {
+  try {
+    const m = await import(url.pathToFileURL(c).href);
+    chromium = m.chromium || (m.default && m.default.chromium) || null;
+    if (chromium) break;
+  } catch { /* try next */ }
 }
 if (!chromium) {
-  try { ({ chromium } = await import('playwright-core')); } catch (e) {
-    console.log('缺少 playwright-core，可用 EQ_PW 指定路径'); process.exit(1);
+  try { ({ chromium } = await import('playwright-core')); } catch {
+    console.error('缺少 playwright-core，可用 EQ_PW 指定路径');
+    process.exit(2);
   }
+}
+
+function findChrome() {
+  const candidates = [process.env.EQ_CHROME, chromium.executablePath()];
+  const pwCache = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'ms-playwright') : '';
+  if (pwCache && fs.existsSync(pwCache)) {
+    const num = (s) => parseInt(s.replace(/\D+/g, ''), 10) || 0;
+    const dirs = fs.readdirSync(pwCache)
+      .filter((d) => d.startsWith('chromium-'))
+      .sort((a, b) => num(b) - num(a));
+    for (const d of dirs) {
+      candidates.push(path.join(pwCache, d, 'chrome-win64', 'chrome.exe'));
+    }
+  }
+  candidates.push(
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  );
+  return candidates.find((p) => p && fs.existsSync(p)) || null;
+}
+
+const CHROME = findChrome();
+if (!CHROME) {
+  console.error('找不到 Chromium/Chrome 可执行文件，请设置 EQ_CHROME');
+  process.exit(2);
 }
 
 const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -94,3 +121,4 @@ for (const pg of PAGES) {
 }
 await b.close();
 console.log(`\n共 ${PAGES.length} 页，检出裁字 ${bad} 页`);
+process.exit(bad ? 1 : 0);

@@ -1247,7 +1247,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         }
       ],
@@ -1615,7 +1615,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -1923,7 +1923,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -2026,7 +2026,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -2111,7 +2111,7 @@
       "tokens": [
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -2146,7 +2146,7 @@
       "tokens": [
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -2180,7 +2180,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {
@@ -2237,7 +2237,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         }
       ],
@@ -2256,7 +2256,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         }
       ],
@@ -2382,7 +2382,7 @@
         },
         {
           "name": "warm-deep",
-          "bucket": "other",
+          "bucket": "semantic",
           "value": "#8A5E14"
         },
         {

@@ -27,7 +27,7 @@ const bucket = (name) => {
   if (/^(bg-|paper|surface|line)/.test(name)) return 'neutral';
   if (/^(ink|focus)/.test(name)) return 'ink';
   if (name.startsWith('c-')) return 'candy';
-  if (['calm', 'warm', 'warn', 'miss', 'ok', 'ok-deep', 'ok-tint', 'warm-tint'].includes(name)) return 'semantic';
+  if (['calm', 'warm', 'warm-deep', 'warn', 'miss', 'ok', 'ok-deep', 'ok-tint', 'warm-tint'].includes(name)) return 'semantic';
   if (name.startsWith('btn') || name === 'on-brand') return 'button';
   if (name.startsWith('r-') || name === 'r-hand') return 'radius';
   if (name.startsWith('sh-')) return 'shadow';

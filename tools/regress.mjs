@@ -1,14 +1,61 @@
 /**
- * 一键回归：把 18.66–18.68 修掉的四处问题固化成断言
- * 用法：node regress.mjs
+ * 一键回归：全站源码守卫 + 浏览器端到端回归（适配 v3 奶油绘本架构）
+ * 用法：node tools/regress.mjs
  * 退出码 0 全通过，1 有失败
  */
-import { chromium } from 'playwright-core';
-import fs from 'fs';
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
 
-const EXE = 'C:\\Users\\C5\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe';
-const ROOT = 'D:\\CoolfishAi\\eq-games';
+const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const G = ROOT + '\\games\\';
+
+const PW_CANDIDATES = [
+  process.env.EQ_PW,
+  path.join(ROOT, 'tools', 'node_modules', 'playwright-core', 'index.js'),
+  path.join(ROOT, 'node_modules', 'playwright-core', 'index.js'),
+].filter(Boolean);
+
+let chromium = null;
+for (const c of PW_CANDIDATES) {
+  try {
+    const m = await import(url.pathToFileURL(c).href);
+    chromium = m.chromium || (m.default && m.default.chromium) || null;
+    if (chromium) break;
+  } catch { /* try next */ }
+}
+if (!chromium) {
+  try { ({ chromium } = await import('playwright-core')); } catch {
+    console.error('找不到 playwright-core，请设置 EQ_PW 指向其 index.js');
+    process.exit(2);
+  }
+}
+
+function findChrome() {
+  const candidates = [process.env.EQ_CHROME, chromium.executablePath()];
+  const pwCache = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'ms-playwright') : '';
+  if (pwCache && fs.existsSync(pwCache)) {
+    const num = (s) => parseInt(s.replace(/\D+/g, ''), 10) || 0;
+    const dirs = fs.readdirSync(pwCache)
+      .filter((d) => d.startsWith('chromium-'))
+      .sort((a, b) => num(b) - num(a));
+    for (const d of dirs) {
+      candidates.push(path.join(pwCache, d, 'chrome-win64', 'chrome.exe'));
+    }
+  }
+  candidates.push(
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  );
+  return candidates.find((p) => p && fs.existsSync(p)) || null;
+}
+
+const EXE = findChrome();
+if (!EXE) {
+  console.error('找不到 Chromium/Chrome 可执行文件，请设置 EQ_CHROME');
+  process.exit(2);
+}
+
 const results = [];
 const ok = (name, extra) => results.push({ pass: true, name, extra });
 const bad = (name, extra) => results.push({ pass: false, name, extra });
@@ -238,47 +285,52 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 图标名都在精灵表内', uniq.slice(0, 8).join(' ; '));
 }
 
-// 23. 大厅每关条目必须有非空、唯一、长度受限的练习名（地图节点下方的主题名）
+// 23. 大厅 9 分册齐全 + 50 项唯一非空练习名（≤10 字）+ ages/pain/tip/art 字段完整
 {
   const lobby23 = read(G + 'index.html');
-  const entries = [...lobby23.matchAll(/\{ id:'([a-z0-9]+)', no:'[^']+', name:'([^']+)', age:'[^']+', desc:'[^']*', dir:'([^']+)' \}/g)];
+  const shelves = [...lobby23.matchAll(/shelf:'([a-z0-9]+)'/g)].map(m => m[1]);
+  const wantShelves = ['a', 'b', 'c', 'd', 'e', 'f', 'g1', 'g2', 'g3'];
+  const entries = [...lobby23.matchAll(/\{\s*id:'([a-z0-9]+)',\s*no:'[^']+',\s*name:'([^']*)',\s*age:'[^']+',\s*ages:\[([^\]]*)\],\s*desc:'[^']*',\s*pain:'([^']*)',\s*tip:'([^']*)',\s*art:'([^']*)',\s*dir:'([^']+)'\s*\}/g)];
   const names = entries.map(e => e[2]);
   const dup = [...new Set(names.filter((x, i) => names.indexOf(x) !== i))];
   const long = entries.filter(e => e[2].length > 10).map(e => e[1] + ':' + e[2]);
-  const empty = entries.filter(e => !e[2].trim()).map(e => e[1]);
-  const tplOk = /<span class="nm">/.test(lobby23);
+  const emptyName = entries.filter(e => !e[2].trim()).map(e => e[1]);
+  const missingMeta = entries.filter(e => !e[3].trim() || !e[4].trim() || !e[5].trim() || !e[6].trim()).map(e => e[1]);
   const problems = [];
+  if (JSON.stringify(shelves) !== JSON.stringify(wantShelves)) problems.push(`分册不匹配: ${shelves.join(',')}`);
   if (entries.length !== 50) problems.push(`条目数 ${entries.length} ≠ 50`);
   if (dup.length) problems.push('名称重复: ' + dup.join(','));
   if (long.length) problems.push('名称超 10 字: ' + long.join(','));
-  if (empty.length) problems.push('名称为空: ' + empty.join(','));
-  if (!tplOk) problems.push('节点模板缺 .nm 标签');
-  if (!problems.length) ok('源码 大厅练习名齐全', entries.length + ' 关');
-  else bad('源码 大厅练习名齐全', problems.join(' ; '));
+  if (emptyName.length) problems.push('名称为空: ' + emptyName.join(','));
+  if (missingMeta.length) problems.push('缺 ages/pain/tip/art: ' + missingMeta.join(','));
+  if (!problems.length) ok('源码 大厅 9 分册与 50 项元数据齐全', `${shelves.length} 册 / ${entries.length} 关`);
+  else bad('源码 大厅 9 分册与 50 项元数据齐全', problems.join(' ; '));
 }
 
-// 24. 宽屏适配：≥1024 容器放宽到 620，母版网格宽屏 3 列；a1 配对板同步 3 列
+// 24. 响应式布局：tokens --wrap-max 在 ≥768px 为 820px、≥1024px 为 1120px；.book-spread ≥768px 双栏；a1 #board ≥1024px 三列
 {
   const tokens = read(ROOT + '\\tools\\src\\tokens-candy.css');
   const a1src = read(G + 'src\\a1-emotion-match\\index.html');
   const problems = [];
-  if (!/@media \(min-width:\s*1024px\)\{[^}]*:root\{[^}]*--wrap-max:\s*620px/.test(tokens)) problems.push('令牌缺宽屏 --wrap-max 覆盖');
-  if (!/@media \(min-width:\s*1024px\)\{[^}]*\.grid\{[^}]*repeat\(3,1fr\)/.test(comp)) problems.push('母版缺宽屏 .grid 3 列');
-  if (!/#board\{grid-template-columns:repeat\(3,1fr\)\}/.test(a1src)) problems.push('a1 缺宽屏 #board 3 列');
-  if (!problems.length) ok('源码 宽屏容器与网格适配');
-  else bad('源码 宽屏容器与网格适配', problems.join(' ; '));
+  if (!/@media\s*\(min-width:\s*768px\)\{[^}]*:root\{[^}]*--wrap-max:\s*820px/.test(tokens)) problems.push('令牌缺 ≥768px --wrap-max:820px');
+  if (!/@media\s*\(min-width:\s*1024px\)\{[^}]*:root\{[^}]*--wrap-max:\s*1120px/.test(tokens)) problems.push('令牌缺 ≥1024px --wrap-max:1120px');
+  if (!/@media\s*\(min-width:\s*768px\)\{[\s\S]*?\.book-spread\{[^}]*grid-template-columns:1\.05fr 1fr/.test(comp)) problems.push('母版缺 ≥768px .book-spread 双栏');
+  if (!/@media\s*\(min-width:\s*1024px\)\{[^}]*#board\{grid-template-columns:repeat\(3,1fr\)\}/.test(a1src)) problems.push('a1 缺 ≥1024px #board 3 列');
+  if (!problems.length) ok('源码 v3 响应式容器与对开绘本适配');
+  else bad('源码 v3 响应式容器与对开绘本适配', problems.join(' ; '));
 }
 
-// 25. 大厅底部 tab 切页必须同步高亮：setActiveTab 存在，且成就/家长/地图分别挂对对应 tab
+// 25. 大厅三端导航同步 + 视角切换 + 跨分册筛选
 {
   const lobby25 = read(G + 'index.html');
   const problems = [];
-  if (!/function setActiveTab\(id\)/.test(lobby25)) problems.push('缺 setActiveTab 函数');
-  if (!/function showAchieve\(\)\{[\s\S]*?setActiveTab\('tabStar'\)/.test(lobby25)) problems.push('成就页未挂 tabStar 高亮');
-  if (!/function showParent\(\)\{[\s\S]*?setActiveTab\('tabParent'\)/.test(lobby25)) problems.push('家长页未挂 tabParent 高亮');
-  if (!/function backToMap\(\)\{[\s\S]*?setActiveTab\('tabMap'\)/.test(lobby25)) problems.push('回地图未挂 tabMap 高亮');
-  if (!problems.length) ok('源码 大厅 tab 高亮跟随切页');
-  else bad('源码 大厅 tab 高亮跟随切页', problems.join(' ; '));
+  if (!/function setActiveView\(view\)/.test(lobby25)) problems.push('缺 setActiveView 函数');
+  if (!/querySelectorAll\('\[data-view-btn\]'\)/.test(lobby25)) problems.push('缺 [data-view-btn] 三端同步');
+  if (!/mobileNav/.test(lobby25) || !/tabletNav/.test(lobby25) || !/sideViews/.test(lobby25)) problems.push('缺手机/iPad/PC 三端导航容器');
+  if (!/function applyRole\(/.test(lobby25) || !/data-role-btn="parent"/.test(lobby25) || !/data-role-btn="child"/.test(lobby25)) problems.push('缺孩子/家长视角切换');
+  if (!/data-filter/.test(lobby25) || !/filter-groups/.test(lobby25)) problems.push('缺跨分册全局筛选');
+  if (!problems.length) ok('源码 大厅三端视图同步/双视角/跨册筛选');
+  else bad('源码 大厅三端视图同步/双视角/跨册筛选', problems.join(' ; '));
 }
 
 /* ---------- 浏览器断言 ---------- */
@@ -302,14 +354,14 @@ const measureOverflow = async p => p.evaluate(() => {
   return over.slice(0, 3);
 });
 
-// 用例 A：g17 第二关窄屏不裁
+// 用例 A：g17 第二关窄屏不裁（v3 直入第一关，无阻塞封面）
 for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   try {
     await p.goto('file:///' + (G + 'g17-good-sport\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#start').click());
-    await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(300);
     for (let i = 0; i < 14; i++) {
       const dis = await p.evaluate(() => { const el = document.getElementById('clapBtn'); return !el || el.disabled; });
       if (dis) break;
@@ -332,12 +384,12 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   try {
     await p.goto('file:///' + (G + 'g17-good-sport\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#start').click());
-    await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(250);
     // 第一关：拍手达标 → 这一关到这里
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 14; i++) {
       const clap = await p.$('#clapBtn');
-      if (clap && await clap.isVisible().catch(() => false)) { await clap.click(); await p.waitForTimeout(120); }
+      if (clap && await clap.isVisible().catch(() => false) && !(await clap.isDisabled().catch(() => true))) { await clap.click(); await p.waitForTimeout(100); }
       const done = await p.$('#clapDone');
       if (done && await done.isVisible().catch(() => false)) { await done.click(); await p.waitForTimeout(300); break; }
     }
@@ -378,17 +430,17 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   await p.close();
 }
 
-// 用例 C：g18 走完 8 条约定，存折图标不失控
+// 用例 C：g18 走完 8 条约定，存折图标不失控 + 落盘 eq_g18（v3 直入 + 原地 echo）
 {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await p.goto('file:///' + (G + 'g18-promise-keeper\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#start').click());
-    await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(250);
 
     let guard = 0;
-    while (guard++ < 200) {
+    while (guard++ < 220) {
       const st = await p.evaluate(() => {
         const q = s => document.querySelector(s);
         const vis = e => !!e && e.offsetParent !== null;
@@ -401,7 +453,7 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
           steps: steps.map(e => e.getAttribute('data-s')),
           rem: rem.length, fix: fix.map(e => e.getAttribute('data-t')),
           next: vis(q('#next')),
-          done: !!q('#bank') && q('#bank').children.length > 0
+          done: !!q('#bank') && q('#bank').querySelectorAll('.row').length > 0
         };
       });
       if (st.done) break;
@@ -411,7 +463,7 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
           const btn = [...fb.querySelectorAll('button')].filter(x => !x.classList.contains('close')).pop();
           if (btn) btn.click();
         });
-        await p.waitForTimeout(320); continue;
+        await p.waitForTimeout(240); continue;
       }
       if (st.steps.length) {
         let moved = false;
@@ -420,16 +472,16 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
             const el = [...document.querySelectorAll('#stepsZ button')].find(e => e.getAttribute('data-s') === t && !e.classList.contains('on'));
             if (el) el.click();
           }, s);
-          await p.waitForTimeout(150);
+          await p.waitForTimeout(90);
           const on = await p.evaluate(t => !!([...document.querySelectorAll('#stepsZ button')].find(e => e.getAttribute('data-s') === t) || {}).classList?.contains('on'), s);
           if (on) { moved = true; break; }
         }
         if (!moved) break;
         continue;
       }
-      if (st.rem) { await p.evaluate(() => document.querySelector('#remZ button')?.click()); await p.waitForTimeout(420); continue; }
-      if (st.fix.length) { await p.evaluate(() => document.querySelector('#fixZ button')?.click()); await p.waitForTimeout(320); continue; }
-      if (st.next) { await p.evaluate(() => document.querySelector('#next').click()); await p.waitForTimeout(480); continue; }
+      if (st.rem) { await p.evaluate(() => document.querySelector('#remZ button')?.click()); await p.waitForTimeout(160); continue; }
+      if (st.fix.length) { await p.evaluate(() => document.querySelector('#fixZ button')?.click()); await p.waitForTimeout(160); continue; }
+      if (st.next) { await p.evaluate(() => document.querySelector('#next').click()); await p.waitForTimeout(180); continue; }
       break;
     }
 
@@ -437,37 +489,38 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
       const rows = document.querySelectorAll('#bank .row').length;
       const svg = document.querySelector('#bank svg');
       const w = svg ? Math.round(svg.getBoundingClientRect().width) : 0;
-      return { rows, svgW: w };
+      let saved = false;
+      try { saved = !!localStorage.getItem('eq_g18'); } catch (e) {}
+      return { rows, svgW: w, saved };
     });
-    if (r.rows === 8 && r.svgW > 0 && r.svgW <= 28) ok('g18 存折 8 条 & 图标 ≤28px', JSON.stringify(r));
+    if (r.rows === 8 && r.svgW > 0 && r.svgW <= 28 && r.saved) ok('g18 存折 8 条 & 图标 ≤28px', JSON.stringify(r));
     else bad('g18 存折 8 条 & 图标 ≤28px', JSON.stringify(r));
   } catch (e) { bad('g18 存折', e.message.slice(0, 50)); }
   await p.close();
 }
 
-// 用例 D：g4 每一屏的内容宽度一致（.wrap 撑满）
+// 用例 D：g4 每一幕的内容宽度一致（v3 #stageTheme / #stageSteps / #stageResult 等宽撑满）
 for (const [w, h, want] of [[390, 844, 358], [320, 700, 288]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   try {
     await p.goto('file:///' + (G + 'g4-brave-steps\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(350);
     const widths = await p.evaluate(() => {
-      const screens = [...document.querySelectorAll('.screen')];
-      const keep = screens.map(s => s.className);
+      const views = ['stageTheme', 'stageSteps', 'stageResult'].map(id => document.getElementById(id)).filter(Boolean);
+      const keep = views.map(v => v.style.display);
       const out = [];
-      screens.forEach((s, i) => {
-        screens.forEach((x, j) => { if (j !== i) x.classList.remove('on'); });
-        s.classList.add('on');
-        const w = s.querySelector('.wrap');
-        if (w) out.push(Math.round(w.getBoundingClientRect().width));
+      views.forEach((v, i) => {
+        views.forEach((x, j) => { x.style.display = j === i ? '' : 'none'; });
+        const box = v.querySelector('.book-spread, .g4-compare');
+        if (box) out.push(Math.round(box.getBoundingClientRect().width));
       });
-      screens.forEach((s, i) => { s.className = keep[i]; });
+      views.forEach((v, i) => { v.style.display = keep[i]; });
       return out;
     });
     const uniq = [...new Set(widths)];
-    if (uniq.length === 1 && uniq[0] === want) ok(`g4 ${w} 各屏等宽`, 'wrap=' + uniq[0]);
-    else bad(`g4 ${w} 各屏等宽`, JSON.stringify(widths));
-  } catch (e) { bad(`g4 ${w} 各屏等宽`, e.message.slice(0, 50)); }
+    if (widths.length === 3 && uniq.length === 1 && uniq[0] === want) ok(`g4 ${w} 各幕等宽`, 'width=' + uniq[0]);
+    else bad(`g4 ${w} 各幕等宽`, JSON.stringify(widths));
+  } catch (e) { bad(`g4 ${w} 各幕等宽`, e.message.slice(0, 50)); }
   await p.close();
 }
 
@@ -567,14 +620,14 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   await p.close();
 }
 
-// 用例 G：g8 差办法必须被拒、好办法必须被收（乱序下标错位的老毛病）
+// 用例 G：g8 差办法必须被拒、好办法必须被收（v3 直入 + 原地 echo）
 {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await p.goto('file:///' + (G + 'g8-wait-master\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(350);
-    await p.evaluate(() => document.querySelector('#start').click());
-    await p.waitForTimeout(350);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(250);
     const badText = await p.evaluate(() => {
       const S = CONFIG.scenes[state.idx];
       const btn = [...document.querySelectorAll('#opts button')].find(b => { const w = S.ways.find(x => x.t === b.innerText.trim()); return w && !w.good; });
@@ -614,24 +667,24 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   await p.close();
 }
 
-// 用例 I：g3 点「标签是好办法」的那一句必须被收（曾 4/6 例被拒）
+// 用例 I：g3 点「标签是好办法」的那一句必须被收（v3 直入 + 原地 echo，无需弹窗确认）
 {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await p.goto('file:///' + (G + 'g3-me-yesterday\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(350);
-    await p.evaluate(() => document.querySelector('#start').click());
-    await p.waitForTimeout(350);
+    await p.evaluate(() => document.querySelector('#start')?.click());
+    await p.waitForTimeout(250);
     await p.evaluate(() => document.querySelector('#feels button').click());
-    await p.waitForTimeout(350);
-    await p.evaluate(() => document.querySelector('#eqFbBtn').click());
-    await p.waitForTimeout(450);
+    await p.waitForTimeout(300);
+    await p.evaluate(() => { if (document.querySelector('.feedback.show #eqFbBtn')) document.querySelector('#eqFbBtn').click(); });
+    await p.waitForTimeout(250);
     const goodText = await p.evaluate(() => {
       const C = CONFIG.compares[state.idx];
       const btn = [...document.querySelectorAll('#opts button')].find(b => C.reframe.find(x => x.t === b.innerText.trim())?.good);
       const t = btn.innerText.trim(); btn.click(); return t;
     });
-    await p.waitForTimeout(400);
+    await p.waitForTimeout(350);
     const st = await p.evaluate(() => ({ next: !document.querySelector('#next').disabled, fb: document.querySelector('#fb').innerText.trim() }));
     if (st.next && st.fb.length) ok('g3 好办法被收', goodText.slice(0, 12));
     else bad('g3 好办法被收', JSON.stringify(st));
@@ -730,40 +783,98 @@ for (const [w, h, tag] of [[390, 844, '390'], [320, 700, '320']]) {
   await p.close();
 }
 
-// 用例 M：大厅底部 tab 切换，高亮 .on 跟随被点项
+// 用例 M：大厅三端导航高亮同步（手机底栏/iPad顶栏/PC侧栏）+ 双视角切换 + 跨分册筛选
 {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await p.goto('file:///' + (G + 'index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
-    await p.waitForTimeout(700);
-    await p.evaluate(() => { const s = document.getElementById('eq-sheet'); if (s) { s.classList.remove('show'); s.style.display = 'none'; } });
-    await p.waitForTimeout(150);
-    const active = () => p.evaluate(() => ['tabMap', 'tabStar', 'tabParent'].find(id => document.getElementById(id).classList.contains('on')));
-    const seq = [];
-    await p.click('#tabStar'); await p.waitForTimeout(150); seq.push(await active());
-    await p.click('#tabParent'); await p.waitForTimeout(150); seq.push(await active());
-    await p.click('#tabMap'); await p.waitForTimeout(150); seq.push(await active());
-    if (JSON.stringify(seq) === JSON.stringify(['tabStar', 'tabParent', 'tabMap'])) ok('大厅 tab 高亮跟随切页', seq.join(' → '));
-    else bad('大厅 tab 高亮跟随切页', seq.join(' → '));
-  } catch (e) { bad('大厅 tab 高亮跟随切页', e.message.slice(0, 50)); }
+    await p.waitForTimeout(400);
+    const snapViews = () => p.evaluate(() => ({
+      mobile: document.querySelector('#mobileNav [data-view-btn].on')?.getAttribute('data-view-btn') || null,
+      tablet: document.querySelector('#tabletNav [data-view-btn].on')?.getAttribute('data-view-btn') || null,
+      side: document.querySelector('#sideViews [data-view-btn].on')?.getAttribute('data-view-btn') || null,
+      albumHidden: document.getElementById('albumView').hidden,
+      stickersHidden: document.getElementById('stickersView').hidden,
+      parentHidden: document.getElementById('parentView').hidden
+    }));
+    await p.click('#mobileNav [data-view-btn="stickers"]'); await p.waitForTimeout(150);
+    const s1 = await snapViews();
+    await p.click('#mobileNav [data-view-btn="parent"]'); await p.waitForTimeout(150);
+    const s2 = await snapViews();
+    await p.click('#mobileNav [data-view-btn="album"]'); await p.waitForTimeout(150);
+    const s3 = await snapViews();
+
+    // 孩子/家长视角切换
+    await p.click('[data-role-btn="parent"]'); await p.waitForTimeout(120);
+    const roleP = await p.evaluate(() => ({
+      role: document.body.dataset.role,
+      noteVis: getComputedStyle(document.querySelector('.gcard .parent-note')).display !== 'none'
+    }));
+    await p.click('[data-role-btn="child"]'); await p.waitForTimeout(120);
+    const roleC = await p.evaluate(() => ({
+      role: document.body.dataset.role,
+      noteHid: getComputedStyle(document.querySelector('.gcard .parent-note')).display === 'none'
+    }));
+
+    // 跨分册全局筛选
+    await p.click('[data-filter="5-7"]'); await p.waitForTimeout(150);
+    const flt = await p.evaluate(() => ({
+      groups: document.querySelectorAll('.filter-group').length,
+      cards: document.querySelectorAll('.gcard').length
+    }));
+    await p.click('[data-filter="all"]'); await p.waitForTimeout(150);
+    const back = await p.evaluate(() => ({
+      groups: document.querySelectorAll('.filter-group').length,
+      cards: document.querySelectorAll('.gcard').length
+    }));
+
+    const navSyncOk = s1.mobile === 'stickers' && s1.tablet === 'stickers' && s1.side === 'stickers' && !s1.stickersHidden
+      && s2.mobile === 'parent' && s2.tablet === 'parent' && s2.side === 'parent' && !s2.parentHidden
+      && s3.mobile === 'album' && s3.tablet === 'album' && s3.side === null && !s3.albumHidden;
+    const roleOk = roleP.role === 'parent' && roleP.noteVis && roleC.role === 'child' && roleC.noteHid;
+    const filterOk = flt.groups >= 2 && flt.cards >= 10 && back.groups === 0 && back.cards > 0;
+
+    if (navSyncOk && roleOk && filterOk) ok('大厅三端导航同步+双视角+跨册筛选', `groups=${flt.groups},cards=${flt.cards}`);
+    else bad('大厅三端导航同步+双视角+跨册筛选', JSON.stringify({ s1, s2, s3, roleP, roleC, flt, back }));
+  } catch (e) { bad('大厅三端导航同步+双视角+跨册筛选', e.message.slice(0, 50)); }
   await p.close();
 }
 
-// 用例 L：宽屏 1440 容器 620、a1 配对板三列、零横向溢出
-{
-  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+// 用例 L：宽屏 1280 & 1440 —— a1 对开双栏 + #board 三列 + 大厅 PC 侧栏与 ≥3 列 + 零横向溢出
+for (const [w, h] of [[1280, 844], [1440, 900]]) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
   try {
     await p.goto('file:///' + (G + 'a1-emotion-match\\index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
     await p.waitForTimeout(300);
-    const geo = await p.evaluate(() => {
+    const a1Geo = await p.evaluate(() => {
       const app = document.querySelector('.app,.wrap');
+      const spread = document.querySelector('.book-spread');
       const grid = document.querySelector('#board');
-      const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : null;
-      return { appW: Math.round(app.getBoundingClientRect().width), cols, over: document.documentElement.scrollWidth - innerWidth };
+      const spreadCols = spread ? getComputedStyle(spread).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length : 0;
+      const boardCols = grid ? getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length : 0;
+      return { appW: Math.round(app.getBoundingClientRect().width), spreadCols, boardCols, over: document.documentElement.scrollWidth - innerWidth };
     });
-    if (geo.appW === 620 && geo.cols === 3 && geo.over <= 1) ok('宽屏 1440 容器620/a1三列', JSON.stringify(geo));
-    else bad('宽屏 1440 容器620/a1三列', JSON.stringify(geo));
-  } catch (e) { bad('宽屏 1440 容器620/a1三列', e.message.slice(0, 50)); }
+
+    await p.goto('file:///' + (G + 'index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.waitForTimeout(300);
+    const lobbyGeo = await p.evaluate(() => {
+      const side = document.querySelector('.pc-sidebar');
+      const sideCs = side ? getComputedStyle(side) : null;
+      const sideW = side ? Math.round(side.getBoundingClientRect().width) : 0;
+      const wall = document.querySelector('.card-wall');
+      const wallCols = wall ? getComputedStyle(wall).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length : 0;
+      return {
+        sideVis: !!sideCs && sideCs.display !== 'none' && sideW >= 240,
+        sideW, wallCols,
+        over: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+
+    const a1Ok = a1Geo.appW === 1120 && a1Geo.spreadCols === 2 && a1Geo.boardCols === 3 && a1Geo.over <= 1;
+    const lobbyOk = lobbyGeo.sideVis && lobbyGeo.wallCols >= 3 && lobbyGeo.over <= 1;
+    if (a1Ok && lobbyOk) ok(`宽屏 ${w} a1对开三列+大厅侧栏`, `a1=${a1Geo.appW}/${a1Geo.spreadCols}x${a1Geo.boardCols} lobby=side${lobbyGeo.sideW}/${lobbyGeo.wallCols}col`);
+    else bad(`宽屏 ${w} a1对开三列+大厅侧栏`, JSON.stringify({ a1Geo, lobbyGeo }));
+  } catch (e) { bad(`宽屏 ${w} a1对开三列+大厅侧栏`, e.message.slice(0, 50)); }
   await p.close();
 }
 

@@ -1,6 +1,6 @@
 # 儿童情商小游戏 · eq-games
 
-51 个可直接双击打开的单文件 HTML 页面（大厅 + 50 款游戏），零外部依赖、零网络请求、无构建框架。全部运行在 v2「糖果闯关」UI 系统上。
+51 个可直接双击打开的单文件 HTML 页面（大厅 + 50 款游戏），零外部依赖、零网络请求、无构建框架。全部运行在 **v3「1A 奶油绘本」UI 系统**上（构建注入标记沿用 `<body data-ui="v2">` 保持兼容）。
 
 ## 快速开始
 
@@ -8,23 +8,25 @@
 node tools/sync.mjs                  # 全量构建（改母版后必须跑）
 node tools/sync.mjs a1-emotion-match # 单页构建（连带重建大厅）
 node tools/check.mjs                 # 质量门，默认 strict
-node tools/audit.mjs                 # 320/390 窄屏审计
+node tools/audit.mjs                 # 320 / 390 / 820 / 1280 四档视口审计
 node tools/a11y.mjs                  # 键盘可达性体检（伪可点元素 / 焦点异常）
+node tools/truncate.mjs              # 静默裁字检测
+node tools/regress.mjs               # 全站源码守卫 + 浏览器端到端回归
 node tools/report.mjs --md           # 体积报表 → 产物体积报表.md
 ```
 
-当前状态：`check` 51 页 0 失败，`audit` 51 页 × 两档 0 问题，`a11y` 51 页 0 键盘不可达，`sync --verify` 往返 0 不一致。
+当前状态：`sync --verify` 51 页往返 0 不一致，`check`（源码/产物）51 页 0 失败，`check-hover` 0 违规，`a11y` 51 页 0 键盘不可达，`truncate` 51 页 0 裁字，`audit` 51 页 × 四档（320/390/820/1280）0 问题，`regress` 与 4 套 `test-v3-*.mjs` 专项套件 100% 通过。
 
 ## 目录
 
 ```
 games/            产物（直接打开，别手改）
-games/index.html  大厅 · 关卡地图
+games/index.html  大厅 · 心情绘本画册（9 分册 × 50 关）
 games/<dir>/      50 款游戏的产物
 games/src/        唯一真源，51 个 index.html
-tools/src/        母版三件：tokens-candy.css / components.css / ui.js
+tools/src/        母版三件：tokens-candy.css / components.css / ui.js（已移除旧 art-core.js）
 tools/assets/     46 项 webp + manifest.json
-tools/*.mjs       构建、校验、审计、报表
+tools/*.mjs       构建、校验、审计、回归、报表
 design/           UI 设计系统归档：图册 index.html + UI设计系统.md + 页面/玩法态截图、素材与令牌副本、机读 tokens.json/components.json/mapping.json 与复刻 CSV 及派生/截图脚本
 design-samples/   早期方向样稿，已归档
 shots-*/ review-preview/ .ui-baseline/   历轮验收截图与审计报告，只读历史证据；清单见 design/UI设计系统.md 附录十一
@@ -32,34 +34,34 @@ shots-*/ review-preview/ .ui-baseline/   历轮验收截图与审计报告，只
 
 **规则：只改 `games/src/` 和 `tools/src/`，`games/` 下的文件由 `sync.mjs` 生成，手改会被下次构建覆盖。**
 
-## 大厅的四个视图
+## 大厅的四个视图与九分册画册
 
-大厅（`games/src/index.html`）一个文件里有四个视图，底部 tabbar 和 HUD 齿轮切换，共用同一个 `#achView` 容器：
+大厅（`games/src/index.html`）不再使用旧版蛇形闯关地图，改为面向家庭共读的**奶油绘本画册**，在单文件内提供四个视图（`#albumView` / `#stickersView` / `#parentView` / `#settingsView`），由 `setActiveView()` 统一同步三端原生导航高亮：手机端（`<768px`）底部三键导航、平板端（`768–1023px`）顶部横向导航、桌面端（`≥1024px`）左侧 260px 固定分册目录栏。
 
 | 视图 | 入口 | 说明 |
 | --- | --- | --- |
-| 关卡地图 | tabbar「闯关」 | 已开启的章节画完整地图，未开启的折叠成一条虚线预告条 |
-| 成就 | tabbar「成就」 | 通关数 / 星星 / 连续天数 + 七枚章节徽章 |
-| 家长 | tabbar「家长」 | 按**完成关数最多**的章节给两条在家做法。所以文案写「练得最多的是」而不是「最近在练」——本机只存通关与星星，没有时间戳，说不了"最近" |
-| 设置 | HUD 齿轮 | 音效、朗读、清空进度（点两次才执行） |
+| 心情画册 | 导航「画册」 / 分册目录 | 顶部**今日心情台**（非弹窗，选中表情原地给出 3 张直达推荐卡）+ **随时能用的小工具**直达条（D2/D5/A3/F1/F2）+ **9 个主题分册**（A 认识情绪 / B 表达沟通 / C 换位思考 / D 调节冷静 / E 冲突合作 / F 家里一起练 / G1 交友与边界 / G2 抗挫与自信 / G3 成长与日常，共 50 项）+ 跨全站年龄/亲子筛选（全部 / 5-7岁 / 8-12岁 / 亲子共玩） |
+| 心情贴纸本 | 导航「贴纸本」 | 只读推导既有 `eq_<id>` 落盘记录点亮 3D 心情贴纸（已收集数 / 陪伴天数 / 分册贴纸墙），老进度无缝继承 |
+| 家长伴读角 | 导航「家长角」 | 按**完成关数最多**的分册给两条在家接话做法；本机不记录时间戳，文案如实写「玩得最多的是」而非「最近在练」 |
+| 设置 | 顶栏齿轮 / 侧栏设置 | 音效、朗读、清空全部进度（二次点击确认，避免误触） |
 
-切视图靠隐藏 `mapOnly`（intro / nav / board / cta）实现，`backToMap()` 统一还原。
+**双视角切换**：顶栏提供「孩子视角 / 家长视角」分段开关（写入 `eq_role` 持久生效）。孩子视角卡片保留「听」一键朗读；家长视角在每张画册卡原地展开「适用场景 / 在家接话」伴读卡，并在桌面端游戏页左栏自动展开 `.pc-whisper` 伴读低语。
 
-**星级怎么来**：`ui.js` 的 `mountResult` 每次结算写一条 `eq_stars_<目录>`（取历史最高），大厅汇总；通关但无星级记录的老进度按 1 星保底，升级不会让已有进度缩水。
+**进度的向后兼容**：贴纸本直接读取各游戏既有的 `eq_<id>` 落盘键，同时 `ui.js` 的 `mountResult` 继续维护 `eq_stars_<目录>`（取历史最高），升级不会让已有进度丢失或缩水。
 
 ## 构建器的工作方式
 
-`sync.mjs` 是双轨的：只有 `<body data-ui="v2">` 的页面才注入糖果母版（成组插在页面 `<style>` 之前），其余页面走 legacy 逐字节等价路径。现在 51 页全是 v2，legacy 分支保留只为兜底。
+`sync.mjs` 是双轨的：`<body data-ui="v2">` 的页面会注入 v3「1A 奶油绘本」母版三件（`tokens-candy.css` / `components.css` / `ui.js`，成组插在页面 `<style>` 之前），其余页面走 legacy 逐字节等价路径。现在 51 页全部走注入路径，旧 `art-core.js` 已从全站和构建器移除。
 
 素材不做全量内联，而是按 `<body data-need="...">` 只注入该页用到的图。键名规则：含连字符的原样取，`happy` / `think` 这类不带前缀的补 `cat-` 前缀；姿势必须写全，如 `cat-pose-cheer`。
 
-页面接入 v2 的四个属性：
+页面接入母版的三个属性：
 
 ```html
 <body data-ui="v2" data-brand="a" data-need="happy,cat-pose-stand">
 ```
 
-`data-brand` 取 `a`–`g` 七组品牌色（粉/黄/青/蓝/紫/橙/绿）。
+`data-brand` 取 `a`–`g` 七组绘本柔和品牌色（暖杏粉 / 蜂蜜黄 / 青瓷绿 / 晴空蓝 / 薰衣草紫 / 暖橘 / 森林绿），仅用于页面柔和染色，主 CTA 恒定为鼠尾草绿。
 
 ## 质量门
 
@@ -89,6 +91,8 @@ shots-*/ review-preview/ .ui-baseline/   历轮验收截图与审计报告，只
 
 直接跑是 strict，`--soft` 把失败降级为告警（只用于调试），`--src` 校验源码，`--quiet` 只输出结论。
 
+除 `check.mjs` 外，完整质量门还包括：`sync.mjs --verify`（往返等价）、`check-hover.mjs`（触屏 hover 保护）、`a11y.mjs`（键盘可达性）、`truncate.mjs`（静默裁字检测）、`audit.mjs`（四档视口布局审计）、`regress.mjs`（全站源码守卫与端到端回归），以及 4 套 v3 专项验收套件（`test-v3-master.mjs` / `test-v3-lobby.mjs` / `test-v3-benchmarks.mjs` / `test-v3-sensitive.mjs`）。
+
 几个容易踩的坑：
 
 - `tap-target` 用子串匹配 `height:`，连 `min-height` 也会命中；图标类元素用 `aspect-ratio:1` 代替 `height` 最省事。
@@ -99,9 +103,9 @@ shots-*/ review-preview/ .ui-baseline/   历轮验收截图与审计报告，只
 
 `report.mjs` 统计每页产物实际字节、素材占用、占预算比，`--md` 写出 `产物体积报表.md`。
 
-当前：51 页共 13746.8KB，均值 269.5KB，最大 `e1-peace-table` 389.0KB，最小 `a5-situation-guess` 190.5KB，素材库 46 项 464.7KB，超预算 0 个。
+当前（移除 `art-core.js` 并升级 v3 后）：51 页共 10778.3KB，均值 211.3KB，最大 `index（大厅）` 323.7KB（游戏页最大 `c2-face-detective` 320.1KB），最小 `f1-gratitude-jar` 160.1KB，素材库 46 项 408.3KB，超预算 0 个。
 
-预算定在 420KB：单页要能在地铁弱网下打开，而最大的页面已经用掉 92%，再紧就没有改动余地。
+预算定在 420KB：单页要能在地铁弱网下打开，当前最大单页仅占预算 77%，比改版前（389.0KB / 92%）留出更宽裕的弱网与演进空间。
 
 ## 弱网与离线实测
 
@@ -171,13 +175,13 @@ CPU 降速 4 倍（千元安卓平板档位）下：首屏出字 p50 122ms、最
 
 逐条风险点、16 个待确认问题、工程侧处置与那份材料的 PDF/预览包都在同目录下。二至五节的「审校结论」列现在记录的是项目负责人的确认（标注了"未经外部专业审校"），不是专业意见。
 
-## 窄屏审计
+## 四档视口审计
 
-`audit.mjs` 用 Playwright 跑 320 / 390 两档，检查横向溢出、元素右边缘越界、运行时错误、空屏。`--shot` 出图到 `tools/audit-shots/`。
+`audit.mjs` 用 Playwright 默认跑 **320 / 390 / 820 / 1280 四档视口**（极窄手机 / 主流手机 / iPad 平板 / PC 桌面宽屏），检查横向溢出、元素右边缘越界、运行时错误、空屏。可用 `--widths=320,390` 指定子集，`--shot` 出图到 `tools/audit-shots/`。
 
-Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路径动态加载，可用 `EQ_PW` 环境变量指定 `playwright-core` 位置。
+Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路径动态加载，可用 `EQ_PW` 环境变量指定 `playwright-core` 位置、用 `EQ_CHROME` 指定浏览器路径（默认自动扫描最新 `ms-playwright/chromium-*`）。
 
-越界检测会跳过祖先带 `overflow-x: auto/scroll` 的元素，否则横向滑动列表（大厅章节行、呼吸页的胶囊）全是误报。
+越界检测会跳过祖先带 `overflow-x: auto/scroll` 的元素，否则横向滑动列表（大厅分册条、小工具条、呼吸页的胶囊）全是误报。
 
 ## 朗读覆盖
 
@@ -214,19 +218,21 @@ Playwright 不属于项目依赖（项目本身零依赖），脚本按候选路
 
 已知盲区已补：`audit.mjs` 只查"横向溢出"，查不出"文字被 `overflow:hidden` 裁掉"。新增 `tools/truncate.mjs` 补这一类——判据是直接承载文字的元素、`overflow` 为 `hidden`/`clip`、又不是 `text-overflow:ellipsis`（省略号是有意的），且 `scrollWidth`/`scrollHeight` 超出 1px 以上。51 页跑下来检出 0 页。检测器自身做过正反自测（横裁、竖裁各一个必抓，省略号和放得下的各一个必跳过）。运行需要 `EQ_PW` 指向 `playwright-core`（项目本身零依赖）。
 
-## UI 系统
+## UI 系统（v3 · 1A 奶油绘本）
 
-- `tokens-candy.css` — 颜色、圆角、阴影、字号令牌；`body[data-brand]` 切七套品牌色；末尾含 `(prefers-reduced-motion:reduce)` 降级块（动画归零、彩纸隐藏、呼吸动画停）；`:root` 首行声明 `color-scheme:light`，构建器同时补 `<meta name="color-scheme" content="light">`，专挡 Android Chrome 的「强制深色」把这套极浅蓝页面整页反色
-- `components.css` — HUD、章节卡、关卡节点、选项卡、反馈条、结算页、底部弹窗、Toast；末尾三个 `@media`：`(min-width:600px)` 宽屏光晕、`(orientation:landscape) and (max-height:520px)` 横屏引导层、`(max-width:360px)` 窄屏收紧
-- `ui.js` — 舞台运行时：`UI.stage/screen/feedback/result/mountResult/confetti/speak/toast/progress/hearts/sheet/...`，以及素材取用 `UI.pose/avatar/asset/icon`；末段的 `coverNarrate()` 给带 `.lead` 封面的页面自动挂「朗读说明」按钮
+v3 全面升级为「1A 奶油绘本」视觉与交互体系（保留既有令牌名与 `<body data-ui="v2">` 注入开关，已彻底移除旧 `art-core.js`）：
+
+- `tokens-candy.css` — 暖奶油纸面（`#FFFBF4` / `#F7EFE2`）、暖可可墨（`#3D3028`）、鼠尾草绿主 CTA（`#5B9F6E`）、圆角/阴影/字号令牌；`body[data-brand="a"–"g"]` 切七套绘本柔和主题色；三档响应容器 `--wrap-max`（手机 `430px` / 平板 `≥768px` `820px` / 桌面 `≥1024px` `1120px`）；末尾含 `(prefers-reduced-motion:reduce)` 降级块；`:root` 首行声明 `color-scheme:light`，构建器同步补 `<meta name="color-scheme" content="light">`，专挡 Android Chrome 的「强制深色」反色
+- `components.css` — 12 组绘本组件：对开绘本舞台 `.book-spread`（`<768px` 单列纵排、`≥768px` `1.05fr 1fr` 双栏对开 + 书页中缝）、绘本回应卡 `.choice-cards` / `.ccard`（320px 自动单列不裁字）、原地故事回响 `.echo-box`、贴纸纪念卡 `.keepsake` / `.sticker-badge` / `.parent-chat-card`、页眉伴读与朗读键 `.head-narrate` / `.head-parent`、家长锦囊抽屉 `.parent-drawer` 与桌面伴读低语 `.pc-whisper`、HUD/按钮/表单/弹层；末尾含三档响应断点、横屏提示与窄屏收紧
+- `ui.js` — 舞台运行时：`UI.echo`（原地故事回响）、`UI.setNarrate`（页眉常驻朗读按钮）、`UI.parentTip`（家长锦囊抽屉，自动收纳普通 `.pnote` 并豁免 `data-keep-visible="true"` 临床安全边界声明）、`UI.role`（`child` / `parent` 双视角读写与降级）、`UI.mountResult`（贴纸纪念卡结算与 `mode:'tool'` 静默工具收尾，同时保留 `eq_stars_<目录>` 向后兼容）、`UI.confetti/speak/toast/progress/hearts/sheet/...`，以及素材取用 `UI.pose/avatar/asset/icon`（含 `sticker`/`parent`/`tools`/`home`/`eye`/`chat`/`leaf`/`sun`/`walk`/`bookopen` 等 10 枚新绘本图标精灵）
 
 取素材时注意返回类型不一样：`UI.pose('stand')`、`UI.asset(key)`、`UI.mascot(emo)` 返回的是 **data URI 字符串**，`UI.avatar(emo)`、`UI.img(src)`、`UI.icon(name)` 返回的是**标签字符串**。往 `innerHTML` 里塞 URI 会变成一坨文本节点把页面撑爆，要写成 `UI.img(UI.pose('stand'))`。
 
-页面自己必须定义三条布局：`#screen{display:flex;flex-direction:column;flex:1}`、`.midwrap`、`.bottomact`（`position:sticky;bottom:0;margin-top:auto`）。这三条在母版里没有，缺了就会出现居中失效或按钮浮空。
+页面舞台约定：优先采用母版 `.book-spread`（左页 `.book-left` 放角色/情景/进度与 `.pc-whisper`，右页 `.book-right` 放回应卡 `.choice-cards`、原地回响 `.echo-box` 与主按钮）；需要自排布的页面保持 `#screen{display:flex;flex-direction:column;flex:1}` 与无溢出约束。
 
-气泡要分清两种：`.bubble` 是**绝对定位**的节点小标签（地图节点上那个「开始」），`white-space:nowrap`、不参与排版；正文里要用 `.bubble--flat`，它在文档流里、可换行、可多行。把 `.bubble` 当正文块写，文字会横向溢出去、整个块会脱离布局。
+气泡要分清两种：`.bubble` 是**绝对定位**的小标签，`white-space:nowrap`、不参与排版；正文里要用 `.bubble--flat`，它在文档流里、可换行、可多行。把 `.bubble` 当正文块写，文字会横向溢出去、整个块会脱离布局。
 
-素材：12 个头部表情（240×240）、6 个全身姿势（480×480）、28 个道具（200×200）。表情是头部特写，铺页面要包圆形头像框，否则会硬切出平边；开场和结算用全身姿势图更自然。
+素材：12 个头部表情（240×240）、6 个全身姿势（480×480）、28 个道具（200×200），共 46 项 webp。表情是头部特写，铺页面要包圆形头像框，否则会硬切出平边；开场和结算用全身姿势图更自然。
 
 ## 相关文档
 
