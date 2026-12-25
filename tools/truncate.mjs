@@ -97,7 +97,7 @@ const CHECK = () => {
   return out;
 };
 
-const b = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
+const b = await chromium.launch({ executablePath: CHROME });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 let bad = 0;
 
@@ -115,6 +115,7 @@ for (const pg of PAGES) {
       console.log(`✓ ${pg.dir}`);
     }
   } catch (e) {
+    bad++;
     console.log(`! ${pg.dir} ${String(e.message).slice(0, 50)}`);
   }
   await p.close();

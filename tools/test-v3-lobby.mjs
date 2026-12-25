@@ -483,6 +483,46 @@ try {
       pass9,
       `goLink=${cardAndLayout.goHitsLink}/${cardAndLayout.navigatedOnGo}, speakNoNav=${cardAndLayout.noNavOnSpeak}, gap=${cardAndLayout.albumGap}px, topPad=${cardAndLayout.topPad}, g2Title=${parentG2.hasG2Title}/!g1=${!parentG2.hasWrongG1}, soundSync=${soundSync.sync1 && soundSync.sync2}`,
     );
+
+    /* 10. 音效开关 eq_sound 持久化（关闭→打开→重载后保持开启且落盘 '1'，兼容旧 'true' 恢复） */
+    await page.evaluate(() => { localStorage.clear(); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(140);
+    await page.locator('#soundBtn').click();
+    await page.waitForTimeout(60);
+    const soundOffState = await page.evaluate(() => ({
+      isOn: window.SFX.isOn(),
+      ls: localStorage.getItem('eq_sound'),
+    }));
+    await page.locator('#soundBtn').click();
+    await page.waitForTimeout(60);
+    const soundOnState = await page.evaluate(() => ({
+      isOn: window.SFX.isOn(),
+      ls: localStorage.getItem('eq_sound'),
+    }));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(140);
+    const soundAfterReload = await page.evaluate(() => ({
+      isOn: window.SFX.isOn(),
+      ls: localStorage.getItem('eq_sound'),
+      pressed: document.getElementById('soundBtn')?.getAttribute('aria-pressed'),
+    }));
+    await page.evaluate(() => { localStorage.setItem('eq_sound', 'true'); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(140);
+    const legacyTrueRecover = await page.evaluate(() => ({
+      isOn: window.SFX.isOn(),
+    }));
+    const pass10 = errors.length === 0
+      && soundOffState.isOn === false && soundOffState.ls === '0'
+      && soundOnState.isOn === true && soundOnState.ls === '1'
+      && soundAfterReload.isOn === true && soundAfterReload.ls === '1' && soundAfterReload.pressed === 'true'
+      && legacyTrueRecover.isOn === true;
+    check(
+      '10. 音效开关 eq_sound 持久化（关→开→重载仍开且落盘 1，旧 true 自动恢复）',
+      pass10,
+      `off=${soundOffState.isOn}/${soundOffState.ls}, on=${soundOnState.isOn}/${soundOnState.ls}, reload=${soundAfterReload.isOn}/${soundAfterReload.ls}/pressed=${soundAfterReload.pressed}, legacyTrue=${legacyTrueRecover.isOn}`,
+    );
     await ctx.close();
   }
 } finally {

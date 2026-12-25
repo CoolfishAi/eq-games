@@ -1731,7 +1731,7 @@ window.SFX = SFX;
    ============================================================ */
 const PREF = {
   get(k, d){
-    try{ const v = localStorage.getItem(k); return v === null ? d : (v === '1'); }
+    try{ const v = localStorage.getItem(k); return v === null ? d : (v === '1' || v === 'true'); }
     catch(e){ return d; }
   },
   set(k, v){ try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
@@ -2603,7 +2603,7 @@ function initChrome(){
   syncSoundUI();
   sBtn.onclick = function(){
     var on = SFX.toggle();
-    safeSet('eq_sound', JSON.stringify(on));
+    PREF.set('eq_sound', on);
     syncSoundUI();
     if (on) SFX.play('click');
   };
@@ -3099,7 +3099,7 @@ function renderSettings(){
 
   document.getElementById('setSound').onclick = function(){
     var on = SFX.toggle();
-    safeSet('eq_sound', JSON.stringify(on));
+    PREF.set('eq_sound', on);
     syncSoundUI();
     if (on) SFX.play('click');
   };

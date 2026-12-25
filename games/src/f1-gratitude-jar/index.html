@@ -132,17 +132,6 @@
 
   .f1-albumimg{width:100%;border-radius:var(--r-md);border:1.5px solid var(--c-yellow);display:block;margin-bottom:10px}
   .f1-albrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .f1-modalbox{
-    position:fixed;inset:0;background:rgba(61,48,40,.42);display:none;align-items:center;
-    justify-content:center;padding:22px;z-index:100;
-  }
-  .f1-modalbox.show{display:flex}
-  .f1-modalbox .inner{
-    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
-    padding:22px;width:100%;max-width:360px;text-align:center;box-shadow:var(--sh-3);
-  }
-  .f1-modalbox h3{font-size:19px;font-weight:900;margin:0 0 8px;color:var(--ink)}
-  .f1-modalbox p{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.55;margin:0 0 16px}
   .f1-mbtns{display:flex;flex-direction:column;gap:8px}
 
   @media (hover:hover) and (pointer:fine){
@@ -163,7 +152,6 @@
   </div>
   <div id="screen"></div>
 </div>
-<div class="f1-modalbox" id="modal" role="dialog" aria-modal="true" aria-label="家长确认"><div class="inner" id="modalBox"></div></div>
 <div id="printArea" style="display:none"></div>
 
 <script>
@@ -672,22 +660,25 @@ function showAlbum(){
     ks.insertBefore(extra, anchor);
   }
   if ($('dl')) $('dl').onclick = function(){
+    try { if (document.activeElement !== this) this.focus(); } catch(e){}
     SFX.play('draw');
-    $('modalBox').innerHTML =
-      '<h3>请家长确认</h3><p>长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>' +
+    const mask = UI.sheet(
+      '<h2>请家长确认</h2><p>长图会保存到本机。确认要保存这份家庭感恩合集吗？</p>' +
       '<div class="f1-mbtns"><button type="button" class="btn btn--primary" id="okDl">家长确认下载</button>' +
-      '<button type="button" class="btn btn--ghost" id="noDl">取消</button></div>';
-    $('modal').classList.add('show');
+      '<button type="button" class="btn btn--ghost" id="noDl">取消</button></div>'
+    );
+    const dlg = mask && mask.querySelector('.sheet');
+    if (dlg) dlg.setAttribute('aria-label', '家长确认');
     $('okDl').onclick = function(){
       SFX.play('correct');
       const a = document.createElement('a');
       a.href = albumUrl; a.download = '本周感恩合集.png'; a.click();
-      $('modal').classList.remove('show');
+      UI.closeSheet();
       track('answer', { kind:'download' });
     };
     $('noDl').onclick = function(){
       SFX.play('click');
-      $('modal').classList.remove('show');
+      UI.closeSheet();
     };
   };
   if ($('pr')) $('pr').onclick = function(){
