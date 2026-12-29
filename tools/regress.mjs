@@ -285,7 +285,7 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 图标名都在精灵表内', uniq.slice(0, 8).join(' ; '));
 }
 
-// 23. 大厅 9 分册齐全 + 53 项唯一非空练习名（≤10 字）+ ages/pain/tip/art 字段完整
+// 23. 大厅 9 分册齐全 + 56 项唯一非空练习名（≤10 字）+ ages/pain/tip/art 字段完整
 {
   const lobby23 = read(G + 'index.html');
   const shelves = [...lobby23.matchAll(/shelf:'([a-z0-9]+)'/g)].map(m => m[1]);
@@ -298,13 +298,13 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   const missingMeta = entries.filter(e => !e[3].trim() || !e[4].trim() || !e[5].trim() || !e[6].trim()).map(e => e[1]);
   const problems = [];
   if (JSON.stringify(shelves) !== JSON.stringify(wantShelves)) problems.push(`分册不匹配: ${shelves.join(',')}`);
-  if (entries.length !== 53) problems.push(`条目数 ${entries.length} ≠ 53`);
+  if (entries.length !== 56) problems.push(`条目数 ${entries.length} ≠ 56`);
   if (dup.length) problems.push('名称重复: ' + dup.join(','));
   if (long.length) problems.push('名称超 10 字: ' + long.join(','));
   if (emptyName.length) problems.push('名称为空: ' + emptyName.join(','));
   if (missingMeta.length) problems.push('缺 ages/pain/tip/art: ' + missingMeta.join(','));
-  if (!problems.length) ok('源码 大厅 9 分册与 53 项元数据齐全', `${shelves.length} 册 / ${entries.length} 关`);
-  else bad('源码 大厅 9 分册与 53 项元数据齐全', problems.join(' ; '));
+  if (!problems.length) ok('源码 大厅 9 分册与 56 项元数据齐全', `${shelves.length} 册 / ${entries.length} 关`);
+  else bad('源码 大厅 9 分册与 56 项元数据齐全', problems.join(' ; '));
 }
 
 // 24. 响应式布局：tokens --wrap-max 在 ≥768px 为 820px、≥1024px 为 1120px；.book-spread ≥768px 双栏；a1 #board ≥1024px 三列
@@ -965,6 +965,98 @@ for (const [w, h] of [[1280, 844], [1440, 900]]) {
       ok('f7 习惯漏签修复接回章+周结算落盘', `marks=${st.marks},fix=${st.fix}`);
     else bad('f7 习惯漏签修复接回章+周结算落盘', JSON.stringify({ st, errs }));
   } catch (e) { bad('f7 习惯漏签修复接回章+周结算落盘', e.message.slice(0, 60)); }
+  await p.close();
+}
+
+// 用例 P：沟通与体谅 B6 想法过桥工程师（分拣信息差 -> 拆揣测炸弹问事实 -> 双向通桥入话夹结算落盘）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'b6-brain-bridge/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('#startBridge');
+    for (const bkey of ['me', 'her', 'both', 'me']) {
+      await p.click(`[data-brain="${bkey}"]`);
+      await p.waitForTimeout(60);
+    }
+    await p.click('#toStep2'); await p.waitForTimeout(80);
+    await p.click('[data-q="1"]'); await p.waitForTimeout(80);
+    await p.click('#toSay'); await p.waitForTimeout(80);
+    await p.click('[data-say="1"]'); await p.waitForTimeout(120);
+    const phraseSaved = await p.evaluate(() => EmpathyKit.getPhrases().length >= 1);
+    await p.click('#claimBtn'); await p.waitForTimeout(200);
+    await p.click('[data-ek-phrases]'); await p.waitForTimeout(150);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_b6'),
+      star: localStorage.getItem('eq_stars_b6-brain-bridge'),
+      dialog: document.querySelector('#eq-sheet [role="dialog"]')?.getAttribute('aria-modal') || '',
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    await p.click('#eqSheetX'); await p.waitForTimeout(380);
+    if (st.eq && st.star === '3' && phraseSaved && st.dialog === 'true' && st.over <= 1 && errs.length === 0)
+      ok('b6 想法过桥分拣提问通桥+暖心话夹落盘', `star=${st.star}`);
+    else bad('b6 想法过桥分拣提问通桥+暖心话夹落盘', JSON.stringify({ st, phraseSaved, errs }));
+  } catch (e) { bad('b6 想法过桥分拣提问通桥+暖心话夹落盘', e.message.slice(0, 60)); }
+  await p.close();
+}
+
+// 用例 Q：沟通与体谅 B7 三双鞋走一走（Step In 视角感受 -> Step Out 双选核实真相 -> Step Back 双赢说法落盘）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'b7-three-shoes/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('#startWalk');
+    await p.click('[data-v="0"]'); await p.waitForTimeout(60);
+    await p.click('[data-f="0"]'); await p.waitForTimeout(60);
+    await p.click('[data-a="0"]'); await p.click('[data-a="1"]');
+    await p.click('#askVerify'); await p.waitForTimeout(100);
+    const verified = await p.evaluate(() => state.verified === true);
+    await p.click('#toBack'); await p.waitForTimeout(80);
+    await p.click('[data-n="0"]'); await p.waitForTimeout(80);
+    await p.click('[data-s="0"]'); await p.waitForTimeout(120);
+    await p.click('#claimBtn'); await p.waitForTimeout(200);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_b7'),
+      star: localStorage.getItem('eq_stars_b7-three-shoes'),
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    if (st.eq && st.star === '3' && verified && st.over <= 1 && errs.length === 0)
+      ok('b7 三双鞋三步视角核实双赢话术落盘', `star=${st.star},verified=${verified}`);
+    else bad('b7 三双鞋三步视角核实双赢话术落盘', JSON.stringify({ st, verified, errs }));
+  } catch (e) { bad('b7 三双鞋三步视角核实双赢话术落盘', e.message.slice(0, 60)); }
+  await p.close();
+}
+
+// 用例 R：沟通与体谅 B8 一句话两颗心（挑刺词 -> 选对方需要 -> 三格暖心话组装 -> 允许说否检验落盘）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'b8-two-hearts/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('#startSoft');
+    await p.click('[data-w="0"]'); await p.click('[data-w="1"]'); await p.click('[data-w="4"]');
+    await p.click('[data-nd="0"]'); await p.waitForTimeout(80);
+    await p.click('#toMic'); await p.waitForTimeout(80);
+    await p.click('[data-slot="0"][data-oi="0"]'); await p.waitForTimeout(50);
+    await p.click('[data-slot="1"][data-oi="0"]'); await p.waitForTimeout(50);
+    await p.click('[data-slot="2"][data-oi="0"]'); await p.waitForTimeout(80);
+    await p.click('#toTest'); await p.waitForTimeout(80);
+    await p.click('[data-t="0"]'); await p.waitForTimeout(120);
+    const toneClose = await p.evaluate(() => document.querySelectorAll('.ek-heartcard.tone-close').length === 2);
+    await p.click('#claimBtn'); await p.waitForTimeout(200);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_b8'),
+      star: localStorage.getItem('eq_stars_b8-two-hearts'),
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    if (st.eq && st.star === '3' && toneClose && st.over <= 1 && errs.length === 0)
+      ok('b8 挑刺三格暖心话+请求说否检验落盘', `star=${st.star},toneClose=${toneClose}`);
+    else bad('b8 挑刺三格暖心话+请求说否检验落盘', JSON.stringify({ st, toneClose, errs }));
+  } catch (e) { bad('b8 挑刺三格暖心话+请求说否检验落盘', e.message.slice(0, 60)); }
   await p.close();
 }
 

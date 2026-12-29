@@ -663,7 +663,7 @@ const PENDING_REVIEW = [];
 function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
 function liveItems(grp){ return grp.items.filter(function(it){ return !isReview(it.id); }); }
 
-/* ===== 9 分册 × 53 款游戏清单（仅游戏条目使用 id / dir；分册使用 shelf） ===== */
+/* ===== 9 分册 × 56 款游戏清单（仅游戏条目使用 id / dir；分册使用 shelf） ===== */
 const GAMES = [
   { shelf:'a', g:'A', brand:'a', title:'认识情绪', desc:'说出“我现在是什么感觉”', icon:'eye', items:[
     { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', ages:['5-7','8-12'], desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', pain:'孩子分不清开心、委屈、害怕的区别', tip:'陪他一起模仿卡片表情，再问今天哪个最像自己。', art:'cat-happy', dir:'a1-emotion-match' },
@@ -673,12 +673,15 @@ const GAMES = [
     { id:'a5', no:'A5', name:'情境猜心机', age:'8-12岁', ages:['8-12'], desc:'没有表情图，只凭文字情境和证据猜心情', pain:'读懂故事或同学话里的情绪线索偏难', tip:'请孩子指出哪句话是线索，听听他的推理。', art:'prop-bulb', dir:'a5-situation-guess' },
     { id:'a6', no:'A6', name:'情绪魔法镜', age:'6-10岁', ages:['5-7','8-12','family'], desc:'照着示范做表情，用镜子看见自己的脸', pain:'不太习惯在镜子前观察自己的表情', tip:'家长和孩子轮流扮表情互相猜，轻松又好玩。', art:'cat-happy', dir:'a6-emotion-mirror' }
   ]},
-  { shelf:'b', g:'B', brand:'b', title:'表达沟通', desc:'把心里的感受说出来', icon:'chat', items:[
+  { shelf:'b', g:'B', brand:'b', title:'表达沟通', desc:'把心里的话说清楚，把别人的心听进来', icon:'chat', items:[
     { id:'b1', no:'B1', name:'我信息广播站', age:'7-12岁', ages:['5-7','8-12'], desc:'把“你总是…”改写成“我感到…我希望…”', pain:'一开口就指责别人，越说越吵', tip:'大人先示范一句“我感到…因为…我希望…”。', art:'prop-mic', dir:'b1-i-message' },
     { id:'b2', no:'B2', name:'情绪天气预报', age:'6-10岁', ages:['5-7','8-12','family'], desc:'用天气符号播报心情，攒出一周家庭情绪周报', pain:'放学回家闷闷不乐不愿开口', tip:'晚饭时轮流播报今天的“心情天气”，不追问对错。', art:'prop-sun', dir:'b2-emotion-weather' },
     { id:'b3', no:'B3', name:'绘本小剧场', age:'6-9岁', ages:['5-7','8-12','family'], desc:'分角色读剧本，再互换角色体会对方', pain:'演完一次总觉得自己最有理', tip:'读完一遍互换角色再念一次，问问换位后的感受。', art:'cat-happy', dir:'b3-story-theater' },
     { id:'b4', no:'B4', name:'五格情绪漫画', age:'8-12岁', ages:['8-12'], desc:'把一件小事画成起因到结果的五格漫画', pain:'事情发生后一团乱，说不清经过', tip:'先欣赏孩子画的画面，再听他按格子讲完。', art:'prop-bulb', dir:'b4-five-panel-comic' },
-    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', ages:['5-7','8-12'], desc:'同一句“我回来了”，听出不同的语气', pain:'容易误解大人的语气或说话太冲', tip:'和孩子一起试着用温柔和着急两种语气说同一句话。', art:'prop-mic', dir:'b5-voice-theater' }
+    { id:'b5', no:'B5', name:'声音情绪剧场', age:'6-10岁', ages:['5-7','8-12'], desc:'同一句“我回来了”，听出不同的语气', pain:'容易误解大人的语气或说话太冲', tip:'和孩子一起试着用温柔和着急两种语气说同一句话。', art:'prop-mic', dir:'b5-voice-theater' },
+    { id:'b6', no:'B6', name:'想法过桥工程师', age:'7-12岁', ages:['5-7','8-12'], desc:'分清「我知道」和「她知道」，用问句补通想法桥', pain:'默认别人都知道自己的心思，容易把误会当成故意', tip:'孩子说「他就是故意的」时，先问一句「你怎么确定他知道？」', art:'prop-bulb', dir:'b6-brain-bridge' },
+    { id:'b7', no:'B7', name:'三双鞋走一走', age:'6-11岁', ages:['5-7','8-12'], desc:'走进去猜感受，走出来问清楚，退回来想双方', pain:'只看得到自己的委屈，认定别人是故意的', tip:'孩子委屈时先陪他猜一猜，再鼓励他去问一句「你为什么呀」。', art:'prop-heart', dir:'b7-three-shoes' },
+    { id:'b8', no:'B8', name:'一句话两颗心', age:'7-12岁', ages:['5-7','8-12','family'], desc:'摘掉带刺标签，把命令换成能商量的请求', pain:'一着急就指责命令，说出的话让身边人越听越冲', tip:'今晚家人顶嘴时，大人先示范把一句指责改成具体小请求。', art:'prop-mic', dir:'b8-two-hearts' }
   ]},
   { shelf:'c', g:'C', brand:'c', title:'换位思考', desc:'站到别人角度想一想', icon:'heart', items:[
     { id:'c1', no:'C1', name:'换位眼镜', age:'8-12岁', ages:['8-12'], desc:'同一个冲突，写出双方的内心独白', pain:'发生矛盾只看到自己委屈', tip:'先听完孩子的角度，再轻轻问：“另一边可能在想什么？”', art:'cat-wronged', dir:'c1-perspective' },
@@ -831,7 +834,7 @@ function initChrome(){
   var catHead = UI.mascot('happy');
   document.getElementById('sideBrand').innerHTML =
     '<img src="' + catHead + '" alt="" draggable="false">' +
-    '<div class="side-brand-tx"><strong>心情小乐园</strong><span>53 本儿童情商画册</span></div>';
+    '<div class="side-brand-tx"><strong>心情小乐园</strong><span>56 本儿童情商画册</span></div>';
 
   document.getElementById('brandHead').innerHTML =
     '<img src="' + catHead + '" alt="" draggable="false">' +
@@ -1205,7 +1208,7 @@ function renderAlbum(){
     return;
   }
 
-  /* 跨全站 53 项筛选（按分册轻标题分组，零空屏） */
+  /* 跨全站 56 项筛选（按分册轻标题分组，零空屏） */
   var fObj = FILTERS.find(function(f){ return f.k === state.filter; }) || FILTERS[0];
   var matchedGroups = [];
   var totalMatched = 0;
@@ -1329,7 +1332,7 @@ function renderParent(){
         '<div class="pguide-tx"><h3>再多聊一句</h3><p>' + tips[1] + '</p></div>' +
       '</article>' +
     '</div>' +
-    '<div class="privacy-box">' + UI.icon('lock') + '<span>全部 53 本画册与贴纸记录均保存在本机浏览器内，不上传、不联网、不建账号，也不设排行榜和分数惩罚。</span></div>' +
+    '<div class="privacy-box">' + UI.icon('lock') + '<span>全部 56 本画册与贴纸记录均保存在本机浏览器内，不上传、不联网、不建账号，也不设排行榜和分数惩罚。</span></div>' +
     '<div class="back-album-row"><button type="button" class="back-album-btn" id="parentBack">' + UI.icon('left') + '回到心情画册</button></div>' +
   '</div>';
 

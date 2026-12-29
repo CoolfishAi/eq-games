@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>三双鞋走一走</title>
+<style id="empathy-kit-css">
+/* ============================================================
+   eq-games 沟通与体谅系列 · 共享组件层样式（EmpathyKit）
+   由 tools/sync-empathy-kit.mjs 内联到 B6 / B7 / B8 页面源码
+   约束：仅使用令牌色 / 圆角 / 阴影 / 字号；仅使用 .ek-* 自定义类
+   ============================================================ */
+.ek-treebar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--ok-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-pill);padding:5px 6px 5px 14px;width:100%;
+}
+.ek-treeleft{display:flex;align-items:center;gap:7px;min-width:0;font-size:var(--fs-sm);font-weight:900;color:var(--ink)}
+.ek-treeleft svg{font-size:20px;color:var(--c-green);flex:none}
+.ek-treenum{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;
+  font-size:var(--fs-body);font-weight:900;color:var(--ok-deep);
+}
+.ek-treemeta{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);white-space:nowrap}
+.ek-phrasebtn{
+  min-height:48px;padding:0 14px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--sh-1);flex:none;
+}
+.ek-phrasebtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .ek-phrasebtn:hover{background:var(--surface-2)}
+}
+
+/* 双心状态卡：我的心 vs 她的心 */
+.ek-dualhearts{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;
+}
+.ek-heartcard{
+  border-radius:var(--r-lg);padding:12px 12px 10px;border:2px solid var(--line-d);
+  background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:6px;
+  text-align:center;transition:transform var(--dur-2) var(--ease-pop),background var(--dur-2),border-color var(--dur-2);
+}
+.ek-heartico{
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:30px;background:var(--surface-2);color:var(--ink-3);
+}
+.ek-heartico svg{font-size:32px}
+.ek-heartwho{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+.ek-hearttxt{font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.35}
+.ek-heartcard.tone-cold{background:var(--surface-2);border-color:var(--line-d)}
+.ek-heartcard.tone-warm{background:var(--brand-tint);border-color:var(--brand-soft)}
+.ek-heartcard.tone-warm .ek-heartico{background:var(--surface);color:var(--brand-deep)}
+.ek-heartcard.tone-close{background:var(--ok-tint);border-color:var(--c-green)}
+.ek-heartcard.tone-close .ek-heartico{background:var(--surface);color:var(--brand)}
+.ek-heartcard.tone-close .ek-heartico svg{animation:ekBeat var(--dur-3) var(--ease-pop) both}
+@keyframes ekBeat{
+  0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}
+}
+
+/* 三行暖心话术卡 */
+.ek-phrasecard{
+  background:var(--surface);border:2px solid var(--brand-soft);
+  border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+}
+.ek-phrasehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ek-ptitle{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.ek-ptitle svg{font-size:17px;color:var(--brand)}
+.ek-readbtn{
+  min-height:48px;padding:4px 12px;border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
+  background:var(--brand-tint);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex:none;
+}
+.ek-readbtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .ek-readbtn:hover{background:var(--surface-2)}
+}
+.ek-plines{display:flex;flex-direction:column;gap:8px}
+.ek-pline{
+  display:flex;align-items:flex-start;gap:8px;background:var(--surface-2);
+  border-radius:var(--r-md);padding:9px 11px;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.45;
+}
+.ek-pline b{
+  flex:none;font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);
+  padding:2px 8px;margin-top:1px;background:var(--brand-tint);color:var(--brand-deep);
+}
+
+/* 我的暖心话夹（弹层内） */
+.ek-pk-hd{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding-right:36px}
+.ek-pk-hd img{width:58px;height:58px;object-fit:contain;flex:none}
+.ek-pk-title{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.25}
+.ek-pk-sub{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);margin:4px 0 0;line-height:1.45}
+.ek-pk-tree{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--ok-tint);border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;
+  font-size:var(--fs-sm);font-weight:900;color:var(--ok-deep);
+}
+.ek-pk-list{display:flex;flex-direction:column;gap:10px}
+.ek-pk-item{
+  background:var(--surface-2);border:2px solid var(--line);border-radius:var(--r-lg);padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ek-pk-tag{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep)}
+.ek-pk-text{font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.5;margin:0}
+.ek-pk-ops{display:flex;flex-wrap:wrap;gap:8px}
+.ek-pk-say{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.ek-pk-said{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--c-green);border-radius:var(--r-pill);
+  background:var(--ok-tint);color:var(--ok-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.ek-pk-said.done{background:var(--surface);color:var(--ink-3);border-color:var(--line-d);cursor:default}
+.ek-pk-empty{
+  font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:var(--surface-2);
+  border-radius:var(--r-md);padding:14px;line-height:1.5;margin:0;
+}
+.ek-pk-note{
+  margin-top:12px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
+  background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;line-height:1.5;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ek-heartcard, .ek-heartcard.tone-close .ek-heartico svg{animation:none;transition:none}
+}
+</style>
+<style>
+  .b7-main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+  .b7-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:center;
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);color:var(--brand-deep);
+    border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-xs);font-weight:900;
+  }
+  .b7-badge svg{font-size:16px}
+  .b7-shoes3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .b7-shoestep{
+    border-radius:var(--r-lg);border:2px solid var(--line);background:var(--surface);
+    padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  }
+  .b7-shoestep .sicon{
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--surface-2);color:var(--ink-2);font-size:20px;
+  }
+  .b7-shoestep h3{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--ink);line-height:1.3}
+  .b7-shoestep p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.3}
+  .b7-shoestep.cur1{border-color:var(--brand);background:var(--brand-tint)}
+  .b7-shoestep.cur1 .sicon{background:var(--brand);color:var(--ink-inv)}
+  .b7-shoestep.cur2{border-color:var(--c-blue-d);background:var(--c-blue-t)}
+  .b7-shoestep.cur2 .sicon{background:var(--c-blue-d);color:var(--surface)}
+  .b7-shoestep.cur3{border-color:var(--c-green);background:var(--ok-tint)}
+  .b7-shoestep.cur3 .sicon{background:var(--c-green);color:var(--surface)}
+  .b7-shoestep.done{border-color:var(--c-green);background:var(--ok-tint)}
+  .b7-shoestep.done .sicon{background:var(--c-green);color:var(--surface)}
+  .b7-hero{
+    background:var(--surface);border-radius:var(--r-lg);border:1.5px solid var(--line);
+    box-shadow:var(--sh-1);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .b7-hero img.b7-prop{width:180px;height:180px;object-fit:contain}
+  .b7-scbox{background:var(--brand-tint);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .b7-scbox h2{margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.35}
+  .b7-scbox p{margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .b7-scenehero{
+    background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:14px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  }
+  .b7-catpair{display:flex;align-items:center;justify-content:center;gap:22px}
+  .b7-catpair img{width:86px;height:86px;object-fit:contain}
+  .b7-scenehero .stxt{font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.55}
+  .b7-thought{
+    margin-top:6px;background:var(--surface-2);border:1.5px dashed var(--line-d);border-radius:var(--r-pill);
+    padding:8px 14px;font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);line-height:1.4;
+  }
+  .b7-reveal{
+    background:var(--ok-tint);border:2px solid var(--c-green);border-radius:var(--r-lg);padding:12px 14px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .b7-reveal h3{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--ok-deep);display:flex;align-items:center;gap:6px}
+  .b7-reveal p{margin:0;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.5}
+  .b7-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.32}
+  .b7-sub{font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);margin:0;line-height:1.5}
+  .b7-scenes{display:flex;flex-direction:column;gap:10px}
+  .b7-scbtn{
+    min-height:58px;width:100%;text-align:left;padding:10px 14px;border-radius:var(--r-lg);
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;
+    font-size:var(--fs-body);font-weight:900;cursor:pointer;display:flex;align-items:center;gap:10px;line-height:1.35;
+  }
+  .b7-scbtn img{width:40px;height:40px;object-fit:contain;flex:none}
+  .b7-scbtn.on{border-color:var(--brand);background:var(--brand-tint);color:var(--brand-deep)}
+  .b7-opts{display:flex;flex-direction:column;gap:10px}
+  .b7-optbtn{
+    min-height:58px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-lg);
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;
+    font-size:var(--fs-sm);font-weight:800;cursor:pointer;line-height:1.5;
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .b7-optbtn svg{font-size:20px;flex:none;color:var(--brand);margin-top:2px}
+  .b7-optbtn.sel{border-color:var(--c-blue-d);background:var(--c-blue-t);color:var(--ink)}
+  .b7-optbtn.ok{border-color:var(--c-green);background:var(--ok-tint);color:var(--ok-deep)}
+  .b7-tip{
+    border-radius:var(--r-md);padding:11px 14px;font-size:var(--fs-sm);font-weight:800;line-height:1.5;
+    background:var(--surface-2);color:var(--ink);border-left:5px solid var(--brand);
+  }
+  .b7-tip.soft{background:var(--brand-tint);color:var(--brand-deep)}
+  .b7-actions{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .b7-resultwrap{display:flex;flex-direction:column;gap:14px;width:100%;max-width:760px;margin:0 auto}
+  .b7-result{width:100%;display:flex;flex-direction:column}
+</style>
+</head>
+<body data-brand="b" data-ui="v2" data-need="happy,angry,calm,wronged,sad,proud,cat-pose-cheer,cat-pose-point,cat-pose-think,prop-three-shoes,prop-card,prop-heart">
+
+<div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
+  <main class="b7-main" id="stageWrap">
+    <div class="book-spread" id="spread">
+      <div class="book-left" id="leftPane"></div>
+      <div class="book-right" id="rightPane"></div>
+    </div>
+    <div id="resultHost" style="display:none" class="b7-result"></div>
+  </main>
+</div>
+
+<script id="empathy-kit-js">
+/* ============================================================
+   eq-games 沟通与体谅系列 · 共享组件层脚本（EmpathyKit）
+   由 tools/sync-empathy-kit.mjs 内联到 B6 / B7 / B8 页面源码
+   提供：心语小树苗叶子账户（只加不减、满12叶开花） / 我的暖心话夹 /
+         双心状态卡 / 三行暖心话术卡
+   ============================================================ */
+window.EmpathyKit = (function () {
+  var TREE_KEY = 'eq_heart_tree';
+  var PHRASE_KEY = 'eq_heart_phrases';
+  var LEAVES_PER_BLOOM = 12;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getTree() {
+    var t = null;
+    try { t = JSON.parse(localStorage.getItem(TREE_KEY) || 'null'); } catch (e) { t = null; }
+    if (!t || typeof t !== 'object') t = { total: 0, realSaid: 0 };
+    t.total = Math.max(0, parseInt(t.total, 10) || 0);
+    t.realSaid = Math.max(0, parseInt(t.realSaid, 10) || 0);
+    return t;
+  }
+  function saveTree(t) {
+    try { localStorage.setItem(TREE_KEY, JSON.stringify(t)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('ek-tree-change')); } catch (e) {}
+  }
+  function addLeaves(n, why) {
+    var t = getTree();
+    var gain = Math.max(0, parseInt(n, 10) || 0);
+    var beforeBloom = Math.floor(t.total / LEAVES_PER_BLOOM);
+    t.total += gain;
+    var afterBloom = Math.floor(t.total / LEAVES_PER_BLOOM);
+    saveTree(t);
+    if (afterBloom > beforeBloom && window.UI) {
+      try { UI.confetti(); } catch (e) {}
+      if (window.UI) UI.toast('心语小树苗开了一朵体谅花！');
+    }
+    return { total: t.total, gained: gain, blooms: afterBloom, why: why || '' };
+  }
+
+  function getPhrases() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(PHRASE_KEY) || 'null'); } catch (e) { p = null; }
+    return Array.isArray(p) ? p : [];
+  }
+  function savePhrases(arr) {
+    try { localStorage.setItem(PHRASE_KEY, JSON.stringify(arr.slice(-50))); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('ek-tree-change')); } catch (e) {}
+  }
+  function addPhrase(id, text, fromName) {
+    var arr = getPhrases();
+    var found = false;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === id) {
+        arr[i].text = text;
+        arr[i].fromName = fromName || arr[i].fromName;
+        arr[i].ts = Date.now();
+        found = true;
+        break;
+      }
+    }
+    if (!found) arr.push({ id: id, text: text, fromName: fromName || '沟通练习', spoken: false, ts: Date.now() });
+    savePhrases(arr);
+    return arr.length;
+  }
+
+  function treeStats() {
+    var t = getTree();
+    var blooms = Math.floor(t.total / LEAVES_PER_BLOOM);
+    var rem = LEAVES_PER_BLOOM - (t.total % LEAVES_PER_BLOOM);
+    return { total: t.total, blooms: blooms, rem: rem, phrases: getPhrases().length, realSaid: t.realSaid };
+  }
+
+  function treeBarHTML(label) {
+    var st = treeStats();
+    var meta = st.blooms > 0 ? ('已开 ' + st.blooms + ' 朵花') : ('再攒 ' + st.rem + ' 叶开花');
+    return '<div class="ek-treebar">' +
+      '<span class="ek-treeleft">' + UI.icon('leaf') + '<span>' + esc(label || '心语小树苗') + '</span>' +
+      '<b class="ek-treenum" data-ek-leaves>' + st.total + '</b>' +
+      '<span class="ek-treemeta" data-ek-meta>' + meta + '</span></span>' +
+      '<button type="button" class="ek-phrasebtn" data-ek-phrases>' + UI.icon('book') + '暖心话夹 <span data-ek-pcount>' + st.phrases + '</span></button>' +
+      '</div>';
+  }
+
+  function dualHeartsHTML(o) {
+    o = o || {};
+    var tone = o.tone || 'cold';
+    return '<div class="ek-dualhearts">' +
+      '<div class="ek-heartcard tone-' + tone + '" data-ek-heart="me">' +
+        '<span class="ek-heartico">' + UI.icon('heart') + '</span>' +
+        '<span class="ek-heartwho">' + esc(o.meLabel || '我的心') + '</span>' +
+        '<span class="ek-hearttxt">' + esc(o.meText || '') + '</span></div>' +
+      '<div class="ek-heartcard tone-' + tone + '" data-ek-heart="you">' +
+        '<span class="ek-heartico">' + UI.icon('heart') + '</span>' +
+        '<span class="ek-heartwho">' + esc(o.youLabel || '她的心') + '</span>' +
+        '<span class="ek-hearttxt">' + esc(o.youText || '') + '</span></div>' +
+      '</div>';
+  }
+
+  function phraseCardHTML(lines, title) {
+    lines = lines || [];
+    var h = '<div class="ek-phrasecard"><div class="ek-phrasehead">' +
+      '<span class="ek-ptitle">' + UI.icon('chat') + esc(title || '我的暖心话术卡') + '</span>' +
+      '<button type="button" class="ek-readbtn" data-ek-read="' + esc(lines.join('，')) + '">' + UI.icon('sound') + '读给我听</button>' +
+      '</div><div class="ek-plines">';
+    for (var i = 0; i < lines.length; i++) {
+      h += '<div class="ek-pline"><b>' + (i + 1) + '</b><span>' + esc(lines[i]) + '</span></div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function phrasesInnerHTML() {
+    var st = treeStats();
+    var arr = getPhrases();
+    var h = '<div class="ek-pk-hd">' +
+      '<img src="' + (UI.asset('prop-heart-mic') || UI.asset('prop-heart') || UI.mascot('happy')) + '" alt="">' +
+      '<div><h2 class="ek-pk-title">我的暖心话夹</h2>' +
+      '<p class="ek-pk-sub">游戏里练过的好话都收在这里，点「读给我听」学会它，再去对真人说一遍！</p></div></div>' +
+      '<div class="ek-pk-tree"><span>' + UI.icon('leaf') + '小树苗已长 ' + st.total + ' 片叶子' + (st.blooms ? ' · 开了 ' + st.blooms + ' 朵花' : '') + '</span><span>已对真人说过 ' + st.realSaid + ' 次</span></div>' +
+      '<div class="ek-pk-list">';
+    if (!arr.length) {
+      h += '<p class="ek-pk-empty">话夹还空空的哦。去练一练「想法过桥」「三双鞋」或「一句话两颗心」，你拼出的暖心话会自动收进这里。</p>';
+    } else {
+      for (var i = arr.length - 1; i >= 0; i--) {
+        var p = arr[i];
+        h += '<div class="ek-pk-item">' +
+          '<span class="ek-pk-tag">来自：' + esc(p.fromName) + '</span>' +
+          '<p class="ek-pk-text">“' + esc(p.text) + '”</p>' +
+          '<div class="ek-pk-ops">' +
+            '<button type="button" class="ek-pk-say" data-ek-say="' + i + '">' + UI.icon('sound') + '读给我听</button>' +
+            (p.spoken
+              ? '<button type="button" class="ek-pk-said done" disabled>' + UI.icon('check') + '已对家人说过啦</button>'
+              : '<button type="button" class="ek-pk-said" data-ek-said="' + i + '">' + UI.icon('heart') + '我对家人说过啦（+1 叶）</button>') +
+          '</div></div>';
+      }
+    }
+    h += '</div><div class="ek-pk-note">给爸爸妈妈：孩子在游戏里会说，不代表在生活里就会自动用。今晚可以挑一张卡，大人先故意说一句「带刺的话」让孩子试试，或者大人示范把一句话说暖，不纠正语气，先说「谢谢你愿意好好跟我说」。</div>';
+    return h;
+  }
+
+  function bindPhraseItems() {
+    var says = document.querySelectorAll('[data-ek-say]');
+    for (var i = 0; i < says.length; i++) {
+      says[i].onclick = (function (btn) {
+        return function () {
+          var idx = parseInt(btn.getAttribute('data-ek-say'), 10);
+          var arr = getPhrases();
+          if (arr[idx]) UI.speak(arr[idx].text);
+        };
+      })(says[i]);
+    }
+    var sds = document.querySelectorAll('[data-ek-said]');
+    for (var j = 0; j < sds.length; j++) {
+      sds[j].onclick = (function (btn) {
+        return function () {
+          var idx = parseInt(btn.getAttribute('data-ek-said'), 10);
+          var arr = getPhrases();
+          if (arr[idx] && !arr[idx].spoken) {
+            arr[idx].spoken = true;
+            savePhrases(arr);
+            var t = getTree();
+            t.realSaid += 1;
+            saveTree(t);
+            addLeaves(1, '对真人说出暖心话');
+            UI.toast('太棒了！这句话说到真人的心里去了');
+            openPhrases();
+          }
+        };
+      })(sds[j]);
+    }
+  }
+
+  function openPhrases() {
+    UI.sheet(phrasesInnerHTML());
+    bindPhraseItems();
+  }
+
+  window.addEventListener('ek-tree-change', function () {
+    var st = treeStats();
+    var nodes = document.querySelectorAll('[data-ek-leaves]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = String(st.total);
+    var metas = document.querySelectorAll('[data-ek-meta]');
+    for (var j = 0; j < metas.length; j++) metas[j].textContent = st.blooms > 0 ? ('已开 ' + st.blooms + ' 朵花') : ('再攒 ' + st.rem + ' 叶开花');
+    var pc = document.querySelectorAll('[data-ek-pcount]');
+    for (var k = 0; k < pc.length; k++) pc[k].textContent = String(st.phrases);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-ek-phrases]');
+    if (b) { openPhrases(); return; }
+    var r = t.closest('[data-ek-read]');
+    if (r) {
+      var txt = r.getAttribute('data-ek-read');
+      if (txt) UI.speak(txt);
+      if (window.SFX) { try { window.SFX.play('click'); } catch (e2) {} }
+    }
+  });
+
+  return {
+    getTree: getTree,
+    addLeaves: addLeaves,
+    getPhrases: getPhrases,
+    addPhrase: addPhrase,
+    treeStats: treeStats,
+    treeBarHTML: treeBarHTML,
+    dualHeartsHTML: dualHeartsHTML,
+    phraseCardHTML: phraseCardHTML,
+    openPhrases: openPhrases
+  };
+})();
+</script>
+<script>
+window.__telemetry = { gameId: 'b7', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+var SCENES = [
+  {
+    tab: '妹妹抽走绘本', icon: 'prop-card', meEmo: 'angry', youEmo: 'calm',
+    story: '你正坐在沙发上看最喜欢的绘本，妹妹走过来，一把从书里抽走了书。你吓了一跳，火一下就上来了。',
+    myFirst: '“她就是故意抢我的东西，太讨厌了！”',
+    viewQ: '穿上第一双橘色鞋：换到妹妹站的位置，她最可能看到、在意到什么？',
+    views: [
+      { t: '书封面上画着一只抱胡萝卜的小兔子，颜色鲜鲜的，很吸引小朋友', ok: true },
+      { t: '她心里想的是：我今天非要把姐姐气哭不可', ok: false, tip: '这是「我猜她的坏心眼」，不是从她眼睛看到的东西。回想封面上的画面。' },
+      { t: '她看到书角有点卷，正琢磨着怎么帮姐姐把书修好', ok: false, tip: '她把书抽走的时候动作很快，更像被什么吸引住了，先别替她编个奇怪目的。' }
+    ],
+    feelQ: '继续穿着她的鞋猜一猜：她心里此刻可能有什么感觉、想要什么？',
+    feels: [
+      { t: '有点好奇又有点着急：她很想看看小兔子，没想起先开口借', ok: true },
+      { t: '她觉得姐姐的书特别难看，想把它藏起来', ok: false, tip: '如果她真觉得难看，就不会被封面吸引伸手去拿啦。' },
+      { t: '她什么事都没有想，就是想找个人欺负一下', ok: false, tip: '这是把别人当成「故意使坏的人」，我们在 Step In 里先试着看看更平常的原因。' }
+    ],
+    askQ: '现在脱下鞋子问一问：哪 2 个办法能真正帮你了解到她的想法？（选 2 个）',
+    asks: [
+      { t: '直接问她：“你也想看书上的小兔子吗？刚才为什么直接抽走呀？”', ok: true },
+      { t: '看看她的手：她是不是正指着封面上的小兔子，嘴巴里在念「兔兔」？', ok: true },
+      { t: '不用问她，反正她每次都是这样，给她贴个「爱抢」的标签就行', ok: false },
+      { t: '转身去跟别人说：她太自私了，以后大家都别理她', ok: false }
+    ],
+    truth: '问了也看了才发现：妹妹刚学会认「兔」字，今天特别兴奋想认认封面上的字，她又以为姐姐会愿意跟她一起看。她根本不知道你正看到最关键的一页！',
+    noticeQ: '换上第三双粉鞋退回一步：走了一圈，你的看法跟刚进门时哪里不一样了？',
+    notices: [
+      { t: '我刚才只看到她「抽走书」的动作，现在我还看到了她的好奇和想跟我一起看', ok: true },
+      { t: '我懂了：以后只要别人想要我的东西，我都得大方让出去', ok: false, tip: 'Step Back 不是让你一味忍让，而是同时看见两边的需要。' },
+      { t: '说明我的想法一点用都没有，全都是瞎想，以后什么都别想了', ok: false, tip: '第一反应很正常，只是不完整。我们可以保留猜想，再去核实，而不是否定自己。' }
+    ],
+    sayQ: '最后挑一句「既体谅她，也不委屈你自己」的话：',
+    says: [
+      { t: '我也想看完这一页，刚才你直接抽走我吓了一跳。我们先一起看完这页，再一起看小兔子，行吗？', ok: true },
+      { t: '你就是手欠！这本不是我的书以后你一辈子都别想碰！', ok: false, tip: '体谅她不代表把她推开，用说说好的商量代替狠话试试。' },
+      { t: '没关系你拿走吧，我根本就不想看这本书。', ok: false, tip: '把「我很想看」憋在心里，嘴上说着没关系，心里还是会难受的哦。' }
+    ],
+    lines: ['我刚才正看到关键一页，书被抽走时吓了一跳', '你是看到封面上的小兔子很好奇，想和我一起认字', '我们先一起把这一页读完，再轮流看小兔子，好吗']
+  },
+  {
+    tab: '好朋友没叫我组队', icon: 'prop-heart', meEmo: 'wronged', youEmo: 'calm',
+    story: '课间自由组队搭积木，好朋友走过来喊了旁边的小宇一起玩，却没有喊你。你手里还拿着积木，愣在原地。',
+    myFirst: '“她肯定是不想跟我玩，觉得我太没用了。”',
+    viewQ: '穿上第一双橘色鞋：换到好朋友站的位置，她眼前的画面可能是什么样？',
+    views: [
+      { t: '积木桌边已经围了两个人，小宇就站在她旁边，一抬头就能看见', ok: true },
+      { t: '她心里正盘算着：怎么故意让新来的朋友被冷落、难堪', ok: false, tip: '「她就是故意让我难堪」是主观恶意揣测，先看看她眼前的位置和人数。' },
+      { t: '她看到你在生气，正想着要不要过来跟你道歉', ok: false, tip: '她还没来得及看到你表情变化，先别脑补她的计划。' }
+    ],
+    feelQ: '穿着她的鞋想一想：她组队时心里可能是什么感觉、在顾什么？',
+    feels: [
+      { t: '有点着急想赶紧凑齐人开工，就近先喊了站在手边的小宇', ok: true },
+      { t: '她觉得你玩积木特别笨，以后永远都不想跟你一组', ok: false, tip: '只凭「这一次没喊你」就断定「她觉得我笨」，信息还不够哦。' },
+      { t: '她特别讨厌你，正和小宇商量怎么把你赶走', ok: false, tip: '把自己的担心当成别人的真实想法，会越想越难过。下一步去核实一下。' }
+    ],
+    askQ: '穿上第二双蓝鞋：选哪 2 个办法能帮你弄清「她为什么没喊我」？（选 2 个）',
+    asks: [
+      { t: '走过去问她：“你们现在几个人啦？还要不要加我一个？”', ok: true },
+      { t: '想一想：刚才自由活动时，我是不是说过一句「我不太想搭积木」？', ok: true },
+      { t: '躲在角落里越想越肯定：她就是觉得别人比我好', ok: false },
+      { t: '让别的同学替你去问她是不是讨厌你，自己坚决不问', ok: false }
+    ],
+    truth: '问了才知道：她记得你刚才会儿说过「想先去画画」，所以以为你不想搭积木！小宇正好站在她旁边，她就先喊了小宇，正愁人不够呢。',
+    noticeQ: '穿上第三双粉鞋退回一步：现在回看刚才的委屈，多出了什么新信息？',
+    notices: [
+      { t: '她没喊我不等于「不喜欢我」，原来是她以为我想去画画，又离小宇比较近', ok: true },
+      { t: '说明我以后想法一定要大声喊出来，不然全是别人的错', ok: false, tip: '主动说想法确实有用，但也不用怪自己「全怪我」。双方信息对齐就好。' },
+      { t: '看吧，我就说她不在乎我，现在更难受了', ok: false, tip: '真相是她以为你不想去，这正是核实带来的不同。' }
+    ],
+    sayQ: '挑一句「说出我的想加入，也接住她的好意」的话：',
+    says: [
+      { t: '我刚才以为你们人够了，其实我挺想一起搭的！还缺人吗？我可以帮你们找长积木。', ok: true },
+      { t: '你下次必须先喊我，不然我就去告诉老师你搞小团体！', ok: false, tip: '一开口就是威胁，会把原来想邀请你的人越推越远。' },
+      { t: '没事你们玩吧，我反正也不喜欢搭积木，最讨厌积木了。', ok: false, tip: '明明想加入却说反话，会把真想跟你玩的人也骗过去哦。' }
+    ],
+    lines: ['刚才你们没喊我，我心里有点失落，怕自己不受欢迎', '原来你记得我说想去画画，以为我不想搭积木', '其实我很想加入！我可以帮忙搭桥墩，咱们一起搭吧']
+  },
+  {
+    tab: '奶奶总问饿不饿', icon: 'prop-heart', meEmo: 'sad', youEmo: 'happy',
+    story: '你足球赛赢了球，特别兴奋地想讲给奶奶听。可奶奶一边择菜一边只问：「饿不饿？冷不冷？赶紧喝口水。」你有点泄气。',
+    myFirst: '“奶奶根本不关心我比赛赢了，只在乎我有没有吃饭！”',
+    viewQ: '穿上第一双橘色鞋：换到奶奶站的位置，她眼前正忙着什么、看着什么？',
+    views: [
+      { t: '她手里择着菜、灶上还烧着水，习惯一边忙活一边惦记你有没有吃饱穿暖', ok: true },
+      { t: '她心里觉得你的足球比赛特别无聊，故意不想听你讲话', ok: false, tip: '「故意不想听」是我们猜的坏意图。看看她手里忙活的活计和年纪带来的习惯。' },
+      { t: '她看得懂全部足球规则，就等着你讲战术呢', ok: false, tip: '如果她很少看足球，可能连什么是越位都不熟，先别假设她和你懂得一样多。' }
+    ],
+    feelQ: '穿着奶奶的鞋想一想：她关心「饿不饿、冷不冷」时，心里装着什么？',
+    feels: [
+      { t: '满满的心疼和爱你：在她心里，把你照顾好就是最重要的表达爱的方式', ok: true },
+      { t: '她一点也不爱你，所以才会只问这些小事', ok: false, tip: '把「爱的说法不一样」读成「不爱」，是最让人心疼的误会。' },
+      { t: '她觉得饭菜比你重要一万倍', ok: false, tip: '饭菜不是比你重要，而是她那一辈人表达牵挂最直接的方式。' }
+    ],
+    askQ: '穿上第二双蓝鞋：选哪 2 个办法能帮你多了解奶奶的想法和习惯？（选 2 个）',
+    asks: [
+      { t: '拉着奶奶坐下来说：“奶奶，我今天进球可厉害了，你想不想听我讲是怎么进的？”', ok: true },
+      { t: '观察她的反应：你学进球动作给她看时，她是不是笑着放下了手里的菜、眼睛亮亮的？', ok: true },
+      { t: '认定奶奶反正听不懂，以后有好事情都不跟她分享了', ok: false },
+      { t: '心里赌气说：“你根本不想听，我走了！”说完回房间关门', ok: false }
+    ],
+    truth: '当你学着奶奶的样子拉她坐下、比划进球动作时，奶奶立刻放下菜篮凑近了看，笑得眼睛眯成一条缝，还问「哎哟，那对方守门员没拦住吗？」。她不是不想听，是不知道从哪里问起！',
+    noticeQ: '穿上第三双粉鞋退回一步：你对「奶奶的爱」有了什么新发现？',
+    notices: [
+      { t: '奶奶不是不在乎我的比赛，她是习惯用「吃饱穿暖」来表达爱，也可以学着听我的比赛', ok: true },
+      { t: '以后她再问饿不饿，我直接敷衍说「行行行」就行了', ok: false, tip: '用敷衍回应敷衍，两颗心会更远。看懂她的爱之后，你也可以教她怎么走进你的世界。' },
+      { t: '反正她永远学不会听比赛，说了也没用', ok: false, tip: '刚才她明明听得眼睛发亮！别用一次没接上话就给奶奶下结论。' }
+    ],
+    sayQ: '挑一句「看懂她的爱，也把你的世界讲给她听」的话：',
+    says: [
+      { t: '奶奶我知道你怕我饿着，谢谢你！先喝口水，我给你讲今天那个特别厉害的进球，你帮我看看像不像。', ok: true },
+      { t: '你除了问吃饭还会问什么？跟你说了也白说！', ok: false, tip: '这句狠话会把奶奶推到门外，她其实是世界上最爱你的观众之一。' },
+      { t: '嗯嗯，行，我也说不上来，反正你没听明白。', ok: false, tip: '轻轻叹口气走开，奶奶只会更糊涂。邀请她坐下听，比叹气有用多了。' }
+    ],
+    lines: ['我进球特别想第一时间讲给你听，刚才听你只问吃饭有点泄气', '我知道奶奶是担心我饿肚子、心疼我，那是你的爱', '现在请你坐下当我的观众，我把进球动作演给你看，好不好']
+  }
+];
+
+var state = { scene: 0, phase: 0, selAsks: [], verified: false, leafGiven: false };
+
+function byId(id){ return document.getElementById(id); }
+function sc(){ return SCENES[state.scene]; }
+function propImg(k, c){ var s = UI.asset(k); return s ? '<img class="' + (c || '') + '" src="' + s + '" alt="" draggable="false">' : ''; }
+function catImg(emo, c){ return '<img class="' + (c || '') + '" src="' + UI.mascot(emo) + '" alt="小橘猫" draggable="false">'; }
+function setBar(p){ var b = byId('bar'); if (b) b.style.width = Math.max(6, Math.min(100, p)) + '%'; }
+function showPanes(){ var s = byId('spread'), r = byId('resultHost'); if (s) s.style.display = ''; if (r) r.style.display = 'none'; }
+
+function shoesBar(phase){
+  var curCls = phase >= 1 && phase <= 2 ? 1 : (phase === 3 ? 2 : (phase >= 4 && phase <= 5 ? 3 : 0));
+  var items = [
+    { k: 1, title: '橘鞋 · 走进她', sub: '感受与想法', icon: 'walk' },
+    { k: 2, title: '蓝鞋 · 问一问', sub: '补信息核实', icon: 'question' },
+    { k: 3, title: '粉鞋 · 退回来', sub: '看双方双赢', icon: 'eye' }
+  ];
+  var h = '<div class="b7-shoes3">';
+  items.forEach(function(it){
+    var cls = '';
+    if (it.k < curCls) cls = 'done';
+    else if (it.k === curCls) cls = 'cur' + it.k;
+    h += '<div class="b7-shoestep ' + cls + '"><span class="sicon">' + UI.icon(cls === 'done' ? 'check' : it.icon) + '</span><h3>' + it.title + '</h3><p>' + it.sub + '</p></div>';
+  });
+  return h + '</div>';
+}
+
+function renderIntro(){
+  showPanes(); setBar(12); state.phase = 0; state.selAsks = []; state.verified = false;
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div style="display:flex;justify-content:center"><span class="b7-badge">' + UI.icon('walk') + '三双鞋走一走</span></div>' +
+    '<div class="b7-hero">' + propImg('prop-three-shoes', 'b7-prop') +
+      '<div class="b7-scbox"><h2>只看自己的委屈时，世界好小</h2><p>穿上别人的鞋走进去看看，再脱下来问一问她，最后退回来把两个人的心放在一起看。</p></div>' +
+    '</div>' + shoesBar(0) +
+    '<div>' + EmpathyKit.treeBarHTML() + '</div>';
+
+  var sh = '<p class="b7-qmain">选一双鞋，去走一段小冲突</p><div class="b7-scenes">';
+  SCENES.forEach(function(s, i){
+    sh += '<button type="button" class="b7-scbtn' + (state.scene === i ? ' on' : '') + '" data-sc="' + i + '">' +
+      propImg(s.icon) + '<span>' + (i + 1) + ' · ' + s.tab + '</span></button>';
+  });
+  sh += '</div><button type="button" class="btn" id="startWalk" style="width:100%">穿上第一双鞋：走进去</button>';
+  R.innerHTML = sh;
+
+  var sbs = R.querySelectorAll('[data-sc]');
+  for (var i = 0; i < sbs.length; i++) {
+    sbs[i].onclick = (function(n){ return function(){
+      state.scene = n; state.selAsks = []; state.verified = false;
+      track('answer', { kind: 'select_scene', scene: SCENES[n].tab });
+      renderIntro();
+    }; })(i);
+  }
+  byId('startWalk').onclick = function(){
+    state.selAsks = []; state.verified = false; state.leafGiven = false;
+    state.phase = 1; setBar(24); renderPhase1();
+  };
+}
+
+function leftScene(){
+  var s = sc();
+  return '<div class="b7-scenehero">' +
+      '<div class="b7-catpair">' + catImg(state.phase >= 3 && state.verified ? 'happy' : s.meEmo) + catImg(s.youEmo) + '</div>' +
+      '<div class="stxt">' + s.story + '</div>' +
+      (state.phase >= 3 && state.verified ? '<div class="b7-thought" style="border-color:var(--c-green);background:var(--ok-tint);color:var(--ok-deep)">问清之后的新信息已经装进心里</div>' : '<div class="b7-thought">我脑子里第一反应：“' + s.myFirst + '”</div>') +
+    '</div>' + shoesBar(state.phase);
+}
+
+function renderPhase1(tip){
+  showPanes(); setBar(24); state.phase = 1;
+  var s = sc(), L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML = '<div style="display:flex;justify-content:center"><span class="b7-badge">第 1 步 · 走进她的眼睛</span></div>' + leftScene();
+  var oh = '<p class="b7-qmain">她看到了什么？</p><p class="b7-sub">' + s.viewQ + '</p><div class="b7-opts">';
+  s.views.forEach(function(v, i){ oh += '<button type="button" class="b7-optbtn" data-v="' + i + '">' + UI.icon('eye') + '<span>' + v.t + '</span></button>'; });
+  oh += '</div>' + (tip ? '<div class="b7-tip">' + tip + '</div>' : '');
+  R.innerHTML = oh;
+  var bs = R.querySelectorAll('[data-v]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = (function(n){ return function(){
+    track('answer', { kind: 'step_in_view', correct: s.views[n].ok });
+    if (s.views[n].ok) { state.phase = 2; setBar(36); renderPhase2(); }
+    else renderPhase1(s.views[n].tip);
+  }; })(i);
+}
+
+function renderPhase2(tip){
+  showPanes(); setBar(36); state.phase = 2;
+  var s = sc(), L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML = '<div style="display:flex;justify-content:center"><span class="b7-badge">第 1 步 · 猜感受与想要</span></div>' + leftScene();
+  var oh = '<p class="b7-qmain">她心里可能在想什么？</p><p class="b7-sub">' + s.feelQ + '</p><div class="b7-opts">';
+  s.feels.forEach(function(v, i){ oh += '<button type="button" class="b7-optbtn" data-f="' + i + '">' + UI.icon('heart') + '<span>' + v.t + '</span></button>'; });
+  oh += '</div><div class="b7-tip soft">小提醒：这一步我们只是根据眼前的线索「猜一猜」，不一定全对哦。猜完记得去核实！</div>' +
+    (tip ? '<div class="b7-tip">' + tip + '</div>' : '');
+  R.innerHTML = oh;
+  var bs = R.querySelectorAll('[data-f]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = (function(n){ return function(){
+    track('answer', { kind: 'step_in_feel', correct: s.feels[n].ok });
+    if (s.feels[n].ok) { state.phase = 3; state.selAsks = []; setBar(52); renderPhase3(); }
+    else renderPhase2(s.feels[n].tip);
+  }; })(i);
+}
+
+function renderPhase3(tip){
+  showPanes(); setBar(58); state.phase = 3;
+  var s = sc(), L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML = '<div style="display:flex;justify-content:center"><span class="b7-badge">第 2 步 · 走出来问一问</span></div>' + leftScene() +
+    (state.verified ? '<div class="b7-reveal"><h3>' + UI.icon('check') + '核实后的真实信息（比第一印象更完整）</h3><p>' + s.truth + '</p></div>' : '');
+
+  if (state.verified) {
+    R.innerHTML =
+      '<p class="b7-qmain">第一印象被更新了！</p>' +
+      '<div class="b7-reveal" style="background:var(--surface);border:2px solid var(--line);text-align:left">' +
+        '<p style="color:var(--ink-3);font-weight:700;text-decoration:line-through">原来的第一印象：' + s.myFirst + '</p>' +
+        '<p style="margin-top:6px"><b>现在更懂她了：</b>' + s.notices[0].t + '</p>' +
+      '</div>' +
+      '<div class="b7-tip" style="background:var(--ok-tint);border-left-color:var(--c-green);color:var(--ok-deep)">你有没有发现：问一句、看一眼之后，原来那个又气又急的猜测就变软了。理解别人，靠的不只是想象，还要真的去了解新信息。</div>' +
+      '<div class="b7-actions"><button type="button" class="btn" id="toBack" style="width:100%">换上第三双粉鞋 · 退回来看双方</button></div>';
+    byId('toBack').onclick = function(){ state.phase = 4; setBar(74); renderPhase4(); };
+    return;
+  }
+
+  var oh = '<p class="b7-qmain">选 2 个去了解真相的办法</p><p class="b7-sub">' + s.askQ + '</p><div class="b7-opts">';
+  s.asks.forEach(function(a, i){
+    var on = state.selAsks.indexOf(i) >= 0;
+    oh += '<button type="button" class="b7-optbtn' + (on ? ' sel' : '') + '" data-a="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      UI.icon(on ? 'check' : 'question') + '<span>' + a.t + '</span></button>';
+  });
+  oh += '</div><button type="button" class="btn" id="askVerify" style="width:100%">就选这两个去核实（已选 ' + state.selAsks.length + '/2）</button>' +
+    (tip ? '<div class="b7-tip">' + tip + '</div>' : '');
+  R.innerHTML = oh;
+
+  var abs = R.querySelectorAll('[data-a]');
+  for (var i = 0; i < abs.length; i++) {
+    abs[i].onclick = (function(n){ return function(){
+      var p = state.selAsks.indexOf(n);
+      if (p >= 0) state.selAsks.splice(p, 1);
+      else { if (state.selAsks.length >= 2) state.selAsks.shift(); state.selAsks.push(n); }
+      renderPhase3();
+    }; })(i);
+  }
+  byId('askVerify').onclick = function(){
+    if (state.selAsks.length !== 2) { renderPhase3('先选好整整 2 个了解信息的小办法再出发。'); return; }
+    var allOk = state.selAsks.every(function(n){ return s.asks[n].ok; });
+    track('answer', { kind: 'step_out_verify', correct: allOk });
+    if (!allOk) { renderPhase3('有一张卡不是在「了解她」，而是在替她下结论、贴标签。把它换成真正去问她、看她线索的卡吧！'); return; }
+    state.verified = true;
+    track('feedback', { kind: 'truth_revealed' });
+    renderPhase3();
+  };
+}
+
+function renderPhase4(tip){
+  showPanes(); setBar(74); state.phase = 4;
+  var s = sc(), L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML = '<div style="display:flex;justify-content:center"><span class="b7-badge">第 3 步 · 退回来看双方</span></div>' + leftScene() +
+    '<div class="b7-reveal"><h3>' + UI.icon('eye') + '新信息回放</h3><p>' + s.truth + '</p></div>';
+  var oh = '<p class="b7-qmain">我注意到自己的视角变了</p><p class="b7-sub">' + s.noticeQ + '</p><div class="b7-opts">';
+  s.notices.forEach(function(v, i){ oh += '<button type="button" class="b7-optbtn" data-n="' + i + '">' + UI.icon('bulb') + '<span>' + v.t + '</span></button>'; });
+  oh += '</div>' + (tip ? '<div class="b7-tip">' + tip + '</div>' : '');
+  R.innerHTML = oh;
+  var bs = R.querySelectorAll('[data-n]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = (function(n){ return function(){
+    track('answer', { kind: 'step_back_notice', correct: s.notices[n].ok });
+    if (s.notices[n].ok) { state.phase = 5; setBar(88); renderPhase5(); }
+    else renderPhase4(s.notices[n].tip);
+  }; })(i);
+}
+
+function renderPhase5(tip){
+  showPanes(); setBar(88); state.phase = 5;
+  var s = sc(), L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML = '<div style="display:flex;justify-content:center"><span class="b7-badge">第 3 步 · 把话说暖</span></div>' + leftScene() + shoesBar(5);
+  if (tip === 'DONE') {
+    R.innerHTML =
+      '<p class="b7-qmain">三双鞋走完啦！</p>' +
+      EmpathyKit.phraseCardHTML(s.lines, '我的「既体谅你也不委屈我」话术卡') +
+      '<div class="b7-actions">' +
+        '<button type="button" class="btn" id="claimBtn" style="width:100%">收下三双鞋贴纸</button>' +
+        '<button type="button" class="btn btn--ghost" id="otherSceneBtn" style="width:100%">再穿一次 · 走另一个场景</button>' +
+      '</div>';
+    EmpathyKit.addPhrase('b7_s' + state.scene, s.lines.join('。'), '三双鞋走一走 · ' + s.tab);
+    byId('claimBtn').onclick = finish;
+    byId('otherSceneBtn').onclick = function(){
+      state.scene = (state.scene + 1) % SCENES.length;
+      state.leafGiven = false;
+      renderIntro();
+    };
+    return;
+  }
+  var oh = '<p class="b7-qmain">既理解她，也不委屈自己</p><p class="b7-sub">' + s.sayQ + '</p><div class="b7-opts">';
+  s.says.forEach(function(v, i){ oh += '<button type="button" class="b7-optbtn" data-s="' + i + '">' + UI.icon('chat') + '<span>' + v.t + '</span></button>'; });
+  oh += '</div>' + (tip ? '<div class="b7-tip">' + tip + '</div>' : '');
+  R.innerHTML = oh;
+  var bs = R.querySelectorAll('[data-s]');
+  for (var i = 0; i < bs.length; i++) bs[i].onclick = (function(n){ return function(){
+    track('answer', { kind: 'step_back_say', correct: s.says[n].ok });
+    if (s.says[n].ok) renderPhase5('DONE'); else renderPhase5(s.says[n].tip);
+  }; })(i);
+}
+
+function finish(){
+  if (state.leafGiven) return;
+  state.leafGiven = true;
+  EmpathyKit.addLeaves(6, '三双鞋走完');
+  try { localStorage.setItem('eq_b7', JSON.stringify({ ok: true, ts: Date.now(), scene: state.scene, events: window.__telemetry.events.length })); } catch(e){}
+  track('end', { game: 'b7', scene: state.scene, stars: 3 });
+  track('feedback', { kind: 'result' });
+  var sp = byId('spread'), rh = byId('resultHost');
+  if (sp) sp.style.display = 'none';
+  if (!rh) return;
+  rh.style.display = 'flex';
+  rh.className = 'b7-result';
+  rh.innerHTML = '<div class="b7-resultwrap"><div>' + EmpathyKit.treeBarHTML() + '</div><div id="resultBody"></div></div>';
+  UI.mountResult(byId('resultBody'), {
+    title: '三双鞋，我走通啦！',
+    sub: '走进去猜一猜、走出来问一问、退回来把两边的心放一起。既理解了她，也没有丢掉你自己。',
+    stamp: '双心小旅人',
+    stickerKey: 'prop-three-shoes',
+    emo: 'proud',
+    stars: 3,
+    gains: [{ icon: 'leaf', text: '小树苗叶子 +6' }, { icon: 'book', text: '双赢话术已入话夹' }],
+    parentChat: '孩子与人闹别扭回家诉说时，先听他讲「我」的委屈，再问三句：「她当时可能在想什么？」「我们要不要问问她？」「你希望她下次怎么做，自己又希望怎样？」',
+    nextText: '回画册看看',
+    retryText: '再练一次'
+  });
+  var next = byId('eqNext'), retry = byId('eqRetry');
+  if (next) next.onclick = function(){ location.href = '../index.html'; };
+  if (retry) retry.onclick = function(){ state.leafGiven = false; renderIntro(); };
+}
+
+track('start');
+byId('quit').innerHTML = UI.icon('close');
+UI.parentTip({
+  title: '家长锦囊 · 三双鞋走一走',
+  items: [
+    '本游戏源自哈佛大学教育学院 Project Zero 的思考套路 Step In, Step Out, Step Back，把抽象换位思考拆成三个可执行动作。',
+    '第一双橘鞋（Step In）允许孩子先「猜」，因为每个人都是从有限信息起步的；但别停在猜测上，第二双蓝鞋（Step Out）要去问、去观察新信息。',
+    '很多孩子被教「换位思考」后学会了压抑自己（明明委屈却说没关系）。第三双粉鞋（Step Back）特意练习「既体谅别人，也不委屈自己」。',
+    '大人自己也可以穿三双鞋示范：先说「我刚才只想到我的着急」，再当着孩子的面说一句「我刚问了你，才知道你是因为…」。'
+  ],
+  autoCollect: false
+});
+UI.setNarrate('三双鞋走一走。只看自己的委屈时，世界好小。我们换上橘色的鞋走进她的心里，换蓝色的鞋出来问一问，再换粉色的鞋退回来，一起找到两个人都舒服的办法。');
+renderIntro();
+</script>
+</body>
+</html>

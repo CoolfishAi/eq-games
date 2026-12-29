@@ -90,13 +90,13 @@ try {
     }));
 
     const pass1 = kb <= 360
-      && lobbyIds.length === 53 && uniqIds.size === 53
-      && lobbyDirs.length === 53 && uniqDirs.size === 53
+      && lobbyIds.length === 56 && uniqIds.size === 56
+      && lobbyDirs.length === 56 && uniqDirs.size === 56
       && shelves.length === 9
       && foundEmoji.length === 0
       && domCheck1.noMap;
     check(
-      '1. 产物断言（≤360KB / 53唯一项 / 9分册 / 零emoji / 无蛇形地图）',
+      '1. 产物断言（≤360KB / 56唯一项 / 9分册 / 零emoji / 无蛇形地图）',
       pass1,
       `${kb.toFixed(1)}KB, ids=${uniqIds.size}/${lobbyIds.length}, dirs=${uniqDirs.size}/${lobbyDirs.length}, shelves=${shelves.length}, emoji=${foundEmoji.length}, noMap=${domCheck1.noMap}`,
     );
@@ -289,7 +289,7 @@ try {
         const a2 = document.querySelector('[data-sticker-id="a2"]');
         return {
           visible: !!view && !view.hidden,
-          hasRatio: /2\s*\/\s*53/.test(text),
+          hasRatio: /2\s*\/\s*56/.test(text),
           a1Lit: !!a1 && a1.classList.contains('is-lit'),
           d2Lit: !!d2 && d2.classList.contains('is-lit'),
           a2Off: !!a2 && !a2.classList.contains('is-lit'),
