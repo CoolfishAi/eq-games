@@ -923,7 +923,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g20-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g20-courage{display:flex;gap:5px;flex:none}
@@ -966,6 +966,14 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   }
   .g20-zone{display:flex;flex-direction:column;gap:10px;width:100%}
   .g20-echo{width:100%}
+  .g20-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g20-q{font-size:var(--fs-body);color:var(--ink)}
+  .g20-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #roads>.g20-roadbtn{min-height:104px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  .g20-roadbtn svg{width:32px;height:32px}
+  #feelGrid>button,#sayActs>button{min-height:68px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  .g20-step-item{border-radius:var(--r-lg)}
+  .g20-sayquote{border-radius:var(--r-lg);font-size:var(--fs-body);padding:16px 18px}
   .g20-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
   .g20-rule{
     width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
@@ -1007,7 +1015,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
       </div>
 
       <div class="book-right">
-        <p class="g20-q">两条路都走走看（哭不会被批评，我们看看两条路有什么不同）：</p>
+        <p class="g20-q g20-qmain">两条路都走走看（哭不会被批评，我们看看两条路有什么不同）：</p>
         <div class="choice-cards" id="roads"></div>
         <div class="g20-zone" id="zone"></div>
         <div class="g20-echo" id="fb"></div>

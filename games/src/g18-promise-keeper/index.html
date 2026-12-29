@@ -11,7 +11,7 @@
   .g18-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g18-phases{display:flex;gap:6px;flex-wrap:wrap;width:100%}
@@ -44,6 +44,12 @@
   .g18-fix-desc{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3)}
   .g18-echo{width:100%}
   .g18-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  .g18-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g18-q{font-size:var(--fs-body);color:var(--ink)}
+  .g18-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #stepsZ>.g18-order-btn{min-height:64px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  #remZ>button{min-height:88px;border-radius:var(--r-lg);justify-content:center;font-size:var(--fs-body)}
+  #fixZ>button{min-height:78px;border-radius:var(--r-lg);font-size:var(--fs-body)}
   .bank{
     width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
     background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
@@ -85,7 +91,7 @@
       </div>
 
       <div class="book-right">
-        <p class="g18-q" id="promptTxt"></p>
+        <p class="g18-q g18-qmain" id="promptTxt"></p>
         <div id="zone"></div>
         <div class="g18-echo" id="fb"></div>
         <div class="g18-actbar">
