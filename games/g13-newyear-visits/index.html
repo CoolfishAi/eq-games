@@ -923,8 +923,8 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g13-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
-    border-radius:var(--r-pill);padding:5px 12px;
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
+    border-radius:var(--r-pill);padding:5px 14px;
   }
   .g13-fu{display:flex;gap:6px;flex:none}
   .g13-fu i{
@@ -962,11 +962,29 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g13-pool{display:flex;flex-direction:column;gap:8px;width:100%}
   .g13-echo{width:100%}
   .g13-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  .g13-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g13-q{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #feels{gap:10px}
+  #feels>button{min-height:82px;border-radius:var(--r-lg);align-items:center;justify-content:center;text-align:center;font-size:var(--fs-body);font-weight:900}
+  #feels>button.picked{grid-column:1 / -1;min-height:58px}
+  .g13-slotline{border-radius:var(--r-lg);min-height:58px;padding:10px 12px}
+  #ppool{gap:8px}
+  #ppool>button{min-height:52px;padding:8px 14px;font-size:var(--fs-xs);align-items:center;border-radius:var(--r-md)}
+  @media (max-width:767px){
+    .g13-hero{width:108px;height:108px}
+    .g13-scene-box{padding:12px 14px}
+    .g13-q{font-size:var(--fs-body)}
+    #feels>button{min-height:60px}
+    .g13-fu i{width:24px;height:24px}
+  }
+
   @media (min-width:768px){
     .g13-hero{width:160px;height:160px}
   }
   @media (max-width:360px){
-    .g13-hero{width:112px;height:112px}
+    .g13-fu{gap:4px}
+    .g13-fu i{width:22px;height:22px}
   }
 </style>
 </head>
