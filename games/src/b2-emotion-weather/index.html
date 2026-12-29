@@ -57,6 +57,46 @@
   .b2-mixrow{display:flex;align-items:center;gap:10px}
   .b2-mixrow span{flex:1;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);line-height:1.45}
 
+  /* Figma 05 · B2 情绪天气预报矢量标杆版式 */
+  .b2-headpill{
+    display:none;align-items:center;flex:none;order:10;
+    padding:6px 12px;border-radius:var(--r-pill);
+    background:var(--brand-tint);color:var(--brand-deep);
+    font-size:var(--fs-xs);font-weight:900;white-space:nowrap;
+  }
+  .b2-left{align-items:center;text-align:center;gap:12px}
+  .b2-left .b2-badge{align-self:center}
+  .b2-stage{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:16px;
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px 12px;
+  }
+  .b2-stage-prop{width:104px;height:104px;object-fit:contain;display:block}
+  .b2-stage-cat{width:108px;height:108px;object-fit:contain;display:block;animation:bob 3.4s ease-in-out infinite}
+  .b2-left .b2-today{align-self:center}
+  .b2-right{gap:12px}
+  .b2-right .b2-ask{align-self:flex-start;font-size:var(--fs-h2)}
+  #syms.b2-many{grid-template-columns:repeat(4,1fr)}
+  #syms.b2-many .b2-sym{min-height:96px;padding:8px 4px 6px}
+  #syms.b2-many .b2-sym img{width:44px;height:44px}
+  #done{width:100%}
+  @media (max-width:767px){
+    .b2-left{gap:8px}
+    .b2-stage{padding:8px 10px;gap:12px}
+    .b2-stage-prop{width:58px;height:58px}
+    .b2-stage-cat{width:64px;height:64px}
+    .b2-sym{min-height:88px;padding:8px 6px 6px}
+    .b2-sym img{width:44px;height:44px}
+    #syms.b2-many .b2-sym{min-height:80px}
+    #syms.b2-many .b2-sym img{width:36px;height:36px}
+  }
+  @media (min-width:1024px){
+    .b2-headpill{display:inline-flex}
+    .b2-stage{padding:24px 16px;gap:24px}
+    .b2-stage-prop{width:128px;height:128px}
+    .b2-stage-cat{width:132px;height:132px}
+  }
+
   @media (hover:hover) and (pointer:fine){
     .b2-sym:hover{border-color:var(--c-blue)}
   }
@@ -69,6 +109,7 @@
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar" style="width:50%"></i></div>
     <button type="button" class="close" id="gear" aria-label="播报设置"></button>
+    <span class="b2-headpill">表达沟通 · B2 情绪天气预报</span>
   </div>
   <div id="screen"></div>
 </div>
@@ -127,24 +168,28 @@ function renderGame(){
   const d = new Date();
   const chosenText = state.picked.length
     ? '今天：' + state.picked.map(function(k){ return symOf(k).name + '（' + symOf(k).mood + '）'; }).join(' + ')
-    : '还没有选天气，在左边挑一个吧';
+    : '还没有选天气，挑一个天气符号吧';
+  const stageIcon = state.picked.length ? symOf(state.picked[state.picked.length - 1]).icon : 'prop-sun';
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left b2-left">' +
+        '<span class="b2-badge">' + UI.icon('tools') + '随时可用小工具 · 每日播报</span>' +
+        '<div class="b2-stage">' +
+          '<img class="b2-stage-prop" src="' + UI.asset(stageIcon) + '" alt="">' +
+          '<img class="b2-stage-cat" src="' + UI.pose('wave') + '" alt="">' +
+        '</div>' +
+        '<div class="b2-chosen">' + esc(chosenText) + '</div>' +
         '<div class="b2-today">今天是 ' + (d.getMonth()+1) + ' 月 ' + d.getDate() + ' 日</div>' +
+        '<div class="pc-whisper"></div>' +
+      '</div>' +
+      '<div class="book-right b2-right">' +
         '<h1 class="b2-ask">你的心情，像哪种天气？</h1>' +
-        '<div id="syms">' + list.map(function(s){
+        '<div id="syms"' + (list.length > 4 ? ' class="b2-many"' : '') + '>' + list.map(function(s){
           return '<button type="button" class="b2-sym' + (state.picked.indexOf(s.key) >= 0 ? ' sel' : '') + '" data-k="' + s.key + '">' +
             '<img src="' + UI.asset(s.icon) + '" alt="">' +
             '<span class="nm">' + s.name + '</span><span class="md">' + s.mood + '</span></button>';
         }).join('') + '</div>' +
-        '<div class="pc-whisper"></div>' +
-      '</div>' +
-      '<div class="book-right">' +
-        '<span class="b2-badge">' + UI.icon('tools') + '随时可用小工具 · 每日播报</span>' +
-        '<img class="b2-hero" src="' + UI.pose('wave') + '" alt="">' +
-        '<div class="b2-chosen">' + esc(chosenText) + '</div>' +
         (state.mode === 'sentence'
           ? '<div class="b2-field"><div class="lb">为什么是这个天气？一句话就好</div>' +
             '<input class="inp" id="why" maxlength="80" placeholder="比如：今天和朋友一起玩了" value="' + esc(state.why) + '"></div>'

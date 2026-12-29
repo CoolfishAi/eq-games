@@ -969,6 +969,31 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .zk{font-size:15px;font-weight:900;color:var(--ink-2);text-align:center;line-height:1.1}
   .zk.off{color:var(--line-d);text-decoration:line-through}
   #vibeBtn{flex:none}
+  /* Figma 05 · D2 呼吸魔法瓶矢量标杆版式 */
+  .d2-badge--left{align-self:center;background:var(--brand-tint);color:var(--brand-deep);border-color:var(--line)}
+  .d2-left{align-items:center;text-align:center;gap:12px}
+  .d2-rhythmpill{
+    display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:7px 14px;border-radius:var(--r-pill);background:var(--surface);
+    border:1.5px solid var(--line);font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+  }
+  .d2-right .d2-badge{display:none}
+  .d2-right .d2-title{font-size:var(--fs-display);font-weight:900;letter-spacing:-.4px}
+  .d2-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;padding:0}
+  .d2-modes > button{width:100%;min-height:48px;padding:8px 6px;border-radius:var(--r-pill);font-size:var(--fs-xs)}
+  #startBtn{width:100%;min-height:56px}
+  @media (min-width:768px){
+    .d2-modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .d2-stage{height:270px}
+  }
+  @media (max-width:767px){
+    .d2-stage{height:176px}
+    .d2-left{gap:8px}
+    .d2-right{gap:8px}
+    .d2-right .d2-lead{font-size:var(--fs-xs);line-height:1.5}
+    .breathbeat .bb{padding:6px 4px}
+    .breathbeat .bb b{font-size:18px}
+  }
   /* 收尾：呼吸圈 */
   .ringwrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0}
   .ring{
@@ -1917,15 +1942,17 @@ function showIntro(){
   });
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left d2-left">' +
+        '<span class="d2-badge d2-badge--left">' + UI.icon('tools') + '随时冷静工具 · 随时可停</span>' +
         '<div class="d2-stage">' +
           '<canvas id="bottle"></canvas>' +
           '<img class="phero" src="' + UI.pose('stand') + '" alt="">' +
         '</div>' +
         '<p class="catline">我陪你一起，想慢下来就打开它</p>' +
+        '<div class="d2-rhythmpill">吸 ' + m.inhale + ' 秒 · 停 ' + m.hold + ' 秒 · 慢慢呼出 ' + m.exhale + ' 秒</div>' +
         '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="book-right">' +
+      '<div class="book-right d2-right">' +
         '<span class="d2-badge">' + UI.icon('tools') + '随时冷静工具</span>' +
         '<h1 class="d2-title">呼吸魔法瓶</h1>' +
         '<p class="d2-lead">瓶子里的水升起来时慢慢吸气，停一下，再慢慢呼气。不用数次数，随时想停都可以收好。</p>' +
