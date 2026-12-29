@@ -11,7 +11,7 @@
   .g15-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g15-rules{display:flex;gap:8px;justify-content:center}
@@ -71,6 +71,21 @@
   }
   .g15-clinical b{color:var(--warm-deep)}
   .g15-read-wrap{width:100%;max-width:520px;margin:0 auto}
+  /* Figma 05 · G15 s0 安全开场矢量标杆版式（仅版式，文案与朗读豁免逻辑不变） */
+  #s0 .g15-stagebar{justify-content:center}
+  #s0 .g15-left{align-items:center;text-align:center;gap:14px}
+  .g15-companypill{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:7px 14px;border-radius:var(--r-pill);background:var(--surface);
+    border:1.5px solid var(--line);font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);
+  }
+  .g15-rulecard{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:10px;box-shadow:var(--sh-1);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .g15-safe-note{border-left:4px solid var(--c-yellow-d)}
+  #s0 .g15-actbar > button{width:100%;min-height:56px}
   @media (min-width:768px){
     .g15-hero{width:160px;height:160px}
   }
@@ -89,23 +104,26 @@
 
   <main class="g15-main" id="s0">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g15-left">
         <div class="g15-stagebar">
           <span class="g15-badge">身体界限 · 四条守则</span>
         </div>
-        <div class="g15-hero is-pose">
+        <div class="g15-hero">
           <img id="leadImg" alt="小橘猫">
         </div>
         <div>
           <h1 class="g15-title">身体的小主人</h1>
           <p class="g15-sub">为什么玩：你的身体属于你自己。任何让你不舒服的接触，你都可以说不。</p>
         </div>
+        <div class="g15-companypill">爸爸妈妈陪着一起看 · 随时可以跳过</div>
         <div class="pc-whisper"></div>
       </div>
 
       <div class="book-right">
-        <div class="bubble bubble--flat">四条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密、保护自己的照片和视频。</div>
-        <div class="bubble bubble--flat">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
+        <div class="g15-rulecard">
+          <div class="bubble bubble--flat">四条安全守则：认识隐私部位、敢说“不”、分清好秘密和坏秘密、保护自己的照片和视频。</div>
+          <div class="bubble bubble--flat">就算对方是<span style="color:var(--brand-deep)">认识的人</span>，你一样可以拒绝。说不不是不礼貌。</div>
+        </div>
         <div class="g15-safe-note">这里没有吓人的画面，只有保护自己的办法。</div>
         <div class="g15-actbar">
           <button type="button" class="btn btn--primary" id="start">学四条守则</button>
@@ -259,7 +277,7 @@ $('quit').innerHTML = UI.icon('close');
 $('quit').addEventListener('click', function(){ track('exit', { from: state.page }); });
 window.addEventListener('pagehide', function(){ track('exit', { from: state.page }); });
 
-$('leadImg').src = UI.pose('stand');
+$('leadImg').src = UI.mascot('calm');
 $('coachImg').src = UI.mascot('calm');
 $('trustCat').src = UI.pose('stand');
 syncParentTip('s0');
