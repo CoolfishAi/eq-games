@@ -10,7 +10,7 @@
   .c5-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .c5-cnt{
@@ -37,7 +37,21 @@
     font-size:var(--fs-xs);font-weight:800;line-height:1.45;
   }
   .c5-leadline svg{width:18px;aspect-ratio:1;flex:none;color:var(--c-yellow)}
-  #opts>button{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:66px;padding:12px 14px}
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  .c5-left{align-items:center;text-align:center;gap:12px}
+  .c5-stagebar{justify-content:center}
+  #opts{gap:10px}
+  #opts>button{flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:12px 12px;text-align:center;font-size:var(--fs-sm);font-weight:800;line-height:1.45}
+  #opts>button:last-child:nth-child(odd){grid-column:1 / -1}
+  .c5-echo{width:100%}
+  #opts>button{min-height:96px}
+  @media (max-width:767px){
+    .c5-hero{width:112px;height:112px}
+    .c5-left{gap:8px}
+    .c5-story{padding:10px 12px}
+    .c5-story p{font-size:var(--fs-sm);line-height:1.55;margin-bottom:5px}
+    #opts>button{min-height:88px;padding:10px}
+  }
   .c5-idx{
     flex:none;width:28px;height:28px;border-radius:50%;background:var(--surface-2);
     color:var(--ink-3);font-size:var(--fs-xs);font-weight:900;font-style:normal;
@@ -167,7 +181,7 @@ function renderStep(){
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left c5-left">' +
         '<div class="c5-stagebar">' +
           '<span class="c5-badge">' + st.title + '</span>' +
           '<span class="c5-cnt" id="cnt">故事 ' + (state.s + 1) + ' / ' + CONFIG.stories.length + ' · 第 ' + (state.step + 1) + ' 问</span>' +
@@ -179,7 +193,7 @@ function renderStep(){
       '<div class="book-right">' +
         '<h1 class="c5-q">' + step.q + '</h1>' +
         '<div class="c5-leadline">' + UI.icon('bulb') + '<span>想想：故事里的他，此刻知道什么、还不知道什么？</span></div>' +
-        '<div class="choice-cards choice-cards--stack" id="opts">' + state.opts.map(function(o, i){
+        '<div class="choice-cards" id="opts">' + state.opts.map(function(o, i){
           return '<button type="button" class="ccard" data-i="' + i + '"><i class="c5-idx">' + 'ABC'[i] + '</i><span>' + o.t + '</span></button>';
         }).join('') + '</div>' +
         '<div class="c5-echo" id="echoHost"></div>' +

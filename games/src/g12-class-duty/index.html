@@ -11,7 +11,7 @@
   .g12-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g12-badges{display:flex;gap:6px;flex:none}
@@ -35,7 +35,15 @@
   }
   .g12-scene-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
   .g12-scene-text{margin:6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.58}
-  .g12-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  .g12-q{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink);line-height:1.35;letter-spacing:-.3px}
+  .g12-left{align-items:center;text-align:center;gap:12px}
+  .g12-stagebar{justify-content:center}
+  #opts,#micros{gap:10px}
+  #opts>button{min-height:80px;padding:12px 14px;font-size:var(--fs-sm);font-weight:800;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center}
+  #opts>button:last-child:nth-child(odd){grid-column:1 / -1}
+  #micros>button{min-height:72px}
+  #micros>button:last-child:nth-child(odd){grid-column:1 / -1;justify-content:center}
   .g12-micro-btn{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:60px;padding:10px 14px}
   .g12-micro-btn .g12-num{
     width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
@@ -51,10 +59,17 @@
     cursor:pointer;border-radius:var(--r-md);
   }
   @media (min-width:768px){
-    .g12-hero{width:160px;height:160px}
+    .g12-hero{width:164px;height:164px}
+  }
+  @media (max-width:767px){
+    .g12-hero{width:112px;height:112px}
+    .g12-left{gap:8px}
+    .g12-scene-box{padding:10px 12px}
+    .g12-q{font-size:var(--fs-h2)}
+    #opts>button{min-height:72px}
   }
   @media (max-width:360px){
-    .g12-hero{width:112px;height:112px}
+    .g12-hero{width:100px;height:100px}
   }
 </style>
 </head>
@@ -68,7 +83,7 @@
 
   <main class="g12-main" id="stageWrap">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g12-left">
         <div class="g12-stagebar">
           <span class="g12-badge" id="stageBadge">第 1 / 3 幕 · 班级小事</span>
           <div class="g12-badges" id="badges"></div>
@@ -85,8 +100,8 @@
 
       <div class="book-right">
         <p class="g12-q" id="qtitle"></p>
-        <div class="choice-cards choice-cards--stack" id="opts"></div>
-        <div class="choice-cards choice-cards--stack" id="micros" style="display:none"></div>
+        <div class="choice-cards" id="opts"></div>
+        <div class="choice-cards" id="micros" style="display:none"></div>
         <div class="g12-echo" id="fb"></div>
         <div class="g12-actbar">
           <button type="button" class="btn btn--primary" id="next" style="display:none">翻到下一件事</button>

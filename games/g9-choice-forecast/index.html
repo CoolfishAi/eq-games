@@ -923,7 +923,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g9-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g9-lamps{display:flex;gap:6px;flex:none}
@@ -942,7 +942,39 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   }
   .g9-scene-title{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);letter-spacing:.4px}
   .g9-scene-text{margin:6px 0 0;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.58}
-  .g9-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  .g9-q{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35;letter-spacing:-.3px}
+  .g9-left{align-items:center;text-align:center;gap:12px}
+  .g9-stagebar{justify-content:center}
+  #choices{gap:10px}
+  #choices>button{min-height:84px;padding:12px 14px;font-size:var(--fs-sm);font-weight:800;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center}
+  #choices>button:last-child:nth-child(odd){grid-column:1 / -1}
+  @media (min-width:768px){
+    .g9-hero{width:164px;height:164px}
+    .g9-right{gap:10px}
+    .g9-actbar{flex-direction:row;flex-wrap:nowrap}
+    #undo{order:0;flex:1;width:auto}
+    #next{order:1;flex:1.2;width:auto}
+    /* 预演展开态紧凑联动：选项收为 3 列一行，保证结果+回声+按钮一屏可见 */
+    .g9-pv #choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .g9-pv #choices>button{min-height:54px;padding:6px 8px;font-size:var(--fs-xs);line-height:1.35}
+    .g9-pv #choices>button:last-child:nth-child(odd){grid-column:auto}
+    .g9-pv .g9-machine{padding:10px 12px;gap:6px;border-radius:var(--r-md)}
+    .g9-pv #outbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .g9-pv .g9-outrow{padding:8px 10px;font-size:var(--fs-xs);margin-top:0 !important;flex-direction:column;align-items:flex-start;gap:4px}
+    .g9-pv .g9-reflect{gap:5px;padding:8px 10px}
+    .g9-pv .g9-quick{flex-wrap:nowrap;gap:6px}
+    .g9-pv .g9-qbtn{flex:1;min-width:0;padding:4px 6px;font-size:var(--fs-xs);white-space:nowrap}
+  }
+  @media (max-width:767px){
+    .g9-hero{width:112px;height:112px}
+    .g9-left{gap:8px}
+    .g9-scene-box{padding:10px 12px}
+    #choices>button{min-height:72px}
+  }
+  @media (max-width:360px){
+    .g9-hero{width:100px;height:100px}
+  }
   .g9-machine{
     width:100%;padding:14px;background:var(--surface);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-lg);box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px;
@@ -994,7 +1026,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 
   <main class="g9-main" id="stageWrap">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g9-left">
         <div class="g9-stagebar">
           <span class="g9-badge" id="stageBadge">第 1 / 6 幕 · 后果预演机</span>
           <div class="g9-lamps" id="lamps"></div>
@@ -1011,7 +1043,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 
       <div class="book-right">
         <p class="g9-q">你会怎么做？每条路都可以点开预演看看：</p>
-        <div class="choice-cards choice-cards--stack" id="choices"></div>
+        <div class="choice-cards" id="choices"></div>
         <div class="g9-machine" id="machine" style="display:none">
           <div class="g9-mhead" id="mhead"></div>
           <div id="outbox"></div>
@@ -1951,6 +1983,7 @@ function syncParentTip(){
 }
 
 function render(){
+  document.body.classList.remove('g9-pv');
   state.choice = null; state.reflect = '';
   $('stageWrap').style.display = '';
   $('resultHost').style.display = 'none';
@@ -1984,6 +2017,7 @@ function render(){
 }
 
 function forecast(o){
+  document.body.classList.add('g9-pv');
   $('machine').style.display = '';
   $('mhead').innerHTML = UI.icon('bulb') + '<span>预演结果 · 可能会发生什么</span>';
   $('outbox').innerHTML =
@@ -2019,6 +2053,7 @@ function forecast(o){
 }
 
 $('undo').onclick = function(){
+  document.body.classList.remove('g9-pv');
   SFX.play('tap');
   $('machine').style.display = 'none';
   $('fb').innerHTML = '';

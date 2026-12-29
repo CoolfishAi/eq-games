@@ -11,7 +11,7 @@
   .g5-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g5-missions{display:flex;gap:6px;flex:none}
@@ -35,7 +35,14 @@
   }
   .g5-scene-title{margin:0;font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
   .g5-scene-text{margin:6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:1.58}
-  .g5-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  .g5-q{margin:0;font-size:var(--fs-h1);font-weight:900;color:var(--ink);line-height:1.35;letter-spacing:-.3px}
+  .g5-left{align-items:center;text-align:center;gap:12px}
+  .g5-stagebar{justify-content:center}
+  #zone{gap:10px}
+  #zone>button{min-height:78px;padding:12px 14px;font-size:var(--fs-sm);font-weight:800;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center}
+  #zone>button.g5-order-btn{justify-content:flex-start;text-align:left}
+  #zone>button:last-child:nth-child(odd){grid-column:1 / -1}
   .g5-order-btn{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:58px;padding:10px 14px}
   .g5-order-btn .g5-num{
     width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-2);
@@ -63,10 +70,17 @@
     cursor:pointer;border-radius:var(--r-md);
   }
   @media (min-width:768px){
-    .g5-hero{width:160px;height:160px}
+    .g5-hero{width:164px;height:164px}
+  }
+  @media (max-width:767px){
+    .g5-hero{width:112px;height:112px}
+    .g5-left{gap:8px}
+    .g5-scene-box{padding:10px 12px}
+    .g5-q{font-size:var(--fs-h2)}
+    #zone>button{min-height:68px}
   }
   @media (max-width:360px){
-    .g5-hero{width:112px;height:112px}
+    .g5-hero{width:100px;height:100px}
   }
 </style>
 </head>
@@ -80,7 +94,7 @@
 
   <main class="g5-main" id="stageWrap">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g5-left">
         <div class="g5-stagebar">
           <span class="g5-badge" id="stageBadge">第 1 / 5 课 · 举手发言</span>
           <div class="g5-missions" id="missions"></div>
@@ -245,7 +259,7 @@ function gentle(msg){
 
 function renderChoice(s){
   var z = $('zone');
-  z.className = 'choice-cards choice-cards--stack';
+  z.className = 'choice-cards';
   z.innerHTML = UI.shuffle(s.options.slice()).map(function(o){
     return '<button type="button" class="ccard">' + o + '</button>';
   }).join('');
@@ -268,7 +282,7 @@ function renderChoice(s){
 
 function renderOrder(s){
   var z = $('zone');
-  z.className = 'choice-cards choice-cards--stack';
+  z.className = 'choice-cards';
   z.innerHTML = UI.shuffle(s.items.slice()).map(function(t){
     return '<button type="button" class="ccard g5-order-btn" data-t="' + t + '"><span class="g5-num">?</span><span>' + t + '</span></button>';
   }).join('');
