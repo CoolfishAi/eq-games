@@ -292,5 +292,23 @@
     "w": 200,
     "h": 200,
     "bytes": 6122
+  },
+  "prop-brain-bridge": {
+    "file": "prop-brain-bridge.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6206
+  },
+  "prop-three-shoes": {
+    "file": "prop-three-shoes.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5906
+  },
+  "prop-heart-mic": {
+    "file": "prop-heart-mic.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 5846
   }
 }

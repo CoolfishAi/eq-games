@@ -1,0 +1,122 @@
+/* ============================================================
+   eq-games 沟通与体谅系列 · 共享组件层样式（EmpathyKit）
+   由 tools/sync-empathy-kit.mjs 内联到 B6 / B7 / B8 页面源码
+   约束：仅使用令牌色 / 圆角 / 阴影 / 字号；仅使用 .ek-* 自定义类
+   ============================================================ */
+.ek-treebar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--ok-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-pill);padding:5px 6px 5px 14px;width:100%;
+}
+.ek-treeleft{display:flex;align-items:center;gap:7px;min-width:0;font-size:var(--fs-sm);font-weight:900;color:var(--ink)}
+.ek-treeleft svg{font-size:20px;color:var(--c-green);flex:none}
+.ek-treenum{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;
+  font-size:var(--fs-body);font-weight:900;color:var(--ok-deep);
+}
+.ek-treemeta{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);white-space:nowrap}
+.ek-phrasebtn{
+  min-height:48px;padding:0 14px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--sh-1);flex:none;
+}
+.ek-phrasebtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .ek-phrasebtn:hover{background:var(--surface-2)}
+}
+
+/* 双心状态卡：我的心 vs 她的心 */
+.ek-dualhearts{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;
+}
+.ek-heartcard{
+  border-radius:var(--r-lg);padding:12px 12px 10px;border:2px solid var(--line-d);
+  background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:6px;
+  text-align:center;transition:transform var(--dur-2) var(--ease-pop),background var(--dur-2),border-color var(--dur-2);
+}
+.ek-heartico{
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:30px;background:var(--surface-2);color:var(--ink-3);
+}
+.ek-heartico svg{font-size:32px}
+.ek-heartwho{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+.ek-hearttxt{font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.35}
+.ek-heartcard.tone-cold{background:var(--surface-2);border-color:var(--line-d)}
+.ek-heartcard.tone-warm{background:var(--brand-tint);border-color:var(--brand-soft)}
+.ek-heartcard.tone-warm .ek-heartico{background:var(--surface);color:var(--brand-deep)}
+.ek-heartcard.tone-close{background:var(--ok-tint);border-color:var(--c-green)}
+.ek-heartcard.tone-close .ek-heartico{background:var(--surface);color:var(--brand)}
+.ek-heartcard.tone-close .ek-heartico svg{animation:ekBeat var(--dur-3) var(--ease-pop) both}
+@keyframes ekBeat{
+  0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}
+}
+
+/* 三行暖心话术卡 */
+.ek-phrasecard{
+  background:var(--surface);border:2px solid var(--brand-soft);
+  border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+}
+.ek-phrasehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ek-ptitle{font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.ek-ptitle svg{font-size:17px;color:var(--brand)}
+.ek-readbtn{
+  min-height:48px;padding:4px 12px;border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
+  background:var(--brand-tint);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex:none;
+}
+.ek-readbtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .ek-readbtn:hover{background:var(--surface-2)}
+}
+.ek-plines{display:flex;flex-direction:column;gap:8px}
+.ek-pline{
+  display:flex;align-items:flex-start;gap:8px;background:var(--surface-2);
+  border-radius:var(--r-md);padding:9px 11px;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.45;
+}
+.ek-pline b{
+  flex:none;font-size:var(--fs-xs);font-weight:900;border-radius:var(--r-pill);
+  padding:2px 8px;margin-top:1px;background:var(--brand-tint);color:var(--brand-deep);
+}
+
+/* 我的暖心话夹（弹层内） */
+.ek-pk-hd{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding-right:36px}
+.ek-pk-hd img{width:58px;height:58px;object-fit:contain;flex:none}
+.ek-pk-title{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.25}
+.ek-pk-sub{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);margin:4px 0 0;line-height:1.45}
+.ek-pk-tree{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--ok-tint);border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;
+  font-size:var(--fs-sm);font-weight:900;color:var(--ok-deep);
+}
+.ek-pk-list{display:flex;flex-direction:column;gap:10px}
+.ek-pk-item{
+  background:var(--surface-2);border:2px solid var(--line);border-radius:var(--r-lg);padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ek-pk-tag{font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep)}
+.ek-pk-text{font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.5;margin:0}
+.ek-pk-ops{display:flex;flex-wrap:wrap;gap:8px}
+.ek-pk-say{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.ek-pk-said{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--c-green);border-radius:var(--r-pill);
+  background:var(--ok-tint);color:var(--ok-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.ek-pk-said.done{background:var(--surface);color:var(--ink-3);border-color:var(--line-d);cursor:default}
+.ek-pk-empty{
+  font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:var(--surface-2);
+  border-radius:var(--r-md);padding:14px;line-height:1.5;margin:0;
+}
+.ek-pk-note{
+  margin-top:12px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
+  background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;line-height:1.5;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ek-heartcard, .ek-heartcard.tone-close .ek-heartico svg{animation:none;transition:none}
+}
