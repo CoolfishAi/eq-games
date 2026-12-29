@@ -923,7 +923,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g11-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g11-lamps{display:flex;gap:6px;flex:none}
@@ -949,6 +949,11 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g11-mind-lab{margin:0;font-size:var(--fs-xs);font-weight:900;color:var(--warm-deep)}
   .g11-mind-txt{margin:4px 0 0;font-size:var(--fs-sm);font-weight:800;color:var(--ink);line-height:1.55}
   .g11-q{margin:0;font-size:var(--fs-sm);font-weight:900;color:var(--brand-deep);line-height:1.45}
+  .g11-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g11-mind{border-radius:var(--r-lg);padding:14px 16px}
+  .g11-q{font-size:var(--fs-body);color:var(--ink)}
+  .g11-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #ppool>button{min-height:64px;border-radius:var(--r-lg);font-size:var(--fs-body)}
   .g11-puzzle{display:flex;flex-direction:column;gap:10px;width:100%}
   .g11-slotline{
     min-height:54px;border:1.5px dashed var(--brand-soft);border-radius:var(--r-md);
@@ -961,6 +966,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   }
   .g11-slotline .g11-slotph{background:transparent;border:0;padding:0;color:var(--ink-3);font-size:var(--fs-xs);font-weight:800}
   .g11-pool{display:flex;flex-direction:column;gap:8px;width:100%}
+  .g11-slotline{border-radius:var(--r-lg)}
   .g11-echo{width:100%}
   .g11-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%;display:flex;flex-direction:column;gap:8px}
   .g11-skip{
@@ -1017,7 +1023,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
       </div>
 
       <div class="book-right">
-        <p class="g11-q" id="promptTxt">第一步 · 先看看长辈为什么这样做</p>
+        <p class="g11-q g11-qmain" id="promptTxt">第一步 · 先看看长辈为什么这样做</p>
         <button type="button" class="btn btn--primary" id="peek">看看长辈的心里话</button>
         <div class="g11-puzzle" id="puzzle" style="display:none">
           <div class="g11-slotline" id="pslot"></div>

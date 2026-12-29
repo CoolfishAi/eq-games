@@ -923,7 +923,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g8-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g8-cnt{
@@ -954,6 +954,11 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g8-order-btn.picked .g8-num{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
   .g8-echo{width:100%}
   .g8-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%;display:flex;flex-direction:column;gap:8px}
+  .g8-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g8-q{font-size:var(--fs-body);color:var(--ink)}
+  .g8-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #opts>button{min-height:84px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  #stop3>.g8-order-btn{min-height:60px;border-radius:var(--r-lg);font-size:var(--fs-body)}
   .g8-waitbox{
     display:flex;flex-direction:column;align-items:center;gap:14px;
     padding:20px 16px;background:var(--surface);border:1.5px solid var(--line);
@@ -1012,7 +1017,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
       </div>
 
       <div class="book-right">
-        <p class="g8-q">等的时候，哪种办法更帮得上忙？</p>
+        <p class="g8-q g8-qmain">等的时候，哪种办法更帮得上忙？</p>
         <div class="choice-cards" id="opts"></div>
         <p class="g8-q" id="stopTitle" style="display:none">再按顺序练一次“停机三步”：</p>
         <div class="choice-cards choice-cards--stack" id="stop3" style="display:none"></div>

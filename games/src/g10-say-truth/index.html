@@ -11,7 +11,7 @@
   .g10-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g10-lamps{display:flex;gap:6px;flex:none}
@@ -52,6 +52,15 @@
   .g10-pool{display:flex;flex-direction:column;gap:8px;width:100%}
   .g10-echo{width:100%}
   .g10-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  .g10-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g10-q{font-size:var(--fs-body);color:var(--ink)}
+  .g10-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #fears>button{min-height:78px;border-radius:var(--r-lg);justify-content:center;font-size:var(--fs-body)}
+  #fears>button.picked{grid-column:1 / -1;min-height:56px}
+  #steps>.g10-order-btn{min-height:62px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  #dilemmas>button{min-height:104px;border-radius:var(--r-lg);justify-content:center;font-size:var(--fs-h2)}
+  .g10-slotline{border-radius:var(--r-lg)}
+  #ppool>button{min-height:52px;border-radius:var(--r-md);font-size:var(--fs-sm);justify-content:center}
   @media (min-width:768px){
     .g10-hero{width:160px;height:160px}
   }
@@ -86,7 +95,7 @@
       </div>
 
       <div class="book-right">
-        <p class="g10-q">第一步 · 先说说，你可能会担心什么？</p>
+        <p class="g10-q g10-qmain">第一步 · 先说说，你可能会担心什么？</p>
         <div class="choice-cards" id="fears"></div>
         <p class="g10-q" id="q2title" style="display:none">第二步 · 按顺序练四步</p>
         <div class="choice-cards choice-cards--stack" id="steps" style="display:none"></div>
@@ -121,7 +130,7 @@
       </div>
 
       <div class="book-right">
-        <p class="g10-q">有时我们需要大人帮忙。看看这种说法是不是在求助：</p>
+        <p class="g10-q g10-qmain">有时我们需要大人帮忙。看看这种说法是不是在求助：</p>
         <div class="choice-cards" id="dilemmas"></div>
         <div class="g10-echo" id="fb2"></div>
         <div class="g10-actbar">
