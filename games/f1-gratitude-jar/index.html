@@ -1020,7 +1020,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     border-radius:var(--r-lg);padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left;
     box-shadow:var(--sh-1);
   }
-  .f1-jarbox canvas{width:96px;height:auto;flex:none;display:block}
+  .f1-jarbox canvas{width:124px;height:auto;flex:none;display:block}
   .f1-jarinfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   .f1-jarhint{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);margin:0;line-height:1.45}
   .f1-jarhint b{color:var(--brand-deep);font-size:18px}
@@ -1053,6 +1053,37 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     .f1-acts{flex-direction:row}
     .f1-acts > *{flex:1}
   }
+
+  /* Figma 05 · F1 感恩罐家庭版矢量标杆版式 */
+  .f1-headpill{
+    display:none;align-items:center;flex:none;order:10;
+    padding:6px 12px;border-radius:var(--r-pill);
+    background:var(--brand-tint);color:var(--brand-deep);
+    font-size:var(--fs-xs);font-weight:900;white-space:nowrap;
+  }
+  .f1-left{align-items:center;text-align:center;gap:12px}
+  .f1-left .f1-badge{align-self:center}
+  .f1-jarstage{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:18px;
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px 12px;
+  }
+  .f1-jarstage .f1-jarhero{width:120px;height:120px}
+  .f1-jarstage-cat{width:92px;height:92px;object-fit:contain}
+  .f1-seg{border-radius:var(--r-pill)}
+  #putBtn,#openBtn{min-height:56px;border-radius:var(--r-md)}
+  .f1-right{gap:10px}
+  @media (max-width:767px){
+    .f1-jarstage{padding:8px 10px;gap:12px}
+    .f1-jarstage .f1-jarhero{width:84px;height:84px}
+    .f1-jarstage-cat{width:64px;height:64px}
+    .f1-left{gap:8px}
+    .f1-left .f1-minis b{font-size:18px}
+    .f1-howto{padding:8px 12px}
+  }
+  @media (min-width:1024px){
+    .f1-headpill{display:inline-flex}
+  }
 </style>
 </head>
 <body data-brand="f" data-ui="v2" data-need="prop-jar,cat-pose-cheer,cat-happy">
@@ -1061,6 +1092,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   <div class="play-head">
     <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
     <div class="pbar"><i id="bar"></i></div>
+    <span class="f1-headpill">家里一起练 · 周末开罐仪式</span>
   </div>
   <div id="screen"></div>
 </div>
@@ -1962,8 +1994,12 @@ function renderSetup(){
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
-        '<img class="f1-jarhero" src="' + UI.asset('prop-jar') + '" alt="感恩罐">' +
+      '<div class="book-left f1-left">' +
+        '<span class="f1-badge">' + UI.icon('tools') + '家庭陪伴工具 · 感恩罐</span>' +
+        '<div class="f1-jarstage">' +
+          '<img class="f1-jarhero" src="' + UI.asset('prop-jar') + '" alt="感恩罐">' +
+          '<img class="f1-jarstage-cat" src="' + UI.asset('cat-happy') + '" alt="">' +
+        '</div>' +
         '<div class="f1-minis">' +
           '<div class="f1-mini"><b>' + todayCount(state.me) + '</b><span>今天写的</span></div>' +
           '<div class="f1-mini"><b>' + state.notes.length + '</b><span>罐子里</span></div>' +
@@ -1972,8 +2008,7 @@ function renderSetup(){
         recent +
         '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="book-right">' +
-        '<span class="f1-badge">' + UI.icon('tools') + '家庭陪伴工具 · 感恩罐</span>' +
+      '<div class="book-right f1-right">' +
         '<h1 class="f1-title">感恩罐家庭版</h1>' +
         '<p class="f1-lead">每天可以写 0～3 张感谢纸条放进罐子，周末全家人一起开罐读出来。</p>' +
         '<div class="f1-howto">' +
@@ -2059,7 +2094,8 @@ function renderWrite(){
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left f1-left">' +
+        '<span class="f1-badge">' + UI.icon('heart') + '家里一起练 · 感恩罐家庭版</span>' +
         '<div class="f1-jarbox" id="jarWrap" data-dropzone>' +
           '<canvas id="jar" width="' + CONFIG.jar.width + '" height="' + CONFIG.jar.height + '"></canvas>' +
           '<div class="f1-jarinfo">' +

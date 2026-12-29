@@ -115,16 +115,54 @@
     border-radius:var(--r-pill);padding:2px 8px;margin-top:1px}
   .trow .tv{font-size:var(--fs-sm);font-weight:700;color:var(--ink);line-height:1.55}
 
-  .e1-actions{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px}
-  .e1-actions .main{width:100%}
+  .e1-actions{width:100%;margin-top:auto;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding-top:6px}
+  .e1-actions .main{flex:1 1 200px;width:auto}
 
+  /* Figma 05 · E1 和平桌五步棋矢量标杆版式 */
+  #ptext{order:10}
+  .e1-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);
+    background:var(--brand-tint);color:var(--brand-deep);border:1.5px solid var(--line);
+    font-size:var(--fs-xs);font-weight:900;
+  }
+  .e1-left{align-items:center;text-align:center;gap:12px}
+  .e1-left .e1-pane{align-items:center}
+  .e1-left .sitbar{background:var(--surface);border-color:var(--line);border-bottom:3px solid var(--line-d);box-shadow:var(--sh-1);text-align:left}
+  .e1-herostage{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:14px 12px;
+  }
+  .e1-herostage img.cat{width:88px;height:88px;object-fit:contain}
+  .e1-herostage img.prop{width:118px;height:104px;object-fit:contain}
+  .e1-herostage img.ear{width:62px;height:62px;object-fit:contain}
+  .herowrap{
+    width:100%;padding:12px;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);
+  }
+  #body{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+  #body>.sh,#body>.sd,#body>.moods,#body>.winput{grid-column:1 / -1}
+  #body>.sh{margin-bottom:0}
+  #body>.sd{margin-bottom:0}
+  .moods{grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+  .mood{font-size:16px;min-height:64px}
+  .obtn{margin-bottom:0;min-height:60px;padding:11px 13px;font-size:15px;display:flex;align-items:center}
+  .backstep{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    color:var(--ink-2);font-weight:900;box-shadow:var(--sh-1);min-height:52px;
+  }
+  #undo{order:-1;flex:1 1 160px}
+  #planBtn{order:1;flex:2 1 220px}
   @media (min-width:768px){
     #screen{justify-content:center}
-    .moods{grid-template-columns:1fr 1fr}
+    .moods{grid-template-columns:repeat(2,1fr)}
+    #body{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .obtn{min-height:76px;padding:12px 14px}
+    .mood{font-size:var(--fs-sm)}
   }
 </style>
 </head>
-<body data-brand="e" data-ui="v2" data-need="cat-calm,cat-angry,cat-wronged,cat-fear,cat-pose-stand,cat-pose-wave,cat-pose-think,cat-pose-cheer,prop-table,prop-note,prop-bulb">
+<body data-brand="e" data-ui="v2" data-need="cat-calm,cat-angry,cat-wronged,cat-fear,cat-pose-stand,cat-pose-wave,cat-pose-think,cat-pose-cheer,prop-table,prop-ear,prop-note,prop-bulb">
 
 <div class="app">
   <div class="play-head" id="phead">
@@ -256,7 +294,8 @@ function showRules(){
           '<h1 class="e1-title">和平桌五步棋</h1>' +
           '<p class="e1-lead">坐到和平桌边，把心里的话一步一步说清楚。走错可以退回上一步，不扣分。</p>' +
           '<div class="herowrap"><img class="cat" src="' + UI.asset('cat-pose-stand') + '" alt="">' +
-            '<img class="prop" src="' + UI.asset('prop-table') + '" alt=""></div>' +
+            '<img class="prop" src="' + UI.asset('prop-table') + '" alt="">' +
+            '<img class="prop" src="' + UI.asset('prop-ear') + '" alt="" style="width:56px;margin-left:4px"></div>' +
           '<div class="flow">' +
             '<span class="fw">冷静</span><span class="fa">›</span>' +
             '<span class="fw">说感受</span><span class="fa">›</span>' +
@@ -361,9 +400,15 @@ function renderGame(){
   if (state.step > 0) extra = '<button type="button" class="backstep" id="undo">回到上一步</button>';
 
   screen.innerHTML =
-    boardHTML() +
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left e1-left">' +
+        '<span class="e1-badge">冲突合作 · E1 和平桌五步棋</span>' +
+        '<div class="e1-herostage">' +
+          '<img class="cat" src="' + UI.asset('cat-calm') + '" alt="">' +
+          '<img class="prop" src="' + UI.asset('prop-table') + '" alt="">' +
+          '<img class="ear" src="' + UI.asset('prop-ear') + '" alt="">' +
+        '</div>' +
+        boardHTML() +
         '<div class="e1-pane">' +
           '<div class="sitbar"><img class="sc" src="' + UI.asset(POSE_BY_STEP[step.key]) + '" alt="">' +
             '<div class="sx">' + esc(sit.title) + '</div></div>' +
