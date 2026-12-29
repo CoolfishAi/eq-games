@@ -580,7 +580,7 @@
   }
 </style>
 </head>
-<body data-brand="a" data-ui="v2" data-need="happy,angry,sad,fear,wronged,calm,cat-pose-cheer,prop-thermometer,prop-extinguisher,prop-sun,prop-jar,prop-table,prop-bulb,prop-mic,prop-heart">
+<body data-brand="a" data-ui="v2" data-need="happy,angry,sad,fear,wronged,calm,cat-pose-cheer,prop-thermometer,prop-extinguisher,prop-sun,prop-jar,prop-table,prop-bulb,prop-mic,prop-heart,prop-tv-pact,prop-rocket-book,prop-stamp-book">
 
 <div class="lobby-shell">
   <!-- PC 左侧 260px 绘本目录栏 -->
@@ -663,7 +663,7 @@ const PENDING_REVIEW = [];
 function isReview(id){ return PENDING_REVIEW.indexOf(id) >= 0; }
 function liveItems(grp){ return grp.items.filter(function(it){ return !isReview(it.id); }); }
 
-/* ===== 9 分册 × 50 款游戏清单（仅游戏条目使用 id / dir；分册使用 shelf） ===== */
+/* ===== 9 分册 × 53 款游戏清单（仅游戏条目使用 id / dir；分册使用 shelf） ===== */
 const GAMES = [
   { shelf:'a', g:'A', brand:'a', title:'认识情绪', desc:'说出“我现在是什么感觉”', icon:'eye', items:[
     { id:'a1', no:'A1', name:'情绪脸谱翻翻乐', age:'6-8岁', ages:['5-7','8-12'], desc:'翻开表情卡和情绪词卡配对，点亮情绪灯', pain:'孩子分不清开心、委屈、害怕的区别', tip:'陪他一起模仿卡片表情，再问今天哪个最像自己。', art:'cat-happy', dir:'a1-emotion-match' },
@@ -705,7 +705,10 @@ const GAMES = [
     { id:'f1', no:'F1', name:'感恩罐家庭版', age:'6-12岁', ages:['5-7','8-12','family'], desc:'写张感谢纸条投进罐子，周末一起开罐读', pain:'家人之间习惯了付出，很少说谢谢', tip:'周末一起打开罐子读纸条，留出几分钟温暖时光。', art:'prop-jar', dir:'f1-gratitude-jar' },
     { id:'f2', no:'F2', name:'家庭会议小主持人', age:'7-12岁', ages:['5-7','8-12','family'], desc:'当一次主持人，带全家开 15 分钟家庭会议', pain:'家里立规矩总变成大人单向说教', tip:'真的让孩子主持 15 分钟，大人也举手轮流发言。', art:'prop-table', dir:'f2-family-meeting' },
     { id:'f3', no:'F3', name:'长辈记忆收藏馆', age:'7-12岁', ages:['5-7','8-12','family'], desc:'九张访谈卡，收藏长辈的童年与现在', pain:'和爷爷奶奶、外公外婆聊天少话题', tip:'选 2 张问题卡，让孩子当小记者采访长辈。', art:'prop-heart', dir:'f3-grandparent-memory' },
-    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', ages:['5-7','8-12','family'], desc:'认领家务、认真完成，家人互相点亮感谢星', pain:'一提做家务就推托，觉得是帮大人忙', tip:'少说“帮妈妈做”，改说“这是我们家一起分工的事”。', art:'prop-sun', dir:'f4-chores-quest' }
+    { id:'f4', no:'F4', name:'家务合作闯关', age:'6-12岁', ages:['5-7','8-12','family'], desc:'认领家务、认真完成，家人互相点亮感谢星', pain:'一提做家务就推托，觉得是帮大人忙', tip:'少说“帮妈妈做”，改说“这是我们家一起分工的事”。', art:'prop-sun', dir:'f4-chores-quest' },
+    { id:'f5', no:'F5', name:'电视约定小管家', age:'5-10岁', ages:['5-7','8-12','family'], desc:'一起定电视时长，温柔预告到点关机存时间罐', pain:'看电视到点不撒手，一关电视就哭闹或讨价还价', tip:'切到正式计时放在电视机旁，关机后马上接住约好的过渡小活动。', art:'prop-tv-pact', dir:'f5-screen-pact' },
+    { id:'f6', no:'F6', name:'作业小火箭', age:'6-12岁', ages:['5-7','8-12','family'], desc:'作业切小块，用点火仪式和拉回练习开始写', pain:'一说写作业就磨蹭发呆，作业一多就畏难不开始', tip:'只问一句“先做哪一小块”，不催整张卷子，把第一步切到最小。', art:'prop-rocket-book', dir:'f6-homework-launch' },
+    { id:'f7', no:'F7', name:'习惯印章小铺', age:'5-12岁', ages:['5-7','8-12','family'], desc:'弹性打卡不断链，漏掉接回章兑换特权券', pain:'习惯打卡断一天就放弃，家长天天催反而更反感', tip:'漏签时只问“明天用哪个小提醒接回来？”，别让修复变成批评。', art:'prop-stamp-book', dir:'f7-habit-stamp' }
   ]},
   { shelf:'g1', g:'G', brand:'g', title:'交友与边界', desc:'交朋友、处关系、守住舒服的边界', icon:'parent', items:[
     { id:'g1', no:'G1', name:'交朋友闯关站', age:'6-9岁', ages:['5-7','8-12'], desc:'学会加入大家，被拒绝也有办法', pain:'想一起玩不敢开口，或被拒绝很失落', tip:'帮孩子区分“现在不一起玩”不等于“不喜欢我”。', art:'cat-happy', dir:'g1-friend-quest' },
@@ -828,7 +831,7 @@ function initChrome(){
   var catHead = UI.mascot('happy');
   document.getElementById('sideBrand').innerHTML =
     '<img src="' + catHead + '" alt="" draggable="false">' +
-    '<div class="side-brand-tx"><strong>心情小乐园</strong><span>50 本儿童情商画册</span></div>';
+    '<div class="side-brand-tx"><strong>心情小乐园</strong><span>53 本儿童情商画册</span></div>';
 
   document.getElementById('brandHead').innerHTML =
     '<img src="' + catHead + '" alt="" draggable="false">' +
@@ -1202,7 +1205,7 @@ function renderAlbum(){
     return;
   }
 
-  /* 跨全站 50 项筛选（按分册轻标题分组，零空屏） */
+  /* 跨全站 53 项筛选（按分册轻标题分组，零空屏） */
   var fObj = FILTERS.find(function(f){ return f.k === state.filter; }) || FILTERS[0];
   var matchedGroups = [];
   var totalMatched = 0;
@@ -1326,7 +1329,7 @@ function renderParent(){
         '<div class="pguide-tx"><h3>再多聊一句</h3><p>' + tips[1] + '</p></div>' +
       '</article>' +
     '</div>' +
-    '<div class="privacy-box">' + UI.icon('lock') + '<span>全部 50 本画册与贴纸记录均保存在本机浏览器内，不上传、不联网、不建账号，也不设排行榜和分数惩罚。</span></div>' +
+    '<div class="privacy-box">' + UI.icon('lock') + '<span>全部 53 本画册与贴纸记录均保存在本机浏览器内，不上传、不联网、不建账号，也不设排行榜和分数惩罚。</span></div>' +
     '<div class="back-album-row"><button type="button" class="back-album-btn" id="parentBack">' + UI.icon('left') + '回到心情画册</button></div>' +
   '</div>';
 

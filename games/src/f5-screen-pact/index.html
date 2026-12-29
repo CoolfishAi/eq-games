@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>电视约定小管家</title>
+<style id="rule-kit-css">
+/* ============================================================
+   eq-games 家庭规则养成 · 共享组件层样式（RuleKit）
+   由 tools/sync-rule-kit.mjs 内联到 F5 / F6 / F7 页面源码
+   约束：仅使用令牌色 / 圆角 / 阴影；仅使用 .rk-* 自定义类
+   ============================================================ */
+.rk-coinbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--warm-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-pill);padding:5px 6px 5px 14px;width:100%;
+}
+.rk-coinleft{display:flex;align-items:center;gap:7px;font-size:var(--fs-sm);font-weight:900;color:var(--ink)}
+.rk-coinleft svg{font-size:20px;color:var(--c-yellow);flex:none}
+.rk-coinnum{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;
+  font-size:var(--fs-body);font-weight:900;color:var(--warm-deep);
+}
+.rk-coinbtn{
+  min-height:48px;padding:0 14px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--sh-1);
+}
+.rk-coinbtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .rk-coinbtn:hover{background:var(--surface-2)}
+}
+
+/* 双签名契约卡 */
+.rk-pact{
+  background:var(--surface);border:2px dashed var(--brand-soft);
+  border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+}
+.rk-pacthead{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+.rk-pacthead svg{font-size:17px;color:var(--brand)}
+.rk-pactrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rk-signbtn{
+  min-height:56px;border-radius:var(--r-md);border:2px solid var(--line-d);
+  background:var(--surface-2);color:var(--ink);font-family:inherit;
+  font-size:var(--fs-sm);font-weight:900;cursor:pointer;padding:8px 10px;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.35;
+}
+.rk-signbtn svg{font-size:20px;flex:none;color:var(--ink-3)}
+.rk-signbtn.signed{background:var(--ok-tint);border-color:var(--c-green);color:var(--ok-deep)}
+.rk-signbtn.signed svg{color:var(--c-green)}
+.rk-pactfoot{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);text-align:center;line-height:1.45}
+
+/* 特权小铺 */
+.rk-shop-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:36px}
+.rk-shop-hd img{width:58px;height:58px;object-fit:contain;flex:none}
+.rk-shop-title{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.25}
+.rk-shop-sub{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);margin:4px 0 0;line-height:1.45}
+.rk-shop-balance{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--warm-tint);border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;
+  font-size:var(--fs-body);font-weight:900;color:var(--warm-deep);
+}
+.rk-shop-balance span{display:inline-flex;align-items:center;gap:6px}
+.rk-shop-balance svg{color:var(--c-yellow);font-size:22px}
+.rk-shoplist{display:flex;flex-direction:column;gap:10px}
+.rk-shopitem{
+  display:flex;align-items:center;gap:12px;background:var(--surface-2);
+  border:2px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;
+}
+.rk-shopico{
+  width:48px;height:48px;flex:none;border-radius:50%;background:var(--surface);
+  border:2px solid var(--brand-soft);color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.rk-shopinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rk-shopname{font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+.rk-shopdesc{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.45}
+.rk-buybtn{
+  min-height:48px;min-width:82px;padding:6px 12px;border:0;border-radius:var(--r-md);
+  background:var(--btn);color:var(--ink-inv);font-family:inherit;
+  font-size:var(--fs-sm);font-weight:900;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;
+}
+.rk-buybtn svg{font-size:16px;color:var(--c-yellow-t)}
+.rk-buybtn:disabled{background:var(--line);color:var(--ink-3);cursor:not-allowed}
+.rk-mytickets{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.rk-mytitle{font-size:var(--fs-sm);font-weight:900;color:var(--ink);margin:0}
+.rk-myticket{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--ok-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-md);padding:8px 12px;
+}
+.rk-myticket.used{background:var(--surface-2);border-color:var(--line);opacity:.75}
+.rk-mytname{font-size:var(--fs-sm);font-weight:900;color:var(--ink);display:flex;align-items:center;gap:6px}
+.rk-mytname svg{color:var(--c-green);font-size:18px}
+.rk-usebtn{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--c-green);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ok-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;flex:none;
+}
+.rk-usedtag{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+.rk-shopnote{
+  margin-top:12px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
+  background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;line-height:1.5;
+}
+.rk-empty{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);margin:4px 0 0}
+
+/* 糖果风印章（盖章动画） */
+.rk-stampmark{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid currentColor;display:inline-flex;align-items:center;justify-content:center;
+  font-size:var(--fs-body);font-weight:900;line-height:1.1;position:relative;
+  box-shadow:inset 0 0 0 2px var(--surface);transform:rotate(-8deg);
+  animation:rkStampIn var(--dur-3) var(--ease-pop) both;
+}
+.rk-stampmark::after{
+  content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed currentColor;opacity:.55;
+}
+.rk-stampmark.tone-main{color:var(--brand-deep);background:var(--brand-tint)}
+.rk-stampmark.tone-fix{color:var(--c-blue-d);background:var(--c-blue-t)}
+.rk-stampmark.tone-ok{color:var(--ok-deep);background:var(--ok-tint)}
+@keyframes rkStampIn{
+  0%{transform:scale(1.7) rotate(-18deg);opacity:0}
+  100%{transform:scale(1) rotate(-8deg);opacity:1}
+}
+</style>
+<style>
+  .f5-main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+  .f5-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.32}
+  .f5-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:center;
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);color:var(--brand-deep);
+    border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-xs);font-weight:900;
+  }
+  .f5-badge svg{font-size:16px}
+  .f5-hero{
+    background:var(--surface);border-radius:var(--r-lg);border:1.5px solid var(--line);
+    box-shadow:var(--sh-1);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;
+  }
+  .f5-hero img.f5-tvimg{width:168px;height:168px;object-fit:contain}
+  .f5-catdot{
+    position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:50%;
+    background:var(--brand-tint);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--sh-1);
+  }
+  .f5-catdot img{width:44px;height:44px;object-fit:contain}
+  .f5-scbox{
+    background:var(--brand-tint);border-radius:var(--r-lg);padding:12px 14px;
+    display:flex;flex-direction:column;gap:5px;
+  }
+  .f5-scbox h2{margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.35}
+  .f5-scbox p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .f5-sub{font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);margin:2px 0 0}
+  .f5-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .f5-seg button{
+    min-height:48px;border-radius:var(--r-pill);border:2px solid var(--line-d);
+    background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:var(--fs-xs);font-weight:900;cursor:pointer;padding:4px 8px;
+  }
+  .f5-seg button.on{background:var(--brand-tint);border-color:var(--brand);color:var(--brand-deep)}
+  .f5-minrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .f5-minbtn{
+    min-height:62px;border-radius:var(--r-lg);border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;
+  }
+  .f5-minbtn b{font-size:var(--fs-h2);font-weight:900}
+  .f5-minbtn span{font-size:var(--fs-xs);font-weight:800;color:var(--ink-2)}
+  .f5-minbtn.on{border-color:var(--brand);background:var(--brand-tint)}
+  .f5-minbtn.on b{color:var(--brand-deep)}
+  .f5-bridgerow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .f5-bridgebtn{
+    min-height:52px;border-radius:var(--r-md);border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--fs-xs);font-weight:900;cursor:pointer;
+    display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px 12px;
+  }
+  .f5-bridgebtn img{width:28px;height:28px;object-fit:contain;flex:none}
+  .f5-bridgebtn.on{border-color:var(--brand);background:var(--brand-tint)}
+  .f5-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+  .f5-ghost{
+    width:100%;min-height:48px;border-radius:var(--r-pill);border:2px solid var(--line-d);
+    background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--fs-sm);font-weight:900;cursor:pointer;padding:6px 14px;
+  }
+  .f5-tvbox{
+    background:var(--surface);border-radius:var(--r-lg);border:1.5px solid var(--line);
+    box-shadow:var(--sh-1);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .f5-screenbox{
+    width:100%;border-radius:var(--r-md);background:var(--paper-2);border:2px solid var(--brand-soft);
+    padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .f5-screenbox.off{background:var(--surface-2);border-color:var(--line-d)}
+  .f5-playtag{
+    display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--brand-tint);border-radius:var(--r-pill);padding:4px 10px;
+  }
+  .f5-playtag svg{font-size:14px}
+  .f5-clock{font-size:var(--fs-num-xl);font-weight:900;color:var(--ink);line-height:1.1}
+  .f5-sand{width:100%;height:14px;border-radius:var(--r-pill);background:var(--paper-edge)}
+  .f5-sand i{display:block;height:100%;border-radius:var(--r-pill);background:var(--c-green);width:100%}
+  .f5-sand i.warm{background:var(--warm)}
+  .f5-road{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .f5-road span{
+    text-align:center;font-size:var(--fs-xs);font-weight:800;color:var(--ink-3);
+    background:var(--surface-2);border-radius:var(--r-pill);padding:7px 4px;
+  }
+  .f5-road span.on{background:var(--brand-tint);color:var(--brand-deep)}
+  .f5-warnbox{
+    background:var(--c-blue-t);border-radius:var(--r-lg);padding:12px 14px;
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .f5-warnbox.warm{background:var(--warm-tint);border:1.5px solid var(--brand-soft)}
+  .f5-warnbox svg{font-size:24px;color:var(--c-blue-d);flex:none;margin-top:1px}
+  .f5-warnbox.warm svg{color:var(--warm-deep)}
+  .f5-warnbox h3{margin:0 0 3px;font-size:var(--fs-sm);font-weight:900;color:var(--ink)}
+  .f5-warnbox p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .f5-extbox{
+    background:var(--warm-tint);border-radius:var(--r-md);padding:10px 12px;font-size:var(--fs-xs);font-weight:800;color:var(--ink);line-height:1.5;
+  }
+  .f5-extbox.done{background:var(--ok-tint);color:var(--ok-deep)}
+  .f5-extbar{height:10px;border-radius:var(--r-pill);background:var(--surface);margin-top:8px}
+  .f5-extbar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--warm);width:100%}
+  .f5-jarbox{
+    background:var(--warm-tint);border-radius:var(--r-lg);padding:12px 14px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .f5-jartop{display:flex;align-items:center;gap:10px}
+  .f5-jartop img{width:46px;height:46px;object-fit:contain;flex:none}
+  .f5-jartop b{font-size:var(--fs-sm);font-weight:900;color:var(--warm-deep);display:block}
+  .f5-jartop span{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+  .f5-nextbig{
+    background:var(--surface);border:2px solid var(--brand-soft);border-radius:var(--r-lg);
+    padding:14px;display:flex;align-items:center;gap:12px;width:100%;
+  }
+  .f5-nextbig img{width:62px;height:62px;object-fit:contain;flex:none}
+  .f5-nextbig h3{margin:0 0 4px;font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+  .f5-nextbig p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.45}
+  .f5-result{width:100%;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+  @media (min-width:768px){
+    #stageWrap{justify-content:center}
+  }
+</style>
+</head>
+<body data-brand="f" data-ui="v2" data-need="happy,calm,proud,cat-pose-point,cat-pose-cheer,prop-tv-pact,prop-jar,prop-blocks,prop-frame,prop-sun,prop-gift">
+
+<div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
+  <main class="f5-main" id="stageWrap">
+    <div class="book-spread" id="spread">
+      <div class="book-left" id="leftPane"></div>
+      <div class="book-right" id="rightPane"></div>
+    </div>
+    <div class="f5-result" id="resultHost" style="display:none"></div>
+  </main>
+</div>
+
+<script id="rule-kit-js">
+/* ============================================================
+   eq-games 家庭规则养成 · 共享组件层脚本（RuleKit）
+   由 tools/sync-rule-kit.mjs 内联到 F5 / F6 / F7 页面源码
+   提供：守约星存折账户 / 家庭特权小铺 / 双签名契约卡 / 印章组件
+   ============================================================ */
+window.RuleKit = (function () {
+  var BANK_KEY = 'eq_rule_bank';
+  var COUPONS = [
+    { id: 'c_tv', name: '动画加时券', cost: 5, icon: 'play', desc: '周末可以多兑换 10 分钟动画时间，一次用一张。' },
+    { id: 'c_dish', name: '今晚点菜券', cost: 5, icon: 'heart', desc: '选一道今晚全家一起吃的菜（在健康范围内）。' },
+    { id: 'c_date', name: '专属陪伴券', cost: 8, icon: 'user', desc: '请爸爸妈妈放下手机，专心陪你玩 15 分钟。' },
+    { id: 'c_director', name: '周末小导演券', cost: 10, icon: 'star', desc: '周末的一个亲子小游戏由你来定玩法和规则。' }
+  ];
+
+  function getBank() {
+    var b = null;
+    try { b = JSON.parse(localStorage.getItem(BANK_KEY) || 'null'); } catch (e) { b = null; }
+    if (!b || typeof b !== 'object') b = { coins: 0, total: 0, coupons: [] };
+    b.coins = parseInt(b.coins, 10) || 0;
+    b.total = parseInt(b.total, 10) || 0;
+    if (!Array.isArray(b.coupons)) b.coupons = [];
+    return b;
+  }
+  function saveBank(b) {
+    try { localStorage.setItem(BANK_KEY, JSON.stringify(b)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('rk-bank-change')); } catch (e) {}
+  }
+  function addCoins(n, why) {
+    var b = getBank();
+    var gain = Math.max(0, parseInt(n, 10) || 0);
+    b.coins += gain;
+    b.total += gain;
+    saveBank(b);
+    return { coins: b.coins, gained: gain, why: why || '' };
+  }
+  function notifyChange() {
+    try { window.dispatchEvent(new CustomEvent('rk-bank-change')); } catch (e) {}
+  }
+  function couponById(id) {
+    for (var i = 0; i < COUPONS.length; i++) if (COUPONS[i].id === id) return COUPONS[i];
+    return null;
+  }
+
+  function coinbarHTML(label) {
+    var b = getBank();
+    return '<div class="rk-coinbar">' +
+      '<span class="rk-coinleft">' + UI.icon('star') + '<span>' + (label || '守约星') + '</span>' +
+      '<b class="rk-coinnum" data-rk-coins>' + b.coins + '</b></span>' +
+      '<button type="button" class="rk-coinbtn" data-rk-shop>' + UI.icon('sticker') + '特权小铺</button>' +
+      '</div>';
+  }
+
+  function pactHTML(kidSigned, parentSigned, footText) {
+    return '<div class="rk-pact">' +
+      '<div class="rk-pacthead">' + UI.icon('heart') + '<span>我们的拉钩契约（两人一起签名才生效）</span></div>' +
+      '<div class="rk-pactrow">' +
+        '<button type="button" class="rk-signbtn' + (kidSigned ? ' signed' : '') + '" id="rkSignKid" aria-pressed="' + (kidSigned ? 'true' : 'false') + '">' +
+          UI.icon(kidSigned ? 'check' : 'user') + '<span>' + (kidSigned ? '孩子已签名' : '孩子：我同意') + '</span></button>' +
+        '<button type="button" class="rk-signbtn' + (parentSigned ? ' signed' : '') + '" id="rkSignParent" aria-pressed="' + (parentSigned ? 'true' : 'false') + '">' +
+          UI.icon(parentSigned ? 'check' : 'parent') + '<span>' + (parentSigned ? '家长已签名' : '家长：我同意') + '</span></button>' +
+      '</div>' +
+      '<div class="rk-pactfoot">' + (footText || (kidSigned && parentSigned ? '两个人都盖了章！约定好了，大人也要说到做到。' : '约定不是命令：两个人都点一下，表示我们都愿意试试。')) + '</div>' +
+      '</div>';
+  }
+
+  function shopInnerHTML() {
+    var b = getBank();
+    var h = '<div class="rk-shop-hd">' +
+      '<img src="' + (UI.asset('prop-gift') || UI.mascot('happy')) + '" alt="">' +
+      '<div><h2 class="rk-shop-title">家庭特权小铺</h2>' +
+      '<p class="rk-shop-sub">用守约星换一张「家庭小特权券」，拿去请爸爸妈妈兑现吧！</p></div></div>' +
+      '<div class="rk-shop-balance"><span>' + UI.icon('star') + '我的可用守约星</span><b>' + b.coins + ' 颗</b></div>' +
+      '<div class="rk-shoplist">';
+    for (var i = 0; i < COUPONS.length; i++) {
+      var c = COUPONS[i];
+      var can = b.coins >= c.cost;
+      h += '<div class="rk-shopitem">' +
+        '<span class="rk-shopico">' + UI.icon(c.icon) + '</span>' +
+        '<div class="rk-shopinfo"><span class="rk-shopname">' + c.name + '</span>' +
+        '<span class="rk-shopdesc">' + c.desc + '</span></div>' +
+        '<button type="button" class="rk-buybtn" data-rk-buy="' + c.id + '"' + (can ? '' : ' disabled') + '>' +
+          (can ? UI.icon('star') + c.cost + ' 星' : '还差 ' + (c.cost - b.coins) + ' 星') +
+        '</button></div>';
+    }
+    h += '</div><div class="rk-mytickets"><p class="rk-mytitle">我的券夹</p>';
+    if (!b.coupons.length) {
+      h += '<p class="rk-empty">还没有券哦，兑换后会出现在这里，拿给爸爸妈妈看就能兑现。</p>';
+    } else {
+      for (var j = b.coupons.length - 1; j >= 0; j--) {
+        var item = b.coupons[j];
+        var cd = couponById(item.cid);
+        if (!cd) continue;
+        h += '<div class="rk-myticket' + (item.used ? ' used' : '') + '">' +
+          '<span class="rk-mytname">' + (item.used ? UI.icon('check') : '') + cd.name + '</span>' +
+          (item.used ? '<span class="rk-usedtag">已兑现收好</span>' : '<button type="button" class="rk-usebtn" data-rk-use="' + j + '">请爸妈确认已兑现</button>') +
+          '</div>';
+      }
+    }
+    h += '</div><div class="rk-shopnote">给爸爸妈妈：兑换券是「非物质小奖励」，兑现时多给孩子一句具体的肯定。等习惯稳定了，记得一起商量慢慢减少外部奖励，让规则变成孩子自己的习惯。</div>';
+    return h;
+  }
+
+  function bindShopEvents() {
+    var buys = document.querySelectorAll('[data-rk-buy]');
+    for (var i = 0; i < buys.length; i++) {
+      buys[i].onclick = (function (btn) {
+        return function () {
+          var id = btn.getAttribute('data-rk-buy');
+          var cd = couponById(id);
+          var b = getBank();
+          if (!cd || b.coins < cd.cost) { UI.toast('守约星还不够，先去玩一轮攒星吧'); return; }
+          b.coins -= cd.cost;
+          b.coupons.push({ cid: id, ts: Date.now(), used: false });
+          saveBank(b);
+          if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+          UI.toast('换到「' + cd.name + '」啦！记得请爸妈兑现');
+          openShop();
+        };
+      })(buys[i]);
+    }
+    var uses = document.querySelectorAll('[data-rk-use]');
+    for (var k = 0; k < uses.length; k++) {
+      uses[k].onclick = (function (btn) {
+        return function () {
+          var idx = parseInt(btn.getAttribute('data-rk-use'), 10);
+          var b = getBank();
+          if (b.coupons[idx] && !b.coupons[idx].used) {
+            b.coupons[idx].used = true;
+            saveBank(b);
+            UI.toast('太好了，特权已兑现！');
+            openShop();
+          }
+        };
+      })(uses[k]);
+    }
+  }
+
+  function openShop() {
+    UI.sheet(shopInnerHTML());
+    bindShopEvents();
+  }
+
+  window.addEventListener('rk-bank-change', function () {
+    var nodes = document.querySelectorAll('[data-rk-coins]');
+    var b = getBank();
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = String(b.coins);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-rk-shop]');
+    if (btn) openShop();
+  });
+
+  return {
+    COUPONS: COUPONS,
+    getBank: getBank,
+    addCoins: addCoins,
+    notifyChange: notifyChange,
+    coinbarHTML: coinbarHTML,
+    pactHTML: pactHTML,
+    openShop: openShop
+  };
+})();
+</script>
+<script>
+window.__telemetry = { gameId: 'f5', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+var BRIDGES = [
+  { key: 'blocks', name: '一起搭积木', asset: 'prop-blocks', line: '把刚才动画片里的房子搭出来试试！' },
+  { key: 'draw',   name: '画一幅画',   asset: 'prop-frame',  line: '把刚才最喜欢的画面画下来吧！' },
+  { key: 'out',    name: '出去玩一会', asset: 'prop-sun',    line: '动一动身体，晒晒太阳充充电！' },
+  { key: 'snack',  name: '吃水果聊天', asset: 'prop-gift',   line: '准备一点水果，说说刚才看到了什么。' }
+];
+
+var state = {
+  step: 0, minutes: 20, bridge: 'blocks', mode: 'demo',
+  kidSigned: false, parentSigned: false,
+  totalSec: 40, leftSec: 40, timer: null, warned: false,
+  extendUsed: false, extLeft: 0, extTimer: null, extMax: 5,
+  early: false, claimed: false, coinsGain: 8
+};
+
+function byId(id){ return document.getElementById(id); }
+function propImg(key, cls){ var s = UI.asset(key); return s ? '<img class="' + (cls || '') + '" src="' + s + '" alt="" draggable="false">' : ''; }
+function setBar(pct){ var b = byId('bar'); if (b) b.style.width = Math.max(6, Math.min(100, pct)) + '%'; }
+function bridgeObj(){ for (var i = 0; i < BRIDGES.length; i++) if (BRIDGES[i].key === state.bridge) return BRIDGES[i]; return BRIDGES[0]; }
+function fmtTime(sec){
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
+}
+function clearTimers(){
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  if (state.extTimer) { clearInterval(state.extTimer); state.extTimer = null; }
+}
+function showPanes(){
+  var sp = byId('spread'), rh = byId('resultHost');
+  if (sp) sp.style.display = '';
+  if (rh) rh.style.display = 'none';
+}
+
+function renderIntro(){
+  showPanes();
+  clearTimers();
+  setBar(18);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f5-badge">' + UI.icon('clock') + '第 1 步 · 一起立约定</div>' +
+    '<div class="f5-hero">' + propImg('prop-tv-pact', 'f5-tvimg') +
+      '<span class="f5-catdot"><img src="' + UI.pose('point') + '" alt="小橘猫"></span></div>' +
+    '<div class="f5-scbox"><h2>说好只看一集，为什么总停不下来？</h2>' +
+    '<p>到点不是突然抢遥控器。把「看多久、关了做什么」提前商量好，关机就没那么难。</p></div>' +
+    '<div class="f5-coindock">' + RuleKit.coinbarHTML() + '</div>';
+
+  var minHtml = '';
+  [15, 20, 30].forEach(function(m){
+    minHtml += '<button type="button" class="f5-minbtn' + (state.minutes === m ? ' on' : '') + '" data-min="' + m + '"><b>' + m + '</b><span>分钟</span></button>';
+  });
+  var brHtml = '';
+  BRIDGES.forEach(function(b){
+    brHtml += '<button type="button" class="f5-bridgebtn' + (state.bridge === b.key ? ' on' : '') + '" data-br="' + b.key + '">' + propImg(b.asset) + '<span>' + b.name + '</span></button>';
+  });
+  R.innerHTML =
+    '<p class="f5-qmain">先一起把看电视的约定写下来</p>' +
+    '<div class="f5-seg">' +
+      '<button type="button" id="modeDemo" class="' + (state.mode === 'demo' ? 'on' : '') + '">情景演练 · 约40秒</button>' +
+      '<button type="button" id="modeReal" class="' + (state.mode === 'real' ? 'on' : '') + '">正式计时 · 按分钟</button>' +
+    '</div>' +
+    '<p class="f5-sub">1. 选看多久（真实看电视时可切正式计时）</p>' +
+    '<div class="f5-minrow" id="minOpts">' + minHtml + '</div>' +
+    '<p class="f5-sub">2. 关机后马上做什么好玩的？（过渡小桥梁）</p>' +
+    '<div class="f5-bridgerow" id="brOpts">' + brHtml + '</div>' +
+    '<div id="pactBox">' + RuleKit.pactHTML(state.kidSigned, state.parentSigned) + '</div>' +
+    '<div class="f5-actions"><button type="button" class="btn btn--primary" id="startPact" style="width:100%">拉钩约定，开始看节目</button></div>';
+
+  bindIntroEvents();
+}
+
+function refreshPactUI(){
+  var pb = byId('pactBox');
+  if (pb) pb.innerHTML = RuleKit.pactHTML(state.kidSigned, state.parentSigned);
+  bindPactBtns();
+}
+
+function bindPactBtns(){
+  var k = byId('rkSignKid'), p = byId('rkSignParent');
+  if (k) k.onclick = function(){
+    state.kidSigned = !state.kidSigned;
+    track('answer', { kind: 'sign_kid', value: state.kidSigned });
+    refreshPactUI();
+  };
+  if (p) p.onclick = function(){
+    state.parentSigned = !state.parentSigned;
+    track('answer', { kind: 'sign_parent', value: state.parentSigned });
+    refreshPactUI();
+  };
+}
+
+function bindIntroEvents(){
+  var md = byId('modeDemo'), mr = byId('modeReal');
+  if (md) md.onclick = function(){ state.mode = 'demo'; renderIntro(); };
+  if (mr) mr.onclick = function(){ state.mode = 'real'; renderIntro(); };
+  var mb = document.querySelectorAll('[data-min]');
+  for (var i = 0; i < mb.length; i++) mb[i].onclick = (function(el){
+    return function(){ state.minutes = parseInt(el.getAttribute('data-min'), 10); renderIntro(); };
+  })(mb[i]);
+  var bb = document.querySelectorAll('[data-br]');
+  for (var j = 0; j < bb.length; j++) bb[j].onclick = (function(el){
+    return function(){ state.bridge = el.getAttribute('data-br'); renderIntro(); };
+  })(bb[j]);
+  bindPactBtns();
+  var go = byId('startPact');
+  if (go) go.onclick = function(){
+    if (!state.kidSigned || !state.parentSigned) {
+      UI.toast('约定要两个人一起签名才生效，请各点一下签名按钮吧');
+      return;
+    }
+    try { localStorage.setItem('eq_f5_pact', JSON.stringify({ minutes: state.minutes, bridge: state.bridge, ts: Date.now() })); } catch(e){}
+    startWatch();
+  };
+}
+
+function startWatch(){
+  clearTimers();
+  state.totalSec = state.mode === 'demo' ? 40 : state.minutes * 60;
+  state.leftSec = state.totalSec;
+  state.warned = false;
+  state.extendUsed = false;
+  state.extLeft = 0;
+  state.step = 1;
+  track('start', { minutes: state.minutes, mode: state.mode, bridge: state.bridge });
+  renderWatch();
+  state.timer = setInterval(tickWatch, 1000);
+}
+
+function warnThreshold(){
+  return state.mode === 'demo' ? 12 : 120;
+}
+
+function tickWatch(){
+  if (state.leftSec > 0) state.leftSec--;
+  var timeEl = byId('timeLeft');
+  if (timeEl) timeEl.textContent = fmtTime(state.leftSec);
+  var fill = byId('sandFill');
+  if (fill) {
+    var pct = state.totalSec > 0 ? (state.leftSec / state.totalSec * 100) : 0;
+    fill.style.width = Math.max(0, pct) + '%';
+    if (state.leftSec <= warnThreshold()) fill.classList.add('warm');
+  }
+  if (state.leftSec <= warnThreshold() && !state.warned) {
+    state.warned = true;
+    track('feedback', { kind: 'warn_heads_up', leftSec: state.leftSec });
+    refreshWarnBox(true);
+  }
+  if (state.leftSec <= 0 && state.timer) {
+    clearInterval(state.timer);
+    state.timer = null;
+    refreshWarnBox(true, true);
+  }
+  var rb = byId('road2');
+  if (rb && state.leftSec <= warnThreshold()) rb.classList.add('on');
+}
+
+function refreshWarnBox(warm, isZero){
+  var wb = byId('warnBox');
+  if (!wb) return;
+  if (isZero) {
+    wb.className = 'f5-warnbox warm';
+    wb.innerHTML = UI.icon('clock') + '<div><h3>约定时间到啦！</h3><p>刚才的故事先看到这里。按下「说到做到」关机键，轮到我们约定好的下一件事了。</p></div>';
+  } else if (warm) {
+    wb.className = 'f5-warnbox warm';
+    wb.innerHTML = UI.icon('clock') + '<div><h3>温柔预告提醒</h3><p>只剩最后一小段时间啦！不用慌，可以提前想想故事怎么收尾，准备和电视说再见。</p></div>';
+  }
+}
+
+function renderWatch(){
+  showPanes();
+  setBar(55);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f5-badge">' + UI.icon('clock') + '第 2 步 · 正在看约定的节目</div>' +
+    '<div class="f5-tvbox">' +
+      '<div class="f5-screenbox" id="tvScreen">' +
+        '<span class="f5-playtag">' + UI.icon('play') + '正在播放 · 约定 ' + state.minutes + ' 分钟</span>' +
+        '<div class="f5-clock" id="timeLeft">' + fmtTime(state.leftSec) + '</div>' +
+        '<div class="f5-sand"><i id="sandFill" style="width:' + (state.leftSec / state.totalSec * 100) + '%"></i></div>' +
+        '<span class="f5-sub">沙漏正在慢慢变小，时间看得见</span>' +
+      '</div>' + propImg('prop-tv-pact', 'f5-tvimg') +
+    '</div>' +
+    '<div class="f5-road"><span class="on">1 安心看</span><span id="road2">2 提前提醒</span><span>3 关机仪式</span></div>';
+
+  var wbInner = '<div class="f5-warnbox" id="warnBox">' + UI.icon('clock') + '<div><h3>安心看，不会突然关机</h3><p>到点前我会提前温柔提醒你。如果你主动提前关电视，省下来的时间还能存进时间罐哦！</p></div></div>';
+  R.innerHTML =
+    '<p class="f5-qmain">看得正开心，时间快到了怎么办？</p>' +
+    wbInner +
+    '<div id="extHost"></div>' +
+    '<div class="f5-actions">' +
+      '<button type="button" class="btn btn--primary" id="offNow" style="width:100%">说到做到，现在关电视</button>' +
+      '<button type="button" class="f5-ghost" id="askMore">我想申请再看一小下</button>' +
+    '</div>' +
+    '<div class="f5-scbox"><p>给家长：演练模式压缩为约 40 秒方便练习；真正看电视时回到上一步切「正式计时」，到点前可陪孩子一起说收尾台词。</p></div>';
+
+  if (state.warned) refreshWarnBox(true, state.leftSec <= 0);
+  var off = byId('offNow');
+  if (off) off.onclick = function(){ goOff(state.leftSec > 0 && !state.extLeft); };
+  var ask = byId('askMore');
+  if (ask) ask.onclick = onAskMore;
+}
+
+function onAskMore(){
+  if (state.extendUsed) {
+    UI.toast('收尾缓冲已经用过一次啦，这次我们说好了就关哦');
+    return;
+  }
+  state.extendUsed = true;
+  state.extMax = state.mode === 'demo' ? 6 : 60;
+  state.extLeft = state.extMax;
+  track('answer', { kind: 'ask_more', mode: state.mode });
+  track('feedback', { kind: 'bridge_buffer' });
+  renderExtBox();
+  var ask = byId('askMore');
+  if (ask) ask.textContent = '收尾缓冲进行中…';
+  state.extTimer = setInterval(function(){
+    state.extLeft--;
+    renderExtBar();
+    var a = byId('askMore');
+    if (a && state.extLeft > 0) a.textContent = '把这一小段收好（剩 ' + state.extLeft + ' 秒）…';
+    if (state.extLeft <= 0 && state.extTimer) {
+      clearInterval(state.extTimer);
+      state.extTimer = null;
+      state.extLeft = 0;
+      renderExtBox();
+      if (a) a.textContent = '缓冲已用完（再看就要超过约定啦）';
+    }
+  }, 1000);
+}
+
+function renderExtBar(){
+  var f = byId('extFill');
+  if (f) f.style.width = (state.extMax > 0 ? Math.max(0, state.extLeft / state.extMax * 100) : 0) + '%';
+}
+
+function renderExtBox(){
+  var host = byId('extHost');
+  if (!host) return;
+  var done = state.extLeft <= 0;
+  host.innerHTML = '<div class="f5-extbox' + (done ? ' done' : '') + '">' +
+    (done ? '收尾缓冲结束啦！现在按下「说到做到」关电视，就是把约定握在自己手里。' : '约定卡回应：同意一次「收尾缓冲」，把这一小段好好收完就关（剩 <b id="extLeftN">' + state.extLeft + '</b> 秒）。') +
+    '<div class="f5-extbar"><i id="extFill" style="width:' + (state.extLeft / state.extMax * 100) + '%"></i></div></div>';
+}
+
+function goOff(isEarly){
+  clearTimers();
+  state.early = !!isEarly;
+  state.step = 2;
+  track('answer', { kind: 'power_off', early: state.early });
+  track('feedback', { kind: 'off_ritual' });
+  renderOff();
+}
+
+function renderOff(){
+  showPanes();
+  setBar(88);
+  var b = bridgeObj();
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f5-badge">' + UI.icon('check') + '第 3 步 · 关机小仪式</div>' +
+    '<div class="f5-tvbox">' +
+      '<div class="f5-screenbox off">' +
+        '<span class="f5-playtag">' + UI.icon('check') + '电视已休息</span>' +
+        '<div class="f5-clock">晚安</div>' +
+        '<span class="f5-sub">屏幕黑下来，眼睛也松一松</span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:center;gap:14px">' +
+        propImg('prop-tv-pact', 'f5-tvimg') +
+        '<span class="f5-catdot" style="position:static;width:76px;height:76px"><img src="' + UI.mascot('proud') + '" alt="自豪小猫" style="width:66px;height:66px"></span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="f5-jarbox"><div class="f5-jartop">' + propImg('prop-jar') + '<div><b>节省的时间罐 +1 次守约记录</b><span>' + (state.early ? '这次你主动提前关了电视，特别棒！' : '你按约定停下来了，这就是说到做到！') + '</span></div></div></div>';
+
+  R.innerHTML =
+    '<p class="f5-qmain">电视关了，接下来做什么？</p>' +
+    '<div class="f5-nextbig">' + propImg(b.asset) + '<div><h3>轮到我们的「过渡小桥梁」：' + b.name + '</h3><p>' + b.line + '关机后马上有另一件好玩的事接着，告别就不空了。</p></div></div>' +
+    '<div id="fb"></div>' +
+    '<div class="f5-actions"><button type="button" class="btn btn--primary" id="claimBtn" style="width:100%">收下守约星（' + state.coinsGain + ' 颗）</button></div>';
+
+  UI.echo(byId('fb'), {
+    emo: 'proud',
+    title: state.early ? '你还主动提前关了电视！' : '说到做到，你真棒！',
+    text: '大人说话算数，你也说话算数，这就是我们的约定。'
+  });
+  var c = byId('claimBtn');
+  if (c) c.onclick = function(){
+    if (state.claimed) return;
+    state.claimed = true;
+    RuleKit.addCoins(state.coinsGain, '电视约定守约');
+    finish();
+  };
+}
+
+function finish(){
+  clearTimers();
+  state.step = 3;
+  track('end', { minutes: state.minutes, bridge: state.bridge, early: state.early, stars: 3 });
+  var t = window.__telemetry;
+  try { localStorage.setItem('eq_f5', JSON.stringify({ ok: true, ts: Date.now(), early: state.early, events: t.events.length })); } catch(e){}
+  var sp = byId('spread'), rh = byId('resultHost');
+  if (sp) sp.style.display = 'none';
+  if (!rh) return;
+  rh.style.display = 'flex';
+  rh.innerHTML = '<div>' + RuleKit.coinbarHTML() + '</div><div id="resultBody"></div>';
+  UI.mountResult(byId('resultBody'), {
+    mode: 'tool',
+    title: '电视约定说到做到！',
+    sub: '自己按下的关机键最了不起。今天你还为喜欢的事预留了下一步，闯关小贴纸已点亮！',
+    stamp: '守约小达人',
+    stickerKey: 'prop-tv-pact',
+    emo: 'proud',
+    gains: [{ icon: 'star', text: '守约星 +' + state.coinsGain }, { icon: 'clock', text: '时间罐 +1 次守约' }],
+    parentChat: '晚饭前可以一起问一句：下次看电视，你想把时间沙漏放在哪个显眼的位置？',
+    nextText: '回画册看看',
+    retryText: '再练一次'
+  });
+  var next = byId('eqNext'), retry = byId('eqRetry');
+  if (next) next.onclick = function(){ location.href = '../index.html'; };
+  if (retry) retry.onclick = function(){ state.step = 0; state.claimed = false; state.kidSigned = false; state.parentSigned = false; renderIntro(); };
+}
+
+byId('quit').innerHTML = UI.icon('close');
+UI.parentTip({
+  title: '家长锦囊 · 电视约定小管家',
+  items: [
+    '孩子到点不肯关电视，往往不是故意对抗，而是故事中断带来的失落没被接住。',
+    '固定提前预告 + 关机后马上做约好的过渡小桥，比突然抢遥控器更有效。',
+    '契约允许一次收尾缓冲，用完就温柔坚定地守住边界，不再讨价还价。',
+    '平时先玩 40 秒情景演练；真正看电视时切到「正式计时」放在电视机旁。'
+  ],
+  autoCollect: false
+});
+UI.setNarrate('电视约定小管家。先和爸爸妈妈一起选时间、选关电视后要做的活动，两个人都签名拉钩，约定就开始生效啦。');
+renderIntro();
+</script>
+</body>
+</html>

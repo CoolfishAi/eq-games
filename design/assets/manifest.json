@@ -274,5 +274,23 @@
     "w": 200,
     "h": 200,
     "bytes": 6710
+  },
+  "prop-tv-pact": {
+    "file": "prop-tv-pact.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7840
+  },
+  "prop-rocket-book": {
+    "file": "prop-rocket-book.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 7294
+  },
+  "prop-stamp-book": {
+    "file": "prop-stamp-book.webp",
+    "w": 200,
+    "h": 200,
+    "bytes": 6122
   }
 }

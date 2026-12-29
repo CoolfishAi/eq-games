@@ -285,7 +285,7 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   else bad('源码 图标名都在精灵表内', uniq.slice(0, 8).join(' ; '));
 }
 
-// 23. 大厅 9 分册齐全 + 50 项唯一非空练习名（≤10 字）+ ages/pain/tip/art 字段完整
+// 23. 大厅 9 分册齐全 + 53 项唯一非空练习名（≤10 字）+ ages/pain/tip/art 字段完整
 {
   const lobby23 = read(G + 'index.html');
   const shelves = [...lobby23.matchAll(/shelf:'([a-z0-9]+)'/g)].map(m => m[1]);
@@ -298,13 +298,13 @@ else bad('源码 b5 录音定时器清理+流释放', '停录/上限未清 inter
   const missingMeta = entries.filter(e => !e[3].trim() || !e[4].trim() || !e[5].trim() || !e[6].trim()).map(e => e[1]);
   const problems = [];
   if (JSON.stringify(shelves) !== JSON.stringify(wantShelves)) problems.push(`分册不匹配: ${shelves.join(',')}`);
-  if (entries.length !== 50) problems.push(`条目数 ${entries.length} ≠ 50`);
+  if (entries.length !== 53) problems.push(`条目数 ${entries.length} ≠ 53`);
   if (dup.length) problems.push('名称重复: ' + dup.join(','));
   if (long.length) problems.push('名称超 10 字: ' + long.join(','));
   if (emptyName.length) problems.push('名称为空: ' + emptyName.join(','));
   if (missingMeta.length) problems.push('缺 ages/pain/tip/art: ' + missingMeta.join(','));
-  if (!problems.length) ok('源码 大厅 9 分册与 50 项元数据齐全', `${shelves.length} 册 / ${entries.length} 关`);
-  else bad('源码 大厅 9 分册与 50 项元数据齐全', problems.join(' ; '));
+  if (!problems.length) ok('源码 大厅 9 分册与 53 项元数据齐全', `${shelves.length} 册 / ${entries.length} 关`);
+  else bad('源码 大厅 9 分册与 53 项元数据齐全', problems.join(' ; '));
 }
 
 // 24. 响应式布局：tokens --wrap-max 在 ≥768px 为 820px、≥1024px 为 1120px；.book-spread ≥768px 双栏；a1 #board ≥1024px 三列
@@ -875,6 +875,96 @@ for (const [w, h] of [[1280, 844], [1440, 900]]) {
     if (a1Ok && lobbyOk) ok(`宽屏 ${w} a1对开三列+大厅侧栏`, `a1=${a1Geo.appW}/${a1Geo.spreadCols}x${a1Geo.boardCols} lobby=side${lobbyGeo.sideW}/${lobbyGeo.wallCols}col`);
     else bad(`宽屏 ${w} a1对开三列+大厅侧栏`, JSON.stringify({ a1Geo, lobbyGeo }));
   } catch (e) { bad(`宽屏 ${w} a1对开三列+大厅侧栏`, e.message.slice(0, 50)); }
+  await p.close();
+}
+
+// 用例 M：规则养成新三页 F5 电视约定（双签名立约 -> 收尾缓冲 -> 关机结算落盘与特权券兑换）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'f5-screen-pact/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('#rkSignKid'); await p.click('#rkSignParent');
+    await p.click('#startPact'); await p.waitForTimeout(200);
+    await p.click('#askMore'); await p.waitForTimeout(120);
+    await p.click('#offNow'); await p.waitForTimeout(150);
+    await p.click('#claimBtn'); await p.waitForTimeout(200);
+    await p.click('#resultHost [data-rk-shop]'); await p.waitForTimeout(150);
+    await p.click('[data-rk-buy="c_tv"]'); await p.waitForTimeout(150);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_f5'),
+      star: localStorage.getItem('eq_stars_f5-screen-pact'),
+      coupons: (JSON.parse(localStorage.getItem('eq_rule_bank') || '{}').coupons || []).length,
+      dialog: document.querySelector('#eq-sheet [role="dialog"]')?.getAttribute('aria-modal') || '',
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    if (st.eq && st.star === '3' && st.coupons === 1 && st.dialog === 'true' && st.over <= 1 && errs.length === 0)
+      ok('f5 电视约定立约到关机结算+特权券兑换', `star=${st.star},coupons=${st.coupons}`);
+    else bad('f5 电视约定立约到关机结算+特权券兑换', JSON.stringify({ st, errs }));
+  } catch (e) { bad('f5 电视约定立约到关机结算+特权券兑换', e.message.slice(0, 60)); }
+  await p.close();
+}
+
+// 用例 N：规则养成新三页 F6 作业小火箭（3格燃料点火 -> 抗干扰诱惑后拉回 -> 着陆复盘落盘）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'f6-homework-launch/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('[data-task="1"]'); await p.click('#toPad');
+    await p.click('#fuelBtn'); await p.click('#fuelBtn'); await p.click('#fuelBtn');
+    await p.waitForTimeout(1300);
+    await p.evaluate(() => { state.flySec = 2; renderFlyProgress(); });
+    await p.click('[data-tempt="eraser"]'); await p.waitForTimeout(80);
+    await p.click('[data-solve="eraser"]'); await p.click('[data-solve="water"]');
+    await p.evaluate(() => { const b = document.getElementById('landBtn'); if (b) b.style.display = 'flex'; });
+    await p.click('#landBtn'); await p.waitForTimeout(100);
+    await p.click('[data-why="0"]'); await p.waitForTimeout(100);
+    await p.click('#claimBtn'); await p.waitForTimeout(200);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_f6'),
+      star: localStorage.getItem('eq_stars_f6-homework-launch'),
+      refocus: state.refocus,
+      solved: Object.keys(state.solved).length,
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    if (st.eq && st.star === '3' && st.refocus === 2 && st.solved === 2 && st.over <= 1 && errs.length === 0)
+      ok('f6 作业小火箭点火+抗干扰拉回通关落盘', `refocus=${st.refocus}`);
+    else bad('f6 作业小火箭点火+抗干扰拉回通关落盘', JSON.stringify({ st, errs }));
+  } catch (e) { bad('f6 作业小火箭点火+抗干扰拉回通关落盘', e.message.slice(0, 60)); }
+  await p.close();
+}
+
+// 用例 O：规则养成新三页 F7 习惯印章（漏掉不扣分走修复小桥盖接回章 -> 集满兑换与结算落盘）
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto('file:///' + (G + 'f7-habit-stamp/index.html').replace(/\\/g, '/'), { waitUntil: 'load' });
+    await p.click('#openBook');
+    await p.click('#doDay'); await p.waitForTimeout(80);
+    await p.click('#missDay'); await p.waitForTimeout(80);
+    await p.click('[data-hook="0"]'); await p.waitForTimeout(100);
+    await p.click('#minDo'); await p.waitForTimeout(80);
+    await p.click('[data-celeb="0"]'); await p.waitForTimeout(150);
+    await p.click('#goShop'); await p.waitForTimeout(120);
+    await p.click('[data-rk-buy="c_tv"]'); await p.waitForTimeout(120);
+    await p.click('#eqSheetX'); await p.waitForTimeout(380);
+    await p.click('#finishWeek'); await p.waitForTimeout(200);
+    const st = await p.evaluate(() => ({
+      eq: !!localStorage.getItem('eq_f7'),
+      star: localStorage.getItem('eq_stars_f7-habit-stamp'),
+      marks: state.marks.length,
+      fix: countFix(),
+      over: document.documentElement.scrollWidth - innerWidth
+    }));
+    if (st.eq && st.star === '3' && st.marks === 4 && st.fix === 1 && st.over <= 1 && errs.length === 0)
+      ok('f7 习惯漏签修复接回章+周结算落盘', `marks=${st.marks},fix=${st.fix}`);
+    else bad('f7 习惯漏签修复接回章+周结算落盘', JSON.stringify({ st, errs }));
+  } catch (e) { bad('f7 习惯漏签修复接回章+周结算落盘', e.message.slice(0, 60)); }
   await p.close();
 }
 

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>作业小火箭</title>
+<style id="rule-kit-css">
+/* ============================================================
+   eq-games 家庭规则养成 · 共享组件层样式（RuleKit）
+   由 tools/sync-rule-kit.mjs 内联到 F5 / F6 / F7 页面源码
+   约束：仅使用令牌色 / 圆角 / 阴影；仅使用 .rk-* 自定义类
+   ============================================================ */
+.rk-coinbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--warm-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-pill);padding:5px 6px 5px 14px;width:100%;
+}
+.rk-coinleft{display:flex;align-items:center;gap:7px;font-size:var(--fs-sm);font-weight:900;color:var(--ink)}
+.rk-coinleft svg{font-size:20px;color:var(--c-yellow);flex:none}
+.rk-coinnum{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;
+  font-size:var(--fs-body);font-weight:900;color:var(--warm-deep);
+}
+.rk-coinbtn{
+  min-height:48px;padding:0 14px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  background:var(--surface);color:var(--brand-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--sh-1);
+}
+.rk-coinbtn svg{font-size:16px}
+@media (hover:hover) and (pointer:fine){
+  .rk-coinbtn:hover{background:var(--surface-2)}
+}
+
+/* 双签名契约卡 */
+.rk-pact{
+  background:var(--surface);border:2px dashed var(--brand-soft);
+  border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+}
+.rk-pacthead{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2)}
+.rk-pacthead svg{font-size:17px;color:var(--brand)}
+.rk-pactrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rk-signbtn{
+  min-height:56px;border-radius:var(--r-md);border:2px solid var(--line-d);
+  background:var(--surface-2);color:var(--ink);font-family:inherit;
+  font-size:var(--fs-sm);font-weight:900;cursor:pointer;padding:8px 10px;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.35;
+}
+.rk-signbtn svg{font-size:20px;flex:none;color:var(--ink-3)}
+.rk-signbtn.signed{background:var(--ok-tint);border-color:var(--c-green);color:var(--ok-deep)}
+.rk-signbtn.signed svg{color:var(--c-green)}
+.rk-pactfoot{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);text-align:center;line-height:1.45}
+
+/* 特权小铺 */
+.rk-shop-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:36px}
+.rk-shop-hd img{width:58px;height:58px;object-fit:contain;flex:none}
+.rk-shop-title{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.25}
+.rk-shop-sub{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);margin:4px 0 0;line-height:1.45}
+.rk-shop-balance{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--warm-tint);border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;
+  font-size:var(--fs-body);font-weight:900;color:var(--warm-deep);
+}
+.rk-shop-balance span{display:inline-flex;align-items:center;gap:6px}
+.rk-shop-balance svg{color:var(--c-yellow);font-size:22px}
+.rk-shoplist{display:flex;flex-direction:column;gap:10px}
+.rk-shopitem{
+  display:flex;align-items:center;gap:12px;background:var(--surface-2);
+  border:2px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;
+}
+.rk-shopico{
+  width:48px;height:48px;flex:none;border-radius:50%;background:var(--surface);
+  border:2px solid var(--brand-soft);color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.rk-shopinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rk-shopname{font-size:var(--fs-body);font-weight:900;color:var(--ink)}
+.rk-shopdesc{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.45}
+.rk-buybtn{
+  min-height:48px;min-width:82px;padding:6px 12px;border:0;border-radius:var(--r-md);
+  background:var(--btn);color:var(--ink-inv);font-family:inherit;
+  font-size:var(--fs-sm);font-weight:900;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;
+}
+.rk-buybtn svg{font-size:16px;color:var(--c-yellow-t)}
+.rk-buybtn:disabled{background:var(--line);color:var(--ink-3);cursor:not-allowed}
+.rk-mytickets{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.rk-mytitle{font-size:var(--fs-sm);font-weight:900;color:var(--ink);margin:0}
+.rk-myticket{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--ok-tint);border:1.5px solid var(--brand-soft);
+  border-radius:var(--r-md);padding:8px 12px;
+}
+.rk-myticket.used{background:var(--surface-2);border-color:var(--line);opacity:.75}
+.rk-mytname{font-size:var(--fs-sm);font-weight:900;color:var(--ink);display:flex;align-items:center;gap:6px}
+.rk-mytname svg{color:var(--c-green);font-size:18px}
+.rk-usebtn{
+  min-height:48px;padding:6px 12px;border:1.5px solid var(--c-green);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ok-deep);font-family:inherit;
+  font-size:var(--fs-xs);font-weight:900;cursor:pointer;flex:none;
+}
+.rk-usedtag{font-size:var(--fs-xs);font-weight:800;color:var(--ink-3)}
+.rk-shopnote{
+  margin-top:12px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);
+  background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px;line-height:1.5;
+}
+.rk-empty{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);margin:4px 0 0}
+
+/* 糖果风印章（盖章动画） */
+.rk-stampmark{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid currentColor;display:inline-flex;align-items:center;justify-content:center;
+  font-size:var(--fs-body);font-weight:900;line-height:1.1;position:relative;
+  box-shadow:inset 0 0 0 2px var(--surface);transform:rotate(-8deg);
+  animation:rkStampIn var(--dur-3) var(--ease-pop) both;
+}
+.rk-stampmark::after{
+  content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed currentColor;opacity:.55;
+}
+.rk-stampmark.tone-main{color:var(--brand-deep);background:var(--brand-tint)}
+.rk-stampmark.tone-fix{color:var(--c-blue-d);background:var(--c-blue-t)}
+.rk-stampmark.tone-ok{color:var(--ok-deep);background:var(--ok-tint)}
+@keyframes rkStampIn{
+  0%{transform:scale(1.7) rotate(-18deg);opacity:0}
+  100%{transform:scale(1) rotate(-8deg);opacity:1}
+}
+</style>
+<style>
+  .f6-main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+  .f6-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.32}
+  .f6-badge{
+    display:inline-flex;align-items:center;gap:6px;align-self:center;
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);color:var(--brand-deep);
+    border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-xs);font-weight:900;
+  }
+  .f6-badge svg{font-size:16px}
+  .f6-sub{font-size:var(--fs-xs);font-weight:800;color:var(--ink-2);margin:0}
+  .f6-hero{
+    background:var(--surface);border-radius:var(--r-lg);border:1.5px solid var(--line);
+    box-shadow:var(--sh-1);padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;
+  }
+  .f6-hero .f6-rimg{width:172px;height:172px;object-fit:contain;transition:transform var(--dur-4) var(--ease-spring)}
+  .f6-catdot{
+    position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;
+    background:var(--brand-tint);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-1);
+  }
+  .f6-catdot img{width:42px;height:42px;object-fit:contain}
+  .f6-scbox{background:var(--brand-tint);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+  .f6-scbox h2{margin:0;font-size:var(--fs-body);font-weight:900;color:var(--ink);line-height:1.35}
+  .f6-scbox p{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .f6-taskrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .f6-taskbtn{
+    min-height:74px;border-radius:var(--r-lg);border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);font-family:inherit;cursor:pointer;padding:10px 12px;text-align:left;
+    display:flex;flex-direction:column;gap:4px;justify-content:center;
+  }
+  .f6-taskbtn b{font-size:var(--fs-body);font-weight:900}
+  .f6-taskbtn span{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.35}
+  .f6-taskbtn.on{border-color:var(--brand);background:var(--brand-tint)}
+  .f6-taskbtn.on b{color:var(--brand-deep)}
+  .f6-scopelist{display:flex;flex-direction:column;gap:8px}
+  .f6-scopebtn{
+    min-height:56px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);font-family:inherit;cursor:pointer;padding:8px 12px;
+    display:flex;align-items:center;gap:10px;text-align:left;
+  }
+  .f6-scopebtn i{
+    width:28px;height:28px;border-radius:50%;background:var(--brand-tint);color:var(--brand-deep);
+    font-style:normal;font-size:var(--fs-xs);font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .f6-scopebtn b{font-size:var(--fs-sm);font-weight:900}
+  .f6-scopebtn.on{border-color:var(--brand);background:var(--brand-tint)}
+  .f6-padbox{
+    background:linear-gradient(180deg,var(--c-blue-t) 0%,var(--surface) 100%);
+    border:2px solid var(--line);border-radius:var(--r-lg);padding:14px;
+    display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;
+  }
+  .f6-padrocket{
+    width:160px;height:160px;display:flex;align-items:flex-end;justify-content:center;
+    transition:transform var(--dur-4) var(--ease-in), opacity var(--dur-3);
+  }
+  .f6-padrocket img{width:160px;height:160px;object-fit:contain}
+  .f6-padrocket.lit3{transform:translateY(-22px) scale(1.06)}
+  .f6-ground{width:80%;height:14px;border-radius:var(--r-pill);background:var(--paper-edge)}
+  .f6-fuelrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+  .f6-fslot{
+    min-height:44px;border-radius:var(--r-md);border:2px dashed var(--line-d);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;gap:5px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-3);
+  }
+  .f6-fslot svg{font-size:16px}
+  .f6-fslot.lit{background:var(--warm-tint);border:2px solid var(--warm);color:var(--warm-deep)}
+  .f6-bigbtn{min-height:76px;font-size:var(--fs-h2);font-weight:900}
+  .f6-sky{
+    background:linear-gradient(180deg,var(--c-blue-t) 0%,var(--brand-tint) 100%);
+    border:2px solid var(--line);border-radius:var(--r-lg);padding:16px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;width:100%;
+  }
+  .f6-sky .f6-rimg{width:170px;height:170px;object-fit:contain;animation:f6Bob 2.4s ease-in-out infinite}
+  @keyframes f6Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .f6-flybar{width:100%;height:12px;border-radius:var(--r-pill);background:var(--surface)}
+  .f6-flybar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--c-blue);width:0}
+  .f6-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .f6-pills span{
+    background:var(--surface);border-radius:var(--r-pill);padding:5px 12px;font-size:var(--fs-xs);font-weight:900;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .f6-pills svg{color:var(--c-green);font-size:15px}
+  .f6-hzlist{display:flex;flex-direction:column;gap:10px;width:100%}
+  .f6-hz{
+    background:var(--surface);border:2px solid var(--brand-soft);border-radius:var(--r-lg);padding:12px 14px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .f6-hz.solved{border-color:var(--c-green);background:var(--ok-tint)}
+  .f6-hz.shake{border-color:var(--warm)}
+  .f6-hztop{display:flex;align-items:center;gap:10px}
+  .f6-hzface{
+    width:42px;height:42px;border-radius:50%;background:var(--warm-tint);color:var(--warm-deep);
+    display:flex;align-items:center;justify-content:center;flex:none;font-weight:900;
+  }
+  .f6-hzface svg{font-size:22px}
+  .f6-hz.solved .f6-hzface{background:var(--surface);color:var(--c-green)}
+  .f6-hz b{font-size:var(--fs-sm);font-weight:900;color:var(--ink);line-height:1.35}
+  .f6-hzrow{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+  .f6-goodbtn{
+    min-height:50px;border-radius:var(--r-md);border:2px solid var(--c-green);background:var(--surface);
+    color:var(--ok-deep);font-family:inherit;font-size:var(--fs-xs);font-weight:900;cursor:pointer;padding:6px 8px;line-height:1.3;
+  }
+  .f6-badbtn{
+    min-height:50px;border-radius:var(--r-md);border:2px solid var(--line-d);background:var(--surface-2);
+    color:var(--ink-2);font-family:inherit;font-size:var(--fs-xs);font-weight:800;cursor:pointer;padding:6px 8px;line-height:1.3;
+  }
+  .f6-solvedtag{display:flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:900;color:var(--ok-deep)}
+  .f6-solvedtag svg{font-size:16px}
+  .f6-notebox{background:var(--c-blue-t);border-radius:var(--r-lg);padding:11px 13px;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2);line-height:1.5}
+  .f6-landstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+  .f6-stat{background:var(--surface);border-radius:var(--r-lg);padding:10px;text-align:center;border:1.5px solid var(--line)}
+  .f6-stat b{display:block;font-size:var(--fs-h2);font-weight:900;color:var(--brand-deep)}
+  .f6-stat span{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+  .f6-whylist{display:flex;flex-direction:column;gap:8px}
+  .f6-whybtn{
+    min-height:54px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);font-family:inherit;font-size:var(--fs-sm);font-weight:900;cursor:pointer;padding:10px 14px;text-align:left;
+    display:flex;align-items:center;gap:10px;
+  }
+  .f6-whybtn i{width:26px;height:26px;border-radius:50%;background:var(--brand-tint);color:var(--brand-deep);font-style:normal;font-size:var(--fs-xs);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .f6-whybtn.on{border-color:var(--brand);background:var(--brand-tint)}
+  .f6-result{width:100%;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+  @media (min-width:768px){
+    #stageWrap{justify-content:center}
+  }
+</style>
+</head>
+<body data-brand="f" data-ui="v2" data-need="happy,calm,proud,excited,cat-pose-stand,cat-pose-cheer,cat-pose-think,prop-rocket-book,prop-note,prop-bulb,prop-blocks">
+
+<div class="app" id="app">
+  <div class="play-head">
+    <a class="close" id="quit" href="../index.html" aria-label="退出"></a>
+    <div class="pbar"><i id="bar"></i></div>
+  </div>
+  <main class="f6-main" id="stageWrap">
+    <div class="book-spread" id="spread">
+      <div class="book-left" id="leftPane"></div>
+      <div class="book-right" id="rightPane"></div>
+    </div>
+    <div class="f6-result" id="resultHost" style="display:none"></div>
+  </main>
+</div>
+
+<script id="rule-kit-js">
+/* ============================================================
+   eq-games 家庭规则养成 · 共享组件层脚本（RuleKit）
+   由 tools/sync-rule-kit.mjs 内联到 F5 / F6 / F7 页面源码
+   提供：守约星存折账户 / 家庭特权小铺 / 双签名契约卡 / 印章组件
+   ============================================================ */
+window.RuleKit = (function () {
+  var BANK_KEY = 'eq_rule_bank';
+  var COUPONS = [
+    { id: 'c_tv', name: '动画加时券', cost: 5, icon: 'play', desc: '周末可以多兑换 10 分钟动画时间，一次用一张。' },
+    { id: 'c_dish', name: '今晚点菜券', cost: 5, icon: 'heart', desc: '选一道今晚全家一起吃的菜（在健康范围内）。' },
+    { id: 'c_date', name: '专属陪伴券', cost: 8, icon: 'user', desc: '请爸爸妈妈放下手机，专心陪你玩 15 分钟。' },
+    { id: 'c_director', name: '周末小导演券', cost: 10, icon: 'star', desc: '周末的一个亲子小游戏由你来定玩法和规则。' }
+  ];
+
+  function getBank() {
+    var b = null;
+    try { b = JSON.parse(localStorage.getItem(BANK_KEY) || 'null'); } catch (e) { b = null; }
+    if (!b || typeof b !== 'object') b = { coins: 0, total: 0, coupons: [] };
+    b.coins = parseInt(b.coins, 10) || 0;
+    b.total = parseInt(b.total, 10) || 0;
+    if (!Array.isArray(b.coupons)) b.coupons = [];
+    return b;
+  }
+  function saveBank(b) {
+    try { localStorage.setItem(BANK_KEY, JSON.stringify(b)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('rk-bank-change')); } catch (e) {}
+  }
+  function addCoins(n, why) {
+    var b = getBank();
+    var gain = Math.max(0, parseInt(n, 10) || 0);
+    b.coins += gain;
+    b.total += gain;
+    saveBank(b);
+    return { coins: b.coins, gained: gain, why: why || '' };
+  }
+  function notifyChange() {
+    try { window.dispatchEvent(new CustomEvent('rk-bank-change')); } catch (e) {}
+  }
+  function couponById(id) {
+    for (var i = 0; i < COUPONS.length; i++) if (COUPONS[i].id === id) return COUPONS[i];
+    return null;
+  }
+
+  function coinbarHTML(label) {
+    var b = getBank();
+    return '<div class="rk-coinbar">' +
+      '<span class="rk-coinleft">' + UI.icon('star') + '<span>' + (label || '守约星') + '</span>' +
+      '<b class="rk-coinnum" data-rk-coins>' + b.coins + '</b></span>' +
+      '<button type="button" class="rk-coinbtn" data-rk-shop>' + UI.icon('sticker') + '特权小铺</button>' +
+      '</div>';
+  }
+
+  function pactHTML(kidSigned, parentSigned, footText) {
+    return '<div class="rk-pact">' +
+      '<div class="rk-pacthead">' + UI.icon('heart') + '<span>我们的拉钩契约（两人一起签名才生效）</span></div>' +
+      '<div class="rk-pactrow">' +
+        '<button type="button" class="rk-signbtn' + (kidSigned ? ' signed' : '') + '" id="rkSignKid" aria-pressed="' + (kidSigned ? 'true' : 'false') + '">' +
+          UI.icon(kidSigned ? 'check' : 'user') + '<span>' + (kidSigned ? '孩子已签名' : '孩子：我同意') + '</span></button>' +
+        '<button type="button" class="rk-signbtn' + (parentSigned ? ' signed' : '') + '" id="rkSignParent" aria-pressed="' + (parentSigned ? 'true' : 'false') + '">' +
+          UI.icon(parentSigned ? 'check' : 'parent') + '<span>' + (parentSigned ? '家长已签名' : '家长：我同意') + '</span></button>' +
+      '</div>' +
+      '<div class="rk-pactfoot">' + (footText || (kidSigned && parentSigned ? '两个人都盖了章！约定好了，大人也要说到做到。' : '约定不是命令：两个人都点一下，表示我们都愿意试试。')) + '</div>' +
+      '</div>';
+  }
+
+  function shopInnerHTML() {
+    var b = getBank();
+    var h = '<div class="rk-shop-hd">' +
+      '<img src="' + (UI.asset('prop-gift') || UI.mascot('happy')) + '" alt="">' +
+      '<div><h2 class="rk-shop-title">家庭特权小铺</h2>' +
+      '<p class="rk-shop-sub">用守约星换一张「家庭小特权券」，拿去请爸爸妈妈兑现吧！</p></div></div>' +
+      '<div class="rk-shop-balance"><span>' + UI.icon('star') + '我的可用守约星</span><b>' + b.coins + ' 颗</b></div>' +
+      '<div class="rk-shoplist">';
+    for (var i = 0; i < COUPONS.length; i++) {
+      var c = COUPONS[i];
+      var can = b.coins >= c.cost;
+      h += '<div class="rk-shopitem">' +
+        '<span class="rk-shopico">' + UI.icon(c.icon) + '</span>' +
+        '<div class="rk-shopinfo"><span class="rk-shopname">' + c.name + '</span>' +
+        '<span class="rk-shopdesc">' + c.desc + '</span></div>' +
+        '<button type="button" class="rk-buybtn" data-rk-buy="' + c.id + '"' + (can ? '' : ' disabled') + '>' +
+          (can ? UI.icon('star') + c.cost + ' 星' : '还差 ' + (c.cost - b.coins) + ' 星') +
+        '</button></div>';
+    }
+    h += '</div><div class="rk-mytickets"><p class="rk-mytitle">我的券夹</p>';
+    if (!b.coupons.length) {
+      h += '<p class="rk-empty">还没有券哦，兑换后会出现在这里，拿给爸爸妈妈看就能兑现。</p>';
+    } else {
+      for (var j = b.coupons.length - 1; j >= 0; j--) {
+        var item = b.coupons[j];
+        var cd = couponById(item.cid);
+        if (!cd) continue;
+        h += '<div class="rk-myticket' + (item.used ? ' used' : '') + '">' +
+          '<span class="rk-mytname">' + (item.used ? UI.icon('check') : '') + cd.name + '</span>' +
+          (item.used ? '<span class="rk-usedtag">已兑现收好</span>' : '<button type="button" class="rk-usebtn" data-rk-use="' + j + '">请爸妈确认已兑现</button>') +
+          '</div>';
+      }
+    }
+    h += '</div><div class="rk-shopnote">给爸爸妈妈：兑换券是「非物质小奖励」，兑现时多给孩子一句具体的肯定。等习惯稳定了，记得一起商量慢慢减少外部奖励，让规则变成孩子自己的习惯。</div>';
+    return h;
+  }
+
+  function bindShopEvents() {
+    var buys = document.querySelectorAll('[data-rk-buy]');
+    for (var i = 0; i < buys.length; i++) {
+      buys[i].onclick = (function (btn) {
+        return function () {
+          var id = btn.getAttribute('data-rk-buy');
+          var cd = couponById(id);
+          var b = getBank();
+          if (!cd || b.coins < cd.cost) { UI.toast('守约星还不够，先去玩一轮攒星吧'); return; }
+          b.coins -= cd.cost;
+          b.coupons.push({ cid: id, ts: Date.now(), used: false });
+          saveBank(b);
+          if (window.SFX) { try { window.SFX.play('click'); } catch (e) {} }
+          UI.toast('换到「' + cd.name + '」啦！记得请爸妈兑现');
+          openShop();
+        };
+      })(buys[i]);
+    }
+    var uses = document.querySelectorAll('[data-rk-use]');
+    for (var k = 0; k < uses.length; k++) {
+      uses[k].onclick = (function (btn) {
+        return function () {
+          var idx = parseInt(btn.getAttribute('data-rk-use'), 10);
+          var b = getBank();
+          if (b.coupons[idx] && !b.coupons[idx].used) {
+            b.coupons[idx].used = true;
+            saveBank(b);
+            UI.toast('太好了，特权已兑现！');
+            openShop();
+          }
+        };
+      })(uses[k]);
+    }
+  }
+
+  function openShop() {
+    UI.sheet(shopInnerHTML());
+    bindShopEvents();
+  }
+
+  window.addEventListener('rk-bank-change', function () {
+    var nodes = document.querySelectorAll('[data-rk-coins]');
+    var b = getBank();
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = String(b.coins);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-rk-shop]');
+    if (btn) openShop();
+  });
+
+  return {
+    COUPONS: COUPONS,
+    getBank: getBank,
+    addCoins: addCoins,
+    notifyChange: notifyChange,
+    coinbarHTML: coinbarHTML,
+    pactHTML: pactHTML,
+    openShop: openShop
+  };
+})();
+</script>
+<script>
+window.__telemetry = { gameId: 'f6', version: 1, events: [] };
+function track(type, extra){ window.__telemetry.events.push(Object.assign({ type: type, t: Date.now() }, extra || {})); }
+window.addEventListener('pagehide', function(){ track('exit'); });
+
+var TASKS = [
+  { name: '语文生字写 3 个', sub: '不用一次写满一页，先写这 3 个' },
+  { name: '数学口算 5 道题', sub: '做完这 5 道，这一小块就算赢' },
+  { name: '读课文一小段',   sub: '挑一小段读顺，声音响亮地读出来' },
+  { name: '清出书桌一角',   sub: '收好玩具橡皮，先准备出发的地方' }
+];
+var SCOPES = [
+  { name: '超小步：只做第 1 题，先坐稳 3 分钟', sub: '最难的是开始，做一点点也算点火成功' },
+  { name: '小步冲刺：把这一小块完整做完', sub: '我已经想好先做哪一小步了' }
+];
+var HAZARDS = [
+  { id: 'eraser', at: 3, say: '走神小怪兽说：「橡皮擦好好捏，先抠一会儿橡皮吧！」' },
+  { id: 'water',  at: 8, say: '走神小怪兽说：「现在好渴，去厨房逛一圈再回来吧！」' }
+];
+
+var state = {
+  step: 0, task: 0, scope: 0, fuel: 0,
+  flySec: 12, flyTotal: 12, flyTimer: null, launched: false,
+  seen: {}, solved: {}, wobbles: 0, refocus: 0, why: -1, claimed: false
+};
+
+function byId(id){ return document.getElementById(id); }
+function propImg(key){ var s = UI.asset(key); return s ? '<img src="' + s + '" alt="" draggable="false">' : ''; }
+function setBar(pct){ var b = byId('bar'); if (b) b.style.width = Math.max(6, Math.min(100, pct)) + '%'; }
+function showPanes(){
+  var sp = byId('spread'), rh = byId('resultHost');
+  if (sp) sp.style.display = '';
+  if (rh) rh.style.display = 'none';
+}
+function stopFlyTimer(){
+  if (state.flyTimer) { clearInterval(state.flyTimer); state.flyTimer = null; }
+}
+
+function renderPick(){
+  showPanes();
+  setBar(16);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f6-badge">' + UI.icon('star') + '第 1 步 · 把作业切小块</div>' +
+    '<div class="f6-hero">' + propImg('prop-rocket-book').replace('<img ', '<img class="f6-rimg" ') +
+      '<span class="f6-catdot"><img src="' + UI.pose('think') + '" alt="思考小猫"></span></div>' +
+    '<div class="f6-scbox"><h2>写作业最累的，是「开始坐下来」那一下</h2><p>大任务像一块大石头。先切一小块背得动的，再用点火仪式把身体调动起来。</p></div>' +
+    RuleKit.coinbarHTML();
+
+  var th = '';
+  TASKS.forEach(function(t, i){
+    th += '<button type="button" class="f6-taskbtn' + (state.task === i ? ' on' : '') + '" data-task="' + i + '"><b>' + t.name + '</b><span>' + t.sub + '</span></button>';
+  });
+  var sh = '';
+  SCOPES.forEach(function(s, i){
+    sh += '<button type="button" class="f6-scopebtn' + (state.scope === i ? ' on' : '') + '" data-scope="' + i + '"><i>' + (i + 1) + '</i><b>' + s.name + '</b></button>';
+  });
+  R.innerHTML =
+    '<p class="f6-qmain">今晚先发射哪一个小任务？</p>' +
+    '<div class="f6-taskrow" id="taskRow">' + th + '</div>' +
+    '<p class="f6-sub">第一步切多小？（越敢切小，越容易开始）</p>' +
+    '<div class="f6-scopelist" id="scopeList">' + sh + '</div>' +
+    '<button type="button" class="btn btn--primary" id="toPad" style="width:100%">去发射台准备点火</button>';
+
+  var ts = document.querySelectorAll('[data-task]');
+  for (var i = 0; i < ts.length; i++) ts[i].onclick = (function(el){
+    return function(){ state.task = parseInt(el.getAttribute('data-task'), 10); renderPick(); };
+  })(ts[i]);
+  var ss = document.querySelectorAll('[data-scope]');
+  for (var j = 0; j < ss.length; j++) ss[j].onclick = (function(el){
+    return function(){ state.scope = parseInt(el.getAttribute('data-scope'), 10); renderPick(); };
+  })(ss[j]);
+  var go = byId('toPad');
+  if (go) go.onclick = function(){
+    state.step = 1; state.fuel = 0;
+    track('start', { task: TASKS[state.task].name, scope: state.scope });
+    renderFuel();
+  };
+}
+
+function renderFuel(){
+  showPanes();
+  setBar(36);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f6-badge">' + UI.icon('play') + '第 2 步 · 发射台点火仪式</div>' +
+    '<div class="f6-padbox">' +
+      '<div class="f6-padrocket' + (state.fuel >= 3 ? ' lit3' : '') + '" id="padRocket">' + propImg('prop-rocket-book') + '</div>' +
+      '<div class="f6-ground"></div>' +
+      '<div class="f6-fuelrow">' + [0, 1, 2].map(function(i){
+        return '<div class="f6-fslot' + (state.fuel > i ? ' lit' : '') + '" id="fslot' + i + '">' + UI.icon(state.fuel > i ? 'flame' : 'star') + '<span>燃料 ' + (i + 1) + '</span></div>';
+      }).join('') + '</div>' +
+      '<span class="f6-sub" id="padStatus">' + (state.fuel >= 3 ? '点火成功！准备升空！' : '目标：' + TASKS[state.task].name + ' · 第一步已就位') + '</span>' +
+    '</div>' +
+    RuleKit.coinbarHTML();
+
+  var label = state.fuel === 0 ? '加注第 1 格启动燃料' : (state.fuel === 1 ? '再加 1 格，火苗亮起来' : (state.fuel === 2 ? '最后 1 格，准备点火升空' : '点火升空啦！'));
+  R.innerHTML =
+    '<p class="f6-qmain">连点 3 下，给火箭加启动燃料</p>' +
+    '<div class="f6-notebox">把「快点去写作业」换成火箭点火仪式：<b>坐好、打开本子、拿出笔</b>。完成这 3 个小动作，就给火箭点一下燃料！</div>' +
+    '<div class="f6-scbox"><h2>这次只要求自己做到：</h2><p>' + SCOPES[state.scope].name + '。做完这一块，我们就一起庆祝！</p></div>' +
+    '<div id="fb"></div>' +
+    '<button type="button" class="btn btn--primary f6-bigbtn" id="fuelBtn" style="width:100%"' + (state.fuel >= 3 ? ' disabled' : '') + '>' + label + '</button>';
+
+  var btn = byId('fuelBtn');
+  if (btn) btn.onclick = function(){
+    if (state.fuel >= 3) return;
+    state.fuel++;
+    track('answer', { kind: 'fuel_add', n: state.fuel });
+    renderFuel();
+    if (state.fuel === 1) UI.echo(byId('fb'), { emo: 'happy', title: '第 1 格燃料好！', text: '本子已经打开啦，你已经开始启动了。' });
+    if (state.fuel === 2) UI.echo(byId('fb'), { emo: 'excited', title: '第 2 格燃料好！', text: '笔也拿好了，火苗已经亮起来。' });
+    if (state.fuel === 3) {
+      track('feedback', { kind: 'liftoff' });
+      state.launchTimer = setTimeout(function(){
+        if (!byId('leftPane') || state.step !== 1) return;
+        startFly();
+      }, 1100);
+    }
+  };
+}
+
+function startFly(){
+  stopFlyTimer();
+  state.step = 2;
+  state.flyTotal = 12;
+  state.flySec = 12;
+  state.seen = {};
+  state.solved = {};
+  state.wobbles = 0;
+  state.refocus = 0;
+  renderFly();
+  state.flyTimer = setInterval(function(){
+    state.flySec--;
+    renderFlyProgress();
+    if (state.flySec <= 0) stopFlyTimer();
+  }, 1000);
+}
+
+function renderFlyProgress(){
+  var secEl = byId('flySecText');
+  if (secEl) secEl.textContent = '已巡航 ' + Math.min(state.flyTotal, state.flyTotal - Math.max(0, state.flySec)) + ' / ' + state.flyTotal + ' 秒';
+  var barEl = byId('flyBarFill');
+  if (barEl) barEl.style.width = Math.min(100, (state.flyTotal - Math.max(0, state.flySec)) / state.flyTotal * 100) + '%';
+  var rf = byId('refocusN');
+  if (rf) rf.textContent = String(state.refocus);
+  var landingBtn = byId('landBtn');
+  if (landingBtn && state.flySec <= 0) landingBtn.style.display = 'flex';
+  // 到点自动弹出走神小怪兽（幂等）
+  for (var i = 0; i < HAZARDS.length; i++) {
+    var h = HAZARDS[i];
+    var elapsed = state.flyTotal - state.flySec;
+    if (elapsed >= h.at && !state.seen[h.id]) {
+      state.seen[h.id] = true;
+      renderHazards();
+    }
+  }
+}
+
+function renderFly(){
+  showPanes();
+  setBar(62);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f6-badge">' + UI.icon('star') + '第 3 步 · 专注巡航中</div>' +
+    '<div class="f6-sky">' +
+      '<img class="f6-rimg" src="' + UI.asset('prop-rocket-book') + '" alt="飞行中的小火箭">' +
+      '<div class="f6-flybar"><i id="flyBarFill" style="width:' + ((state.flyTotal - Math.max(0, state.flySec)) / state.flyTotal * 100) + '%"></i></div>' +
+      '<div class="f6-pills"><span id="flySecText">已巡航 ' + (state.flyTotal - Math.max(0, state.flySec)) + ' / ' + state.flyTotal + ' 秒</span>' +
+      '<span>' + UI.icon('check') + '已拉回航线 <b id="refocusN">' + state.refocus + '</b> 次</span></div>' +
+    '</div>' +
+    RuleKit.coinbarHTML();
+
+  R.innerHTML =
+    '<p class="f6-qmain">帮火箭躲开「走神小怪兽」</p>' +
+    '<div class="f6-notebox">想喝口水、想玩橡皮都很正常。秘诀是：<b>先在便签上记下来，等火箭落地再去</b>，注意力就能拉回航线。</div>' +
+    '<div class="f6-hzlist" id="hzList"></div>' +
+    '<button type="button" class="btn btn--primary" id="landBtn" style="width:100%;display:' + (state.flySec <= 0 ? 'flex' : 'none') + '">火箭稳稳着陆啦！</button>';
+
+  renderHazards();
+  renderFlyProgress();
+  var lb = byId('landBtn');
+  if (lb) lb.onclick = function(){ stopFlyTimer(); goLand(); };
+}
+
+function renderHazards(){
+  var host = byId('hzList');
+  if (!host) return;
+  var h = '';
+  for (var i = 0; i < HAZARDS.length; i++) {
+    var item = HAZARDS[i];
+    if (!state.seen[item.id]) continue;
+    var ok = !!state.solved[item.id];
+    h += '<div class="f6-hz' + (ok ? ' solved' : '') + '" id="hz-' + item.id + '">' +
+      '<div class="f6-hztop"><span class="f6-hzface">' + UI.icon(ok ? 'check' : 'think') + '</span><b>' + (ok ? '干扰退散！你刚刚把注意力拉回了作业轨道。' : item.say) + '</b></div>' +
+      (ok ? '<div class="f6-solvedtag">' + UI.icon('check') + '已记在便签上，等落地后再去做</div>'
+         : '<div class="f6-hzrow">' +
+             '<button type="button" class="f6-goodbtn" data-solve="' + item.id + '">先记在便签上，落地再去</button>' +
+             '<button type="button" class="f6-badbtn" data-tempt="' + item.id + '">就玩 / 去一下下</button>' +
+           '</div>') +
+      '</div>';
+  }
+  if (!h) h = '<div class="f6-notebox">雷达巡航中……留意一会儿有没有小念头冒出来。</div>';
+  host.innerHTML = h;
+
+  var sb = document.querySelectorAll('[data-solve]');
+  for (var j = 0; j < sb.length; j++) sb[j].onclick = (function(el){
+    return function(){
+      var id = el.getAttribute('data-solve');
+      if (state.solved[id]) return;
+      state.solved[id] = true;
+      state.refocus++;
+      track('answer', { kind: 'refocus', id: id });
+      track('feedback', { kind: 'refocus_ok', count: state.refocus });
+      renderHazards();
+      var rf = byId('refocusN');
+      if (rf) rf.textContent = String(state.refocus);
+    };
+  })(sb[j]);
+  var tb = document.querySelectorAll('[data-tempt]');
+  for (var k = 0; k < tb.length; k++) tb[k].onclick = (function(el){
+    return function(){
+      var id = el.getAttribute('data-tempt');
+      state.wobbles++;
+      track('answer', { kind: 'tempt_bump', id: id });
+      UI.toast('火箭晃了一下！没关系，试试左边的「记在便签上」把它拉回来');
+    };
+  })(tb[k]);
+}
+
+function goLand(){
+  stopFlyTimer();
+  state.step = 3;
+  renderLand();
+}
+
+function renderLand(){
+  showPanes();
+  setBar(86);
+  var L = byId('leftPane'), R = byId('rightPane');
+  if (!L || !R) return;
+  L.innerHTML =
+    '<div class="f6-badge">' + UI.icon('check') + '第 4 步 · 着陆盖章复盘</div>' +
+    '<div class="f6-padbox">' +
+      '<div class="f6-padrocket"><img src="' + UI.asset('prop-rocket-book') + '" alt="着陆小火箭"></div>' +
+      '<div class="f6-ground"></div>' +
+    '</div>' +
+    '<div class="f6-landstats">' +
+      '<div class="f6-stat"><b>' + state.refocus + '</b><span>次把注意力拉回航线</span></div>' +
+      '<div class="f6-stat"><b>' + TASKS[state.task].name.slice(0, 4) + '</b><span>本次启动的小任务</span></div>' +
+    '</div>' +
+    RuleKit.coinbarHTML();
+
+  var reasons = [
+    '把作业切成了小小一块，没觉得那么重了',
+    '点火前加了 3 格燃料（坐好、拿本、拿笔）',
+    '把想玩的事记在便签上，等会儿再去做'
+  ];
+  var wh = '';
+  reasons.forEach(function(t, i){
+    wh += '<button type="button" class="f6-whybtn' + (state.why === i ? ' on' : '') + '" data-why="' + i + '"><i>' + (i + 1) + '</i><span>' + t + '</span></button>';
+  });
+  R.innerHTML =
+    '<p class="f6-qmain">刚才哪一招最帮你开始或专心？</p>' +
+    '<div class="f6-whylist">' + wh + '</div>' +
+    '<div id="fb"></div>' +
+    '<button type="button" class="btn btn--primary" id="claimBtn" style="width:100%">收下启动勋章（守约星 +8）</button>';
+
+  var wb = document.querySelectorAll('[data-why]');
+  for (var i = 0; i < wb.length; i++) wb[i].onclick = (function(el){
+    return function(){
+      state.why = parseInt(el.getAttribute('data-why'), 10);
+      track('answer', { kind: 'why', index: state.why });
+      renderLand();
+      UI.echo(byId('fb'), { emo: 'proud', title: '找到了你的启动法宝！', text: '下次不想写作业时，可以先用这一招试试。' });
+    };
+  })(wb[i]);
+  var c = byId('claimBtn');
+  if (c) c.onclick = function(){
+    if (state.claimed) return;
+    state.claimed = true;
+    track('feedback', { kind: 'badge_claim' });
+    RuleKit.addCoins(8, '作业启动小火箭');
+    finish();
+  };
+}
+
+function finish(){
+  stopFlyTimer();
+  state.step = 4;
+  track('end', { task: TASKS[state.task].name, refocus: state.refocus, stars: 3 });
+  try { localStorage.setItem('eq_f6', JSON.stringify({ ok: true, ts: Date.now(), task: TASKS[state.task].name, refocus: state.refocus })); } catch(e){}
+  var sp = byId('spread'), rh = byId('resultHost');
+  if (sp) sp.style.display = 'none';
+  if (!rh) return;
+  rh.style.display = 'flex';
+  rh.innerHTML = '<div>' + RuleKit.coinbarHTML() + '</div><div id="resultBody"></div>';
+  UI.mountResult(byId('resultBody'), {
+    mode: 'tool',
+    title: '作业启动小队长升空成功！',
+    sub: '你学会了把大作业切成小块、用点火仪式启动自己，还能把走神小怪兽记到便签上。',
+    stamp: '启动小队长',
+    stickerKey: 'prop-rocket-book',
+    emo: 'excited',
+    gains: [{ icon: 'star', text: '守约星 +8' }, { icon: 'check', text: '拉回航线 ' + state.refocus + ' 次' }],
+    parentChat: '今晚写作业前，可以只问一句「你想先切哪一小块当第 1 题？」，把选择权交给孩子。',
+    nextText: '回画册看看',
+    retryText: '再练一次'
+  });
+  var next = byId('eqNext'), retry = byId('eqRetry');
+  if (next) next.onclick = function(){ location.href = '../index.html'; };
+  if (retry) retry.onclick = function(){
+    state.step = 0; state.fuel = 0; state.why = -1; state.claimed = false; state.flySec = 12;
+    renderPick();
+  };
+}
+
+byId('quit').innerHTML = UI.icon('close');
+UI.parentTip({
+  title: '家长锦囊 · 作业小火箭',
+  items: [
+    '作业拖延多半是任务太大太模糊带来的启动困难，先把第一步切到 3 分钟能完成的小块。',
+    '连点 3 下燃料的点火仪式用动作启动大脑，比反复催促更容易进入状态。',
+    '想玩橡皮、想喝水是正常走神：记在便签上等落地再去，不批评但拉回航线。',
+    '孩子被诱惑打断后选择拉回时，夸他「刚才拉回来了」，而不是说「你怎么又走神」。'
+  ],
+  autoCollect: false
+});
+UI.setNarrate('作业小火箭。挑一小件今晚要做的作业切成一小块，点三下燃料点火，帮火箭躲开走神小怪兽。');
+renderPick();
+</script>
+</body>
+</html>
