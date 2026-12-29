@@ -10,7 +10,7 @@
   .g7-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g7-count{font-size:var(--fs-xs);font-weight:900;color:var(--ink-3)}
@@ -66,6 +66,26 @@
   @media (max-width:360px){
     .g7-hero{width:100px;height:100px}
   }
+
+  /* Figma 31:186 通用对开剧场标杆适配（猫头像 calm 锁定与流程不变） */
+  .g7-left{align-items:center;text-align:center;gap:12px}
+  .g7-stagebar{justify-content:center}
+  .g7-left .g7-scene-box{text-align:left}
+  .g7-s0rules{
+    width:100%;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--r-md);padding:10px;box-shadow:var(--sh-1);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  #s0 .g7-actbar > button{width:100%;min-height:56px}
+  #verdicts{gap:10px}
+  #verdicts>button{min-height:88px;padding:12px 14px;font-size:var(--fs-sm);font-weight:900;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center}
+  #actsZ{gap:10px;margin-top:4px}
+  #actsZ>button{min-height:60px;font-size:var(--fs-sm);font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px}
+  #actsZ>button:last-child:nth-child(odd){grid-column:1 / -1}
+  @media (max-width:767px){
+    #verdicts>button{min-height:76px}
+    .g7-left{gap:8px}
+  }
 </style>
 </head>
 <body data-brand="g" data-ui="v2" data-need="calm,cat-pose-stand,cat-pose-think,cat-pose-cheer">
@@ -78,7 +98,7 @@
 
   <main class="g7-main" id="s0">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g7-left">
         <div class="g7-stagebar">
           <span class="g7-badge">安全小开场 · 随时可跳过</span>
         </div>
@@ -93,8 +113,10 @@
       </div>
 
       <div class="book-right">
-        <div class="bubble bubble--flat">看一张行为卡，想想：这样的相处让我舒服，还是让我不舒服？</div>
-        <div class="bubble bubble--flat">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
+        <div class="g7-s0rules">
+          <div class="bubble bubble--flat">看一张行为卡，想想：这样的相处让我舒服，还是让我不舒服？</div>
+          <div class="bubble bubble--flat">看错了没关系，线索会再出现一次。这里没有惩罚，只有看得更清楚。</div>
+        </div>
         <div class="g7-safe-note">如果某张卡让你想起不开心的事，可以随时跳过。</div>
         <div class="g7-actbar">
           <button type="button" class="btn btn--primary" id="start">开始观察</button>
@@ -105,7 +127,7 @@
 
   <main class="g7-main" id="s1" style="display:none">
     <div class="book-spread">
-      <div class="book-left">
+      <div class="book-left g7-left">
         <div class="g7-stagebar">
           <span class="g7-badge">行为观察卡</span>
           <span class="g7-count" id="count"></span>
@@ -118,7 +140,7 @@
       </div>
 
       <div class="book-right">
-        <div class="choice-cards choice-cards--stack" id="verdicts"></div>
+        <div class="choice-cards" id="verdicts"></div>
         <div id="zone"></div>
         <div class="g7-echo" id="fb"></div>
         <div class="g7-actbar">
@@ -265,7 +287,7 @@ function render(){
       $('zone').innerHTML = '<div class="g7-clue"><b>为什么是这样？</b>' + S().clue + '</div>';
       if (!S().real && S().act){
         $('zone').innerHTML += '<div class="g7-act-title">遇时可以这样做：</div>' +
-          '<div class="choice-cards choice-cards--stack" id="actsZ"></div>';
+          '<div class="choice-cards" id="actsZ"></div>';
         $('actsZ').innerHTML = UI.shuffle(S().act.slice()).map(function(a){
           return '<button type="button" class="ccard">' + a + '</button>';
         }).join('');

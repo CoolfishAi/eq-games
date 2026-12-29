@@ -922,7 +922,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .d3-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .d3-cnt{
@@ -1053,6 +1053,24 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     .d3-picks{gap:6px}
     .d3-pill{padding:6px 4px}
   }
+
+  /* Figma 31:186 通用对开剧场标杆适配（选卡与方案逻辑不变） */
+  .d3-left{align-items:center;text-align:center;gap:10px}
+  .d3-stagebar{justify-content:center}
+  .d3-left .d3-sit{text-align:left}
+  .d3-firebox{
+    background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
+    border-radius:var(--r-lg);box-shadow:var(--sh-1);margin:0 auto;max-width:400px;
+  }
+  .d3-pill{border-radius:var(--r-pill)}
+  .picktip{font-size:var(--fs-h2);font-weight:900;color:var(--ink)}
+  .picktip > b{font-size:var(--fs-xs);background:var(--brand-tint);padding:5px 10px;border-radius:var(--r-pill);color:var(--brand-deep)}
+  .d3-rhint{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.4}
+  #deck{gap:10px}
+  #deck>button{min-height:72px;border-radius:var(--r-md)}
+  #deck>button:last-child:nth-child(odd){grid-column:1 / -1}
+  #rs>button{min-height:76px;font-size:var(--fs-sm);font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center}
+  #confirmBtn{width:100%}
 </style>
 </head>
 <body data-brand="d" data-ui="v2" data-need="cat-angry,cat-calm,cat-happy,cat-proud,cat-pose-stand,cat-pose-think,cat-pose-point,prop-card,prop-flame,prop-extinguisher,prop-house,cat-pose-cheer">
@@ -2008,7 +2026,7 @@ function showDeck(){
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left d3-left">' +
         '<div class="d3-stagebar">' +
           '<span class="d3-badge">' + placeLabel() + ' · 情绪灭火器</span>' +
           '<span class="d3-cnt" id="ptext">第 ' + (state.scenario + 1) + ' 幕</span>' +
@@ -2139,7 +2157,7 @@ function showReason(){
           '<div class="wt">' + (c.type === 'adult' ? '需要大人帮忙' : '自己就能用') + ' · 这张卡为什么有用？</div></div>' +
         '</div>' +
         '<p class="d3-rhint">选一句你心里认同的，没有标准答案：</p>' +
-        '<div class="choice-cards choice-cards--stack" id="rs">' + c.reasons.map(function(r, i){
+        '<div class="choice-cards" id="rs">' + c.reasons.map(function(r, i){
           return '<button type="button" class="ccard rbtn" data-i="' + i + '">' + esc(r.text) + '</button>';
         }).join('') + '</div>' +
         '<div class="d3-echo" id="echoHost"></div>' +

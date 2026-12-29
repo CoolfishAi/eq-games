@@ -10,7 +10,7 @@
   .c3-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .c3-cnt{
@@ -130,6 +130,19 @@
   @media (max-width:360px){
     .c3-hero{width:104px;height:104px}
     .c3-modes{gap:6px}
+  }
+
+  /* Figma 31:186 通用对开剧场标杆适配（倾听步骤与输入功能不变） */
+  .c3-left{align-items:center;text-align:center;gap:10px}
+  .c3-stagebar{justify-content:center}
+  .c3-left .c3-quote{text-align:left}
+  .c3-right{gap:10px}
+  .c3-qsub{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  .wbox{min-height:88px}
+  .c3-actbar{gap:8px;padding-top:4px}
+  #subBtn,#fbBtn,#contBtn{width:100%}
+  @media (min-width:768px){
+    .c3-mpill{flex-direction:row;gap:6px;border-radius:var(--r-pill);padding:6px 10px}
   }
 </style>
 </head>
@@ -284,7 +297,7 @@ function renderStep(){
 
   screenEl.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left c3-left">' +
         '<div class="c3-stagebar">' +
           '<span class="c3-badge">故事 ' + (state.pIdx + 1) + ' / ' + CONFIG.passages.length + '</span>' +
           '<span class="c3-cnt" id="ptext">第 ' + Math.max(1, state.step) + ' / ' + total + ' 只耳朵</span>' +
@@ -298,7 +311,7 @@ function renderStep(){
         (state.step === 0 ? '<div class="c3-interrupt">' + esc(CONFIG.interruption) + '</div>' : '') +
         '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="book-right">' +
+      '<div class="book-right c3-right">' +
         '<div class="c3-modes" role="group" aria-label="切换倾听难度">' + CONFIG.levels.map(function(l){
           return '<button type="button" class="c3-mpill' + (l.id === state.level ? ' on' : '') + '" data-l="' + l.id + '">' +
             '<span>' + l.short + '</span><span>' + l.sub + '</span></button>';
