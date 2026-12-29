@@ -928,8 +928,8 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
 
   .b1-pane{width:100%;display:flex;flex-direction:column;gap:10px}
   .lvtag{
-    align-self:flex-start;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
+    align-self:center;font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);border-radius:var(--r-pill);
     padding:4px 12px;letter-spacing:.3px;
   }
   .orig{
@@ -1010,6 +1010,24 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   @media (min-width:768px){
     #screen{justify-content:center}
     .hero img{width:154px}
+  }
+
+  /* Figma 31:186 通用对开剧场标杆版式适配（拼句交互不变） */
+  #cnt{order:10}
+  .b1-left{align-items:center;text-align:center;gap:10px}
+  .b1-pane{gap:10px}
+  .b1-pane .orig{text-align:left;border-radius:var(--r-md)}
+  .b1-pane .orig .av{width:62px;height:62px}
+  .b1-guide{font-size:var(--fs-h2);font-weight:900;color:var(--ink);margin:0;line-height:1.4}
+  .b1-right{gap:12px}
+  #pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #pool>button{width:100%;min-height:58px;padding:10px 12px;border-radius:var(--r-md);justify-content:center}
+  .emptypool{grid-column:1 / -1;text-align:center}
+  .b1-actions{padding-top:4px}
+  @media (max-width:767px){
+    .b1-guide{font-size:var(--fs-h2)}
+    #pool>button{min-height:52px;padding:8px 10px;font-size:14px}
+    .slot{min-height:52px;padding:8px 12px}
   }
 </style>
 </head>
@@ -1952,7 +1970,7 @@ function renderLevel(){
   setBar(state.li / CONFIG.levels.length * 100);
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left b1-left">' +
         '<div class="b1-pane">' +
           '<div class="lvtag">' + lv.scene + '</div>' +
           '<div class="orig"><div class="av"><img src="' + UI.mascot('angry') + '" alt=""></div>' +
@@ -1962,8 +1980,8 @@ function renderLevel(){
         '</div>' +
         '<div class="pc-whisper"></div>' +
       '</div>' +
-      '<div class="book-right">' +
-        '<div class="b1-lead">句子块（点一下选中，再点左边的格子）</div>' +
+      '<div class="book-right b1-right">' +
+        '<div class="b1-guide">句子块（点一下选中，再点左边的格子）</div>' +
         '<div id="pool"></div>' +
         '<div class="b1-actions"><button type="button" class="btn" id="goBtn">广播我的说法</button></div>' +
       '</div>' +

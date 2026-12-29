@@ -154,6 +154,21 @@
   @media (min-width:768px){
     #screen{justify-content:center}
   }
+
+  /* Figma 31:186 通用对开剧场标杆精修 */
+  #ptext{order:10}
+  .b3-pill{
+    align-self:center;display:inline-flex;align-items:center;padding:5px 12px;
+    border-radius:var(--r-pill);background:var(--brand-tint);color:var(--brand-deep);
+    border:1.5px solid var(--brand-soft);font-size:var(--fs-xs);font-weight:900;
+  }
+  .b3-left{align-items:center;text-align:center;gap:12px}
+  .b3-left .b3-pane{align-items:center}
+  .b3-left .cue{text-align:left}
+  .sc{border-radius:var(--r-md)}
+  .line{border-radius:var(--r-md)}
+  .scenebox{border-radius:var(--r-md)}
+  .b3-actions > button{width:100%}
 </style>
 </head>
 <body data-brand="b" data-ui="v2" data-need="cat-pose-wave,cat-pose-stand,cat-happy,cat-pose-cheer">
@@ -270,8 +285,9 @@ function showRule(){
   const curS = CONFIG.scripts[state.scriptIdx] || CONFIG.scripts[0];
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left b3-left">' +
         '<div class="b3-pane">' +
+          '<span class="b3-pill">家庭剧场 · 角色互换练习</span>' +
           '<h1 class="tt">绘本小剧场</h1>' +
           '<p class="b3-lead">选一个剧本，和家人分角色读台词。<br>读完一遍，再互换角色演一次。</p>' +
           '<div class="cue">' +
@@ -342,7 +358,7 @@ function renderBeat(){
 
   screen.innerHTML =
     '<div class="book-spread">' +
-      '<div class="book-left">' +
+      '<div class="book-left b3-left">' +
         '<div class="b3-pane">' +
           '<div class="beatbar">' +
             '<span class="bn">第 ' + (state.beat + 1) + ' 幕</span>' +
