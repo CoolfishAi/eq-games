@@ -923,7 +923,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g6-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g6-lamps{display:flex;gap:6px;flex:none}
@@ -961,6 +961,14 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .g6-order-btn.picked .g6-num{background:var(--c-green);border-color:var(--c-green-d);color:var(--ink-inv)}
   .g6-echo{width:100%}
   .g6-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  .g6-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g6-mpill{border-radius:var(--r-pill)}
+  .g6-q{font-size:var(--fs-body);color:var(--ink)}
+  .g6-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #feels>button{min-height:78px;border-radius:var(--r-lg);justify-content:center;font-size:var(--fs-body)}
+  #feels>button.picked{grid-column:1 / -1;min-height:56px}
+  #steps>.g6-order-btn{min-height:62px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  #wins>button{min-height:68px;border-radius:var(--r-lg);font-size:var(--fs-body)}
   .g6-rule{
     width:100%;max-width:520px;margin:0 auto;padding:18px 20px;
     background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-xl);
@@ -1008,7 +1016,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
       </div>
 
       <div class="book-right">
-        <p class="g6-q">第一步 · 此刻的感觉是？</p>
+        <p class="g6-q g6-qmain">第一步 · 此刻的感觉是？</p>
         <div class="choice-cards" id="feels"></div>
         <p class="g6-q" id="q2title" style="display:none">第二步 · 把酸酸的，变成甜甜的</p>
         <div class="choice-cards choice-cards--stack" id="steps" style="display:none"></div>

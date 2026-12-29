@@ -11,7 +11,7 @@
   .g2-badge{
     display:inline-flex;align-items:center;gap:6px;
     font-size:var(--fs-xs);font-weight:900;color:var(--brand-deep);
-    background:var(--surface);border:1.5px solid var(--brand-soft);
+    background:var(--brand-tint);border:1.5px solid var(--brand-soft);
     border-radius:var(--r-pill);padding:5px 12px;
   }
   .g2-cnt{
@@ -67,7 +67,18 @@
   .g2-pool{display:flex;flex-direction:column;gap:8px;width:100%}
   .g2-echo{width:100%}
   .g2-actbar{margin-top:auto;padding-top:var(--sp-1);width:100%}
+  .g2-scene-box{border-radius:var(--r-lg);padding:16px 18px}
+  .g2-kpill{border-radius:var(--r-pill)}
+  .g2-q{font-size:var(--fs-body);color:var(--ink)}
+  .g2-qmain{font-size:var(--fs-h2);font-weight:900;color:var(--ink);line-height:1.35}
+  #feels>button{min-height:78px;border-radius:var(--r-lg);justify-content:center;font-size:var(--fs-body)}
+  #feels>button.picked{grid-column:1 / -1;min-height:56px}
+  #thoughts>button,#actions>button{min-height:64px;border-radius:var(--r-lg);font-size:var(--fs-body)}
+  #thoughts>button.picked,#actions>button.picked{grid-column:1 / -1}
+  .g2-slotline{border-radius:var(--r-lg)}
+  #ppool>button{min-height:52px;border-radius:var(--r-md);font-size:var(--fs-sm);justify-content:center}
   @media (min-width:768px){
+    #actions{grid-template-columns:repeat(2,1fr)}
     .g2-hero{width:160px;height:160px}
   }
   @media (max-width:360px){
@@ -105,7 +116,7 @@
 
       <div class="book-right">
         <div class="g2-steps" id="stair"></div>
-        <p class="g2-q" id="q1title">第一步 · 你现在的感受是？</p>
+        <p class="g2-q g2-qmain" id="q1title">第一步 · 你现在的感受是？</p>
         <div class="choice-cards" id="feels"></div>
         <p class="g2-q" id="q2title" style="display:none">第二步 · 换个想法看看</p>
         <div class="choice-cards choice-cards--stack" id="thoughts" style="display:none"></div>
