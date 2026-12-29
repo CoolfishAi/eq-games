@@ -931,14 +931,14 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .herowrap{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:4px 0 2px}
   .herowrap img.cat{width:116px;flex:none}
   .herowrap img.prop{width:84px;flex:none;margin-left:-4px;margin-bottom:8px}
-  .four{width:100%;display:flex;flex-direction:column;gap:8px}
+  .four{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .f4{
-    display:flex;align-items:center;gap:10px;background:var(--surface);
+    display:flex;align-items:center;gap:10px;background:var(--surface);min-width:0;
     border:1.5px solid var(--line);border-bottom:3px solid var(--line-d);
-    border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--sh-1);
+    border-radius:var(--r-lg);padding:14px 12px;box-shadow:var(--sh-1);
   }
   .f4 b{
-    width:24px;height:24px;flex:none;border-radius:50%;background:var(--c-green);color:var(--ink-inv);
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--btn);color:var(--ink-inv);
     font-size:14px;font-weight:900;line-height:24px;text-align:center;
   }
   .f4 .fx{font-size:15px;font-weight:900;color:var(--ink);line-height:1.3}
@@ -987,7 +987,7 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
     box-shadow:var(--sh-1);cursor:pointer;
   }
   .obtn .lb{
-    position:absolute;left:13px;top:16px;width:24px;height:24px;border-radius:50%;
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
     background:var(--surface-2);color:var(--ink-3);font-size:14px;font-weight:900;line-height:24px;text-align:center;
   }
   .obtn.hit{border-color:var(--c-green);border-bottom-color:var(--c-green-d);background:var(--c-green-t);color:var(--ok-deep)}
@@ -1033,8 +1033,28 @@ label.chk input{width:24px;height:24px;accent-color:var(--c-green);flex:none}
   .e3-actions{width:100%;margin-top:auto;padding-top:6px}
   .e3-actions .main{width:100%}
 
+  /* Figma 31:186 通用对开剧场标杆版式 */
+  #ptext{order:10}
+  .steps4{margin-bottom:4px}
+  .s4.now .n{background:var(--btn);border-color:var(--btn-d);color:var(--ink-inv);box-shadow:0 0 0 4px var(--c-green-t)}
+  .s4.now em{color:var(--ok-deep)}
+  .scard{border-radius:var(--r-lg)}
+  .steptip{border-radius:var(--r-lg);background:var(--surface)}
+  .sofar{border-radius:var(--r-lg)}
+  .qtxt{font-size:var(--fs-h1);line-height:1.35}
+  .qsub{font-size:var(--fs-sm);margin-top:-4px}
+  .obtn{border-radius:var(--r-lg)}
+
   @media (min-width:768px){
     #screen{justify-content:center}
+    #optbox{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    #optbox>.obtn{min-height:92px;padding:14px 14px 14px 52px;align-items:center}
+    #optbox>.obtn:last-child:nth-child(odd){grid-column:1 / -1}
+  }
+  @media (max-width:767px){
+    .four{gap:8px}
+    .f4{padding:10px;gap:7px}
+    .qtxt{font-size:var(--fs-h2)}
   }
 </style>
 </head>
@@ -2046,10 +2066,10 @@ function renderStep(){
     : '<div class="sofar empty"><div class="sl">说完第 ' + (state.step + 1) + ' 句，会记在这里</div></div>';
 
   screen.innerHTML =
-    stepsHTML() +
     '<div class="book-spread">' +
       '<div class="book-left">' +
         '<div class="e3-pane">' +
+          stepsHTML() +
           '<div class="scard"><div class="st">' +
             '<img id="scenePose" src="' + UI.asset(CONFIG.poses[state.step]) + '" alt="">' +
             '<span>' + esc(sc.title) + '</span></div>' +
